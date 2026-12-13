@@ -124,11 +124,12 @@ code.inline{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:8px}
   <div class="flex" style="align-items:center;justify-content:space-between">
     <div>
       <h1>Canada Tax Optimizer</h1>
-      <small class="note">Введи сумму дохода и выбери деятельность — всё остальное посчитается автоматически (Онтарио по умолчанию).</small>
+      <small class="note">Официальный обновляемый каталог. Прежние расчёты сохранены как исторические и не подтверждены для текущего налогового года.</small>
     </div>
     <div class="flex">
-      <button class="btn secondary" onclick="resetDefaults()">Reset defaults</button>
-      <button class="btn" onclick="saveToFile()">Download .json</button>
+      <a class="btn" href="catalogue.html">Официальные классификаторы · все коды</a>
+      <button disabled class="btn secondary" onclick="resetDefaults()">Reset defaults</button>
+      <button disabled class="btn" onclick="saveToFile()">Download .json</button>
     </div>
   </div>
   <!-- TOP ONE-LINE CONTROLS -->
@@ -155,13 +156,13 @@ code.inline{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:8px}
       <small class="note" id="structNote"></small>
     </div>
     <div>
-      <button class="btn" id="topCalc">Рассчитать</button>
+      <button disabled class="btn" id="topCalc" title="Исторический расчёт не подтверждён для текущего года">Рассчитать</button>
     </div>
   </div>
 </div>
 </header>
 
-<main class="container grid grid-2" id="app">
+<main class="container grid grid-2" id="app" hidden style="display:none">
   <section class="card span-all">
   <h2>Summary — сравнение сценариев</h2>
 
@@ -227,7 +228,7 @@ code.inline{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:8px}
   </section>
 </main>
 
-<footer>Single-file app. Данные подсчётов — ориентировочные; ставки можно менять в панели «Параметры ставок».</footer>
+<footer>Старый расчёт сохранён в исходном коде; использование для текущего налогового решения отключено до проверки ставок.</footer>
 
 <script>
 const fmtC = new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD',maximumFractionDigits:2});
@@ -601,12 +602,14 @@ document.addEventListener('DOMContentLoaded', ()=>{
      desc:'Corporation for a regulated professional (for example, physician or dentist) allowed under provincial law. Tax treatment mirrors an active business corporation that qualifies for the Small Business Deduction, subject to provincial rules.',
      src:[{label:'Ontario – Professional corporations', url:'https://www.ontario.ca/page/professional-corporations', quote:'Some regulated professionals may incorporate professional corporations under provincial law.'}]},
     {id:'cbca', title:'Federal Corporation (Canada Business Corporations Act)', scenario:'S3', tax:'corp-active', cat:'CORP',
-<<<<<<< HEAD
-     desc:'Corporation formed under the Canada Business Corporations Act with name protection across Canada. Corporate income is allocated
-=======
          desc:'Corporation formed under the Canada Business Corporations Act with name protection across Canada. Corporate income is allocated based on permanent establishment and taxed according to provincial rates.'
         }
       ];
       // You may want to expose S or use it for further logic here
     })();
->>>>>>> 819dd8a (Initial import)
+
+</script>
+<section class="container"><div class="card"><p id="catalogue-status" role="status">Загрузка GitHub…</p><div class="grid grid-2"><div id="naicsFull"></div><div id="nocFull"></div></div><p><a href="catalogue.html" style="color:#4cc9f0">Все CRA, NUANS, NOC и NAICS — полный каталог с поиском</a></p></div></section>
+<script src="catalogue-client.js"></script><script>
+(async()=>{const q=id=>document.getElementById(id);try{const {manifest,sources,errors}=await CanadaCatalogue.load();q('catalogue-status').textContent='GitHub · '+manifest.checkedUtc+' · '+Object.keys(sources).length+' каталогов'+(Object.keys(errors).length?' · '+JSON.stringify(errors):'');if(sources.NAICS){const a=sources.NAICS.nodes;CanadaCatalogue.fill(q('naicsSel'),a.filter(n=>n[0]===1).map(n=>[n[2],n[2]+' · '+n[4]]));const f=CanadaCatalogue.cascade(q('naicsFull'),'NAICS',sources.NAICS);q('naicsSel').onchange=()=>{f[0].value=q('naicsSel').value;f[0].dispatchEvent(new Event('change'))}}if(sources.NOC){const a=sources.NOC.nodes;const t=CanadaCatalogue.tree(a);CanadaCatalogue.fill(q('nocGroupSel'),t.children(1).map(n=>[n[2],n[2]+' · '+n[4]]));q('nocGroupSel').disabled=false;const f=CanadaCatalogue.cascade(q('nocFull'),'NOC',sources.NOC);q('nocGroupSel').onchange=()=>{const top=q('nocGroupSel').value;const leaves=[];function walk(l,p){for(const n of t.children(l,p)){if(l===5)leaves.push(n);else walk(l+1,n[2])}}if(top)walk(2,top);CanadaCatalogue.fill(q('topOcc'),leaves.map(n=>[n[2],n[2]+' · '+n[4]]));q('topOcc').disabled=!top;f[0].value=top;f[0].dispatchEvent(new Event('change'))}}const out=q('structSel');out.replaceChildren(new Option('— Select official code —',''));for(const k of ['NUANS','T2','T3']){const grouped=new Map();for(const r of sources[k]?.rows||[]){if(!grouped.has(r.namespace))grouped.set(r.namespace,new Map());const g=grouped.get(r.namespace);if(!g.has(r.code))g.set(r.code,r.title)}for(const [ns,g] of grouped){const opt=document.createElement('optgroup');opt.label=ns;for(const [c,t] of g)opt.append(new Option(c+' · '+t,ns+'|'+c));out.append(opt)}}}catch(e){q('catalogue-status').textContent='GitHub catalogue unavailable: '+e.message}})();
+</script></body></html>

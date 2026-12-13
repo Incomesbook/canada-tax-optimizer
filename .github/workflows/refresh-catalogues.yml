@@ -1,0 +1,32 @@
+name: Refresh official Canadian classifications
+on:
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: official-classifications
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Fetch and validate public sources
+        id: refresh
+        continue-on-error: true
+        run: python3 -B refresh_catalogues.py
+      - name: Publish only catalogue data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- catalogues
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh official classifications"
+            git push
+          fi
+      - name: Report failed source checks
+        if: steps.refresh.outcome == 'failure'
+        run: exit 1
