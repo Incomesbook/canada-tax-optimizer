@@ -4,7 +4,7 @@ from html.parser import HTMLParser
 ROOT=pathlib.Path(__file__).resolve().parent
 DATA=ROOT/'catalogues'
 UA='CanadaPublicClassificationFeed/1.0'
-HOSTS={'www.statcan.gc.ca','www23.statcan.gc.ca','www.canada.ca','ised-isde.canada.ca'}
+HOSTS={'www.statcan.gc.ca','www23.statcan.gc.ca','www.canada.ca','ised-isde.canada.ca','www.quebec.ca','www.gleif.org'}
 class Guard(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*a,**k):raise ValueError('unexpected redirect')
 def get(u):
@@ -172,6 +172,8 @@ def main():
     out=dict(old['sources']);errors={};jobs={k:stat for k in ('NOC','NAICS')}|{k:tax for k in URLS}
     from employment_sources import employment,correspondence
     jobs.update({'EMPLOYMENT':employment,'NOC-CROSSWALK':correspondence})
+    from legal_code_sources import quebec,elf
+    jobs.update({'REQ-QC':quebec,'ELF':elf})
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
         f={ex.submit(fn,k):k for k,fn in jobs.items()}
         for t in concurrent.futures.as_completed(f):
