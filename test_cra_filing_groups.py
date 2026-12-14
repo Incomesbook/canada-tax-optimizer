@@ -250,5 +250,24 @@ class FilingGroupsTests(unittest.TestCase):
         self.assertEqual(unresolved_domain('unknown',['Required 3 numeric'])['kind'],'review-required')
 
 
+
+    def test_part_xviii_filer_scopes_and_clean_group_labels(self):
+        from cra_html_sources import recovered_values, presentation_rows
+        fi=['– Enter one of the following code to identify the filer category of the reporting financial institution:','– F602 for Registered Deemed-Compliant FFI','– F605 for Qualified Intermediary','– F610 for Withholding Agent']
+        sponsor=['– Enter the filer category of the sponsor:','– F607 for Sponsoring Entity']
+        self.assertEqual([(x[0],x[3]) for x in recovered_values('PART-XVIII','FilerCategory',fi)],[('F602','Reporting FI'),('F605','Reporting FI'),('F610','Reporting FI')])
+        self.assertEqual([(x[0],x[3]) for x in recovered_values('PART-XVIII','FilerCategory',sponsor)],[('F607','Sponsor')])
+        self.assertEqual(recovered_values('PART-XVIII','FilerCategory',fi+sponsor),[])
+        self.assertEqual(recovered_values('PART-XVIII','FilerCategory',sponsor[1:]),[])
+        base={'form':'PART-XVIII','edition':'2026','field':'FilerCategory','fieldPath':'FilerCategory','fieldOccurrence':'2'}
+        rows=[dict(base,namespace='CRA:HTML:2026:PART-XVIII:FIELD',code='FilerCategory',title='– Required, 4 characters, must be upper case'),
+              dict(base,namespace='CRA:HTML:2026:PART-XVIII:LABELLED-VALUE:FilerCategory',code='F607',title='Sponsoring Entity',valueContext='Sponsor',description='Field; labelled-value; – Required')]
+        presentation_rows(rows)
+        self.assertFalse(rows[0]['presentation']['visible'])
+        self.assertEqual(rows[1]['presentation']['fieldTitle'],'Filer category')
+        self.assertEqual(rows[1]['presentation']['title'],'Sponsoring Entity (Sponsor)')
+        self.assertEqual(rows[1]['title'],'Sponsoring Entity')
+
+
 if __name__ == "__main__":
     unittest.main()

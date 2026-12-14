@@ -107,10 +107,13 @@ def recovered_values(form, field, block):
             z=re.fullmatch(r'([A-Z]{2})\s+([A-Z].+)',s)
             if z:entries.append((z[1],z[2],j,''))
     elif key==('PART-XVIII','FilerCategory'):
-        expected={'F602','F605','F610'}
+        fi=any(re.fullmatch(r'Enter one of the following code[s]? to identify the filer category of the reporting financial institution:',s,re.I) for s in cleaned)
+        sponsor=any(re.fullmatch(r'Enter the filer category of the sponsor:',s,re.I) for s in cleaned)
+        if fi==sponsor:return []
+        expected={'F602','F605','F610'} if fi else {'F607'}
         for j,s in enumerate(cleaned):
             z=re.fullmatch(r'(F\d{3})\s+for\s+(.+)',s)
-            if z:entries.append((z[1],z[2],j,''))
+            if z:entries.append((z[1],z[2],j,'Reporting FI' if fi else 'Sponsor'))
     elif key==('PART-XVIII','ClosedClientAccountIndicator'):
         expected={'Y','N'}
         for j,s in enumerate(cleaned):
@@ -267,6 +270,9 @@ FIN_CONTEXT = {
 def presentation_context(r):
     form, field = r.get('form',''), r.get('field','')
     if form in ('PART-XVIII','PART-XIX'):
+        if form=='PART-XVIII':
+            if field=='FilerCategory':return 'Filer category'
+            if field=='ClosedClientAccountIndicator':return 'Closed client account indicator'
         return ACCOUNT_CONTEXT.get(field,'')
     if form == 'PARTXX':
         return {'NameType':'Name type','legalAddressType':'Legal address type'}.get(field,'')
@@ -293,6 +299,7 @@ def presentation_rows(rows):
             return ''
         return s
     mappings=collections.defaultdict(set)
+    explicit_fields={key(r) for r in rows if ':LABELLED-VALUE:' in r['namespace']}
     for r in rows:
         parts=r['namespace'].split(':')
         if len(parts)>4 and parts[4] in ('BOX','OTHER-INCOME-CODE'):
@@ -307,7 +314,11 @@ def presentation_rows(rows):
         elif kind=='OTHER-INCOME-CODE':code='Code '+code
         code=human(code,r)
         label=human(str(r.get('description','')).split(';')[-1],r) if kind!='FIELD' else name
-        duplicate=kind=='FIELD' and (name in mappings.get(key(r),set()) or bool(r.get('boxReferences')))
+        human_field= presentation_context(r) if (r.get('form'),r.get('field')) in {('PART-XVIII','FilerCategory'),('PART-XVIII','ClosedClientAccountIndicator')} else ''
+        if human_field:
+            label=human_field
+            if kind=='FIELD':name=human_field
+        duplicate=kind=='FIELD' and (name in mappings.get(key(r),set()) or bool(r.get('boxReferences')) or bool(human_field and key(r) in explicit_fields))
         visible=bool(code or name) and not duplicate
         reason='official-label' if visible else 'represented-by-numbered-field' if duplicate else 'machine-only-identifier'
         r['presentation']={'version':1,'code':code,'title':name+(' ('+r['valueContext']+')' if name and r.get('valueContext') else ''),'fieldTitle':label,'groupContext':presentation_context(r),'rowContext':r.get('reportingSection',''),'visible':visible,'reason':reason}
