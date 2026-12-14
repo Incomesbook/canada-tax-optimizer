@@ -219,5 +219,17 @@ class FilingGroupsTests(unittest.TestCase):
         self.assertEqual(direct_slip_code('T4A','-T4A slip, code 126 and 032'),'')
 
 
+
+    def test_appending_slip_codes_preserves_existing_value_ids(self):
+        from cra_html_sources import parse_page
+        from unittest.mock import patch
+        page='<main><p>&lt;T4ASlip&gt;</p><p>&lt;code_field&gt;&lt;/code_field&gt; Code field</p><p>-T4A slip, code 126</p><p>1 - Yes</p><p>- T4A slip, box 032</p><p>&lt;/T4ASlip&gt;</p></main>'
+        item={'source':'https://www.canada.ca/test.html','table':'2026','code':'T4A'}
+        with patch('cra_html_sources.m.download',return_value=page.encode()):
+            rows,_=parse_page(item,{})
+        values=[(r['code'],r['table']) for r in rows if not r['namespace'].endswith(':FIELD')]
+        self.assertEqual(values,[('1','1:1'),('032','1:2'),('126','1:3')])
+
+
 if __name__ == "__main__":
     unittest.main()

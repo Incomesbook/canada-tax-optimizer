@@ -95,23 +95,26 @@ def parse_page(item,xsd_index):
         for t in lines[i+1:end]:
             if MARK.fullmatch(t) or re.match(r'^(?:Name specific acceptable characters|Page details)$',t,re.I):break
             block.append(t)
+        original_label=match[2] or (block[0] if block else '')
+        if not original_label or original_label.startswith('-'):original_label=field
         label=official_field_label(field,match[2],block,form)
         seen[field]+=1;occ=str(seen[field])
         ns='CRA:HTML:'+year+':'+form
         boxes=[]
         values=[]
+        direct_codes=[]
         def add(code,title,kind,line):
             if not title.strip():return
             values.append((code,title.strip(),kind,line))
         # Deliberately conservative: list labels and direct box/other-income field
         # mappings only; do not turn numbers from explanations into code values.
-        is_code=bool(re.search(r'code|indicator|type|status|category|exempt',field+' '+label,re.I))
+        is_code=bool(re.search(r'code|indicator|type|status|category|exempt',field+' '+original_label,re.I))
         in_list=False
         for j,t in enumerate(block):
             if re.search(r'choose from the following list|use the following abbreviations|following codes|following values',t,re.I):in_list=True
             if re.match(r'^(?:Note:|Example:)',t,re.I):in_list=False
             if z:=OTHER.fullmatch(t):add(z[1],label,'other-income-code',j);continue
-            if c:=direct_slip_code(form,t):add(c,label,'other-income-code',j);continue
+            if c:=direct_slip_code(form,t):direct_codes.append((c,j))
             if z:=BOX.search(t):
                 # Only direct field reporting references, not arbitrary cross-box mentions.
                 if re.match(r'^(?:-\s*)?(?:[A-Z0-9 -]+)?(?:slip|summary)\s*,?\s*box\s+',t,re.I):
@@ -122,6 +125,11 @@ def parse_page(item,xsd_index):
                 if z[1].isdigit() or z[1].isupper():add(z[1],z[2],'labelled-value',j)
             elif in_list and (z:=NUM.fullmatch(t)):add(z[1],z[2],'labelled-value',j)
         for c in dict.fromkeys(boxes):add(c,label,'box',-1)
+        # Append new mappings AFTER the original sequence: table occurrence IDs
+        # of existing values must not shift when the parser recognizes more codes.
+        for c,j in direct_codes:
+            if not any(v[0]==c and v[2]=='other-income-code' for v in values):
+                add(c,label,'other-income-code',j)
         refs=xsd_index.get((year,field),[])
         base=dict(source=url,edition=year,form=form,field=field,fieldPath=field,fieldOccurrence=occ,revision=revision,reportingSection=sections.get(i,''),scope='HTML technical specification; reporting metadata, not independent tax eligibility')
         rules=[t for t in block if re.search(r'\b(?:code|box|exempt|valid|year|only|required|must|choose|refer|guide|do not|cannot|not accepted)\b',t,re.I)]
