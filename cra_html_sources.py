@@ -89,6 +89,66 @@ def parse_page(item,xsd_index):
             contexts.append(dict(field=field,occurrence=occ,ruleCount=len(rules),reason='no conservative explicit label/value mapping; see official page',guideReferences=sorted(set(x for t in block for x in re.findall(r'\b(?:T|RC|NR)\d{3,5}\b',t)))))
     return rows,dict(form=form,edition=year,url=url,sha256=m.sha(raw),bytes=len(raw),revision=revision,mainLines=len(lines),pairedFields=len(marks),standaloneMarkers=sum(bool(MARK.fullmatch(t)) for t in lines),unresolvedCodeFields=ambiguous,unresolved=contexts,explicitRows=len(rows)-len(marks))
 # Human-facing labels; retain raw identifiers and every source record.
+# Source-scoped display context, never a new tax classification.
+# The qualifiers distinguish officially documented reporting sections and fields.
+ACCOUNT_CONTEXT = {
+    'AccountHolderTypeCode': 'Account holder type',
+    'AccountNumberType': 'Account number type',
+    'ClientAccountNumberTypeCode': 'Client account number type',
+    'AddressType': 'Address type',
+    'ControllingPersonType': 'Controlling person type',
+    'DocumentTypeCode': 'Document type',
+    'IndividualNameType': 'Individual name type',
+    'NoTINReasonCode': 'Reason for missing TIN',
+    'OrganizationAccountHolderTypeCode': 'Organization account holder type',
+    'OrganizationNameType': 'Organization name type',
+    'PaymentType': 'Payment type',
+    'ReportingFINameType': 'Reporting financial institution name type',
+    'SummaryReportTypeCode': 'Summary report type',
+}
+SLIP_SUMMARY = {
+    'T4E': (
+        {'ben_pay_amt','empt_supt_amt','itx_ddct_amt','qc_itx_ddct_amt','regu_oth_ben_amt','tx_tuit_amt'},
+        {'tot_ben_amt','tot_empt_supt_amt','tot_itx_amt','tot_qc_itx_amt','tot_regu_oth_amt','tot_tx_tuit_amt'}),
+    'T5013': (
+        {'CapitalGainLossAmount','LimitedPartnerBusinessIncomeAmount','NetBusinessIncomeAmount'},
+        {'TotalCapitalGainLossAmount','TotalLimitedPartnerBusinessIncomeAmount','TotalNetBusinessIncomeAmount'}),
+}
+FIN_CONTEXT = {
+    'ols130:InfoOnBorrowingsRelationshipCode': 'Borrowings',
+    'ols130:InfoOnLoansRelationshipCode': 'Loans',
+    'ols74:CalculationPropertyDescriptionCode': 'ITC calculation',
+    'ols74:ITCRecapturePropertyDescriptionCode': 'ITC recapture',
+    'ols74:ITCRecoveryTaxPropertyDescriptionCode': 'ITC recovery tax',
+    'ols75:CalculationPropertyDescriptionCode': 'ITC calculation',
+    'ols75:RecapturePropertyDescriptionCode': 'ITC recapture',
+    'ols76:CalculationUseAssetCode': 'ITC calculation',
+    'ols76:RecaptureUseAssetCode': 'ITC recapture',
+    'ols78:ExpenditureDescriptionCode': 'Expenditure',
+    'ols78:TaxDescriptionCode': 'Tax',
+    'ols77:CEPropAssetCode': 'ITC calculation',
+    'ols77:CERecapturePropertyAssetCode': 'ITC recapture',
+}
+def presentation_context(r):
+    form, field = r.get('form',''), r.get('field','')
+    if form in ('PART-XVIII','PART-XIX'):
+        return ACCOUNT_CONTEXT.get(field,'')
+    if form == 'PARTXX':
+        return {'NameType':'Name type','legalAddressType':'Legal address type'}.get(field,'')
+    if form in ('PRPP','RRSPRRIF'):
+        return {'SlipReportTypeCode':'Slip report type','SummaryReportTypeCode':'Summary report type'}.get(field,'')
+    if form in SLIP_SUMMARY:
+        slip, summary = SLIP_SUMMARY[form]
+        if field in slip:return 'Slip'
+        if field in summary:return 'Summary'
+    if form == 'T5008':
+        return {'dsps_cusip_cd':'Box 18','rcv_cusip_cd':'Box 24'}.get(field,'')
+    if form == 'T5013-FIN':
+        schedule=re.match(r'^ols(\d+):',field)
+        if schedule:
+            return 'Schedule '+schedule[1]+(' · '+FIN_CONTEXT[field] if field in FIN_CONTEXT else '')
+    return ''
+
 def presentation_rows(rows):
     def key(r):
         return tuple(r.get(k) for k in ('edition','form','fieldPath','fieldOccurrence'))
@@ -115,7 +175,7 @@ def presentation_rows(rows):
         duplicate=kind=='FIELD' and (name in mappings.get(key(r),set()) or bool(r.get('boxReferences')))
         visible=bool(code or name) and not duplicate
         reason='official-label' if visible else 'represented-by-numbered-field' if duplicate else 'machine-only-identifier'
-        r['presentation']={'version':1,'code':code,'title':name,'fieldTitle':label,'visible':visible,'reason':reason}
+        r['presentation']={'version':1,'code':code,'title':name,'fieldTitle':label,'groupContext':presentation_context(r),'visible':visible,'reason':reason}
     return rows
 
 def specifications(k):

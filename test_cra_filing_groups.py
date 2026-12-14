@@ -172,5 +172,22 @@ class FilingGroupsTests(unittest.TestCase):
         self.assertEqual([{k:v for k,v in r.items() if k!='presentation'} for r in rows],original)
 
 
+
+    def test_contextual_display_qualifiers_are_scoped(self):
+        from cra_html_sources import presentation_context
+        cases=[
+            ('T4E','ben_pay_amt','Slip'),('T4E','tot_ben_amt','Summary'),
+            ('T5013','CapitalGainLossAmount','Slip'),('T5013','TotalCapitalGainLossAmount','Summary'),
+            ('T5008','dsps_cusip_cd','Box 18'),('T5008','rcv_cusip_cd','Box 24'),
+            ('PART-XIX','AccountHolderTypeCode','Account holder type'),
+            ('PART-XIX','SummaryReportTypeCode','Summary report type'),
+            ('T5013-FIN','ols100:NilIndicator','Schedule 100'),
+            ('T5013-FIN','ols74:ITCRecoveryTaxPropertyDescriptionCode','Schedule 74 · ITC recovery tax'),
+            ('UNRELATED','tot_ben_amt','')]
+        for form,field,want in cases:
+            with self.subTest(form=form,field=field):
+                self.assertEqual(presentation_context({'form':form,'field':field}),want)
+
+
 if __name__ == "__main__":
     unittest.main()
