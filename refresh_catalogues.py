@@ -172,7 +172,7 @@ def main():
     out=dict(old['sources']);errors={};jobs={k:stat for k in ('NOC','NAICS')}|{k:tax for k in URLS}
     from employment_sources import employment,correspondence
     jobs.update({'EMPLOYMENT':employment,'NOC-CROSSWALK':correspondence})
-    from legal_code_sources import quebec,elf
+    from legal_code_sources import quebec,elf,oor
     jobs.update({'REQ-QC':quebec,'ELF':elf})
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
         f={ex.submit(fn,k):k for k,fn in jobs.items()}
@@ -180,6 +180,10 @@ def main():
             k=f[t]
             try:out[k]=t.result();print(k,out[k]['count'],flush=True)
             except Exception as e:errors[k]=str(e);print(k,'FAILED',str(e),flush=True)
+    # OOR depends on the just-validated (or retained) ELF catalogue.
+    try:
+        out['OOR']=oor('OOR');print('OOR',out['OOR']['count'],flush=True)
+    except Exception as e:errors['OOR']=str(e);print('OOR FAILED',str(e),flush=True)
     put('manifest.json',{'schema':1,'checkedUtc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sources':out,'errors':errors,'scope':'Public classification only; not tax calculation eligibility'})
     if not out or errors:raise SystemExit(1)
 if __name__=='__main__':main()
