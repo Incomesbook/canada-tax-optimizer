@@ -269,5 +269,84 @@ class FilingGroupsTests(unittest.TestCase):
         self.assertEqual(rows[1]['title'],'Sponsoring Entity')
 
 
+class Schedule50Tests(unittest.TestCase):
+    def setUp(self):
+        import cra_html_sources as c
+        self.c = c
+        def entries(codes):
+            return [s for n in codes for s in (str(n), 'for partner '+str(n))]
+        headings = [
+            'T4068(E) Rev. 25', 'Line 105 – Type of partner',
+            'To identify the type of partner, enter one of the following codes:',
+            'Residents of Canada', 'Codes:', *entries([1,2,3,4,10]),
+            'Non-residents of Canada', 'Codes:', *entries(range(5,10)),
+            'If you are entering code "4" on line 106 for a nominee, agent or broker, leave line 105 blank.',
+            'Line 106 – Partner code',
+            'To identify the status of the partner within the partnership, enter one of the following codes:',
+            *entries(range(7)), 'Partner code for retired partner',
+            'Box 002 – Partner code', '0', 'for slip only',
+        ]
+        self.raw = ('<main>' + ''.join('<p>'+v+'</p>' for v in headings) + '</main>').encode()
+        self.guide = c.schedule50_guide(self.raw)
+        self.page = ''.join(
+            f'<p>&lt;{field}&gt;&lt;/{field}&gt;</p><p>{name}</p>'
+            f'<p>- 2 numeric characters</p><p>-Refer to the T4068 Guide for details on the {name.lower()}</p>'
+            for field, (_, name) in c.S50_FIELDS.items())
+
+    def parse(self, form='T5013-FIN', edition='2026', page=None):
+        from unittest.mock import patch
+        raw = ('<main>' + (self.page if page is None else page) + '</main>').encode()
+        item = {'source':'https://www.canada.ca/test.html','table':edition,'code':form}
+        with patch.object(self.c.m, 'download', return_value=raw):
+            rows, stats = self.c.parse_page(item, {}, self.guide)
+        return self.c.presentation_rows(rows), stats
+
+    def test_guide_provenance_identity_and_scoped_labels(self):
+        c = self.c
+        for year in ('2026','2027'):
+            rows, stats = self.parse(edition=year)
+            self.assertEqual((stats['explicitRows'], stats['unresolvedCodeFields']), (17,0))
+            values = [r for r in rows if r['presentation']['visible']]
+            self.assertEqual(len(values),17)
+            self.assertEqual([r['code'] for r in values], list(map(str,range(1,11)))+list('0123456'))
+            self.assertEqual([r['code'] for r in values if r['valueContext']=='Residents of Canada'],['1','2','3','4','10'])
+            self.assertEqual([r['code'] for r in values if r['valueContext']=='Non-residents of Canada'],list('56789'))
+            for r in values:
+                self.assertEqual(r['source'], c.m.URLS['T5013'])
+                self.assertEqual(r['presentation']['groupContext'], 'Schedule 50 · Line '+r['guideLine'])
+                self.assertEqual(r['namespace'], 'CRA:HTML:'+year+':T5013-FIN:LABELLED-VALUE:'+r['field'])
+                self.assertEqual(r['title'], 'partner '+r['code'])
+                self.assertFalse(r['xsdCandidates'])
+            self.assertEqual(self.guide['sha256'],c.m.sha(self.raw))
+
+    def test_nominee_requires_blank_type_and_zero_is_valid(self):
+        rows,_ = self.parse()
+        by = {(r['guideLine'],r['code']):r for r in rows}
+        self.assertEqual(by['105',self.c.S50_TYPE]['leaveBlankWhen']['equals'],'4')
+        self.assertEqual(by['106','4']['requiresBlankLine'],'105')
+        self.assertNotIn('requiresBlankLine',by['105','4'])
+        self.assertIn(('106','0'),by)
+        self.assertNotIn(('105','0'),by)
+        self.assertNotIn(('106','00'),by)
+
+    def test_no_spillover_to_slips_or_unrelated_fields(self):
+        rows, stats = self.parse('T5013')
+        self.assertEqual(stats['unresolvedCodeFields'],2)
+        self.assertTrue(all('guideLine' not in r for r in rows))
+
+    def test_guide_rejects_incomplete_shifted_or_ambiguous_evidence(self):
+        for old,new in [(b'for partner 10',b''),(b'>10<',b'>4<'),(b'>5<',b'>05<'),
+                        (b'leave line 105 blank',b'use line 105'),(b'Non-residents',b'Residents'),
+                        (b'Line 106',b'Box 002'),(b'for partner 1',b'unknown 1')]:
+            with self.subTest(old=old),self.assertRaises(ValueError):
+                self.c.schedule50_guide(self.raw.replace(old,new,1))
+
+    def test_financial_specification_drift_fails_closed(self):
+        for page in (self.page*2,self.page.replace('T4068','T4000'),
+                     self.page.replace('2 numeric','1 numeric'),self.page.replace(self.c.S50_TYPE,'OtherType')):
+            with self.assertRaises(ValueError):
+                self.parse(page=page)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -155,7 +155,69 @@ def unresolved_domain(field, block):
             return dict(kind='external-guide',evidence=s[:300])
     return dict(kind='review-required')
 
-def parse_page(item,xsd_index):
+# T4068 lists Schedule 50 lines separately from slip boxes 004 and 002.
+# These are guide codes. Never synthesize a two-character filing value.
+S50_TYPE = 'ols50:Schedule50PartnerTypeCode'
+S50_STATUS = 'ols50:Schedule50PartnerCode'
+S50_FIELDS = {S50_TYPE: ('105', 'Type of partner'), S50_STATUS: ('106', 'Partner code')}
+
+
+def schedule50_guide(raw):
+    parser = MainText()
+    parser.feed(raw.decode('utf-8-sig'))
+    parser.close()
+    lines = parser.lines()
+
+    def anchor(pattern):
+        hits = [i for i, line in enumerate(lines) if re.fullmatch(pattern, line, re.I)]
+        if len(hits) != 1:
+            raise ValueError('T4068 missing or ambiguous heading: ' + pattern)
+        return hits[0]
+
+    revision = lines[anchor(r'T4068\(E\) Rev\. \d+')]
+    start = anchor(r'Line 105 [–—-] Type of partner')
+    middle = anchor(r'Line 106 [–—-] Partner code')
+    end = anchor(r'Partner code for retired partner')
+    types, statuses = lines[start+1:middle], lines[middle+1:end]
+    if not (start < middle < end and types and statuses
+            and types[0] == 'To identify the type of partner, enter one of the following codes:'
+            and statuses[0] == 'To identify the status of the partner within the partnership, enter one of the following codes:'
+            and re.fullmatch(r'If you are entering code ["“]4["”] on line 106 for a nominee, .+, leave line 105 blank\.', types[-1])):
+        raise ValueError('T4068 Schedule 50 guide scope or blank-line rule changed')
+
+    def pairs(block, expected, context=''):
+        out = {}
+        for code, label in zip(block[::2], block[1::2], strict=True):
+            if code in out or not label.startswith('for ') or not label[4:].strip():
+                raise ValueError('T4068 ambiguous code or missing label')
+            out[code] = (label[4:].strip(), context)
+        if set(out) != expected:
+            raise ValueError('T4068 unexpected partner codes in ' + (context or 'line 106'))
+        return out
+
+    divider = types.index('Non-residents of Canada')
+    if types[1:3] != ['Residents of Canada', 'Codes:'] or types[divider+1] != 'Codes:':
+        raise ValueError('T4068 residency groups changed')
+    resident = pairs(types[3:divider], {'1','2','3','4','10'}, types[1])
+    foreign = pairs(types[divider+2:-1], set('56789'), types[divider])
+    status = pairs(statuses[1:], set('0123456'))
+    return {
+        'source': m.URLS['T5013'], 'revision': revision, 'sha256': m.sha(raw),
+        'values': {S50_TYPE: resident | foreign, S50_STATUS: status},
+        'blankRule': {'line': '105', 'whenLine': '106', 'equals': '4', 'evidence': types[-1]},
+    }
+
+
+def schedule50_values(guide, field, label, block):
+    line, name = S50_FIELDS[field]
+    text = [re.sub(r'^[-–—•]\s*', '', s).casefold() for s in block]
+    if (label.casefold() != name.casefold() or text.count('2 numeric characters') != 1
+            or text.count('refer to the t4068 guide for details on the ' + name.casefold()) != 1):
+        raise ValueError('T5013-FIN Schedule 50 line ' + line + ' specification changed')
+    return sorted(guide['values'][field].items(), key=lambda item: int(item[0]))
+
+
+def parse_page(item,xsd_index,guide=None):
     url=item['source'];year=item['table'];form=item['code'];raw=m.download(url)
     parser=MainText();parser.feed(raw.decode('utf-8-sig'));parser.close();lines=parser.lines()
     if not lines:raise ValueError('empty main '+form)
@@ -212,6 +274,13 @@ def parse_page(item,xsd_index):
             for c,t,j,scope in recovered_values(form,field,block):
                 add(c,t,'labelled-value',j)
                 recovered_context[c]=scope
+        s50 = form == 'T5013-FIN' and field in S50_FIELDS and guide is not None
+        if s50:
+            if values or seen[field] != 1:
+                raise ValueError('ambiguous Schedule 50 definition: ' + field)
+            for code, (title, context) in schedule50_values(guide, field, label, block):
+                add(code, title, 'labelled-value', -1)
+                recovered_context[code] = context
         refs=xsd_index.get((year,field),[])
         base=dict(source=url,edition=year,form=form,field=field,fieldPath=field,fieldOccurrence=occ,revision=revision,reportingSection=sections.get(i,''),scope='HTML technical specification; reporting metadata, not independent tax eligibility')
         rules=[t for t in block if re.search(r'\b(?:code|box|exempt|valid|year|only|required|must|choose|refer|guide|do not|cannot|not accepted)\b',t,re.I)]
@@ -219,12 +288,25 @@ def parse_page(item,xsd_index):
         # rule inventory; the official page remains the authority for full wording.
         domain=unresolved_domain(field,block) if is_code and not values else None
         rows.append(dict(base,namespace=ns+':FIELD',code=field,title=label[:500],table=occ,description='Field occurrence '+occ+'; '+str(len(rules))+' rule lines; '+str(len(values))+' explicit mappings',boxReferences=list(dict.fromkeys(boxes)),ruleCount=len(rules),xsdCandidateCount=len(refs),inputDomain=domain))
+        if s50:
+            rows[-1]['guideLine'] = S50_FIELDS[field][0]
+            if field == S50_TYPE:
+                rows[-1]['leaveBlankWhen'] = guide['blankRule']
         for seq,(c,t,kind,j) in enumerate(values,1):
             candidates=sorted(set(r['namespace']+'|'+r['table'] for r in refs if r['code']==c)) if kind=='labelled-value' else []
             rows.append(dict(base,namespace=ns+':'+kind.upper()+':'+field,code=c,title=t[:500],table=occ+':'+str(seq),description='Field '+field+'; '+kind+'; '+label[:300],valueContext=recovered_context.get(c,''),xsdCandidates=candidates,matchStatus='same-edition exact field-name/value candidate' if candidates else 'not matched; review source'))
+            if s50:
+                rows[-1].update(guideLine=S50_FIELDS[field][0], source=guide['source'],
+                                guideRevision=guide['revision'], specificationSource=url,
+                                matchStatus='T4068 guide value only; wire encoding unverified',
+                                xsdCandidates=[])
+                if field == S50_STATUS and c == guide['blankRule']['equals']:
+                    rows[-1]['requiresBlankLine'] = guide['blankRule']['line']
         if is_code and not values:
             ambiguous+=1
             contexts.append(dict(field=field,occurrence=occ,ruleCount=len(rules),reason='no conservative explicit label/value mapping; see official page',inputDomain=domain,guideReferences=sorted(set(x for t in block for x in re.findall(r'\b(?:T|RC|NR)\d{3,5}\b',t)))))
+    if form == 'T5013-FIN' and guide is not None and any(seen[f] != 1 for f in S50_FIELDS):
+        raise ValueError('T5013-FIN missing Schedule 50 field ' + year)
     return rows,dict(form=form,edition=year,url=url,sha256=m.sha(raw),bytes=len(raw),revision=revision,mainLines=len(lines),pairedFields=len(marks),standaloneMarkers=sum(bool(MARK.fullmatch(t)) for t in lines),unresolvedCodeFields=ambiguous,unresolved=contexts,explicitRows=len(rows)-len(marks))
 # Human-facing labels; retain raw identifiers and every source record.
 # Source-scoped display context, never a new tax classification.
@@ -285,6 +367,8 @@ def presentation_context(r):
     if form == 'T5008':
         return {'dsps_cusip_cd':'Box 18','rcv_cusip_cd':'Box 24'}.get(field,'')
     if form == 'T5013-FIN':
+        if field in S50_FIELDS and r.get('guideLine'):
+            return 'Schedule 50 · Line ' + r['guideLine']
         schedule=re.match(r'^ols(\d+):',field)
         if schedule:
             return 'Schedule '+schedule[1]+(' · '+FIN_CONTEXT[field] if field in FIN_CONTEXT else '')
@@ -315,6 +399,8 @@ def presentation_rows(rows):
         code=human(code,r)
         label=human(str(r.get('description','')).split(';')[-1],r) if kind!='FIELD' else name
         human_field= presentation_context(r) if (r.get('form'),r.get('field')) in {('PART-XVIII','FilerCategory'),('PART-XVIII','ClosedClientAccountIndicator')} else ''
+        if r.get('form') == 'T5013-FIN' and r.get('field') in S50_FIELDS and r.get('guideLine'):
+            human_field = S50_FIELDS[r['field']][1]
         if human_field:
             label=human_field
             if kind=='FIELD':name=human_field
@@ -324,7 +410,8 @@ def presentation_rows(rows):
         r['presentation']={'version':1,'code':code,'title':name+(' ('+r['valueContext']+')' if name and r.get('valueContext') else ''),'fieldTitle':label,'groupContext':presentation_context(r),'rowContext':r.get('reportingSection',''),'visible':visible,'reason':reason}
     return rows
 
-def specifications(k):
+def specifications(k, t4068=None):
+    guide = schedule50_guide(t4068 if t4068 is not None else m.download(m.URLS['T5013']))
     raw=m.download(XML)
     items=inventory_rows(raw)
     xsd_bytes=(m.DATA/'cra-xsd.json').read_bytes();oldx=json.loads(xsd_bytes)['rows']
@@ -335,7 +422,7 @@ def specifications(k):
             xsd_index[(year,field)].append(r)
     rows=[];coverage=[];failures=[]
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
-        futures={ex.submit(parse_page,x,xsd_index):x for x in items}
+        futures={ex.submit(parse_page,x,xsd_index,guide):x for x in items}
         for f in concurrent.futures.as_completed(futures):
             x=futures[f]
             try:
@@ -346,8 +433,11 @@ def specifications(k):
     coverage.sort(key=lambda x:(x['edition'],x['form']))
     rows.sort(key=lambda x:(x['namespace'],x['code'],x['table']))
     if len(rows)!=sum(x['pairedFields']+x['explicitRows'] for x in coverage):raise ValueError('row coverage')
+    if not any(p['form'] == 'T5013-FIN' for p in coverage):
+        raise ValueError('T5013-FIN missing from specification index')
     presentation_rows(rows)
-    return save(k,XML,raw,rows,presentationVersion=1,presentationVisibleCount=sum(r['presentation']['visible'] for r in rows),pages=coverage,scope='All indexed HTML pages scanned; line-start paired fields and conservative explicit mappings. Unresolved prose, structural markers, external guides and unmatched XSD fields are not claimed complete.',xsdDependencySha256=m.sha(xsd_bytes),pageCount=len(coverage),fieldCount=sum(x['pairedFields'] for x in coverage),explicitCount=sum(x['explicitRows'] for x in coverage),unresolvedCount=sum(x['unresolvedCodeFields'] for x in coverage),inputDomainSummary=dict(collections.Counter(u['inputDomain']['kind'] for x in coverage for u in x['unresolved'])))
+    guide_meta = {k: v for k, v in guide.items() if k != 'values'}
+    return save(k,XML,raw,rows,schedule50Guide=guide_meta,presentationVersion=1,presentationVisibleCount=sum(r['presentation']['visible'] for r in rows),pages=coverage,scope='All indexed HTML pages scanned; line-start paired fields and conservative explicit mappings. Unresolved prose, structural markers, external guides and unmatched XSD fields are not claimed complete.',xsdDependencySha256=m.sha(xsd_bytes),pageCount=len(coverage),fieldCount=sum(x['pairedFields'] for x in coverage),explicitCount=sum(x['explicitRows'] for x in coverage),unresolvedCount=sum(x['unresolvedCodeFields'] for x in coverage),inputDomainSummary=dict(collections.Counter(u['inputDomain']['kind'] for x in coverage for u in x['unresolved'])))
 def inventory_rows(raw):
     items={}
     for u,title in m.links(raw,XML):

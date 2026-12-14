@@ -83,8 +83,8 @@ def stat(kind):
 CRA='https://www.canada.ca/en/revenue-agency/'
 URLS={'NUANS':'https://ised-isde.canada.ca/site/nuans-corporate-name-trademark-reports/en/report-codes','T3':CRA+'services/tax/trust-administrators/types-trusts.html','T1':CRA+'services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/types-income.html','RC4018':CRA+'services/forms-publications/publications/rc4018/chapter-1.html'}
 URLS.update({'T4':CRA+'services/forms-publications/publications/rc4120/employers-guide-filing-t4-slip-summary.html','T5013':CRA+'services/forms-publications/publications/t4068/guide-partnership-information-return-t5013-forms.html','T2':CRA+'services/forms-publications/publications/t4012/t2-corporation-income-tax-guide-chapter-1-page-1-t2-return.html','CRS':CRA+'services/tax/international-non-residents/enhanced-financial-account-information-reporting/reporting-sharing-financial-account-information-other-jurisdictions/guidance-on-common-reporting-standard-part-income-tax-act.html'})
-def tax(k):
-    u=URLS[k];b=download(u);s=b.decode('utf-8-sig');out=[]
+def tax(k, raw=None):
+    u=URLS[k];b=download(u) if raw is None else raw;s=b.decode('utf-8-sig');out=[]
     def row(ns,c,t,**kw):out.append({'namespace':ns,'code':c,'title':t,'source':u,**kw})
     if k=='NUANS':
         names=dict(zip(['Alberta','British Columbia','Manitoba','New Brunswick','Newfoundland and Labrador','Northwest Territories','Nova Scotia','Nunavut','Ontario','Prince Edward Island','Quebec','Saskatchewan','Yukon','Federal','OSFI'],['AB','BC','MB','NB','NL','NT','NS','NU','ON','PE','QC','SK','YT','FED','OSFI']))
@@ -170,6 +170,14 @@ def tax(k):
 def main():
     DATA.mkdir(exist_ok=True);p=DATA/'manifest.json';old=json.loads(p.read_text(encoding='utf-8')) if p.exists() else {'sources':{}}
     out=dict(old['sources']);errors={};jobs={k:stat for k in ('NOC','NAICS')}|{k:tax for k in URLS}
+    # Share the exact guide bytes across the slip and financial-return processors.
+    # Scoped to this refresh only. Never reuse a previous run's guide.
+    t4068 = None
+    def partnership(k):
+        nonlocal t4068
+        t4068 = download(URLS[k])
+        return tax(k, raw=t4068)
+    jobs['T5013'] = partnership
     from employment_sources import employment,correspondence
     jobs.update({'EMPLOYMENT':employment,'NOC-CROSSWALK':correspondence})
     from legal_code_sources import quebec,elf,oor
@@ -194,7 +202,8 @@ def main():
     from cra_html_sources import specifications
     try:
         if 'CRA-XSD' in errors:raise ValueError('XSD refresh failed; retained snapshot')
-        out['CRA-HTML-SPECS']=specifications('CRA-HTML-SPECS');print('CRA-HTML-SPECS',out['CRA-HTML-SPECS']['count'],flush=True)
+        if 'T5013' in errors or t4068 is None:raise ValueError('T4068 refresh failed; retained snapshot')
+        out['CRA-HTML-SPECS']=specifications('CRA-HTML-SPECS',t4068);print('CRA-HTML-SPECS',out['CRA-HTML-SPECS']['count'],flush=True)
     except Exception as e:errors['CRA-HTML-SPECS']=str(e);print('CRA-HTML-SPECS FAILED',str(e),flush=True)
     # Project verified document relationships on GitHub, not in the client.
     try:
