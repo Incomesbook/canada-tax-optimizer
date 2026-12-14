@@ -201,6 +201,11 @@ def main():
         if any(k in errors for k in INDEXES):raise ValueError('document index refresh failed; retained projection')
         out['CRA-DOCUMENT-LINKS']=document_links(out);print('CRA-DOCUMENT-LINKS',out['CRA-DOCUMENT-LINKS']['count'],flush=True)
     except Exception as e:errors['CRA-DOCUMENT-LINKS']=str(e);print('CRA-DOCUMENT-LINKS FAILED',str(e),flush=True)
+    from cra_filing_groups import filing_groups
+    try:
+        if any(k in errors for k in (*INDEXES,'CRA-DOCUMENT-LINKS')):raise ValueError('document refresh failed; retained filing groups')
+        out['CRA-FILING-GROUPS']=filing_groups(out);print('CRA-FILING-GROUPS',out['CRA-FILING-GROUPS']['count'],flush=True)
+    except Exception as e:errors['CRA-FILING-GROUPS']=str(e);print('CRA-FILING-GROUPS FAILED',str(e),flush=True)
     put('manifest.json',{'schema':1,'checkedUtc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sources':out,'errors':errors,'scope':'Public classification only; not tax calculation eligibility'})
     if not out or errors:raise SystemExit(1)
 if __name__=='__main__':main()
