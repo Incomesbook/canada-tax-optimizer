@@ -176,6 +176,8 @@ def main():
     jobs.update({'REQ-QC':quebec,'ELF':elf})
     from cra_code_sources import gifi,efile,geography,pe_fields
     jobs.update({'GIFI':gifi,'T1-EFILE':efile,'T3-EFILE':efile,'CRA-GEOGRAPHY':geography,'T2-PE-FIELDS':pe_fields})
+    from cra_xml_sources import inventory,schema
+    jobs.update({'CRA-XML-INDEX':inventory,'CRA-XSD':schema})
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
         f={ex.submit(fn,k):k for k,fn in jobs.items()}
         for t in concurrent.futures.as_completed(f):
