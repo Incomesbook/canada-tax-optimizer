@@ -32,6 +32,33 @@ NUM=re.compile(r'^(?:[-•]\s*)?(\d{2,5})\s+([A-Za-z][^\n]+)$')
 REVERSE=re.compile(r'^(?:[-•]\s*)?(.{2,100}?)\s*=\s*([A-Z0-9]{1,8})$')
 BOX=re.compile(r'\b(?:slip|summary)\s*,?\s*box\s+(\d{1,5}[A-Z]?)\b',re.I)
 OTHER=re.compile(r'^(?:[-•]\s*)?(?:Other Income (?:Amount|Field)|Other information(?: amount| field)?)\s*[–—-]\s*Code\s+(\d{1,5})\b(.*)$',re.I)
+def reporting_sections(lines, form):
+    """Read explicit enclosing slip/summary and detail markers, not field-name guesses."""
+    current = {}
+    stack = []
+    wanted = re.compile(re.escape(form) + r'[-_ ]?(Slip|Summary)', re.I)
+    for i, line in enumerate(lines):
+        mark = MARK.fullmatch(line)
+        if mark:
+            closing, tag = mark.groups()
+            match = wanted.fullmatch(tag)
+            kind = match.group(1).title() if match else (
+                'Detail record' if tag.casefold() == 'detail_record' else '')
+            if kind:
+                if not closing:
+                    if kind in ('Slip','Summary'):
+                        stack = [(tag,kind)]
+                    elif stack:
+                        stack.append((tag,kind))
+                elif stack and stack[-1][0] == tag:
+                    stack.pop()
+                else:
+                    # Malformed boundary: don't assign context across it.
+                    stack = []
+        if PAIR.fullmatch(line) and stack:
+            current[i] = ' / '.join(kind for _,kind in stack)
+    return current
+
 def parse_page(item,xsd_index):
     url=item['source'];year=item['table'];form=item['code'];raw=m.download(url)
     parser=MainText();parser.feed(raw.decode('utf-8-sig'));parser.close();lines=parser.lines()
@@ -41,6 +68,7 @@ def parse_page(item,xsd_index):
     # separately counted; prose references do not become field definitions.
     marks=[(i,PAIR.fullmatch(s)) for i,s in enumerate(lines) if PAIR.fullmatch(s)]
     if not marks:raise ValueError('no paired field markers '+form+' '+year)
+    sections=reporting_sections(lines,form)
     rows=[];contexts=[];seen=collections.Counter();ambiguous=0
     for n,(i,match) in enumerate(marks):
         field=match[1];end=marks[n+1][0] if n+1<len(marks) else len(lines)
@@ -76,7 +104,7 @@ def parse_page(item,xsd_index):
             elif in_list and (z:=NUM.fullmatch(t)):add(z[1],z[2],'labelled-value',j)
         for c in dict.fromkeys(boxes):add(c,label,'box',-1)
         refs=xsd_index.get((year,field),[])
-        base=dict(source=url,edition=year,form=form,field=field,fieldPath=field,fieldOccurrence=occ,revision=revision,scope='HTML technical specification; reporting metadata, not independent tax eligibility')
+        base=dict(source=url,edition=year,form=form,field=field,fieldPath=field,fieldOccurrence=occ,revision=revision,reportingSection=sections.get(i,''),scope='HTML technical specification; reporting metadata, not independent tax eligibility')
         rules=[t for t in block if re.search(r'\b(?:code|box|exempt|valid|year|only|required|must|choose|refer|guide|do not|cannot|not accepted)\b',t,re.I)]
         # Store short direct field labels and code definitions, plus source-linked
         # rule inventory; the official page remains the authority for full wording.
@@ -175,7 +203,7 @@ def presentation_rows(rows):
         duplicate=kind=='FIELD' and (name in mappings.get(key(r),set()) or bool(r.get('boxReferences')))
         visible=bool(code or name) and not duplicate
         reason='official-label' if visible else 'represented-by-numbered-field' if duplicate else 'machine-only-identifier'
-        r['presentation']={'version':1,'code':code,'title':name,'fieldTitle':label,'groupContext':presentation_context(r),'visible':visible,'reason':reason}
+        r['presentation']={'version':1,'code':code,'title':name,'fieldTitle':label,'groupContext':presentation_context(r),'rowContext':r.get('reportingSection',''),'visible':visible,'reason':reason}
     return rows
 
 def specifications(k):

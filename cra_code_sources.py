@@ -31,6 +31,14 @@ def gifi(k):
         groups[c]=n
     if len(groups)!=16 or len(rows)<775 or not {'1001','8715','8764','8861','9368','9990','9999','1787','2860','2920','8160','8224','0001','0002','0003'}.issubset({r['code'] for r in rows}):raise ValueError('GIFI coverage')
     return save(k,GIFI,raw,rows,groups=groups,section='RC4088 Appendix A',uniqueCodes=len({r['code'] for r in rows}),notes=notes)
+def efile_presentation(row):
+    """Use the official table heading for scope; never derive eligibility from line number."""
+    heading = row.get('description','').split(' · ',1)[0]
+    match = re.fullmatch(r'Line numbers used on SFD type \d+ [–-] (.+?) \(Form [^)]+\)',heading)
+    context = match.group(1) if match else ''
+    return {'version':1,'code':row['code'],'title':row['title'],
+            'rowContext':context,'visible':True}
+
 def efile(k):
     guide,url,minimum=('RC4018',T1,1178) if k=='T1-EFILE' else ('RC4657',T3,902)
     raw=m.download(url);s=raw.decode('utf-8-sig')
@@ -54,6 +62,7 @@ def efile(k):
             seen.add(identity)
             rows.append(dict(namespace=ns,code=code,title=label,source=url,table=table,form=form,fieldType=typ,description=c+' · '+form+' · '+typ,scope='Published valid transmission line, not a tax rate or independent income/expense'))
     if len(rows)<minimum or len(groups)<(2 if k=='T1-EFILE' else 15):raise ValueError('EFILE coverage')
+    for r in rows:r['presentation']=efile_presentation(r)
     return save(k,url,raw,rows,documentTitle=title[0],groups=groups,conflicts=conflicts)
 def geography(k):
     raw=m.download(T1);rows=[]

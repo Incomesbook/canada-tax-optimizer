@@ -189,5 +189,20 @@ class FilingGroupsTests(unittest.TestCase):
                 self.assertEqual(presentation_context({'form':form,'field':field}),want)
 
 
+
+    def test_reporting_section_is_explicit_and_efile_scope_is_source_heading(self):
+        from cra_html_sources import reporting_sections
+        from cra_code_sources import efile_presentation
+        lines=['<AGR-1Slip>','<Detail_Record>','<a></a>','</Detail_Record>',
+               '<b></b>','</AGR-1Slip>','<c></c>','<AGR-1Summary>',
+               '<d></d>','</AGR-1Summary>','<e></e>']
+        self.assertEqual(reporting_sections(lines,'AGR-1'),{2:'Slip / Detail record',4:'Slip',8:'Summary'})
+        self.assertEqual(reporting_sections(lines,'T4'),{})
+        row={'code':'8290','title':'Reserves deducted last year','description':'Line numbers used on SFD type 03 – Professional activities (Form T2125) · T2125 · N'}
+        self.assertEqual(efile_presentation(row)['rowContext'],'Professional activities')
+        row['description']='Unrelated text'
+        self.assertEqual(efile_presentation(row)['rowContext'],'')
+
+
 if __name__ == "__main__":
     unittest.main()
