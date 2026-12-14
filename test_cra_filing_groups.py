@@ -204,5 +204,20 @@ class FilingGroupsTests(unittest.TestCase):
         self.assertEqual(efile_presentation(row)['rowContext'],'')
 
 
+
+    def test_bulleted_official_title_and_direct_slip_code(self):
+        from cra_html_sources import official_field_label, direct_slip_code
+        field='cntrbr_prr_pspp_cnamt'
+        title='Contributor RPP Past Service pre-1990 contributions'
+        for ref in ('-T4A slip, code 126','- Other information amount - code 126'):
+            self.assertEqual(official_field_label(field,'',['- '+title,ref],'T4A'),title)
+        self.assertEqual(official_field_label(field,'',['- Indicate the amount','-T4A slip, code 126'],'T4A'),field)
+        self.assertEqual(official_field_label(field,'',['- '+title,'Unrelated text'],'T4A'),field)
+        self.assertEqual(direct_slip_code('T4A','-T4A slip, code 126'),'126')
+        self.assertEqual(direct_slip_code('T4','-T4A slip, code 126'),'')
+        self.assertEqual(direct_slip_code('T4A','Refer to T4A slip, code 126'),'')
+        self.assertEqual(direct_slip_code('T4A','-T4A slip, code 126 and 032'),'')
+
+
 if __name__ == "__main__":
     unittest.main()

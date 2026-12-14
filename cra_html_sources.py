@@ -59,6 +59,25 @@ def reporting_sections(lines, form):
             current[i] = ' / '.join(kind for _,kind in stack)
     return current
 
+def direct_slip_code(form, line):
+    # Exact form-specific reference, not a cross-reference in prose.
+    match = re.fullmatch(r'[-•]?\s*' + re.escape(form) + r'\s+slip\s*,?\s*code\s+(\d{1,5}[A-Z]?)\s*', line, re.I)
+    return match.group(1) if match else ''
+
+def official_field_label(field, inline, block, form):
+    label = inline or (block[0] if block else '')
+    if not label:
+        return field
+    if label.startswith(('-', '•')):
+        # Accept a bulleted title only immediately before a numbered reference.
+        candidate = label.lstrip('-• ').strip()
+        next_line = block[0] if inline and block else (block[1] if len(block)>1 and not inline else '')
+        direct = direct_slip_code(form, next_line) or OTHER.fullmatch(next_line)
+        if direct and re.match(r'^[A-Z][A-Za-z0-9 ()/,\-–’]+$', candidate) and not re.match(r'^(?:Indicate|Enter|Report|Include|Use|Refer|Do not|Note|Other information|Other income)\b', candidate, re.I):
+            return candidate
+        return field
+    return label
+
 def parse_page(item,xsd_index):
     url=item['source'];year=item['table'];form=item['code'];raw=m.download(url)
     parser=MainText();parser.feed(raw.decode('utf-8-sig'));parser.close();lines=parser.lines()
@@ -76,8 +95,7 @@ def parse_page(item,xsd_index):
         for t in lines[i+1:end]:
             if MARK.fullmatch(t) or re.match(r'^(?:Name specific acceptable characters|Page details)$',t,re.I):break
             block.append(t)
-        label=match[2] or (block[0] if block else '')
-        if not label or label.startswith('-'):label=field
+        label=official_field_label(field,match[2],block,form)
         seen[field]+=1;occ=str(seen[field])
         ns='CRA:HTML:'+year+':'+form
         boxes=[]
@@ -93,6 +111,7 @@ def parse_page(item,xsd_index):
             if re.search(r'choose from the following list|use the following abbreviations|following codes|following values',t,re.I):in_list=True
             if re.match(r'^(?:Note:|Example:)',t,re.I):in_list=False
             if z:=OTHER.fullmatch(t):add(z[1],label,'other-income-code',j);continue
+            if c:=direct_slip_code(form,t):add(c,label,'other-income-code',j);continue
             if z:=BOX.search(t):
                 # Only direct field reporting references, not arbitrary cross-box mentions.
                 if re.match(r'^(?:-\s*)?(?:[A-Z0-9 -]+)?(?:slip|summary)\s*,?\s*box\s+',t,re.I):
