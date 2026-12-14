@@ -152,6 +152,126 @@ GROUP_TITLES = {
 }
 
 
+# V356: distinct legal/tax profiles and income-axis document references.
+# A slip received is not a form the recipient issues, and never an extra amount.
+SLIP_ROOT = BASE + "tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/tax-slips"
+PAGES.update({
+    "slips": SLIP_ROOT + ".html",
+    "t5008_recipient": SLIP_ROOT + "/understand-your-tax-slips/t5-slips/t5008-statement-securities-transactions-slip-information-individuals.html",
+    "employment_income": BASE + "tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-10100-employment-income.html",
+    "t5_recipient": SLIP_ROOT + "/understand-your-tax-slips/t5-slips/t5-statement-investment-income-slip-information-individuals.html",
+    "npo": BASE + "forms-publications/publications/t4117/income-tax-guide-non-profit-organization-information-return.html",
+    "charity": BASE + "charities-giving/charities/operating-a-registered-charity/filing-t3010-charity-return/before-file.html",
+    "trust_guide": BASE + "forms-publications/publications/t4013/t3-trust-guide.html",
+    "foreign_corp": BASE + "tax/international-non-residents/businesses-international-non-resident-taxes/income-tax-information-non-resident-corporations.html",
+    "td1": BASE + "forms-publications/publications/rc4157/deducting-income-tax-on-pension-other-income-filing-t4a-slip-summary.html",
+})
+SPECIAL_PROFILES = {
+    "npo": ["lf_non_profit_corporation_society", "lf_unincorporated_association"],
+    "charity": ["lf_registered_charity_legal_organization", "lf_public_private_foundation_owner_organi"],
+    "foreign-corporation": ["lf_foreign_corporation_registered_extra_p"],
+    "rca-trust": ["lf_retirement_compensation_arrangement_tr"],
+    "athlete-trust": ["lf_amateur_athlete_trust"],
+    "environmental-trust": ["lf_qualified_environmental_trust"],
+}
+for p, ids in SPECIAL_PROFILES.items():
+    for id_ in ids:
+        if id_ in REVIEW:
+            REVIEW.remove(id_)
+        elif id_ in PROFILES["trust"]:
+            PROFILES["trust"].remove(id_)
+        else:
+            raise ValueError("unexpected special entity ID: " + id_)
+    PROFILES[p] = ids
+
+INCOME_PROFILES = {
+    "income-" + id_: ["income:" + id_]
+    for id_ in ("salary", "business", "dividend", "gain", "interest", "partner", "trust", "other",
+                "rental", "pension", "registered", "benefits")
+}
+
+GROUP_TITLES.update({
+    "received-slips": "Tax slips received",
+    "personal-forms": "Forms completed by the taxpayer",
+    "special-returns": "Special returns",
+    "conditional-status": "Returns depending on confirmed status",
+})
+SPECIAL_TITLES.update({
+    "T4A(OAS)": "Statement of Old Age Security",
+    "T4A(P)": "Statement of Canada Pension Plan Benefits",
+})
+RULES += [
+    ("npo", "conditional-status", "T1044", "form", "npo", "T1044", "information-return",
+     "Only if the organization meets the NPO definition and subsection 149(12) filing conditions."),
+    ("npo", "conditional-status", "T2", "form", "npo", "T2", "return",
+     "If the organization is a corporation; NPO status alone does not remove the corporation return obligation."),
+    ("npo", "conditional-status", "T3RET", "form", "npo", "T3", "return",
+     "If the organization is a trust or subject to the applicable trust filing rules; not a substitute for T1044."),
+    ("charity", "special-returns", "T3010", "form", "charity", "T3010", "information-return",
+     "Only if registered charity status is confirmed; a foundation label alone is insufficient."),
+    ("foreign-corporation", "conditional-status", "T2", "form", "foreign_corp", "T2", "return",
+     "Determine residence and Canadian business/property facts, exemptions and treaty rules; registration alone does not determine tax liability."),
+    ("foreign-corporation", "conditional-status", "T2SCH20", "form", "foreign_corp", "Schedule 20", "financial-schedule",
+     "Only if Part XIV additional tax on non-resident corporations is applicable; treaty provisions may affect the result."),
+    ("rca-trust", "special-returns", "T3-RCA", "form", "trust_guide", "T3-RCA", "return",
+     "For the RCA portion of the arrangement; a separate T3 may apply to a different component."),
+    ("athlete-trust", "special-returns", "T3ATH-IND", "form", "trust_guide", "T3ATH-IND", "return",
+     "For an applicable amateur athlete trust under current reporting rules."),
+    ("athlete-trust", "special-returns", "T3SCH15", "form", "trust_guide", "Schedule 15", "financial-schedule",
+     "When the amateur athlete trust beneficial ownership reporting rules apply."),
+    ("environmental-trust", "special-returns", "T3M", "form", "trust_guide", "T3M", "return",
+     "For the applicable environmental trust; verify qualification and applicable Part XII.4 tax."),
+    ("income-salary", "received-slips", "T4", "form", "employment_income", "T4 slip", "recipient-slip",
+     "Employment remuneration normally in box 14, generally line 10100 subject to CRA adjustments; employer issues the slip."),
+    ("income-salary", "personal-forms", "TD1", "form", "td1", "TD1", "taxpayer-completed",
+     "Personal tax credits form given to employer or payer when required; not a T1 return or income amount."),
+    ("income-business", "personal-forms", "T2125", "form", "sole", "T2125", "activity-statement",
+     "Business or professional activity; use applicable reporting forms and expenses; do not count gross and net twice."),
+    ("income-business", "received-slips", "T5008", "form", "t5008_recipient", "13500", "recipient-slip",
+     "Securities transactions on income account may be business income; not automatically capital gains. Never sum both treatments."),
+    ("income-business", "received-slips", "T4A", "form", "slips", "T4A", "recipient-slip",
+     "Only amounts that qualify as business or professional income; inspect applicable boxes and avoid counting income again."),
+    ("income-dividend", "received-slips", "T5", "form", "t5_recipient", "12000", "recipient-slip",
+     "Applicable taxable dividend amounts; lines 12000/12010 are not additive."),
+    ("income-dividend", "received-slips", "T3", "form", "slips", "T3", "recipient-slip",
+     "Trust allocations may contain dividends; inspect applicable boxes, not the whole slip as dividend income."),
+    ("income-gain", "received-slips", "T5008", "form", "t5008_recipient", "Schedule 3", "recipient-slip",
+     "Only transactions on capital account; verify adjusted cost base and proceeds; slip is not a gain amount."),
+    ("income-gain", "personal-forms", "5000-S3", "form", "t5008_recipient", "Schedule 3", "taxpayer-completed",
+     "Schedule 3 when reporting dispositions on capital account; use applicable tax-year package."),
+    ("income-gain", "received-slips", "T5", "form", "t5_recipient", "17400", "recipient-slip",
+     "Capital gains dividends, if applicable; report using Schedule 3 as directed."),
+    ("income-interest", "received-slips", "T5", "form", "t5_recipient", "12100", "recipient-slip",
+     "Applicable investment interest; report income even if no slip is issued."),
+    ("income-interest", "received-slips", "T5008", "form", "t5008_recipient", "12100", "recipient-slip",
+     "Bearer-form debt obligations only where the CRA investment-income treatment applies."),
+    ("income-interest", "received-slips", "T3", "form", "slips", "T3", "recipient-slip",
+     "Applicable trust allocations of interest or other investment income; inspect the boxes."),
+    ("income-partner", "received-slips", "T5013", "form", "slips", "T5013", "recipient-slip",
+     "Partner receives allocated amounts; distinguish active business income from limited/non-active partner income and other allocations."),
+    ("income-trust", "received-slips", "T3", "form", "slips", "T3", "recipient-slip",
+     "Beneficiary receives allocations; distinguish income type and boxes; not a trust return filed by beneficiary."),
+    ("income-other", "received-slips", "T4A", "form", "slips", "T4A", "recipient-slip",
+     "Only the relevant other-income boxes, not all T4A amounts."),
+    ("income-rental", "personal-forms", "T776", "form", "rental", "T776", "activity-statement",
+     "Rental property income and expenses where applicable; distinguish rental business activity."),
+    *[("income-pension", "received-slips", c, k, "slips", c, "recipient-slip",
+       "Report the relevant pension amounts and boxes under the applicable T1 instructions.")
+      for c,k in (("T4A","form"),("T4A(OAS)","slip-family"),("T4A(P)","slip-family"),("T4RIF","form"))],
+    *[("income-registered", "received-slips", c, "form", "slips", c, "recipient-slip",
+       "Report only the applicable taxable or deductible amounts under registered plan rules.")
+      for c in ("T4RSP","T4RIF","T4FHSA")],
+    ("income-benefits", "received-slips", "T4E", "form", "slips", "T4E", "recipient-slip",
+     "Employment insurance or other reported benefits; distinguish benefit income from repayments."),
+]
+# References carry distinct reporting actors; document title/identity remains from CRA.
+ACTORS = {"recipient-slip":"recipient", "taxpayer-completed":"taxpayer",
+          "activity-statement":"taxpayer", "return":"filing-entity",
+          "information-return":"filing-entity", "information-slip":"issuer",
+          "summary":"issuer", "financial-return":"filing-entity",
+          "financial-schedule":"filing-entity", "program-account":"registrant"}
+
+
 def norm(s):
     return " ".join(s.casefold().split())
 
@@ -223,6 +343,7 @@ def build(documents, links, pages):
             "title": title, "source": url, "table": group,
             "profile": profile, "group": group, "groupTitle": GROUP_TITLES[group],
             "documentKind": kind, "relationship": role, "applicability": "conditional-review",
+            "reportingActor": ACTORS.get(role, "reference"),
             "condition": condition, "ruleSource": PAGES[page], "evidenceSha256": proof,
             "fieldGroups": [{"sourceKind": k, "sourceNamespace": n} for k, n in sorted(field_groups)],
             "scope": "reference and conditional applicability; not a filing decision or a monetary rule",
@@ -419,7 +540,7 @@ def filing_groups(sources):
     discovered, ambiguous, inactive_links = discover_references(documents, links, pages, core)
     rows = core + discovered
     data = {"kind": kind, "source": PAGES["sole"], "rows": rows,
-            "profiles": PROFILES, "review": REVIEW, "menuVersion": 1,
+            "profiles": PROFILES, "review": REVIEW, "incomeProfiles": INCOME_PROFILES, "menuVersion": 1,
             "menu": menu_projection(rows),
             "discovery": {"references": len(discovered), "ambiguousTargets": [list(x) for x in ambiguous],
                           "inactiveReferences": [list(x) for x in inactive_links]},
@@ -428,6 +549,7 @@ def filing_groups(sources):
     fingerprint = sha(json.dumps(data, sort_keys=True, ensure_ascii=False).encode())
     return {"kind": kind, "source": PAGES["sole"], "count": len(rows),
             "profileCount": sum(map(len, PROFILES.values())), "reviewCount": len(REVIEW),
+            "incomeProfileCount": len(INCOME_PROFILES),
             "coreCount": len(core), "discoveredCount": len(discovered),
             "changedRuleCount": data["changedRuleCount"], "ambiguousTargets": len(ambiguous),
             "inactiveReferences": len(inactive_links),

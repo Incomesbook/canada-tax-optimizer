@@ -93,6 +93,26 @@ class FilingGroupsTests(unittest.TestCase):
         self.assertEqual(f.preserve_review(new,changed)[0]["applicability"],"source-changed-review")
         self.assertEqual(f.preserve_review(f.build(docs,[],pages),changed)[0]["applicability"],"conditional-review")
 
+    def test_income_reporting_actor_and_special_trusts(self):
+        docs,pages=self.inputs()
+        rows=f.build(docs,[],pages)
+        by={(r["profile"],r["code"]):r for r in rows}
+        self.assertEqual(sum(map(len,f.PROFILES.values())),66)
+        self.assertEqual(len(f.REVIEW),24)
+        self.assertEqual(len(f.INCOME_PROFILES),12)
+        self.assertEqual(by["income-salary","T4"]["reportingActor"],"recipient")
+        self.assertEqual(by["income-salary","TD1"]["reportingActor"],"taxpayer")
+        self.assertEqual(by["sole","T4"]["reportingActor"],"issuer")
+        self.assertIn("capital account",by["income-gain","T5008"]["condition"])
+        self.assertIn("income account",by["income-business","T5008"]["condition"])
+        self.assertEqual(by["income-pension","T4A(P)"]["documentKind"],"slip-family")
+        for profile,code in (("rca-trust","T3-RCA"),("athlete-trust","T3ATH-IND"),("environmental-trust","T3M")):
+            self.assertIn((profile,code),by)
+            self.assertNotIn((profile,"T3RET"),by)
+        self.assertIn(("charity","T3010"),by)
+        self.assertNotIn(("charity","T2"),by)
+        self.assertEqual(by["npo","T1044"]["applicability"],"conditional-review")
+
 
 if __name__ == "__main__":
     unittest.main()
