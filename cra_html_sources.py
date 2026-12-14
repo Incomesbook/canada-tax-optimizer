@@ -88,6 +88,36 @@ def parse_page(item,xsd_index):
             ambiguous+=1
             contexts.append(dict(field=field,occurrence=occ,ruleCount=len(rules),reason='no conservative explicit label/value mapping; see official page',guideReferences=sorted(set(x for t in block for x in re.findall(r'\b(?:T|RC|NR)\d{3,5}\b',t)))))
     return rows,dict(form=form,edition=year,url=url,sha256=m.sha(raw),bytes=len(raw),revision=revision,mainLines=len(lines),pairedFields=len(marks),standaloneMarkers=sum(bool(MARK.fullmatch(t)) for t in lines),unresolvedCodeFields=ambiguous,unresolved=contexts,explicitRows=len(rows)-len(marks))
+# Human-facing labels; retain raw identifiers and every source record.
+def presentation_rows(rows):
+    def key(r):
+        return tuple(r.get(k) for k in ('edition','form','fieldPath','fieldOccurrence'))
+    def human(s,r):
+        s=str(s or '').strip()
+        if not s or s in (r.get('field'),r.get('fieldPath')) or re.search(r'^(?:CRA:|schema/)|\.xsd(?:$|/)|\b[A-Za-z0-9]+_[A-Za-z0-9_]+\b|^[a-z]+[A-Z][A-Za-z0-9]*$',s):
+            return ''
+        return s
+    mappings=collections.defaultdict(set)
+    for r in rows:
+        parts=r['namespace'].split(':')
+        if len(parts)>4 and parts[4] in ('BOX','OTHER-INCOME-CODE'):
+            label=human(r.get('title'),r)
+            if label:mappings[key(r)].add(label)
+    for r in rows:
+        parts=r['namespace'].split(':')
+        kind=parts[4] if len(parts)>4 else ''
+        name=human(r.get('title'),r)
+        code='' if kind=='FIELD' else str(r.get('code',''))
+        if kind=='BOX':code='Box '+code
+        elif kind=='OTHER-INCOME-CODE':code='Code '+code
+        code=human(code,r)
+        label=human(str(r.get('description','')).split(';')[-1],r) if kind!='FIELD' else name
+        duplicate=kind=='FIELD' and (name in mappings.get(key(r),set()) or bool(r.get('boxReferences')))
+        visible=bool(code or name) and not duplicate
+        reason='official-label' if visible else 'represented-by-numbered-field' if duplicate else 'machine-only-identifier'
+        r['presentation']={'version':1,'code':code,'title':name,'fieldTitle':label,'visible':visible,'reason':reason}
+    return rows
+
 def specifications(k):
     raw=m.download(XML)
     items=inventory_rows(raw)
@@ -110,7 +140,8 @@ def specifications(k):
     coverage.sort(key=lambda x:(x['edition'],x['form']))
     rows.sort(key=lambda x:(x['namespace'],x['code'],x['table']))
     if len(rows)!=sum(x['pairedFields']+x['explicitRows'] for x in coverage):raise ValueError('row coverage')
-    return save(k,XML,raw,rows,pages=coverage,scope='All indexed HTML pages scanned; line-start paired fields and conservative explicit mappings. Unresolved prose, structural markers, external guides and unmatched XSD fields are not claimed complete.',xsdDependencySha256=m.sha(xsd_bytes),pageCount=len(coverage),fieldCount=sum(x['pairedFields'] for x in coverage),explicitCount=sum(x['explicitRows'] for x in coverage),unresolvedCount=sum(x['unresolvedCodeFields'] for x in coverage))
+    presentation_rows(rows)
+    return save(k,XML,raw,rows,presentationVersion=1,presentationVisibleCount=sum(r['presentation']['visible'] for r in rows),pages=coverage,scope='All indexed HTML pages scanned; line-start paired fields and conservative explicit mappings. Unresolved prose, structural markers, external guides and unmatched XSD fields are not claimed complete.',xsdDependencySha256=m.sha(xsd_bytes),pageCount=len(coverage),fieldCount=sum(x['pairedFields'] for x in coverage),explicitCount=sum(x['explicitRows'] for x in coverage),unresolvedCount=sum(x['unresolvedCodeFields'] for x in coverage))
 def inventory_rows(raw):
     items={}
     for u,title in m.links(raw,XML):

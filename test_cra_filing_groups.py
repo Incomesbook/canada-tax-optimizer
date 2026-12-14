@@ -154,5 +154,23 @@ class FilingGroupsTests(unittest.TestCase):
         self.assertEqual(f.line_semantics(t1,[{**r,"namespace":"other"} for r in efile]),{})
 
 
+
+    def test_human_form_presentation_keeps_raw_identity_and_editions(self):
+        from cra_html_sources import presentation_rows
+        base=dict(form='T4A',edition='2026',field='vtrn_ben_amt',fieldPath='vtrn_ben_amt',fieldOccurrence='1',description='Field vtrn_ben_amt; box; Veteran’s benefit')
+        rows=[dict(base,namespace='CRA:HTML:2026:T4A:BOX:vtrn_ben_amt',code='128',title='Veteran’s benefit'),
+              dict(base,namespace='CRA:HTML:2026:T4A:FIELD',code='vtrn_ben_amt',title='Veteran’s benefit',boxReferences=['128']),
+              dict(base,edition='2027',namespace='CRA:HTML:2027:T4A:OTHER-INCOME-CODE:vtrn_ben_amt',code='127',title='Veteran’s benefit'),
+              dict(base,namespace='CRA:HTML:2026:T4A:FIELD',code='vtrn_ben_amt',title='vtrn_ben_amt',fieldOccurrence='2')]
+        original=[r.copy() for r in rows]
+        presentation_rows(rows)
+        self.assertEqual(len(rows),4)
+        self.assertEqual(rows[0]['presentation']['code'],'Box 128')
+        self.assertEqual(rows[2]['presentation']['code'],'Code 127')
+        self.assertFalse(rows[1]['presentation']['visible'])
+        self.assertFalse(rows[3]['presentation']['visible'])
+        self.assertEqual([{k:v for k,v in r.items() if k!='presentation'} for r in rows],original)
+
+
 if __name__ == "__main__":
     unittest.main()
