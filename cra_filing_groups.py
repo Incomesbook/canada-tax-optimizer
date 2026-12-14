@@ -607,6 +607,43 @@ def placement_projection(rows):
     }
 
 
+# V356.2: disambiguate equal T1 index titles using the official EFILE record.
+def line_semantics(t1, efile):
+    from collections import Counter
+    titles = Counter(r["title"] for r in t1 if r.get("namespace") == "CRA:T1")
+    by_code = {}
+    for r in efile:
+        if r.get("namespace") == "CRA:RC4018:EFILE:Page 3 of the return":
+            by_code.setdefault(r["code"], []).append(r)
+    out = {}
+    for r in t1:
+        if r.get("namespace") != "CRA:T1" or titles[r["title"]] < 2:
+            continue
+        candidates = by_code.get(r["code"], [])
+        if len(candidates) != 1:
+            continue
+        other = candidates[0]
+        if other["title"] == r["title"]:
+            continue
+        # Use exact official titles as evidence; shorten only verified phrases.
+        label = other["title"]
+        for pattern, short in (
+            (r"^Gross rental income$", "Gross"),
+            (r"^Net rental income \(loss\)$", "Net / loss"),
+            (r"^Taxable amount of dividends \(eligible and other than eligible\) from taxable Canadian corporations$", "Eligible + other"),
+            (r"^Taxable amount of dividends other than eligible dividends, included on line 12000, from taxable Canadian corporations$", "Included in 12000"),
+            (r"^Total support payments received$", "Total"),
+            (r"^Taxable amount of support payments received$", "Taxable amount"),
+        ):
+            if re.fullmatch(pattern, label):
+                label = short
+                break
+        out[r["code"]] = {"title": r["title"], "qualifier": label,
+                           "officialFieldTitle": other["title"], "source": other["source"],
+                           "sourceNamespace": other["namespace"]}
+    return out
+
+
 def filing_groups(sources):
     documents = [r for k in ("CRA-FORMS", "CRA-PUBLICATIONS") for r in read_source(sources, k)["rows"]]
     links = read_source(sources, "CRA-DOCUMENT-LINKS")["rows"]
@@ -622,6 +659,8 @@ def filing_groups(sources):
             "profiles": PROFILES, "review": REVIEW, "incomeProfiles": INCOME_PROFILES,
             "roleProfiles": ROLE_PROFILES, "menuVersion": 2,
             "menu": menu, "placements": placements, "libraryOnly": omitted, "relatedProfiles": related,
+            "lineSemantics": line_semantics(read_source(sources,"T1")["rows"],
+                                            read_source(sources,"T1-EFILE")["rows"]),
             "discovery": {"references": len(discovered), "ambiguousTargets": [list(x) for x in ambiguous],
                           "inactiveReferences": [list(x) for x in inactive_links]},
             "changedRuleCount": sum(r["applicability"] == "source-changed-review" for r in core),

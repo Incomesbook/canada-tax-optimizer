@@ -141,6 +141,18 @@ class FilingGroupsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             f.placement_projection(rows+[rows[0]])
 
+    def test_line_semantics_joins_official_scope_without_merging_codes(self):
+        t1=[{"namespace":"CRA:T1","code":c,"title":"Rental income"} for c in ("12599","12600")]
+        efile=[{"namespace":"CRA:RC4018:EFILE:Page 3 of the return","code":c,"title":t,"source":"official"}
+               for c,t in (("12599","Gross rental income"),("12600","Net rental income (loss)"))]
+        result=f.line_semantics(t1,efile)
+        self.assertEqual(result["12599"]["qualifier"],"Gross")
+        self.assertEqual(result["12600"]["qualifier"],"Net / loss")
+        self.assertEqual(result["12599"]["title"],"Rental income")
+        self.assertEqual(result["12600"]["officialFieldTitle"],"Net rental income (loss)")
+        self.assertNotIn("12599",f.line_semantics(t1,efile+[efile[0]]))
+        self.assertEqual(f.line_semantics(t1,[{**r,"namespace":"other"} for r in efile]),{})
+
 
 if __name__ == "__main__":
     unittest.main()
