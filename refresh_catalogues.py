@@ -174,6 +174,8 @@ def main():
     jobs.update({'EMPLOYMENT':employment,'NOC-CROSSWALK':correspondence})
     from legal_code_sources import quebec,elf,oor
     jobs.update({'REQ-QC':quebec,'ELF':elf})
+    from cra_code_sources import gifi,efile,geography,pe_fields
+    jobs.update({'GIFI':gifi,'T1-EFILE':efile,'T3-EFILE':efile,'CRA-GEOGRAPHY':geography,'T2-PE-FIELDS':pe_fields})
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
         f={ex.submit(fn,k):k for k,fn in jobs.items()}
         for t in concurrent.futures.as_completed(f):
