@@ -176,6 +176,8 @@ def main():
     jobs.update({'REQ-QC':quebec,'ELF':elf})
     from cra_code_sources import gifi,efile,geography,pe_fields
     jobs.update({'GIFI':gifi,'T1-EFILE':efile,'T3-EFILE':efile,'CRA-GEOGRAPHY':geography,'T2-PE-FIELDS':pe_fields})
+    from cra_document_sources import document_index,document_links,INDEXES
+    jobs.update({k:document_index for k in INDEXES})
     from cra_xml_sources import inventory,schema
     jobs.update({'CRA-XML-INDEX':inventory,'CRA-XSD':schema})
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
@@ -194,6 +196,11 @@ def main():
         if 'CRA-XSD' in errors:raise ValueError('XSD refresh failed; retained snapshot')
         out['CRA-HTML-SPECS']=specifications('CRA-HTML-SPECS');print('CRA-HTML-SPECS',out['CRA-HTML-SPECS']['count'],flush=True)
     except Exception as e:errors['CRA-HTML-SPECS']=str(e);print('CRA-HTML-SPECS FAILED',str(e),flush=True)
+    # Project verified document relationships on GitHub, not in the client.
+    try:
+        if any(k in errors for k in INDEXES):raise ValueError('document index refresh failed; retained projection')
+        out['CRA-DOCUMENT-LINKS']=document_links(out);print('CRA-DOCUMENT-LINKS',out['CRA-DOCUMENT-LINKS']['count'],flush=True)
+    except Exception as e:errors['CRA-DOCUMENT-LINKS']=str(e);print('CRA-DOCUMENT-LINKS FAILED',str(e),flush=True)
     put('manifest.json',{'schema':1,'checkedUtc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sources':out,'errors':errors,'scope':'Public classification only; not tax calculation eligibility'})
     if not out or errors:raise SystemExit(1)
 if __name__=='__main__':main()
