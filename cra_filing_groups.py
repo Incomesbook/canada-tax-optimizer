@@ -529,6 +529,84 @@ def menu_projection(rows):
     return tree
 
 
+# V356.1: assign each contextual relationship one presentation owner.
+# Raw relationships remain available for review; the UI never infers filing duties.
+ROLE_PROFILES = {
+    "role-employee": ["role:employee"],
+    "role-issuer": ["role:issuer"],
+    "role-registrant": ["role:registrant"],
+    "role-foreign": ["role:foreign"],
+}
+INCOME_PROFILES["income-shared"] = ["income:shared"]
+SHARED_RECIPIENT_SLIPS = {"T3", "T4A", "T4RIF", "T5", "T5008"}
+
+
+def presentation_placement(row):
+    p, g, c = row["profile"], row["group"], row["code"]
+    if row["relationship"] == "direct-official-link":
+        return None, "unreviewed-source-reference"
+    if g == "classification":
+        return None, "separate-classification-catalogue"
+    if c == "T1135":
+        return "role-foreign", "foreign-reporting"
+    if c == "TD1":
+        return "role-employee", "personal-forms"
+    if g == "payroll":
+        return "role-issuer", "payroll"
+    if g in ("gst-hst", "accounts"):
+        return "role-registrant", g
+    if row["relationship"] == "recipient-slip" and c in SHARED_RECIPIENT_SLIPS:
+        return "income-shared", "received-slips"
+    if g in ("business-activities", "agricultural-programs") or c in ("T4002", "T2125"):
+        return "income-business", "agricultural-programs" if g == "agricultural-programs" else (
+            "guidance" if c == "T4002" else "personal-forms")
+    if g == "rental" or c == "T776":
+        return "income-rental", "personal-forms"
+    return p, g
+
+
+def placement_projection(rows):
+    menus, nodes, placements, omitted, related = {}, {}, {}, {}, {}
+    seen = set()
+    for row in rows:
+        key = row_key(row)
+        if key in seen:
+            raise ValueError("duplicate raw relationship: " + key)
+        seen.add(key)
+        dest, group = presentation_placement(row)
+        if dest is None:
+            omitted[key] = group
+            continue
+        code = row["code"]
+        # GST34/GST62 are alternative identifiers, not simultaneous obligations.
+        alternative = group == "gst-hst" and code in ("GST34", "GST62") and row["relationship"] == "return-family"
+        identity = "GST34-GST62" if alternative else code
+        actor = row.get("reportingActor", "reference")
+        node_key = "|".join((dest, group, identity, actor))
+        group_map = menus.setdefault(dest, {})
+        bucket = group_map.setdefault(group, {"id": group, "title": GROUP_TITLES[group], "documents": []})
+        node = nodes.get(node_key)
+        if node is None:
+            node = {"key": node_key, "title": row["title"], "codes": [], "rowKeys": [],
+                    "actor": actor, "documentKind": row["documentKind"]}
+            nodes[node_key] = node
+            bucket["documents"].append(node)
+        elif node["title"] != row["title"] or node["documentKind"] != row["documentKind"]:
+            raise ValueError("conflicting document identity: " + node_key)
+        if code not in node["codes"]:
+            node["codes"].append(code)
+        node["rowKeys"].append(key)
+        placements[key] = node_key
+        if dest != row["profile"]:
+            related.setdefault(row["profile"], {}).setdefault(dest, set()).add(code)
+    if set(placements) & set(omitted) or set(placements) | set(omitted) != seen:
+        raise ValueError("placement lost raw relationship")
+    tree = {p: list(gs.values()) for p, gs in menus.items()}
+    return tree, placements, omitted, {
+        p: [{"profile": d, "codes": sorted(c)} for d, c in ds.items()] for p, ds in related.items()
+    }
+
+
 def filing_groups(sources):
     documents = [r for k in ("CRA-FORMS", "CRA-PUBLICATIONS") for r in read_source(sources, k)["rows"]]
     links = read_source(sources, "CRA-DOCUMENT-LINKS")["rows"]
@@ -539,9 +617,11 @@ def filing_groups(sources):
     core = preserve_review(build(documents, links, pages), previous)
     discovered, ambiguous, inactive_links = discover_references(documents, links, pages, core)
     rows = core + discovered
+    menu, placements, omitted, related = placement_projection(rows)
     data = {"kind": kind, "source": PAGES["sole"], "rows": rows,
-            "profiles": PROFILES, "review": REVIEW, "incomeProfiles": INCOME_PROFILES, "menuVersion": 1,
-            "menu": menu_projection(rows),
+            "profiles": PROFILES, "review": REVIEW, "incomeProfiles": INCOME_PROFILES,
+            "roleProfiles": ROLE_PROFILES, "menuVersion": 2,
+            "menu": menu, "placements": placements, "libraryOnly": omitted, "relatedProfiles": related,
             "discovery": {"references": len(discovered), "ambiguousTargets": [list(x) for x in ambiguous],
                           "inactiveReferences": [list(x) for x in inactive_links]},
             "changedRuleCount": sum(r["applicability"] == "source-changed-review" for r in core),
@@ -549,7 +629,9 @@ def filing_groups(sources):
     fingerprint = sha(json.dumps(data, sort_keys=True, ensure_ascii=False).encode())
     return {"kind": kind, "source": PAGES["sole"], "count": len(rows),
             "profileCount": sum(map(len, PROFILES.values())), "reviewCount": len(REVIEW),
-            "incomeProfileCount": len(INCOME_PROFILES),
+            "incomeProfileCount": len(INCOME_PROFILES) - 1,
+            "roleProfileCount": len(ROLE_PROFILES), "menuRelationshipCount": len(placements),
+            "libraryOnlyCount": len(omitted),
             "coreCount": len(core), "discoveredCount": len(discovered),
             "changedRuleCount": data["changedRuleCount"], "ambiguousTargets": len(ambiguous),
             "inactiveReferences": len(inactive_links),

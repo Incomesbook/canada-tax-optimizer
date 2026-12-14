@@ -99,7 +99,7 @@ class FilingGroupsTests(unittest.TestCase):
         by={(r["profile"],r["code"]):r for r in rows}
         self.assertEqual(sum(map(len,f.PROFILES.values())),66)
         self.assertEqual(len(f.REVIEW),24)
-        self.assertEqual(len(f.INCOME_PROFILES),12)
+        self.assertEqual(len(f.INCOME_PROFILES)-1,12)
         self.assertEqual(by["income-salary","T4"]["reportingActor"],"recipient")
         self.assertEqual(by["income-salary","TD1"]["reportingActor"],"taxpayer")
         self.assertEqual(by["sole","T4"]["reportingActor"],"issuer")
@@ -112,6 +112,34 @@ class FilingGroupsTests(unittest.TestCase):
         self.assertIn(("charity","T3010"),by)
         self.assertNotIn(("charity","T2"),by)
         self.assertEqual(by["npo","T1044"]["applicability"],"conditional-review")
+
+    def test_canonical_axis_placement_preserves_all_conditions(self):
+        docs, pages = self.inputs()
+        rows = f.build(docs, [], pages)
+        extra = {**rows[0], "code":"T999", "relationship":"direct-official-link",
+                 "group":"referenced-form", "applicability":"unreviewed-source-reference"}
+        rows.append(extra)
+        tree, placements, library, related = f.placement_projection(rows)
+        nodes = [(p,g["id"],n) for p,gs in tree.items() for g in gs for n in g["documents"]]
+        keys = [k for _,_,n in nodes for k in n["rowKeys"]]
+        self.assertEqual(len(keys),len(set(keys)))
+        self.assertEqual(set(keys),set(placements))
+        self.assertEqual(set(keys)|set(library),{f.row_key(r) for r in rows})
+        self.assertEqual(len(library),2)  # NAICS and unreviewed link
+        for code, destination in (("T2125","income-business"),("T776","income-rental"),
+                                  ("T5","income-shared"),("T5008","income-shared"),
+                                  ("T1135","role-foreign"),("TD1","role-employee")):
+            hits = [(p,n) for p,g,n in nodes if code in n["codes"]]
+            self.assertEqual(len(hits),1)
+            self.assertEqual(hits[0][0],destination)
+        self.assertEqual({(p,n["actor"]) for p,g,n in nodes if "T4" in n["codes"]},
+                         {("role-issuer","issuer"),("income-salary","recipient")})
+        self.assertEqual(len([n for p,g,n in nodes if p=="role-registrant" and n["codes"]==["GST34","GST62"]]),1)
+        self.assertNotIn("T776",[c for p,g,n in nodes if p=="sole" for c in n["codes"]])
+        self.assertTrue(any(x["profile"]=="income-shared" for x in related["income-dividend"]))
+        self.assertEqual([n["codes"] for p,g,n in nodes if p=="rca-trust"],[["T3-RCA"]])
+        with self.assertRaises(ValueError):
+            f.placement_projection(rows+[rows[0]])
 
 
 if __name__ == "__main__":
