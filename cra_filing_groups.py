@@ -8,6 +8,8 @@ import hashlib
 import json
 import re
 from refresh_catalogues import ROOT, download, put, sha, text
+from html.parser import HTMLParser
+from urllib.parse import urljoin, urlsplit
 
 BASE = "https://www.canada.ca/en/revenue-agency/services/"
 PAGES = {
@@ -228,17 +230,205 @@ def build(documents, links, pages):
     return rows
 
 
+# Discover explicit official document links from each relevant guidance page.
+# A direct link is evidence of a reference, not evidence of filing eligibility.
+DISCOVERY_PAGES = {
+    "individual": ("personal", "rental", "foreign"),
+    "sole": ("sole", "industry", "rental", "foreign"),
+    "corporation": ("corporation", "gifi", "foreign"),
+    "partnership": ("partnership", "partnership_guide", "foreign"),
+    "trust": ("trust", "foreign"),
+}
+
+
+class MainLinks(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.in_main = False
+        self.heading = None
+        self.section = ""
+        self.heading_text = []
+        self.href = None
+        self.anchor_text = []
+        self.rows = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "main":
+            self.in_main = True
+        if not self.in_main:
+            return
+        if tag in ("h2", "h3", "h4"):
+            self.heading, self.heading_text = tag, []
+        if tag == "a":
+            self.href, self.anchor_text = dict(attrs).get("href"), []
+
+    def handle_data(self, value):
+        if self.heading:
+            self.heading_text.append(value)
+        if self.href is not None:
+            self.anchor_text.append(value)
+
+    def handle_endtag(self, tag):
+        if tag == "main":
+            self.in_main = False
+        if not self.in_main:
+            return
+        if tag == self.heading:
+            self.section = " ".join("".join(self.heading_text).split())
+            self.heading = None
+        if tag == "a" and self.href is not None:
+            self.rows.append((self.href, self.section,
+                              " ".join("".join(self.anchor_text).split())))
+            self.href = None
+
+
+def canonical_url(url):
+    p = urlsplit(url)
+    if p.scheme != "https" or p.netloc != "www.canada.ca":
+        return ""
+    return p.path.rstrip("/")
+
+
+def row_key(row):
+    return "|".join((row["profile"], row["group"], row["code"]))
+
+
+def discover_references(documents, links, pages, core):
+    index, inactive_index = {}, {}
+    for doc in documents:
+        path = canonical_url(doc["source"])
+        if not path:
+            continue
+        inactive = doc["archived"] or bool(re.match(r"^\s*(?:ARCHIVED|CANCELLED|CANCELED)\b", doc["title"], re.I))
+        target = inactive_index if inactive else index
+        target.setdefault(path, []).append(doc)
+    field_index = {}
+    for link in links:
+        field_index.setdefault(link["code"], set()).add((link["sourceKind"], link["sourceNamespace"]))
+    known = {(r["profile"], r["documentKind"], r["code"]) for r in core}
+    refs, ambiguous, inactive_links = {}, set(), set()
+    parsed = {}
+    for profile, page_keys in DISCOVERY_PAGES.items():
+        for page in page_keys:
+            if page not in parsed:
+                parser = MainLinks()
+                parser.feed(pages[page].decode("utf-8-sig"))
+                parser.close()
+                parsed[page] = parser.rows
+            for href, section, label in parsed[page]:
+                target = urljoin(PAGES[page], href)
+                path = canonical_url(target)
+                for d in inactive_index.get(path, []):
+                    inactive_links.add((profile, PAGES[page], d["code"], d["source"]))
+                matches = index.get(path, [])
+                if not matches:
+                    continue
+                if len(matches) != 1:
+                    ambiguous.add((profile, PAGES[page], target))
+                    continue
+                doc = matches[0]
+                key = (profile, doc["documentKind"], doc["code"])
+                if key in known:
+                    continue
+                if key not in refs:
+                    refs[key] = (doc, set())
+                refs[key][1].add((PAGES[page], section, label))
+    rows = []
+    for (profile, kind, code), (doc, contexts) in sorted(refs.items()):
+        proof = [{"source": u, "section": s, "anchor": a} for u, s, a in sorted(contexts)]
+        group = "referenced-" + kind
+        rows.append({
+            "namespace": "CRA:FILING:" + profile.upper(), "code": code,
+            "title": doc["title"], "source": doc["source"], "table": group,
+            "profile": profile, "group": group,
+            "groupTitle": "Additional forms — CRA references" if kind == "form" else "Additional guidance — CRA references",
+            "documentKind": kind, "relationship": "direct-official-link",
+            "applicability": "unreviewed-source-reference",
+            "condition": "Explicitly linked by CRA guidance. Review relevance and applicability before filing.",
+            "ruleSource": proof[0]["source"], "references": proof,
+            "evidenceSha256": sha(json.dumps(proof, sort_keys=True, ensure_ascii=False).encode()),
+            "fieldGroups": [{"sourceKind": k, "sourceNamespace": n}
+                            for k, n in sorted(field_index.get(code, set()))],
+            "scope": "source reference only; not a filing requirement or a monetary rule",
+        })
+    return rows, sorted(ambiguous), sorted(inactive_links)
+
+
+def preserve_review(rows, previous):
+    old = {row_key(r): r for r in previous}
+    for r in rows:
+        if r["applicability"] != "conditional-review":
+            continue
+        prior = old.get(row_key(r), {})
+        baseline = prior.get("reviewedEvidenceSha256", prior.get("evidenceSha256", r["evidenceSha256"]))
+        r["reviewedEvidenceSha256"] = baseline
+        if baseline != r["evidenceSha256"]:
+            r["applicability"] = "source-changed-review"
+    return rows
+
+
+def menu_projection(rows):
+    """Canonical UI tree; keep raw records and merge only explicitly known alternatives."""
+    profiles = {}
+    keys = set()
+    for r in rows:
+        key = row_key(r)
+        if key in keys:
+            raise ValueError("duplicate menu row: " + key)
+        keys.add(key)
+        groups = profiles.setdefault(r["profile"], {})
+        group = groups.setdefault(r["group"], {"id": r["group"], "title": r["groupTitle"], "documents": []})
+        is_alternative = (r["group"] == "gst-hst" and r["code"] in ("GST34", "GST62")
+                          and r["relationship"] == "return-family")
+        node_key = r["profile"] + "|gst-hst|GST34-GST62" if is_alternative else key
+        documents = group["documents"]
+        if r["relationship"] == "direct-official-link":
+            ref = r["references"][0]
+            section_title = ref["section"] or "Other linked material"
+            section_id = sha((ref["source"] + "|" + section_title).encode())[:16]
+            sections = group.setdefault("sections", [])
+            section = next((s for s in sections if s["id"] == section_id), None)
+            if section is None:
+                section = {"id": section_id, "title": section_title, "source": ref["source"], "documents": []}
+                sections.append(section)
+            documents = section["documents"]
+        node = next((x for x in documents if x["key"] == node_key), None) if is_alternative else None
+        if node:
+            node["codes"].append(r["code"])
+            node["rowKeys"].append(key)
+        else:
+            documents.append({"key": node_key, "title": r["title"],
+                                       "codes": [r["code"]], "rowKeys": [key]})
+    tree = {p: list(gs.values()) for p, gs in profiles.items()}
+    used = [k for gs in tree.values() for g in gs
+            for part in [g, *g.get("sections", [])]
+            for n in part["documents"] for k in n["rowKeys"]]
+    if len(used) != len(keys) or set(used) != keys:
+        raise ValueError("menu projection lost rows")
+    return tree
+
+
 def filing_groups(sources):
     documents = [r for k in ("CRA-FORMS", "CRA-PUBLICATIONS") for r in read_source(sources, k)["rows"]]
     links = read_source(sources, "CRA-DOCUMENT-LINKS")["rows"]
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
         pages = dict(zip(PAGES, ex.map(download, PAGES.values())))
-    rows = build(documents, links, pages)
     kind = "CRA-FILING-GROUPS"
+    previous = read_source(sources, kind)["rows"] if kind in sources else []
+    core = preserve_review(build(documents, links, pages), previous)
+    discovered, ambiguous, inactive_links = discover_references(documents, links, pages, core)
+    rows = core + discovered
     data = {"kind": kind, "source": PAGES["sole"], "rows": rows,
-            "profiles": PROFILES, "review": REVIEW,
+            "profiles": PROFILES, "review": REVIEW, "menuVersion": 1,
+            "menu": menu_projection(rows),
+            "discovery": {"references": len(discovered), "ambiguousTargets": [list(x) for x in ambiguous],
+                          "inactiveReferences": [list(x) for x in inactive_links]},
+            "changedRuleCount": sum(r["applicability"] == "source-changed-review" for r in core),
             "scope": "entity-to-document reference graph; conditional applicability only"}
     fingerprint = sha(json.dumps(data, sort_keys=True, ensure_ascii=False).encode())
     return {"kind": kind, "source": PAGES["sole"], "count": len(rows),
             "profileCount": sum(map(len, PROFILES.values())), "reviewCount": len(REVIEW),
+            "coreCount": len(core), "discoveredCount": len(discovered),
+            "changedRuleCount": data["changedRuleCount"], "ambiguousTargets": len(ambiguous),
+            "inactiveReferences": len(inactive_links),
             "sourceSha256": fingerprint, "data": put("cra-filing-groups.json", data)}

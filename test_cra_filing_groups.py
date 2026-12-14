@@ -41,6 +41,58 @@ class FilingGroupsTests(unittest.TestCase):
         docs.append(next(r.copy() for r in docs if r["code"]=="T2125"))
         with self.assertRaises(ValueError): f.build(docs, [], pages)
 
+    def test_discovery_exact_official_links_and_deduplication(self):
+        docs, pages = self.inputs()
+        doc={"documentKind":"form","code":"T999","title":"Official T999",
+             "source":f.PAGES["sole"].split("/services/")[0]+"/services/forms-publications/forms/t999.html","archived":False}
+        docs.append(doc)
+        prefix=doc["source"].split("www.canada.ca")[1]
+        pages["sole"]=pages["sole"].replace(b"</main>",(f'<h2>Reporting</h2><a href="{prefix}">T999</a><a href="{doc["source"]}#a">T999 again</a><a href="https://example.com{prefix}">Fake</a></main>').encode())
+        core=f.build(docs,[],pages)
+        rows,amb,inactive=f.discover_references(docs,[],pages,core)
+        hit=[r for r in rows if r["profile"]=="sole" and r["code"]=="T999"]
+        self.assertEqual(len(hit),1)
+        self.assertEqual(hit[0]["applicability"],"unreviewed-source-reference")
+        self.assertEqual(len(hit[0]["references"]),2)
+        self.assertTrue(all(r["section"]=="Reporting" for r in hit[0]["references"]))
+        self.assertEqual(amb,[])
+        self.assertEqual(inactive,[])
+        tree=f.menu_projection(core+rows)
+        reference=next(g for g in tree['sole'] if g['id']=='referenced-form')
+        self.assertEqual(reference['sections'][0]['title'],'Reporting')
+        self.assertEqual(reference['sections'][0]['documents'][0]['codes'],['T999'])
+        cancelled=[{**d,'title':'CANCELLED '+d['title']} if d['code']=='T999' else d for d in docs]
+        rows,amb,inactive=f.discover_references(cancelled,[],pages,core)
+        self.assertFalse(any(r['code']=='T999' for r in rows))
+        self.assertTrue(inactive)
+        docs.append({**doc,"code":"T998"})
+        rows,amb,inactive=f.discover_references(docs,[],pages,core)
+        self.assertFalse(any(r["code"] in ("T999","T998") for r in rows))
+        self.assertTrue(amb)
+
+    def test_projection_merges_only_explicit_alternatives_and_keeps_all_rows(self):
+        docs,pages=self.inputs()
+        rows=f.build(docs,[],pages)
+        tree=f.menu_projection(rows)
+        keys=[k for groups in tree.values() for g in groups for n in g["documents"] for k in n["rowKeys"]]
+        self.assertEqual(len(keys),len(rows))
+        self.assertEqual(set(keys),{f.row_key(r) for r in rows})
+        gst=next(g for g in tree["sole"] if g["id"]=="gst-hst")
+        self.assertEqual([n["codes"] for n in gst["documents"]],[["RT"],["GST34","GST62"]])
+        with self.assertRaises(ValueError): f.menu_projection(rows+[rows[0]])
+
+    def test_review_baseline_is_not_silently_reapproved(self):
+        docs,pages=self.inputs()
+        old=f.preserve_review(f.build(docs,[],pages),[])
+        current=f.build(docs,[],pages)
+        current[0]["evidenceSha256"]="changed"
+        changed=f.preserve_review(current,old)
+        self.assertEqual(changed[0]["applicability"],"source-changed-review")
+        new=f.build(docs,[],pages)
+        new[0]["evidenceSha256"]="changed"
+        self.assertEqual(f.preserve_review(new,changed)[0]["applicability"],"source-changed-review")
+        self.assertEqual(f.preserve_review(f.build(docs,[],pages),changed)[0]["applicability"],"conditional-review")
+
 
 if __name__ == "__main__":
     unittest.main()
