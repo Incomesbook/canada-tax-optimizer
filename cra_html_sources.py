@@ -1,0 +1,123 @@
+"""Versioned CRA HTML field and explicitly labelled code inventory.
+No inferred tax eligibility; ambiguous prose stays in source-linked review records.
+"""
+import collections, concurrent.futures, hashlib, html, json, re
+from html.parser import HTMLParser
+import refresh_catalogues as m
+from legal_code_sources import save
+from cra_code_sources import XML
+
+class MainText(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True);self.active=False;self.hidden=0;self.parts=[]
+    def handle_starttag(self,tag,attrs):
+        if tag=='main':self.active=True
+        if not self.active:return
+        if tag in ('script','style'):self.hidden+=1
+        if tag in ('p','br','li','td','th','tr','h1','h2','h3','h4','h5','h6','pre','div','section'):self.parts.append('\n')
+    def handle_endtag(self,tag):
+        if tag=='main':self.active=False
+        if not self.active:return
+        if tag in ('script','style'):self.hidden=max(0,self.hidden-1)
+        if tag in ('p','li','td','th','tr','h1','h2','h3','h4','h5','h6','pre','div','section'):self.parts.append('\n')
+    def handle_data(self,data):
+        if self.active and not self.hidden:self.parts.append(data)
+    def lines(self):
+        return [' '.join(s.split()) for s in ''.join(self.parts).splitlines() if s.strip()]
+
+PAIR=re.compile(r'^\s*<([A-Za-z_][\w.:-]*)>\s*</\1\s*>\s*[.]?\s*(.*)$')
+MARK=re.compile(r'^<(/?)([A-Za-z_][\w.:-]*)>\s*$')
+CODE=re.compile(r'^(?:[-•]\s*)?([A-Z][A-Z0-9]{0,7}|\d{1,5})\s*(?:[–—-]\s*|=\s*|\s+if\s+|\s+for\s+)(.+)$',re.I)
+NUM=re.compile(r'^(?:[-•]\s*)?(\d{2,5})\s+([A-Za-z][^\n]+)$')
+REVERSE=re.compile(r'^(?:[-•]\s*)?(.{2,100}?)\s*=\s*([A-Z0-9]{1,8})$')
+BOX=re.compile(r'\b(?:slip|summary)\s*,?\s*box\s+(\d{1,5}[A-Z]?)\b',re.I)
+OTHER=re.compile(r'^(?:[-•]\s*)?(?:Other Income (?:Amount|Field)|Other information(?: amount| field)?)\s*[–—-]\s*Code\s+(\d{1,5})\b(.*)$',re.I)
+def parse_page(item,xsd_index):
+    url=item['source'];year=item['table'];form=item['code'];raw=m.download(url)
+    parser=MainText();parser.feed(raw.decode('utf-8-sig'));parser.close();lines=parser.lines()
+    if not lines:raise ValueError('empty main '+form)
+    revision=next((s for s in lines if re.match(r'20\d{2}V\d+\s*[-–—]',s,re.I)),'')
+    # A complete scan of line-start paired XML field markers. Structural markers are
+    # separately counted; prose references do not become field definitions.
+    marks=[(i,PAIR.fullmatch(s)) for i,s in enumerate(lines) if PAIR.fullmatch(s)]
+    if not marks:raise ValueError('no paired field markers '+form+' '+year)
+    rows=[];contexts=[];seen=collections.Counter();ambiguous=0
+    for n,(i,match) in enumerate(marks):
+        field=match[1];end=marks[n+1][0] if n+1<len(marks) else len(lines)
+        block=[]
+        for t in lines[i+1:end]:
+            if MARK.fullmatch(t) or re.match(r'^(?:Name specific acceptable characters|Page details)$',t,re.I):break
+            block.append(t)
+        label=match[2] or (block[0] if block else '')
+        if not label or label.startswith('-'):label=field
+        seen[field]+=1;occ=str(seen[field])
+        ns='CRA:HTML:'+year+':'+form
+        boxes=[]
+        values=[]
+        def add(code,title,kind,line):
+            if not title.strip():return
+            values.append((code,title.strip(),kind,line))
+        # Deliberately conservative: list labels and direct box/other-income field
+        # mappings only; do not turn numbers from explanations into code values.
+        is_code=bool(re.search(r'code|indicator|type|status|category|exempt',field+' '+label,re.I))
+        in_list=False
+        for j,t in enumerate(block):
+            if re.search(r'choose from the following list|use the following abbreviations|following codes|following values',t,re.I):in_list=True
+            if re.match(r'^(?:Note:|Example:)',t,re.I):in_list=False
+            if z:=OTHER.fullmatch(t):add(z[1],label,'other-income-code',j);continue
+            if z:=BOX.search(t):
+                # Only direct field reporting references, not arbitrary cross-box mentions.
+                if re.match(r'^(?:-\s*)?(?:[A-Z0-9 -]+)?(?:slip|summary)\s*,?\s*box\s+',t,re.I):
+                    boxes.append(z[1]);continue
+            if not (is_code or in_list):continue
+            if z:=REVERSE.fullmatch(t):add(z[2],z[1],'labelled-value',j)
+            elif z:=CODE.fullmatch(t):
+                if z[1].isdigit() or z[1].isupper():add(z[1],z[2],'labelled-value',j)
+            elif in_list and (z:=NUM.fullmatch(t)):add(z[1],z[2],'labelled-value',j)
+        for c in dict.fromkeys(boxes):add(c,label,'box',-1)
+        refs=xsd_index.get((year,field),[])
+        base=dict(source=url,edition=year,form=form,field=field,fieldPath=field,fieldOccurrence=occ,revision=revision,scope='HTML technical specification; reporting metadata, not independent tax eligibility')
+        rules=[t for t in block if re.search(r'\b(?:code|box|exempt|valid|year|only|required|must|choose|refer|guide|do not|cannot|not accepted)\b',t,re.I)]
+        # Store short direct field labels and code definitions, plus source-linked
+        # rule inventory; the official page remains the authority for full wording.
+        rows.append(dict(base,namespace=ns+':FIELD',code=field,title=label[:500],table=occ,description='Field occurrence '+occ+'; '+str(len(rules))+' rule lines; '+str(len(values))+' explicit mappings',boxReferences=list(dict.fromkeys(boxes)),ruleCount=len(rules),xsdCandidateCount=len(refs)))
+        for seq,(c,t,kind,j) in enumerate(values,1):
+            candidates=sorted(set(r['namespace']+'|'+r['table'] for r in refs if r['code']==c)) if kind=='labelled-value' else []
+            rows.append(dict(base,namespace=ns+':'+kind.upper()+':'+field,code=c,title=t[:500],table=occ+':'+str(seq),description='Field '+field+'; '+kind+'; '+label[:300],xsdCandidates=candidates,matchStatus='same-edition exact field-name/value candidate' if candidates else 'not matched; review source'))
+        if is_code and not values:
+            ambiguous+=1
+            contexts.append(dict(field=field,occurrence=occ,ruleCount=len(rules),reason='no conservative explicit label/value mapping; see official page',guideReferences=sorted(set(x for t in block for x in re.findall(r'\b(?:T|RC|NR)\d{3,5}\b',t)))))
+    return rows,dict(form=form,edition=year,url=url,sha256=m.sha(raw),bytes=len(raw),revision=revision,mainLines=len(lines),pairedFields=len(marks),standaloneMarkers=sum(bool(MARK.fullmatch(t)) for t in lines),unresolvedCodeFields=ambiguous,unresolved=contexts,explicitRows=len(rows)-len(marks))
+def specifications(k):
+    raw=m.download(XML)
+    items=inventory_rows(raw)
+    xsd_bytes=(m.DATA/'cra-xsd.json').read_bytes();oldx=json.loads(xsd_bytes)['rows']
+    xsd_index=collections.defaultdict(list)
+    for r in oldx:
+        year=r['archive'].split(':')[1]
+        for field in set(re.findall(r'/element:([^/\[]+)\[',r['fieldPath'])):
+            xsd_index[(year,field)].append(r)
+    rows=[];coverage=[];failures=[]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
+        futures={ex.submit(parse_page,x,xsd_index):x for x in items}
+        for f in concurrent.futures.as_completed(futures):
+            x=futures[f]
+            try:
+                rr,c=f.result();rows.extend(rr);coverage.append(c)
+            except Exception as e:failures.append((x['table'],x['code'],str(e)))
+    if failures:raise ValueError('HTML page failures: '+repr(failures))
+    if len(coverage)!=len(items):raise ValueError('page coverage')
+    coverage.sort(key=lambda x:(x['edition'],x['form']))
+    rows.sort(key=lambda x:(x['namespace'],x['code'],x['table']))
+    if len(rows)!=sum(x['pairedFields']+x['explicitRows'] for x in coverage):raise ValueError('row coverage')
+    return save(k,XML,raw,rows,pages=coverage,scope='All indexed HTML pages scanned; line-start paired fields and conservative explicit mappings. Unresolved prose, structural markers, external guides and unmatched XSD fields are not claimed complete.',xsdDependencySha256=m.sha(xsd_bytes),pageCount=len(coverage),fieldCount=sum(x['pairedFields'] for x in coverage),explicitCount=sum(x['explicitRows'] for x in coverage),unresolvedCount=sum(x['unresolvedCodeFields'] for x in coverage))
+def inventory_rows(raw):
+    items={}
+    for u,title in m.links(raw,XML):
+        z=re.search(r'/([^/]+)-(\d{4})\.html$',u)
+        if not z or not re.match(r'^\d{4}\s*:',title) or not (re.search(r'/t619-\d{4}/',u) or z[1]=='t619'):continue
+        key=(z[2],z[1].upper())
+        if key in items and items[key]['source']!=u:raise ValueError('duplicate edition')
+        items[key]=dict(source=u,table=z[2],code=z[1].upper())
+    if len(items)<61:raise ValueError('index coverage')
+    return list(items.values())

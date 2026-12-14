@@ -188,6 +188,12 @@ def main():
     try:
         out['OOR']=oor('OOR');print('OOR',out['OOR']['count'],flush=True)
     except Exception as e:errors['OOR']=str(e);print('OOR FAILED',str(e),flush=True)
+    # HTML field/value cross-references depend on the validated XSD snapshot.
+    from cra_html_sources import specifications
+    try:
+        if 'CRA-XSD' in errors:raise ValueError('XSD refresh failed; retained snapshot')
+        out['CRA-HTML-SPECS']=specifications('CRA-HTML-SPECS');print('CRA-HTML-SPECS',out['CRA-HTML-SPECS']['count'],flush=True)
+    except Exception as e:errors['CRA-HTML-SPECS']=str(e);print('CRA-HTML-SPECS FAILED',str(e),flush=True)
     put('manifest.json',{'schema':1,'checkedUtc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sources':out,'errors':errors,'scope':'Public classification only; not tax calculation eligibility'})
     if not out or errors:raise SystemExit(1)
 if __name__=='__main__':main()
