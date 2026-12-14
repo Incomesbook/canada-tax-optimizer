@@ -182,7 +182,8 @@ def main():
     jobs.update({'EMPLOYMENT':employment,'NOC-CROSSWALK':correspondence})
     from legal_code_sources import quebec,elf,oor
     jobs.update({'REQ-QC':quebec,'ELF':elf})
-    from cra_code_sources import gifi,efile,geography,pe_fields
+    from cra_code_sources import gifi,efile,geography,pe_fields,progressive
+    jobs['CRA-PROGRESSIVE'] = progressive
     jobs.update({'GIFI':gifi,'T1-EFILE':efile,'T3-EFILE':efile,'CRA-GEOGRAPHY':geography,'T2-PE-FIELDS':pe_fields})
     from cra_document_sources import document_index,document_links,INDEXES
     jobs.update({k:document_index for k in INDEXES})
@@ -215,6 +216,6 @@ def main():
         if any(k in errors for k in (*INDEXES,'CRA-DOCUMENT-LINKS')):raise ValueError('document refresh failed; retained filing groups')
         out['CRA-FILING-GROUPS']=filing_groups(out);print('CRA-FILING-GROUPS',out['CRA-FILING-GROUPS']['count'],flush=True)
     except Exception as e:errors['CRA-FILING-GROUPS']=str(e);print('CRA-FILING-GROUPS FAILED',str(e),flush=True)
-    put('manifest.json',{'schema':1,'checkedUtc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sources':out,'errors':errors,'scope':'Public classification only; not tax calculation eligibility'})
+    put('manifest.json',{'schema':1,'checkedUtc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sources':out,'errors':errors,'scope':'Public classifications and pre-credit bracket components only. No tax eligibility or final liability.'})
     if not out or errors:raise SystemExit(1)
 if __name__=='__main__':main()

@@ -348,5 +348,61 @@ class Schedule50Tests(unittest.TestCase):
                 self.parse(page=page)
 
 
+class ProgressiveTests(unittest.TestCase):
+    def setUp(self):
+        import cra_code_sources as c
+        self.c = c
+
+    def tables(self, years=(2026, 2027)):
+        tables = []
+        for y in years:
+            rows = [['', '1st', '2nd'],
+                    ['Federal', 'A', '0', '10,000'], ['R', '0.1400', '0.2050'], ['K', '0', '650']]
+            for reg in sorted(self.c.T4127_REGIONS):
+                rows.extend([[reg, 'A', '0', '7,500'], ['V', '0.0505', '0.0915'], ['KP', '0', '308']])
+            tables.append((f'Table 8.1 Rates (R, V), income thresholds (A), and constants (K, KP) for {y}', rows))
+        return tables
+
+    def test_combined_bands_are_exact_before_credits(self):
+        rows = self.c.progressive_rows(self.tables())
+        self.assertEqual(len(rows), 24)
+        self.assertNotIn('QC', {r['code'] for r in rows})
+        self.assertEqual(rows[0]['bands'], [[0,7500,1400,505,0,0],
+                                            [7500,10000,1400,915,1050000000,378750000],
+                                            [10000,None,2050,915,1400000000,607500000]])
+        self.assertEqual(self.c._combine_t4127({0:1400,1:2010},{0:500,1:600})[-1],
+                         [1,None,2010,600,140000,50000])
+
+    def test_rejects_drift_and_undercoverage(self):
+        for years in [(), (2026,), (2026, 2026), (2026, 2028)]:
+            with self.subTest(years=years), self.assertRaises(ValueError):
+                self.c.progressive_rows(self.tables(years))
+        for i, j, invalid in [(1,2,'1'), (1,3,'0'), (2,2,'0.205'), (2,2,'0.6001'),
+                              (3,2,'649'), (4,0,'QC'), (7,0,'AB'), (5,0,'R'), (6,1,''),
+                              (1,3,'10,00'), (6,0,'K'), (6,2,'307.5')]:
+            table = self.tables()
+            table[0][1][i][j] = invalid
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                self.c.progressive_rows(table)
+
+    def test_rolling_editions_archive_without_losing_ids(self):
+        from unittest.mock import patch
+        import tempfile, pathlib
+        c = self.c
+        with tempfile.TemporaryDirectory() as folder, patch.object(c.m,'DATA',pathlib.Path(folder)), \
+             patch.object(c.m,'download',return_value=b'fixture'), patch.object(c.m,'tables') as tables:
+            tables.return_value = self.tables()
+            self.assertEqual(c.progressive('CRA-PROGRESSIVE')['count'],24)
+            tables.return_value = self.tables((2027,2028))
+            self.assertEqual(c.progressive('CRA-PROGRESSIVE')['count'],36)
+            x = c.json.loads((c.m.DATA/'cra-progressive.json').read_text())
+            self.assertEqual({r['year'] for r in x['rows'] if r.get('archived')}, {2026})
+            self.assertEqual(x['activeYears'], [2027,2028])
+            for years in [(2025, 2026), (2029, 2030)]:
+                tables.return_value = self.tables(years)
+                with self.assertRaises(ValueError):
+                    c.progressive('CRA-PROGRESSIVE')
+
+
 if __name__ == "__main__":
     unittest.main()

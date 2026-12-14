@@ -1,4 +1,4 @@
-"""CRA financial and reporting code catalogues. Field identifiers, not tax rates or eligibility."""
+"""CRA financial and reporting codes plus public T4127 components before credits."""
 import re, json, collections, urllib.parse
 import refresh_catalogues as m
 from legal_code_sources import save
@@ -8,6 +8,102 @@ T3='https://www.canada.ca/en/revenue-agency/services/forms-publications/publicat
 XML='https://www.canada.ca/en/revenue-agency/services/e-services/filing-information-returns-electronically-t4-t5-other-types-returns-overview/xml-specs.html'
 SCH5='https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch5.html'
 CA=set('AB BC MB NB NL NS NT NU ON PE QC SK YT'.split())
+T4127 = 'https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html'
+T4127_CAPTION = re.compile(r'Table 8\.\d+ Rates \(R, V\), income thresholds \(A\), and constants \(K, KP\) for (20\d\d)')
+T4127_REGIONS = CA - {'QC'}
+T4127_SCOPE = 'personal-before-credits-v1'
+
+
+def _t4127_scale(a, rates, constants):
+    federal = a[0] == 'Federal'
+    if (a[1:2] != ['A'] or rates[:1] != ['R' if federal else 'V']
+            or constants[:1] != ['K' if federal else 'KP']):
+        raise ValueError('T4127 unexpected row labels')
+
+    def cells(values, pattern):
+        values = list(values)
+        while values and not values[-1]:
+            values.pop()
+        if not values or any(not re.fullmatch(pattern, v) for v in values):
+            raise ValueError('T4127 missing or invalid cell')
+        return [int(v.replace(',', '').replace('.', '')) for v in values]
+
+    integer = r'0|[1-9]\d{0,2}(?:,\d{3})*'
+    starts = cells(a[2:], integer)
+    bps = cells(rates[1:], r'0\.\d{4}')
+    offset = cells(constants[1:], integer)
+    if (len(starts) != len(bps) or len(starts) != len(offset) or len(starts) < 2
+            or starts[0] != 0 or starts != sorted(set(starts)) or starts[-1] > 10000000
+            or bps != sorted(set(bps)) or bps[0] <= 0 or bps[-1] > 6000):
+        raise ValueError('T4127 invalid scale')
+    accrued = 0
+    for i, (lo, rate, k) in enumerate(zip(starts, bps, offset)):
+        if i:
+            accrued += (lo - starts[i - 1]) * bps[i - 1]
+        # K/KP are whole-dollar payroll constants. Use only as independent controls.
+        if abs(lo * rate - accrued - k * 10000) > 5000:
+            raise ValueError('T4127 inconsistent deduction constant')
+    return dict(zip(starts, bps))
+
+
+def _combine_t4127(federal, regional):
+    # [lower CAD, upper CAD, FED bp, regional bp, FED accrued, regional accrued].
+    # Accumulators in 1/10000 cents. No rounding inside a bracket.
+    cuts = sorted(federal.keys() | regional.keys())
+    f = p = fr = pr = 0
+    bands = []
+    for lo, hi in zip(cuts, cuts[1:] + [None]):
+        fr, pr = federal.get(lo, fr), regional.get(lo, pr)
+        bands.append([lo, hi, fr, pr, f, p])
+        if hi is not None:
+            f += (hi - lo) * 100 * fr
+            p += (hi - lo) * 100 * pr
+    return bands
+
+
+def progressive_rows(tables):
+    years, out = set(), []
+    for caption, rows in tables:
+        matched = T4127_CAPTION.fullmatch(caption)
+        if not matched:
+            continue
+        year = int(matched[1])
+        if year in years or len(rows) != 1 + 3 * (1 + len(T4127_REGIONS)):
+            raise ValueError('T4127 duplicate or incomplete table')
+        years.add(year)
+        scales = {}
+        for a, rates, constants in zip(rows[1::3], rows[2::3], rows[3::3]):
+            if not a or a[0] in scales:
+                raise ValueError('T4127 duplicate region')
+            scales[a[0]] = _t4127_scale(a, rates, constants)
+        if set(scales) != T4127_REGIONS | {'Federal'}:
+            raise ValueError('T4127 unexpected regions')
+        for region in sorted(T4127_REGIONS):
+            out.append(dict(namespace='CRA:T4127', code=region, table=str(year), year=year,
+                            title=caption, source=T4127, scope=T4127_SCOPE,
+                            bands=_combine_t4127(scales['Federal'], scales[region])))
+    if len(years) < 2 or max(years) - min(years) + 1 != len(years):
+        raise ValueError('T4127 missing consecutive editions')
+    return out
+
+
+def progressive(k):
+    raw = m.download(T4127)
+    rows = progressive_rows(m.tables(raw))
+    years = sorted({r['year'] for r in rows})
+    # Keep old identifiers after an edition rolls off. Never refresh the age of an archived scale.
+    path = m.DATA / (k.lower() + '.json')
+    if path.exists():
+        prior = json.loads(path.read_text(encoding='utf-8'))
+        if max(years) < max(prior['activeYears']) or min(years) > max(prior['activeYears']):
+            raise ValueError('T4127 rollback or publication gap')
+        rows.extend(dict(r, archived=True) for r in prior['rows'] if r['year'] < min(years))
+    return save(k, T4127, raw, rows, activeYears=years, scope=T4127_SCOPE,
+                bandFormat='loCAD,hiCAD,federalBP,regionalBP,federalCentBP,regionalCentBP',
+                exclusions=['QC regional scale', 'credits', 'deductions', 'contributions',
+                            'surtaxes', 'premiums', 'eligibility', 'final liability'])
+
+
 def gifi(k):
     raw=m.download(GIFI);s=raw.decode('utf-8-sig')
     hh=[x for x in re.finditer(r'<h[234]\b[^>]*>.*?</h[234]>',s,re.S|re.I) if re.match(r'Appendix [AB] –',m.text(x[0]))]
