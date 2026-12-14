@@ -231,5 +231,24 @@ class FilingGroupsTests(unittest.TestCase):
         self.assertEqual(values,[('1','1:1'),('032','1:2'),('126','1:3')])
 
 
+
+    def test_recovered_complete_enumerations_and_domains(self):
+        from cra_html_sources import recovered_values, unresolved_domain
+        block=['- Required, 1 numeric from 1 to 5','1. University','2. College','3. Other school','4. Certified school','5. Flying school or club']
+        self.assertEqual([x[0] for x in recovered_values('T22021','PostSecondaryEducationalSchoolTypeCode',block)],list('12345'))
+        self.assertEqual(recovered_values('T22021','PostSecondaryEducationalSchoolTypeCode',block[:-1]),[])
+        self.assertEqual(recovered_values('OTHER','PostSecondaryEducationalSchoolTypeCode',block),[])
+        partnership=['- Non tax shelter - 01=General partnership, 02=Limited partnership, 03=Limited liability partnership, 08=Investment club','- Tax Shelter – 11=General partnership, 12=Limited partnership, 13=Co-ownership, 19=Other']
+        r=recovered_values('T5013-FIN','ols:TypeOfPartnershipCode',partnership)
+        self.assertEqual(len(r),8)
+        self.assertEqual(r[0][3],'Non tax shelter')
+        self.assertEqual(r[4][3],'Tax Shelter')
+        self.assertEqual(unresolved_domain('CountryCode',['Enter the ISO 3166-1 alpha 2 country code'])['standard'],'ISO 3166 alpha-2')
+        self.assertEqual(unresolved_domain('currCode',['ISO 4217 Alpha-3 code list'])['standard'],'ISO 4217')
+        self.assertEqual(unresolved_domain('cntry_cd',['Use the 3 alphabetic country codes as outlined in the International Standard (ISO) 3166'])['standard'],'ISO 3166 alpha-3')
+        self.assertEqual(unresolved_domain('pstl_cd',['Enter the postal code'])['kind'],'formatted-input')
+        self.assertEqual(unresolved_domain('unknown',['Required 3 numeric'])['kind'],'review-required')
+
+
 if __name__ == "__main__":
     unittest.main()

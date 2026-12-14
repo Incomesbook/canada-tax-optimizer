@@ -78,6 +78,80 @@ def official_field_label(field, inline, block, form):
         return field
     return label
 
+# Recover only complete, explicitly delimited source enumerations. This extension
+# runs after the original parser and only for fields with no existing mappings.
+def recovered_values(form, field, block):
+    key=(form,field)
+    cleaned=[s.lstrip('-–—• ').strip() for s in block]
+    entries=[]
+    expected=None
+    if key in (('T22021','PostSecondaryEducationalSchoolTypeCode'),
+               ('T22021','FlyingSchoolClubCourseTypeCode')):
+        expected=set('12345' if field.startswith('PostSecondary') else '123456')
+        for j,s in enumerate(cleaned):
+            z=re.fullmatch(r'([1-6])\.\s+([A-Z].+)',s)
+            if z:entries.append((z[1],z[2],j,''))
+    elif key==('T5013-FIN','ols:TypeOfPartnershipCode'):
+        expected={'01','02','03','08','11','12','13','19'}
+        for j,s in enumerate(cleaned):
+            z=re.fullmatch(r'(Non tax shelter|Tax Shelter)\s*[-–—]\s*(.+)',s,re.I)
+            if not z:continue
+            for pair in z[2].split(','):
+                v=re.fullmatch(r'\s*(\d{2})\s*=\s*(.+?)\s*',pair)
+                if not v:return []
+                entries.append((v[1],v[2],j,z[1]))
+    elif key==('T5013-FIN','ols8-1:TaxJurisdictionCode'):
+        expected=set('AB BC MB NB NL NT NS NU ON PE QC SK YT'.split())
+        if not any(re.fullmatch(r'Choose from the following list:?',s,re.I) for s in cleaned):return []
+        for j,s in enumerate(cleaned):
+            z=re.fullmatch(r'([A-Z]{2})\s+([A-Z].+)',s)
+            if z:entries.append((z[1],z[2],j,''))
+    elif key==('PART-XVIII','FilerCategory'):
+        expected={'F602','F605','F610'}
+        for j,s in enumerate(cleaned):
+            z=re.fullmatch(r'(F\d{3})\s+for\s+(.+)',s)
+            if z:entries.append((z[1],z[2],j,''))
+    elif key==('PART-XVIII','ClosedClientAccountIndicator'):
+        expected={'Y','N'}
+        for j,s in enumerate(cleaned):
+            z=re.fullmatch(r'Enter ([YN]) for (.+?)[;.]?',s)
+            if z:entries.append((z[1],z[2],j,''))
+    if not expected or {x[0] for x in entries}!=expected or len(entries)!=len(expected):
+        return []
+    return entries
+
+def unresolved_domain(field, block):
+    """An evidence-linked input classification, not a resolved external code list."""
+    for s in block:
+        if re.search(r'\bISO\s*4217\b',s,re.I):
+            return dict(kind='external-standard',standard='ISO 4217',evidence=s[:300])
+    for s in block:
+        if re.search(r'\bISO\s*\)?\s*3166\b',s,re.I):
+            alpha=re.search(r'(?:alpha[\s-]*([23])|([23])\s+alpha(?:betic)?)',s,re.I)
+            standard='ISO 3166'+(' alpha-'+(alpha[1] or alpha[2]) if alpha else '')
+            return dict(kind='external-standard',standard=standard,evidence=s[:300])
+    for s in block:
+        if re.search(r'postal code|zip code',s,re.I) and re.search(r'postal|pstl|postcode|zip',field,re.I):
+            return dict(kind='formatted-input',format='postal-address',evidence=s[:300])
+        if re.search(r'area code',s,re.I) and re.search(r'area',field,re.I):
+            return dict(kind='formatted-input',format='telephone-area-code',evidence=s[:300])
+        if re.search(r'enter dollars and cents|Format\s+N{3,}\.NN',s,re.I) and re.search(r'amount|amt',field,re.I):
+            return dict(kind='formatted-input',format='monetary-amount',evidence=s[:300])
+        if re.search(r'free text field',s,re.I):
+            return dict(kind='free-text',evidence=s[:300])
+        if re.search(r'NAICS Code \(North American Industrial Classification System\)',s,re.I):
+            return dict(kind='external-catalogue',catalogue='NAICS',evidence=s[:300])
+        if field=='ccms:FieldCode' and re.search(r'\bGIFI code\b',s,re.I):
+            return dict(kind='external-catalogue',catalogue='GIFI',evidence=s[:300])
+        if field=='ccms:FieldCode' and re.search(r'\bline number\b.*\bSchedule\s+\d+\b',s,re.I):
+            return dict(kind='schedule-line-reference',evidence=s[:300])
+    for s in block:
+        if re.search(r'Canadian province or territory.*(?:state in the USA|US state|foreign country sub-division)',s,re.I) and re.search(r'prov|province',field,re.I):
+            return dict(kind='jurisdiction-input',evidence=s[:300])
+        if re.search(r'\b(?:refer to|see)\s+(?:the\s+)?(?:T\d{3,5}\s+Guide|guide for (?:list|details))',s,re.I):
+            return dict(kind='external-guide',evidence=s[:300])
+    return dict(kind='review-required')
+
 def parse_page(item,xsd_index):
     url=item['source'];year=item['table'];form=item['code'];raw=m.download(url)
     parser=MainText();parser.feed(raw.decode('utf-8-sig'));parser.close();lines=parser.lines()
@@ -130,18 +204,24 @@ def parse_page(item,xsd_index):
         for c,j in direct_codes:
             if not any(v[0]==c and v[2]=='other-income-code' for v in values):
                 add(c,label,'other-income-code',j)
+        recovered_context={}
+        if is_code and not values:
+            for c,t,j,scope in recovered_values(form,field,block):
+                add(c,t,'labelled-value',j)
+                recovered_context[c]=scope
         refs=xsd_index.get((year,field),[])
         base=dict(source=url,edition=year,form=form,field=field,fieldPath=field,fieldOccurrence=occ,revision=revision,reportingSection=sections.get(i,''),scope='HTML technical specification; reporting metadata, not independent tax eligibility')
         rules=[t for t in block if re.search(r'\b(?:code|box|exempt|valid|year|only|required|must|choose|refer|guide|do not|cannot|not accepted)\b',t,re.I)]
         # Store short direct field labels and code definitions, plus source-linked
         # rule inventory; the official page remains the authority for full wording.
-        rows.append(dict(base,namespace=ns+':FIELD',code=field,title=label[:500],table=occ,description='Field occurrence '+occ+'; '+str(len(rules))+' rule lines; '+str(len(values))+' explicit mappings',boxReferences=list(dict.fromkeys(boxes)),ruleCount=len(rules),xsdCandidateCount=len(refs)))
+        domain=unresolved_domain(field,block) if is_code and not values else None
+        rows.append(dict(base,namespace=ns+':FIELD',code=field,title=label[:500],table=occ,description='Field occurrence '+occ+'; '+str(len(rules))+' rule lines; '+str(len(values))+' explicit mappings',boxReferences=list(dict.fromkeys(boxes)),ruleCount=len(rules),xsdCandidateCount=len(refs),inputDomain=domain))
         for seq,(c,t,kind,j) in enumerate(values,1):
             candidates=sorted(set(r['namespace']+'|'+r['table'] for r in refs if r['code']==c)) if kind=='labelled-value' else []
-            rows.append(dict(base,namespace=ns+':'+kind.upper()+':'+field,code=c,title=t[:500],table=occ+':'+str(seq),description='Field '+field+'; '+kind+'; '+label[:300],xsdCandidates=candidates,matchStatus='same-edition exact field-name/value candidate' if candidates else 'not matched; review source'))
+            rows.append(dict(base,namespace=ns+':'+kind.upper()+':'+field,code=c,title=t[:500],table=occ+':'+str(seq),description='Field '+field+'; '+kind+'; '+label[:300],valueContext=recovered_context.get(c,''),xsdCandidates=candidates,matchStatus='same-edition exact field-name/value candidate' if candidates else 'not matched; review source'))
         if is_code and not values:
             ambiguous+=1
-            contexts.append(dict(field=field,occurrence=occ,ruleCount=len(rules),reason='no conservative explicit label/value mapping; see official page',guideReferences=sorted(set(x for t in block for x in re.findall(r'\b(?:T|RC|NR)\d{3,5}\b',t)))))
+            contexts.append(dict(field=field,occurrence=occ,ruleCount=len(rules),reason='no conservative explicit label/value mapping; see official page',inputDomain=domain,guideReferences=sorted(set(x for t in block for x in re.findall(r'\b(?:T|RC|NR)\d{3,5}\b',t)))))
     return rows,dict(form=form,edition=year,url=url,sha256=m.sha(raw),bytes=len(raw),revision=revision,mainLines=len(lines),pairedFields=len(marks),standaloneMarkers=sum(bool(MARK.fullmatch(t)) for t in lines),unresolvedCodeFields=ambiguous,unresolved=contexts,explicitRows=len(rows)-len(marks))
 # Human-facing labels; retain raw identifiers and every source record.
 # Source-scoped display context, never a new tax classification.
@@ -230,7 +310,7 @@ def presentation_rows(rows):
         duplicate=kind=='FIELD' and (name in mappings.get(key(r),set()) or bool(r.get('boxReferences')))
         visible=bool(code or name) and not duplicate
         reason='official-label' if visible else 'represented-by-numbered-field' if duplicate else 'machine-only-identifier'
-        r['presentation']={'version':1,'code':code,'title':name,'fieldTitle':label,'groupContext':presentation_context(r),'rowContext':r.get('reportingSection',''),'visible':visible,'reason':reason}
+        r['presentation']={'version':1,'code':code,'title':name+(' ('+r['valueContext']+')' if name and r.get('valueContext') else ''),'fieldTitle':label,'groupContext':presentation_context(r),'rowContext':r.get('reportingSection',''),'visible':visible,'reason':reason}
     return rows
 
 def specifications(k):
@@ -256,7 +336,7 @@ def specifications(k):
     rows.sort(key=lambda x:(x['namespace'],x['code'],x['table']))
     if len(rows)!=sum(x['pairedFields']+x['explicitRows'] for x in coverage):raise ValueError('row coverage')
     presentation_rows(rows)
-    return save(k,XML,raw,rows,presentationVersion=1,presentationVisibleCount=sum(r['presentation']['visible'] for r in rows),pages=coverage,scope='All indexed HTML pages scanned; line-start paired fields and conservative explicit mappings. Unresolved prose, structural markers, external guides and unmatched XSD fields are not claimed complete.',xsdDependencySha256=m.sha(xsd_bytes),pageCount=len(coverage),fieldCount=sum(x['pairedFields'] for x in coverage),explicitCount=sum(x['explicitRows'] for x in coverage),unresolvedCount=sum(x['unresolvedCodeFields'] for x in coverage))
+    return save(k,XML,raw,rows,presentationVersion=1,presentationVisibleCount=sum(r['presentation']['visible'] for r in rows),pages=coverage,scope='All indexed HTML pages scanned; line-start paired fields and conservative explicit mappings. Unresolved prose, structural markers, external guides and unmatched XSD fields are not claimed complete.',xsdDependencySha256=m.sha(xsd_bytes),pageCount=len(coverage),fieldCount=sum(x['pairedFields'] for x in coverage),explicitCount=sum(x['explicitRows'] for x in coverage),unresolvedCount=sum(x['unresolvedCodeFields'] for x in coverage),inputDomainSummary=dict(collections.Counter(u['inputDomain']['kind'] for x in coverage for u in x['unresolved'])))
 def inventory_rows(raw):
     items={}
     for u,title in m.links(raw,XML):
