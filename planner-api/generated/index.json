@@ -6,9 +6,9 @@
     "manifest": {
       "path": "catalogues/manifest.json",
       "bytes": 320331,
-      "sha256": "72698bf3d4acb90cc378497e5d91e5a57d7a0c6620de66b912a20947431e347f"
+      "sha256": "6b7cfd8e660825ce19e0909e431c77533ababce4a19423e634ddfc724ba38ecb"
     },
-    "checked": "2026-12-14T13:46:37.218076+00:00",
+    "checked": "2026-12-15T12:58:07.238622+00:00",
     "sourceCount": 28,
     "artifacts": [
       {
@@ -105,13 +105,13 @@
         "kind": "ELF",
         "path": "catalogues/elf.json",
         "bytes": 100990,
-        "sha256": "5c5d7d901898e0926edb8aa6ef20ba3f90d3f2586970c6ea20e794993c510619"
+        "sha256": "a530404c1d7d1b4dedab61106ad4e2e84480dfb4bbfed0dd58028efa4c1a41a6"
       },
       {
         "kind": "OOR",
         "path": "catalogues/oor.json",
         "bytes": 120270,
-        "sha256": "be0704f111cc4494f6179e0f2aeb4e51a8209f2f1aad511778f644f669baa0ca"
+        "sha256": "bd9cb158ee9f9f0888a500a415afbab00e76498570d15d24be9e6d68190902b2"
       },
       {
         "kind": "T3-EFILE",
@@ -141,7 +141,7 @@
         "kind": "CRA-GEOGRAPHY",
         "path": "catalogues/cra-geography.json",
         "bytes": 15017,
-        "sha256": "f2ff451feeb041bf1b550c66384c78c0108562f5e15488f39212eb041899c365"
+        "sha256": "28f2a016e8042391d45efab98d5d4a3877495eecd006d0fb6eec4e2a5abb6047"
       },
       {
         "kind": "CRA-XML-INDEX",
@@ -159,13 +159,13 @@
         "kind": "CRA-HTML-SPECS",
         "path": "catalogues/cra-html-specs.json",
         "bytes": 8244170,
-        "sha256": "e0df93341f74ca2f947673b725bb95425f516a07266c20c3b92186eb45267488"
+        "sha256": "0a90f8443f419ee8bb00a715426b02613f6860ff57bd7cc35005f9d8df18bb66"
       },
       {
         "kind": "CRA-FORMS",
         "path": "catalogues/cra-forms.json",
         "bytes": 436680,
-        "sha256": "ebfc6260cead16ec3e6112c2d169530d078b48c4501274a9643c98d7e9c7b501"
+        "sha256": "6a05f656c7093adb33f795ca4baedc8395352c2258af14502e37e131e0ba0f58"
       },
       {
         "kind": "CRA-PUBLICATIONS",
@@ -240,27 +240,27 @@
   },
   "tax": {
     "repository": "Incomesbook/canada-open-registry-feed",
-    "commit": "7a815ab22f2c20da97c6bfa511900dd99985a713",
-    "checked": "2026-12-15T06:36:06.793469+00:00",
+    "commit": "7a253bbcd4d4f58d6d0370bb2589a29b051d3bc8",
+    "checked": "2026-12-15T12:31:46.578126+00:00",
     "sourceCount": 182,
     "result": {
       "path": "tax_result.json",
       "bytes": 29852,
-      "sha256": "bfe6d4ec584fc4ac6c7f17ab7b1f8b32d75e59d72edbdbf752e182ee37a49a3b",
-      "url": "https://raw.githubusercontent.com/Incomesbook/canada-open-registry-feed/7a815ab22f2c20da97c6bfa511900dd99985a713/tax_result.json"
+      "sha256": "3acde0aa913cd5422b20da030f0371c0e7d8c091c8443238b7122af1797d6c5a",
+      "url": "https://raw.githubusercontent.com/Incomesbook/canada-open-registry-feed/7a253bbcd4d4f58d6d0370bb2589a29b051d3bc8/tax_result.json"
     },
     "client": {
       "path": "tax_client.json",
-      "bytes": 978067,
-      "sha256": "42be77c959ad04b14b051de802963f50f17e7b7a17b4f0099e13d9c9b83347d8",
-      "url": "https://raw.githubusercontent.com/Incomesbook/canada-open-registry-feed/7a815ab22f2c20da97c6bfa511900dd99985a713/tax_client.json"
+      "bytes": 978068,
+      "sha256": "87f262b6f655203fc9fdc82612d47a49d05ab1d4a6fa2a69be0f27da5b80f512",
+      "url": "https://raw.githubusercontent.com/Incomesbook/canada-open-registry-feed/7a253bbcd4d4f58d6d0370bb2589a29b051d3bc8/tax_client.json"
     },
     "upstreamProductionEligible": false,
     "upstreamDecisionReady": false,
     "review": {
       "tracked_sources": 27,
       "tracked_items": 27515,
-      "pending_changes": 149,
+      "pending_changes": 150,
       "unavailable_sources": [
         "law_index",
         "nu_payroll",
@@ -274,7 +274,7 @@
     "progressiveReference": {
       "path": "planner-api/generated/progressive-reference.json",
       "bytes": 61241,
-      "sha256": "4bb84822e5ba2c8e433c9282d1b2f2d7feb7de8468eaf5a38bd1966185ddbe30",
+      "sha256": "52fb6056e206106127fbea3aa24799ef2fc8dd8a1abb5f6162c56091fc200fab",
       "coverage": {
         "years": [
           2026,
@@ -294,7 +294,7 @@
         "matched": 28,
         "source": "https://canadataxplanner.com/canada-tax-brackets-2027.csv",
         "sourceSha256": "e042fe6efda34fe0a13203e83bac05852a6419ffd8668b5610577cadf5e65ffd",
-        "checked": "2026-12-15T06:35:59.117136+00:00",
+        "checked": "2026-12-15T12:31:41.983294+00:00",
         "path": "tax_details/bracket_crosscheck/0.json",
         "sha256": "2af227091880c920ff1787b781f1727b5a42843de945f5e734b3d45005674988",
         "bytes": 6640,
