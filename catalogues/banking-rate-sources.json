@@ -1,0 +1,177 @@
+{
+  "schema": "banking-rate-source-registry/v1",
+  "reviewed_date": "2026-12-15",
+  "scope": "Public source discovery for Canadian financial products; URLs and access-policy metadata only; no quoted rates or personal information.",
+  "production_eligible": false,
+  "policy": {
+    "calculator": "One canonical Account Cost API and one calculation engine for all financial catalogue and ownership views.",
+    "merge": "Field-level provenance; fill verified gaps from authorized supplementary sources; do not overwrite newer verified primary values without resolving conflicts.",
+    "identity": [
+      "institution",
+      "product",
+      "owner_type",
+      "registration_type",
+      "currency",
+      "region",
+      "balance_band",
+      "term",
+      "redeemability",
+      "promotion_conditions"
+    ],
+    "required_evidence": [
+      "source_url",
+      "retrieved_at",
+      "effective_date_if_published",
+      "rate_basis",
+      "conditions",
+      "access_and_reuse_permission"
+    ],
+    "missing_value": null,
+    "unknown_is_zero": false,
+    "allow_paid_access": false,
+    "allow_automatic_import_without_permission": false,
+    "aggregate_benchmark_is_product_quote": false,
+    "source_listing_is_not_activation": true
+  },
+  "sources": [
+    {
+      "id": "fcac-account-comparison",
+      "provider": "FCAC",
+      "url": "https://itools-ioutils.fcac-acfc.gc.ca/ACT-OCC/searchfilter-eng.aspx",
+      "role": "official_product_catalogue",
+      "products": [
+        "chequing",
+        "savings"
+      ],
+      "fields": [
+        "interest_rate",
+        "monthly_fee",
+        "transactions",
+        "province",
+        "currency"
+      ],
+      "access": "public comparison tool; existing local FCAC import; verify issuer terms",
+      "status": "existing_import",
+      "new_automation_enabled": false
+    },
+    {
+      "id": "boc-valet",
+      "provider": "Bank of Canada",
+      "url": "https://www.bankofcanada.ca/valet-api-how-to/",
+      "role": "official_api_documentation",
+      "products": [
+        "financial_statistics",
+        "fx",
+        "interest_rate_series"
+      ],
+      "access": "public Valet API; existing FX import; identify and validate additional series",
+      "status": "existing_fx_import_new_series_pending",
+      "new_automation_enabled": false
+    },
+    {
+      "id": "boc-chartered-bank-posted-rates",
+      "provider": "Bank of Canada",
+      "url": "https://www.bankofcanada.ca/rates/banking-and-financial-statistics/posted-interest-rates-offered-by-chartered-banks/",
+      "role": "official_benchmark",
+      "products": [
+        "posted_bank_interest_rates"
+      ],
+      "access": "public statistics; series mapping and freshness validation pending",
+      "status": "candidate",
+      "new_automation_enabled": false
+    },
+    {
+      "id": "cannex-deposits",
+      "provider": "CANNEX",
+      "url": "https://www.cannex.com/index.php/services/canada/banking-products/deposits/",
+      "homepage": "https://www.cannex.com/",
+      "terms_url": "https://www.cannex.com/index.php/terms-of-use/",
+      "role": "supplementary_discovery",
+      "products": [
+        "term_deposits",
+        "GIC",
+        "registered_deposits",
+        "USD_deposits"
+      ],
+      "access": "Public reference link; extraction, redistribution and commercial use restricted; license required for integration.",
+      "status": "permission_required",
+      "new_automation_enabled": false
+    },
+    {
+      "id": "cannex-term02",
+      "provider": "CANNEX",
+      "url": "https://www.cannex.com/public/term02e.html",
+      "homepage": "https://www.cannex.com/",
+      "terms_url": "https://www.cannex.com/index.php/terms-of-use/",
+      "role": "supplementary_discovery",
+      "products": [
+        "GIC_1_to_6_years"
+      ],
+      "fields": [
+        "term",
+        "minimum_deposit",
+        "redeemability",
+        "posted_rate"
+      ],
+      "access": "Public reference link only; CANNEX license restrictions apply.",
+      "status": "permission_required",
+      "new_automation_enabled": false
+    },
+    {
+      "id": "wowa-interest-rates",
+      "provider": "WOWA Data Labs",
+      "url": "https://www.wowa.io/interest-rates-api",
+      "role": "supplementary_api_candidate",
+      "products": [
+        "HISA",
+        "GIC",
+        "registered_GIC",
+        "mortgage"
+      ],
+      "access": "API offered by application; free access and reuse permission not established",
+      "status": "access_and_license_pending",
+      "new_automation_enabled": false
+    },
+    {
+      "id": "high-interest-savings",
+      "provider": "HighInterestSavings.ca",
+      "url": "https://www.highinterestsavings.ca/chart/",
+      "role": "supplementary_discovery",
+      "products": [
+        "HISA",
+        "TFSA_savings",
+        "rate_history"
+      ],
+      "access": "Public comparison chart; automated access and reuse permission pending",
+      "status": "permission_review_pending",
+      "new_automation_enabled": false
+    },
+    {
+      "id": "ratehub-savings",
+      "provider": "Ratehub",
+      "url": "https://www.ratehub.ca/savings-accounts",
+      "role": "supplementary_discovery",
+      "products": [
+        "savings",
+        "HISA"
+      ],
+      "access": "Public comparison page; bank rate API and reuse permission not confirmed",
+      "status": "permission_review_pending",
+      "new_automation_enabled": false
+    },
+    {
+      "id": "auxo-rates",
+      "provider": "Auxo Rates",
+      "url": "https://auxorates.com/about",
+      "candidate_endpoint": "https://auxorates.com/mcp",
+      "role": "supplementary_api_candidate",
+      "products": [
+        "savings",
+        "GIC"
+      ],
+      "access": "Previously identified candidate; current documentation and endpoint not independently verified",
+      "status": "verification_pending",
+      "new_automation_enabled": false
+    }
+  ]
+}
