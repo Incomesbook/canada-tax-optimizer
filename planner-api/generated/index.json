@@ -6,9 +6,9 @@
     "manifest": {
       "path": "catalogues/manifest.json",
       "bytes": 320331,
-      "sha256": "6b7cfd8e660825ce19e0909e431c77533ababce4a19423e634ddfc724ba38ecb"
+      "sha256": "f3e4b52eaa3baa93c3689e9dd104318049460ef3b605564ad9cf61635cc11141"
     },
-    "checked": "2026-12-15T12:58:07.238622+00:00",
+    "checked": "2026-12-15T13:56:09.174193+00:00",
     "sourceCount": 28,
     "artifacts": [
       {
@@ -105,13 +105,13 @@
         "kind": "ELF",
         "path": "catalogues/elf.json",
         "bytes": 100990,
-        "sha256": "a530404c1d7d1b4dedab61106ad4e2e84480dfb4bbfed0dd58028efa4c1a41a6"
+        "sha256": "2b18a44832213093128bb531da6e7d1de5122eea7ff96c1d06ec48895834df22"
       },
       {
         "kind": "OOR",
         "path": "catalogues/oor.json",
         "bytes": 120270,
-        "sha256": "bd9cb158ee9f9f0888a500a415afbab00e76498570d15d24be9e6d68190902b2"
+        "sha256": "1c124eb0c3100be05a31ac15e90d9b3bafed85a9d73824052318d00e656f8f74"
       },
       {
         "kind": "T3-EFILE",
@@ -141,7 +141,7 @@
         "kind": "CRA-GEOGRAPHY",
         "path": "catalogues/cra-geography.json",
         "bytes": 15017,
-        "sha256": "28f2a016e8042391d45efab98d5d4a3877495eecd006d0fb6eec4e2a5abb6047"
+        "sha256": "cb424bf5036d3a78e49747343d70d5b86920f5470110d16a7cb3f101fa709d74"
       },
       {
         "kind": "CRA-XML-INDEX",
@@ -159,7 +159,7 @@
         "kind": "CRA-HTML-SPECS",
         "path": "catalogues/cra-html-specs.json",
         "bytes": 8244170,
-        "sha256": "0a90f8443f419ee8bb00a715426b02613f6860ff57bd7cc35005f9d8df18bb66"
+        "sha256": "fb8f39ffaff9754f87cba41265ab2c2b314376de1c47c43c379c4bcfae96a1d3"
       },
       {
         "kind": "CRA-FORMS",
@@ -274,7 +274,7 @@
     "progressiveReference": {
       "path": "planner-api/generated/progressive-reference.json",
       "bytes": 61241,
-      "sha256": "52fb6056e206106127fbea3aa24799ef2fc8dd8a1abb5f6162c56091fc200fab",
+      "sha256": "c30aee9b54af18296727c4e7c5186354d1adbe9880afc7b2cad12ada9a645187",
       "coverage": {
         "years": [
           2026,
@@ -305,7 +305,7 @@
     "personalReference": {
       "path": "planner-api/personal-reviewed-reference.json",
       "bytes": 171926,
-      "sha256": "b82ac1de6810c96938768491779acc724b68706a715803a5f845dce6a2380f75",
+      "sha256": "b167c7b0dbbd43b22491085ea2847dd2566af915ea9b7897b3444805077668c4",
       "coverage": {
         "sourceCount": 41,
         "rows": 413,
