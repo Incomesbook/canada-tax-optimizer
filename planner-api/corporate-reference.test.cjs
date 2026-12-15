@@ -1,0 +1,8 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),test=require('node:test');
+const {validateCorporateReference}=require('./corporate-reference.cjs');
+const raw=fs.readFileSync(path.join(__dirname,'corporate-reviewed-reference.json'));
+const mutate=f=>{const d=JSON.parse(raw);f(d);return Buffer.from(JSON.stringify(d));};
+test('corporate reference preserves all 13 regional rates and conditional regimes',()=>{const c=validateCorporateReference(raw);assert.equal(c.rows,114);assert.equal(c.sourceCount,65);assert.equal(c.regionalRates,13);assert.equal(c.production_eligible,false);});
+test('corporate rates cannot omit a jurisdiction or promote eligibility',()=>{assert.throws(()=>validateCorporateReference(mutate(d=>d.rows.find(r=>r.kind==='corporate-regional-rates').production_eligible=true)),/row scope/);assert.throws(()=>validateCorporateReference(mutate(d=>d.rows.find(r=>r.kind==='corporate-regional-rates'&&r.region==='AB').region='BC')),/jurisdiction coverage|duplicate/);});
+test('effective timing, evidence hashes and refund cash status preserved',()=>{assert.throws(()=>validateCorporateReference(mutate(d=>d.rows.find(r=>r.kind==='corporate-regional-rates'&&r.region==='QC').small_effective_on_year_start=false)),/transition consistency/);assert.throws(()=>validateCorporateReference(mutate(d=>d.rows.find(r=>r.kind==='ownership-legal-reference').source_sha256='0'.repeat(64))),/row source/);assert.throws(()=>validateCorporateReference(mutate(d=>d.rows.find(r=>r.kind==='intercompany-refund-reference').refund_timing='cash')),/refund reference scope/);});

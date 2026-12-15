@@ -17,7 +17,9 @@
     "progressive_scope": "2026/2027 FED and all 13 regions before credits; QC reviewed snapshot, not live rate refresh; no final tax",
     "qc_review": "planner-api/qc-reviewed-brackets.json",
     "personal_reference": "planner-api/personal-reviewed-reference.json",
-    "personal_scope": "reviewed public credits, contributions, reductions and statutory limits; not personal eligibility or actual deduction room; original source dates; no automatic refresh"
+    "personal_scope": "reviewed public credits, contributions, reductions and statutory limits; not personal eligibility or actual deduction room; original source dates; no automatic refresh",
+    "corporate_reference": "planner-api/corporate-reviewed-reference.json",
+    "corporate_scope": "reviewed public corporate rates and special regimes; effective dates and conditional rules preserved; no actual eligibility or liability; no automatic refresh"
   },
   "financial": {
     "source": "public provider evidence only",
