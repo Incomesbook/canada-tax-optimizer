@@ -70,7 +70,16 @@
       "complete"
     ],
     "unknown": "null, never invented zero",
-    "engine_status": "existing local engine not yet published"
+    "engine_status": "partial public statutory bracket component; existing local engine remains authoritative",
+    "statutory_component": {
+      "path": "planner-api/statutory-calculation.cjs",
+      "entrypoint": "quoteStatutoryBrackets",
+      "amount_unit": "integer CAD cents",
+      "baseline_required": true,
+      "deduction": "explicit hypothetical amount limited to increment; no actual eligibility inference",
+      "rounding": "combined component rounded once; federal/regional rounding adjustment explicit",
+      "production_eligible": false
+    }
   },
   "consumers": [
     "financial_catalogue",

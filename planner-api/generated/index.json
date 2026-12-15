@@ -406,12 +406,21 @@
       },
       "sourceStatus": "reviewed-snapshot; original timestamps; no automatic refresh"
     },
-    "calculationEngine": "not-yet-integrated"
+    "calculationEngine": "partial-statutory-component",
+    "statutoryCalculation": {
+      "path": "planner-api/statutory-calculation.cjs",
+      "bytes": 3701,
+      "sha256": "3541f5c78ef43364c268b82e8ca8cf3e8a7354f8ebbb1344ae41529aeb81b574",
+      "entrypoint": "quoteStatutoryBrackets",
+      "inputUnit": "integer CAD cents",
+      "scope": "before credits and adjustments; hypothetical deduction; actual liability unknown",
+      "production_eligible": false
+    }
   },
   "contract": {
     "path": "planner-api/contract.json",
-    "bytes": 3160,
-    "sha256": "7338f8850ed521c361f674386ac1c8b94c71d3d90b19f45107b1cc7b77fb20d8"
+    "bytes": 3660,
+    "sha256": "37375d6dfebf240c1add2c9cd902e032032ac8493b79d327547d1dff9f3a9ad6"
   },
   "consumers": [
     "financial_catalogue",

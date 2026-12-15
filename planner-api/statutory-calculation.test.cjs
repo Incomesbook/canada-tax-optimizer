@@ -1,0 +1,9 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const {quoteStatutoryBrackets:q}=require('./statutory-calculation.cjs');
+const reference=require('./generated/progressive-reference.json');
+const now=Math.max(...Object.values(reference.sources).map(s=>Date.parse(s.checked)))+3600000;
+const input={reference,year:2027,region:'ON',baselineCents:0,incrementCents:10000000,now};
+test('known public bracket example and conditional deduction recomputation',()=>{const r=q({...input,assumedDeductionCents:100000});assert.equal(r.status,'conditional');assert.equal(r.before.componentCents,2349120);assert.equal(r.after.componentCents,2319470);assert.equal(r.savingCents,29650);assert.equal(r.actualTaxCAD,null);assert.equal(r.actualDeductibleCAD,null);assert.equal(r.complete,false);for(const x of [r.before,r.after])assert.equal(x.federalCents+x.regionalCents+x.roundingAdjustmentCents,x.componentCents);});
+test('all regions and years, incremental baseline and cents, bounded monotonic recomputation',()=>{for(const year of reference.coverage.years)for(const region of 'AB BC MB NB NL NS NT NU ON PE QC SK YT'.split(' '))for(const baselineCents of [0,6004400,25000000])for(const incrementCents of [0,1,10001,10000000]){const r=q({...input,year,region,baselineCents,incrementCents,assumedDeductionCents:Math.floor(incrementCents/3)});assert.equal(r.status,'conditional');assert.ok(r.savingCents>=0);assert.equal(r.actualTaxCAD,null);}});
+test('fail closed for unknown baseline, excess deduction, stale evidence and gaps',()=>{for(const x of [{baselineCents:null},{incrementCents:-1},{assumedDeductionCents:10000001},{region:'XX'},{now:now+8*86400000}])assert.equal(q({...input,...x}).status,'unavailable');const r=structuredClone(reference);r.rows.find(x=>x.year===2027&&x.region==='ON').lower_CAD=1;assert.equal(q({...input,reference:r}).reason,'band-integrity');});
