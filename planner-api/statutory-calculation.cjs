@@ -79,4 +79,6 @@ function quoteStatutoryBrackets({reference,year,region,baselineCents,incrementCe
 
 const {routePartIResidence,quoteSection114Base}=require('./tax-residence-route.cjs');
 const {assessSojourner250}=require('./tax-sojourner-rule.cjs');
-module.exports={quoteStatutoryBrackets,quoteAnnualPension,quoteFederalBpa,routePartIResidence,quoteSection114Base,assessSojourner250};
+const {evaluateSpecialDeeming250}=require('./tax-special-deeming.cjs');
+const assessSpecialDeeming250=input=>evaluateSpecialDeeming250(input,quoteFederalBpa);
+module.exports={quoteStatutoryBrackets,quoteAnnualPension,quoteFederalBpa,routePartIResidence,quoteSection114Base,assessSojourner250,assessSpecialDeeming250};

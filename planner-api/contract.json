@@ -84,7 +84,8 @@
         "quoteFederalBpa": "federal basic personal amount base using assumed net income; not actual entitlement or credit",
         "routePartIResidence": "2026 hypothetical final legal classification with complete dated intervals; Part I route only; unknown and unsupported cases fail closed; no residence determination or tax liability",
         "quoteSection114Base": "conditional s114 taxable base from caller-supplied pre-determined statutory paragraph (a),(b),(c) amounts; no eligibility inference, no annual tax or production activation",
-        "assessSojourner250": "2026 conditional ITA 250(1)(a) threshold from classified calendar-day stays, other deeming exclusions and assumed treaty conclusion; no factual residence or actual tax determination"
+        "assessSojourner250": "2026 conditional ITA 250(1)(a) threshold from classified calendar-day stays, other deeming exclusions and assumed treaty conclusion; no factual residence or actual tax determination",
+        "assessSpecialDeeming250": "2026 conditional ITA 250(1)(b,c,d,d.1,f,g) predicates from linked hypothetical events, existing maximum federal BPA evidence and cessation/treaty review; no actual legal determination; no special basis is not proof of nonresidence"
       },
       "pension_method_references": [
         {
@@ -115,7 +116,8 @@
         "provincial and other tax regimes",
         "application provisions by tax year"
       ],
-      "sojourner_component": "planner-api/tax-sojourner-rule.cjs"
+      "sojourner_component": "planner-api/tax-sojourner-rule.cjs",
+      "special_deeming_component": "planner-api/tax-special-deeming.cjs"
     }
   },
   "consumers": [

@@ -1325,6 +1325,32 @@
         "provincial surtax/Quebec relief and PE",
         "historical and future effective-date review"
       ]
+    },
+    "special_deeming_rule": {
+      "artifact": "planner-api/tax-special-deeming.cjs",
+      "status": "conditional-candidate-not-production",
+      "year": 2026,
+      "locators": [
+        "250(1)(b)",
+        "250(1)(c)",
+        "250(1)(d)",
+        "250(1)(d.1)",
+        "250(1)(f)",
+        "250(1)(g)",
+        "250(2)",
+        "250(5)",
+        "118(1.1) F",
+        "117.1",
+        "ITR 3400"
+      ],
+      "coverage": "six active special paragraph predicates, paragraph (e) repealed; explicit unknowns, same-event linkage, cessation candidates not legal outcomes; shared maximum BPA source; shared route only on resolved hypothetical facts",
+      "remaining": [
+        "actual legal predicate proof, sponsor and agreement evidence, program eligibility",
+        "section 250(2) actual cessation linkage and reconciliation of other bases and factual/treaty intervals",
+        "factual residency, nonresident taxable nexus, all income and deductions",
+        "corporate/trust/partnership purpose-specific residency, all years and jurisdictions",
+        "automatic source-to-rule updates and local production parity"
+      ]
     }
   }
 }
