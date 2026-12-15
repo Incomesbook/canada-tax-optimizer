@@ -6,9 +6,9 @@
     "manifest": {
       "path": "catalogues/manifest.json",
       "bytes": 320331,
-      "sha256": "bc3fd3d14272c9f27b255f0af13df12b89f24804dbfb1c57cc2c44c6a4411a78"
+      "sha256": "17dedbf8fa07896982e79f77450dbf352ec9a8a245aa3db5575e2bbe37990b7f"
     },
-    "checked": "2026-12-15T14:05:56.947572+00:00",
+    "checked": "2026-12-15T14:14:27.186883+00:00",
     "sourceCount": 28,
     "artifacts": [
       {
@@ -141,7 +141,7 @@
         "kind": "CRA-GEOGRAPHY",
         "path": "catalogues/cra-geography.json",
         "bytes": 15017,
-        "sha256": "8c311cd68489d47aab740c7e6b955612076c934f5fc05683d1c15e3d0abd6fa8"
+        "sha256": "b114461a937f318d8bd69de41a0b6bc03bc8263589d4570309d375911ae0e960"
       },
       {
         "kind": "CRA-XML-INDEX",
@@ -159,7 +159,7 @@
         "kind": "CRA-HTML-SPECS",
         "path": "catalogues/cra-html-specs.json",
         "bytes": 8244170,
-        "sha256": "2560bd143ffbe45c9faaf66bdfe6003ae030e35523313e70ffbf3c239ed0c25c"
+        "sha256": "ea5d5e3ee61c903d79d82fa0ea4c0a456a3cdf52fcfda0ea57697d998bd24ea4"
       },
       {
         "kind": "CRA-FORMS",
@@ -274,7 +274,7 @@
     "progressiveReference": {
       "path": "planner-api/generated/progressive-reference.json",
       "bytes": 61241,
-      "sha256": "5141e5b633d796512509dacc7b80ee65d3ce02eb882333812afad14e06564d42",
+      "sha256": "101b2fca06413bc5abc5b48a3101044d1116c018b214117c4c42a69dd66d8c51",
       "coverage": {
         "years": [
           2026,
@@ -305,7 +305,7 @@
     "personalReference": {
       "path": "planner-api/personal-reviewed-reference.json",
       "bytes": 171926,
-      "sha256": "f5a108b134c7604b68ccb99e91c57c633d3785748d0d4623b2637aae25fd3f33",
+      "sha256": "eeed179ae80ad7f5b7c174e779c62b9bda6fb7f1db16e484b9f371a8b9fa9157",
       "coverage": {
         "sourceCount": 41,
         "rows": 413,
