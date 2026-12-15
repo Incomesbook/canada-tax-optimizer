@@ -20,7 +20,7 @@ class RecoveryTests(unittest.TestCase):
         self.run_git('config','core.autocrlf','false')
         self.now=dt.datetime(2026,12,15,15,0,tzinfo=dt.timezone.utc)
         self.prior={'schema':1,'checkedUtc':(self.now-dt.timedelta(hours=2)).isoformat(),'sources':{},'errors':{}}
-        for k,filename in [('EMPLOYMENT','employment'),('CRA-PROGRESSIVE','cra-progressive'),('OTHER','other')]:
+        for k,filename in [('EMPLOYMENT','employment'),('NOC','noc'),('CRA-PROGRESSIVE','cra-progressive'),('OTHER','other')]:
             name='catalogues/'+filename+'.json';raw=encode({'kind':k,'rows':[1]})
             self.write(name,raw);self.prior['sources'][k]={'kind':k,'data':ref(name,raw)}
         self.write(r.MANIFEST,encode(self.prior))
@@ -54,8 +54,20 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(out['refreshAttempt']['retainedCommit'],self.run_git('rev-parse','HEAD').decode().strip())
         self.assertEqual(self.run_git('diff','--name-only','HEAD','--','catalogues').decode().strip(),r.MANIFEST)
         self.assertEqual((self.root/'catalogues/other.json').read_bytes(),self.run_git('show','HEAD:catalogues/other.json'))
-    def test_no_policy_error_or_multiple_failures(self):
-        for errors in [{'EMPLOYMENT':'robots denied'},{'EMPLOYMENT':'The read operation timed out','CRA-PROGRESSIVE':'timeout'},{'OTHER':'timed out'}]:
+    def test_noc_and_employment_transient_timeouts(self):
+        self.failed['errors']['NOC']='The read operation timed out'
+        self.write(r.MANIFEST,encode(self.failed))
+        out=r.recover(self.root,self.now)
+        self.assertEqual(out['refreshAttempt']['failedSources'],['EMPLOYMENT','NOC'])
+        self.assertEqual(out['refreshAttempt']['reason'],'classification-transient-timeout')
+        self.assertEqual(out['checkedUtc'],self.prior['checkedUtc'])
+        self.assertEqual(out['sources'],self.prior['sources'])
+    def test_noc_only_transient_timeout(self):
+        self.failed['errors']={'NOC':'timed out'}
+        self.write(r.MANIFEST,encode(self.failed))
+        self.assertEqual(r.recover(self.root,self.now)['refreshAttempt']['failedSources'],['NOC'])
+    def test_no_policy_error_or_unapproved_failures(self):
+        for errors in [{'EMPLOYMENT':'robots denied'},{'EMPLOYMENT':'The read operation timed out','CRA-PROGRESSIVE':'timeout'},{'OTHER':'timed out'},{'EMPLOYMENT':'timed out','NOC':'robots denied'},{'NOC':'schema changed'}]:
             self.failed['errors']=errors
             self.reject_without_mutation('not a recoverable')
     def test_no_changed_tax_bands(self):
@@ -72,6 +84,10 @@ class RecoveryTests(unittest.TestCase):
         self.reject_without_mutation('untracked classification files')
     def test_no_falsely_replaced_failed_source(self):
         self.failed['sources']['EMPLOYMENT']['count']=99
+        self.reject_without_mutation('failed-source identity')
+    def test_no_falsely_replaced_second_failed_source(self):
+        self.failed['errors']['NOC']='timed out'
+        self.failed['sources']['NOC']['count']=99
         self.reject_without_mutation('failed-source identity')
     def test_no_bad_prior_hash(self):
         self.prior['sources']['OTHER']['data']['sha256']='0'*64

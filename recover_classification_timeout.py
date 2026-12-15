@@ -1,4 +1,4 @@
-"""Recover one known transient classification outage in disposable CI.
+"""Recover reviewed transient classification outages in disposable CI.
 Retain a complete, hash-verified classification snapshot at its original date.
 Independent tax reference refresh may then proceed; no stale data relabeling.
 """
@@ -15,6 +15,7 @@ ROOT=pathlib.Path(__file__).resolve().parent
 MAX_AGE=dt.timedelta(hours=48)
 MANIFEST='catalogues/manifest.json'
 REASONS={'The read operation timed out','timed out','<urlopen error timed out>'}
+RECOVERABLE=frozenset(('EMPLOYMENT','NOC'))
 
 def git(root,*args):
     return subprocess.check_output(['git','-C',str(root),*args],timeout=30)
@@ -74,11 +75,12 @@ def recover(root,now=None):
     now=now or dt.datetime.now(dt.timezone.utc)
     attempted=utc(failed['checkedUtc']);retained=utc(prior['checkedUtc'])
     errors=failed.get('errors')
-    if failed.get('schema')!=1 or not isinstance(errors,dict) or set(errors)!={'EMPLOYMENT'} or errors['EMPLOYMENT'] not in REASONS:
-        raise ValueError('not a recoverable EMPLOYMENT-only timeout')
+    if failed.get('schema')!=1 or not isinstance(errors,dict) or not errors or not set(errors)<=RECOVERABLE or any(v not in REASONS for v in errors.values()):
+        raise ValueError('not a recoverable classification timeout')
+    failed_keys=sorted(errors)
     if not retained<attempted<=now+dt.timedelta(minutes=5) or now-attempted>dt.timedelta(minutes=20) or now-retained>MAX_AGE or attempted-retained>MAX_AGE:
         raise ValueError('retained classification outside freshness window')
-    if set(failed['sources'])!=set(prior['sources']) or failed['sources']['EMPLOYMENT']!=prior['sources']['EMPLOYMENT']:
+    if set(failed['sources'])!=set(prior['sources']) or any(k not in prior['sources'] or failed['sources'][k]!=prior['sources'][k] for k in failed_keys):
         raise ValueError('classification coverage or failed-source identity changed')
     originals=prior_artifacts(root,prior)
     # Do not pair newly published tax brackets with a superseded classification snapshot.
@@ -95,7 +97,7 @@ def recover(root,now=None):
         old=git(root,'show','HEAD:'+rel)
         if rel!=MANIFEST:restores[rel]=old
     out=dict(prior)
-    out['refreshAttempt']={'status':'retained-last-verified','reason':'EMPLOYMENT-transient-timeout','attemptedUtc':failed['checkedUtc'],'retainedCheckedUtc':prior['checkedUtc'],'retainedCommit':head,'failedSources':['EMPLOYMENT']}
+    out['refreshAttempt']={'status':'retained-last-verified','reason':'classification-transient-timeout','attemptedUtc':failed['checkedUtc'],'retainedCheckedUtc':prior['checkedUtc'],'retainedCommit':head,'failedSources':failed_keys}
     data=(json.dumps(out,ensure_ascii=False,separators=(',',':'))+'\n').encode('utf-8')
     # All validation before writes; Git HEAD remains the immutable backup.
     if path.read_bytes()!=failed_bytes or git(root,'rev-parse','HEAD').decode().strip()!=head:
@@ -106,7 +108,7 @@ def recover(root,now=None):
         if safe_path(root,rel).read_bytes()!=raw:raise ValueError('retained artifact readback')
     if git(root,'diff','--name-only','-z','HEAD','--','catalogues')!=MANIFEST.encode()+b'\0' or git(root,'ls-files','--others','--exclude-standard','-z','--','catalogues'):
         raise ValueError('unexpected retained classification diff')
-    print('::warning title=Classification retained::EMPLOYMENT transient timeout; classification checked '+prior['checkedUtc']+'; independent tax refresh only',flush=True)
+    print('::warning title=Classification retained::'+','.join(failed_keys)+' transient timeout; classification checked '+prior['checkedUtc']+'; independent tax refresh only',flush=True)
     return out
 
 if __name__=='__main__':
