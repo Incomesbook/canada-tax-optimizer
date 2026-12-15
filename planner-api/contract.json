@@ -9,7 +9,9 @@
   "tax": {
     "source": "Incomesbook/canada-open-registry-feed",
     "artifact": "tax_client.json",
-    "scope": "evidence; rules require review before production"
+    "scope": "evidence; rules require review before production",
+    "progressive_reference": "planner-api/generated/progressive-reference.json",
+    "progressive_scope": "2026/2027 FED and 12 regions before credits; QC missing; no final tax"
   },
   "financial": {
     "source": "public provider evidence only",

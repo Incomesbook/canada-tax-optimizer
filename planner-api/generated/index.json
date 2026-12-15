@@ -250,12 +250,29 @@
       "status": "review_required",
       "production_eligible": false
     },
+    "progressiveReference": {
+      "path": "planner-api/generated/progressive-reference.json",
+      "bytes": 56676,
+      "sha256": "f506f8fd5f85921714970437d5a30c66ee09fdbc0bf353349c0eb5ae5c88d290",
+      "coverage": {
+        "years": [
+          2026,
+          2027
+        ],
+        "regionalGroups": 24,
+        "federalGroups": 2
+      },
+      "missingRegions": [
+        "QC"
+      ],
+      "production_eligible": false
+    },
     "calculationEngine": "not-yet-integrated"
   },
   "contract": {
     "path": "planner-api/contract.json",
-    "bytes": 2164,
-    "sha256": "627ab9a4b79729d20e19a79c5024fbd425ccf6075c7cf004996d4f611757fa1d"
+    "bytes": 2343,
+    "sha256": "2ef6c0d4055a7e2de9342c3643498a0c7e8682a60dee98385e35e84754195cd9"
   },
   "consumers": [
     "financial_catalogue",

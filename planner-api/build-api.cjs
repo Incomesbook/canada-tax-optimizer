@@ -1,6 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),{execFileSync}=require('node:child_process');
 const {validatePublicCatalogue,projectPublicForm}=require('./public-catalogue.cjs');
+const {projectProgressive}=require('./progressive-reference.cjs');
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const parse=b=>JSON.parse(b.toString('utf8'));
 const describe=(p,b)=>({path:p,bytes:b.length,sha256:sha(b)});
@@ -23,12 +24,13 @@ function build(root,tax){
  const forms={schema:'canada-planner-form-projections/v1',production_eligible:false,forms:catalogue.forms.map(f=>({id:f.id,sourceId:f.sourceId,registrationRegion:f.registrationRegion,referenceOnly:f.referenceOnly,account:projectPublicForm(f,'account').groups,direction:projectPublicForm(f,'direction').branches}))};
  const formBytes=Buffer.from(JSON.stringify(forms)+'\n');
  const contract=read(root,'planner-api/contract.json');
- const index={schema:'canada-planner-api-index/v1',production_eligible:false,decision_ready:false,classification:{manifest:describe('catalogues/manifest.json',manifestRaw),checked:m.checkedUtc,sourceCount:Object.keys(m.sources).length,artifacts,formCodeMapping:'not-yet-integrated'},financial:{source:describe('planner-api/public-catalogue.json',raw),projections:describe('planner-api/generated/forms.json',formBytes),coverage,selectableForms:catalogue.forms.filter(f=>!f.referenceOnly).length,refreshStatus:'staged-snapshot-not-live-provider-refresh',eligibility:'unconfirmed'},tax:{repository:'Incomesbook/canada-open-registry-feed',commit:tax.commit,checked:result.checked,sourceCount:result.source_count,result:{...describe('tax_result.json',tax.result),url:'https://raw.githubusercontent.com/Incomesbook/canada-open-registry-feed/'+tax.commit+'/tax_result.json'},client:{...describe('tax_client.json',tax.client),url:'https://raw.githubusercontent.com/Incomesbook/canada-open-registry-feed/'+tax.commit+'/tax_client.json'},upstreamProductionEligible:result.production_eligible===true,upstreamDecisionReady:result.decision_ready===true,review:result.change_summary||null,calculationEngine:'not-yet-integrated'},contract:describe('planner-api/contract.json',contract),consumers:['financial_catalogue','comparison_legal_form_menu','ownership_legal_form_menu']};
- return {index,formBytes};
+ const progressive=projectProgressive(read(root,'catalogues/cra-progressive.json'),m),progressiveBytes=Buffer.from(JSON.stringify(progressive)+'\n');
+ const index={schema:'canada-planner-api-index/v1',production_eligible:false,decision_ready:false,classification:{manifest:describe('catalogues/manifest.json',manifestRaw),checked:m.checkedUtc,sourceCount:Object.keys(m.sources).length,artifacts,formCodeMapping:'not-yet-integrated'},financial:{source:describe('planner-api/public-catalogue.json',raw),projections:describe('planner-api/generated/forms.json',formBytes),coverage,selectableForms:catalogue.forms.filter(f=>!f.referenceOnly).length,refreshStatus:'staged-snapshot-not-live-provider-refresh',eligibility:'unconfirmed'},tax:{repository:'Incomesbook/canada-open-registry-feed',commit:tax.commit,checked:result.checked,sourceCount:result.source_count,result:{...describe('tax_result.json',tax.result),url:'https://raw.githubusercontent.com/Incomesbook/canada-open-registry-feed/'+tax.commit+'/tax_result.json'},client:{...describe('tax_client.json',tax.client),url:'https://raw.githubusercontent.com/Incomesbook/canada-open-registry-feed/'+tax.commit+'/tax_client.json'},upstreamProductionEligible:result.production_eligible===true,upstreamDecisionReady:result.decision_ready===true,review:result.change_summary||null,progressiveReference:{...describe('planner-api/generated/progressive-reference.json',progressiveBytes),coverage:progressive.coverage,missingRegions:progressive.missingRegions,production_eligible:false},calculationEngine:'not-yet-integrated'},contract:describe('planner-api/contract.json',contract),consumers:['financial_catalogue','comparison_legal_form_menu','ownership_legal_form_menu']};
+ return {index,formBytes,progressiveBytes};
 }
 function publish(root,built){
  const dir=path.join(root,'planner-api','generated');fs.mkdirSync(dir,{recursive:true});
- for(const [name,b] of [['forms.json',built.formBytes],['index.json',Buffer.from(JSON.stringify(built.index,null,2)+'\n')]]){
+ for(const [name,b] of [['forms.json',built.formBytes],['progressive-reference.json',built.progressiveBytes],['index.json',Buffer.from(JSON.stringify(built.index,null,2)+'\n')]]){
   const dst=path.join(dir,name),tmp=dst+'.tmp';fs.writeFileSync(tmp,b,{flag:'wx'});fs.renameSync(tmp,dst);
  }
 }
