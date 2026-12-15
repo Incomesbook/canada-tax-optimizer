@@ -1351,6 +1351,19 @@
         "corporate/trust/partnership purpose-specific residency, all years and jurisdictions",
         "automatic source-to-rule updates and local production parity"
       ]
+    },
+    "timeline_rule": {
+      "artifact": "planner-api/tax-residence-timeline.cjs",
+      "status": "conditional-candidate-not-production",
+      "year": 2026,
+      "coverage": "complete day partitions, all seven active paragraph decisions, single reviewed 250(2) cessation, factual and treaty precedence and existing s114 route; unknown periods explicitly block final route",
+      "remaining": [
+        "derive legally reviewed basis decisions from underlying event and sponsor evidence; factual ties and treaty determinations",
+        "multiple overlapping cessation bases and intraday transitions",
+        "actual section 114/115 income and deduction rules, immigration/emigration events 128.1",
+        "corporate/trust/partnership residence, regional and other taxes, historical and future years",
+        "source-to-rule automated review and local runtime parity"
+      ]
     }
   }
 }

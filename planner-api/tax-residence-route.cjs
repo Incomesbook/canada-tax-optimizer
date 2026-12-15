@@ -11,7 +11,7 @@ const SECTIONS=Object.freeze({
  '94':'442b21e59b39ac2502f2969971c20684f31664510c4b53e1bf9183b42e4177d5'
 });
 const basis=Object.freeze({
- individual:new Set(['factual-resident','ordinary-resident','deemed-250-1','nonresident','deemed-nonresident-250-5']),
+ individual:new Set(['factual-resident','ordinary-resident','deemed-250-1','deemed-250-2','nonresident','deemed-nonresident-250-5']),
  corporation:new Set(['factual-resident','deemed-250-4','nonresident','deemed-nonresident-250-5']),
  trust:new Set(['factual-resident','deemed-94-3-part-I','nonresident','deemed-nonresident-250-5'])
 });
@@ -27,14 +27,15 @@ function routePartIResidence(input){
  if(!exactKeys(input,['schema','purpose','taxpayerKind','taxYear','period','classificationBasis','dayGranularitySufficient','intervals']))return fail('invalid-input-contract');
  const {taxpayerKind:k,taxYear:y,period:p,intervals:rows}=input;
  if(input.schema!=='canada-part-I-residence-facts/v1'||input.purpose!=='ITA-Part-I'||!own(basis,k)||y!==2026)return fail('purpose-kind-or-year-not-reviewed');
- if(input.classificationBasis!=='hypothetical-final-legal-classification'||input.dayGranularitySufficient!==true)return fail('classification-or-day-precision-unresolved');
+ const temporal=k==='individual'&&input.classificationBasis==='hypothetical-reconciled-temporal-classification';
+ if((!temporal&&input.classificationBasis!=='hypothetical-final-legal-classification')||input.dayGranularitySufficient!==true)return fail('classification-or-day-precision-unresolved');
  if(!exactKeys(p,['start','endExclusive'])||!iso(p.start)||!iso(p.endExclusive)||p.start>='2027-01-01'||p.start<'2026-01-01'||p.endExclusive>'2027-01-01'||p.start>=p.endExclusive)return fail('period-not-covered');
  if(k==='individual'&&(p.start!=='2026-01-01'||p.endExclusive!=='2027-01-01'))return fail('individual-calendar-year-required');
  if(!Array.isArray(rows)||rows.length<1||rows.length>366)return fail('intervals-unresolved');
  let next=p.start,residentDays=0,nonresidentDays=0;const statuses=new Set();
  for(const r of rows){
   if(!exactKeys(r,['start','endExclusive','status','treatyReview','evidenceRef'])||!iso(r.start)||!iso(r.endExclusive)||r.start!==next||r.start>=r.endExclusive||r.endExclusive>p.endExclusive)return fail('interval-gap-overlap-order-or-boundary');
-  if(!basis[k].has(r.status)||typeof r.evidenceRef!=='string'||!r.evidenceRef.trim()||r.evidenceRef.length>160)return fail('classification-basis-unresolved');
+  if(!basis[k].has(r.status)||(r.status==='deemed-250-2'&&!temporal)||typeof r.evidenceRef!=='string'||!r.evidenceRef.trim()||r.evidenceRef.length>160)return fail('classification-basis-unresolved');
   // A treaty result is a reviewed external legal conclusion, never inferred.
   if(r.status==='deemed-nonresident-250-5'?r.treatyReview!=='foreign-exclusive-assumed':r.treatyReview!=='no-displacing-treaty-assumed')return fail('treaty-review-unresolved-or-inconsistent');
   statuses.add(r.status);
@@ -45,7 +46,7 @@ function routePartIResidence(input){
  if(next!==p.endExclusive||residentDays+nonresidentDays!==day(p.endExclusive)-day(p.start))return fail('interval-coverage-incomplete');
  // These deeming provisions describe a whole taxation year. Reject mixed
  // assumptions, rather than guessing how deeming and treaty exceptions interact.
- if([...statuses].some(s=>['deemed-250-1','deemed-250-4','deemed-94-3-part-I'].includes(s))&&statuses.size!==1)return fail('whole-year-deeming-interaction-unresolved');
+ if([...statuses].some(s=>['deemed-250-1','deemed-250-4','deemed-94-3-part-I'].includes(s))&&statuses.size!==1&&!(temporal&&statuses.has('deemed-250-1')&&[...statuses].every(s=>['deemed-250-1','deemed-nonresident-250-5'].includes(s))))return fail('whole-year-deeming-interaction-unresolved');
  let route,locators,required;
  if(statuses.has('deemed-94-3-part-I')){
   route='trust-section-94-specialized';locators=['94(3)','94(4)','2(1)'];required=['section-94-income-and-deduction-rules','trust-specific-foreign-credit-and-beneficiary-rules'];
@@ -57,6 +58,7 @@ function routePartIResidence(input){
  }else{
   route='nonresident-part-I-review';locators=['2(3)','115','250(5)'];required=['section-2-3-nexus-including-prior-years','section-115-income-and-deductions','treaty-and-election-review','separate-Part-XIII-and-other-tax-review'];
  }
+ if(temporal)locators=[...new Set([...locators,'250(1)','250(2)','250(3)','250(5)'])];
  return {...base(),status:'conditional-route',route,locators,required,residentDays,nonresidentDays,taxpayerKind:k,taxYear:y,
   period:{...p},note:'Day counts are coverage evidence, not a tax proration. This route neither determines actual residence nor proves liability.'};
 }

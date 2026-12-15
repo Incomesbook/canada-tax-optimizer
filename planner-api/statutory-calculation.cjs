@@ -81,4 +81,5 @@ const {routePartIResidence,quoteSection114Base}=require('./tax-residence-route.c
 const {assessSojourner250}=require('./tax-sojourner-rule.cjs');
 const {evaluateSpecialDeeming250}=require('./tax-special-deeming.cjs');
 const assessSpecialDeeming250=input=>evaluateSpecialDeeming250(input,quoteFederalBpa);
-module.exports={quoteStatutoryBrackets,quoteAnnualPension,quoteFederalBpa,routePartIResidence,quoteSection114Base,assessSojourner250,assessSpecialDeeming250};
+const {reconcileIndividualResidence250}=require('./tax-residence-timeline.cjs');
+module.exports={quoteStatutoryBrackets,quoteAnnualPension,quoteFederalBpa,routePartIResidence,quoteSection114Base,assessSojourner250,assessSpecialDeeming250,reconcileIndividualResidence250};
