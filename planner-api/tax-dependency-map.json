@@ -1,0 +1,1267 @@
+{
+  "schema": "canada-tax-dependency-map/v1",
+  "date": "2026-12-15",
+  "status": "reviewed-design-proposal-not-implemented",
+  "production_eligible": false,
+  "priority": "Tax-first. Registration fee and other price optimization deferred. Tax deductibility rules remain in scope.",
+  "source_of_truth": {
+    "existing_contract": "planner-api/contract.json",
+    "form_inventory": "planner-api/legal-crosswalk.json",
+    "generated_forms": "planner-api/generated/forms.json",
+    "engine": "existing local Decision_Workspace_Operations_20261201_action_route.js; GitHub statutory-calculation.cjs partial",
+    "integration": "one versioned rule registry and evaluator integrated into existing engine, not a second calculator. No actual personal facts in public repository."
+  },
+  "jurisdictions": [
+    "FED",
+    "AB",
+    "BC",
+    "MB",
+    "NB",
+    "NL",
+    "NS",
+    "NT",
+    "NU",
+    "ON",
+    "PE",
+    "QC",
+    "SK",
+    "YT"
+  ],
+  "years": {
+    "initial": [
+      2026,
+      2027
+    ],
+    "historical": "enumerate available editions and track coverage per year",
+    "future": "automatic discovery of official amendments; proposed only in previews; missing rule blocks completion"
+  },
+  "sources": {
+    "ITA": {
+      "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/page-1.html",
+      "role": "official discovery source; rule sections, applicability, effective dates and access permissions require individual review"
+    },
+    "RES": {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/information-been-moved/determining-your-residency-status.html",
+      "role": "official discovery source; rule sections, applicability, effective dates and access permissions require individual review"
+    },
+    "PROV": {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-address-information/your-province-territory-residence.html",
+      "role": "official discovery source; rule sections, applicability, effective dates and access permissions require individual review"
+    },
+    "T2": {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4012/t2-corporation-income-tax-guide.html",
+      "role": "official discovery source; rule sections, applicability, effective dates and access permissions require individual review"
+    },
+    "ASSOC": {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4012/t2-corporation-income-tax-guide-chapter-2-page-2-t2-return.html",
+      "role": "official discovery source; rule sections, applicability, effective dates and access permissions require individual review"
+    },
+    "PARTIV": {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4012/t2-corporation-income-tax-guide-chapter-6-pages-6-7-t2-return.html",
+      "role": "official discovery source; rule sections, applicability, effective dates and access permissions require individual review"
+    },
+    "PE": {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4012/t2-corporation-income-tax-guide-chapter-8-page-9-t2-return.html",
+      "role": "official discovery source; rule sections, applicability, effective dates and access permissions require individual review"
+    },
+    "T3": {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4013/t3-trust-guide.html",
+      "role": "official discovery source; rule sections, applicability, effective dates and access permissions require individual review"
+    },
+    "TRUSTCODES": {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/trust-administrators/types-trusts.html",
+      "role": "official discovery source; rule sections, applicability, effective dates and access permissions require individual review"
+    },
+    "T5013": {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4068/guide-partnership-information-return-t5013-forms.html",
+      "role": "official discovery source; rule sections, applicability, effective dates and access permissions require individual review"
+    },
+    "GAIN": {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4037/capital-gains.html",
+      "role": "official discovery source; rule sections, applicability, effective dates and access permissions require individual review"
+    },
+    "PAY": {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4001/employers-guide-payroll-deductions-remittances.html",
+      "role": "official discovery source; rule sections, applicability, effective dates and access permissions require individual review"
+    },
+    "NR4": {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4061/nr4-non-resident-tax-withholding-remitting-reporting.html",
+      "role": "official discovery source; rule sections, applicability, effective dates and access permissions require individual review"
+    },
+    "GST": {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-place-supply.html",
+      "role": "official discovery source; rule sections, applicability, effective dates and access permissions require individual review"
+    },
+    "ITC": {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/calculate-prepare-report/input-tax-credit.html",
+      "role": "official discovery source; rule sections, applicability, effective dates and access permissions require individual review"
+    },
+    "SMALL": {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/2-2/small-suppliers.html",
+      "role": "official discovery source; rule sections, applicability, effective dates and access permissions require individual review"
+    },
+    "NPO": {
+      "url": "https://www.canada.ca/en/revenue-agency/services/charities-giving/about-registered-charities/what-difference-between-a-registered-charity-a-non-profit-organization.html",
+      "role": "official discovery source; rule sections, applicability, effective dates and access permissions require individual review"
+    },
+    "TFSA": {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/non-resident.html",
+      "role": "official discovery source; rule sections, applicability, effective dates and access permissions require individual review"
+    },
+    "RRSP": {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4040/rrsps-other-registered-plans-retirement.html",
+      "role": "official discovery source; rule sections, applicability, effective dates and access permissions require individual review"
+    },
+    "FHSA": {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account.html",
+      "role": "official discovery source; rule sections, applicability, effective dates and access permissions require individual review"
+    },
+    "EXPENDITURES": {
+      "url": "https://www.canada.ca/en/department-finance/services/publications/federal-tax-expenditures/2026/part-3.html",
+      "role": "official discovery index; individual legal authority and applicability still require review"
+    },
+    "DEDUCTIONS": {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/deductions-credits-expenses.html",
+      "role": "official discovery index; individual legal authority and applicability still require review"
+    },
+    "FOLIOS": {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/technical-information/income-tax/income-tax-folios-index.html",
+      "role": "official discovery index; individual legal authority and applicability still require review"
+    },
+    "FORMS": {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms.html",
+      "role": "official discovery index; individual legal authority and applicability still require review"
+    },
+    "T1": {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package.html",
+      "role": "official discovery index; individual legal authority and applicability still require review"
+    },
+    "RES_TRUST": {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/technical-information/income-tax/income-tax-folios-index/series-6-trusts/series-6/income-tax-folio-s6-f1-c1-residence-a-trust-estate.html",
+      "role": "official discovery index; individual legal authority and applicability still require review"
+    },
+    "TREATY": {
+      "url": "https://www.canada.ca/en/department-finance/programs/tax-policy/tax-treaties/in-force.html",
+      "role": "official discovery index; individual legal authority and applicability still require review"
+    },
+    "RRSP_ROOM": {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/contributions-affect-your-rrsp-prpp-deduction-limit.html",
+      "role": "official discovery index; individual legal authority and applicability still require review"
+    },
+    "RRSP_UNUSED": {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/what-unused-rrsp-prpp-contributions.html",
+      "role": "official discovery index; individual legal authority and applicability still require review"
+    },
+    "RRSP_NOA": {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/where-you-find-your-rrsp-prpp-deduction-limit.html",
+      "role": "official discovery index; individual legal authority and applicability still require review"
+    },
+    "RRSP_DEFS": {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/definitions-rrsps.html",
+      "role": "official discovery index; individual legal authority and applicability still require review"
+    },
+    "BARE": {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/trust-administrators/t3-return/enhanced-reporting-rules-trusts-bare-trusts-faq.html",
+      "role": "official discovery index; individual legal authority and applicability still require review"
+    },
+    "BUDGET": {
+      "url": "https://budget.canada.ca/2026/report-rapport/tm-mf-en.html",
+      "role": "official discovery index; individual legal authority and applicability still require review"
+    }
+  },
+  "nodes": [
+    {
+      "id": "T00",
+      "depends_on": [],
+      "name": "Time and authority",
+      "scope": "Tax year, fiscal start/end, event date, tax residence intervals, enacted/proposed status, effective dates, transitional and retroactive rules, historical editions. No silent annual carry-forward.",
+      "discovery_sources": [
+        "ITA",
+        "T2",
+        "T3"
+      ],
+      "acceptance": "Every event has a legally effective rule version and parameter set.",
+      "status": "open",
+      "production_eligible": false
+    },
+    {
+      "id": "T01",
+      "depends_on": [
+        "T00"
+      ],
+      "name": "Form universe and identity",
+      "scope": "350 existing IDs plus reconciliation with federal, regional, CRA T1/T2/T3/T5013, all trust type codes, ELF/NUANS/REQ. Legal entity vs taxpayer vs DBA/branch/registration/designation/account wrapper. Aliases not additional taxpayers.",
+      "discovery_sources": [
+        "ITA",
+        "T2",
+        "T3",
+        "TRUSTCODES",
+        "T5013"
+      ],
+      "acceptance": "All canonical IDs and external codes reconciled or individually unresolved.",
+      "status": "open",
+      "production_eligible": false
+    },
+    {
+      "id": "T02",
+      "depends_on": [
+        "T00",
+        "T01"
+      ],
+      "name": "People, ownership and control",
+      "scope": "Age, family, dependants, employment status, direct/indirect voting and value, beneficial/legal ownership, association, affiliation, non-arm's-length, settlors/trustees/beneficiaries and entitlements, dated relationship graph.",
+      "discovery_sources": [
+        "ITA",
+        "ASSOC",
+        "T3"
+      ],
+      "acceptance": "Each relationship determined or explicitly unknown, not inferred from label.",
+      "status": "open",
+      "production_eligible": false
+    },
+    {
+      "id": "T03",
+      "depends_on": [
+        "T00",
+        "T01",
+        "T02"
+      ],
+      "name": "Residence",
+      "scope": "Individual factual/deemed/nonresident/part-year; significant ties, immigration/emigration, treaty tie-breakers; corporate incorporation and management/control, trust actual/deemed residence including s94; dated determination per taxpayer. Registration/citizenship not proxy.",
+      "discovery_sources": [
+        "RES",
+        "ITA",
+        "T3"
+      ],
+      "acceptance": "Tests for dual residence, moves, newcomer/departure, nonresident and unknown.",
+      "status": "open",
+      "production_eligible": false
+    },
+    {
+      "id": "T04",
+      "depends_on": [
+        "T00",
+        "T01",
+        "T02",
+        "T03"
+      ],
+      "name": "Jurisdiction and nexus",
+      "scope": "FED plus AB BC MB NB NL NS NT NU ON PE QC SK YT; annual residence, employment province, source country, property situs, PE allocation, place of supply separately. AB/QC returns; treaty effective dates and foreign tax credit evidence; foreign country models separately scoped.",
+      "discovery_sources": [
+        "PROV",
+        "PE",
+        "PAY",
+        "GST",
+        "NR4"
+      ],
+      "acceptance": "Each tax jurisdiction derived independently; multi-PE allocation sums and basis verified.",
+      "status": "open",
+      "production_eligible": false
+    },
+    {
+      "id": "T05",
+      "depends_on": [
+        "T00",
+        "T01",
+        "T02",
+        "T03",
+        "T04"
+      ],
+      "name": "Income and transaction class",
+      "scope": "Employment, business/active/passive, interest/GIC/accrual, eligible/noneligible/foreign dividends, gains/losses, trading/shorts/derivatives/crypto/FX, rent, royalties, pension, insurance, benefits, trust/partnership, agriculture, gifts/inheritance/deemed events. Facts not NAICS determine treatment.",
+      "discovery_sources": [
+        "ITA",
+        "GAIN",
+        "T2",
+        "T3",
+        "T5013"
+      ],
+      "acceptance": "Every transaction classified or unresolved, basis and income type retained.",
+      "status": "open",
+      "production_eligible": false
+    },
+    {
+      "id": "T06",
+      "depends_on": [
+        "T00",
+        "T05"
+      ],
+      "name": "Tax base and deductions",
+      "scope": "ACB/FMVs, book-to-tax, inventory, CCA/UCC/recapture, deductibility/interest, business-use, losses and carryovers, superficial losses, reserves, tax elections, deductions timing and caps. Tax treatment of expenses remains in scope even when expense pricing deferred.",
+      "discovery_sources": [
+        "ITA",
+        "GAIN",
+        "T2",
+        "T5013"
+      ],
+      "acceptance": "Taxpayer/source/period ledger reconciles; unknown deduction never zero.",
+      "status": "open",
+      "production_eligible": false
+    },
+    {
+      "id": "T07",
+      "depends_on": [
+        "T00",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ],
+      "name": "Payroll and contributions",
+      "scope": "CPP/QPP and enhanced tiers, EI/QPIP, employee/employer/self-employed, mixed earnings, exemptions, multiple employers, control, QC HSF, regional payroll levies and NT/NU tax; withholding vs final annual liability.",
+      "discovery_sources": [
+        "PAY",
+        "ITA"
+      ],
+      "acceptance": "Annual and withholding paths, credits/deductions, mixed profile and regional thresholds tested.",
+      "status": "open",
+      "production_eligible": false
+    },
+    {
+      "id": "T08",
+      "depends_on": [
+        "T00",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ],
+      "name": "Corporate tax",
+      "scope": "CCPC/substantive CCPC/public/private/nonresident, active/passive, SBD sharing, AAII and taxable capital grinds, PSB/SIB, refundable investment income tax, provincial PE rates, credits, sector-specific and branch Part XIV, short periods.",
+      "discovery_sources": [
+        "ITA",
+        "T2",
+        "ASSOC",
+        "PE",
+        "PARTIV"
+      ],
+      "acceptance": "T2 plus AB/QC; all region, multi-PE, ownership, threshold and period cases.",
+      "status": "open",
+      "production_eligible": false
+    },
+    {
+      "id": "T09",
+      "depends_on": [
+        "T00",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ],
+      "name": "Trust tax regimes",
+      "scope": "Every T3 code: ordinary/family/discretionary/express, testamentary/GRE/QDT, alter ego/spousal/joint partner, bare/agency, unit/mutual fund/SIFT/REIT, employee/EOT/ELHT, RCA/QET, master/athlete/settlement/communal, registered-plan trusts, other codes. Retention, top/graduated rate, special Part tax/exemption, foreign/deemed residence, 21-year/death. Filing exemption not income-tax exemption.",
+      "discovery_sources": [
+        "ITA",
+        "T3",
+        "TRUSTCODES"
+      ],
+      "acceptance": "Each trust code maps or unresolved; retained/paid and special regime tests.",
+      "status": "open",
+      "production_eligible": false
+    },
+    {
+      "id": "T10",
+      "depends_on": [
+        "T00",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ],
+      "name": "Partnership and flow-through",
+      "scope": "GP/LP/LLP, joint ventures, at-risk/restricted losses, tiers, individual/corp/trust partners, character of allocation, fiscal/stub periods, partnership ACB, cross-border PE, special entity-level obligations.",
+      "discovery_sources": [
+        "ITA",
+        "T5013",
+        "PE"
+      ],
+      "acceptance": "Allocation sums, mixed partners, fiscal timing and loss limits reconcile.",
+      "status": "open",
+      "production_eligible": false
+    },
+    {
+      "id": "T11",
+      "depends_on": [
+        "T00",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ],
+      "name": "Exempt and special entities",
+      "scope": "Charities/NPO, public bodies/Crown, Indigenous exemptions and situs, unions, pension/foundation, clubs, cooperatives, statutory entities; eligibility, activity restrictions, revoked status, special tax and donation rules. Never blanket zero by name.",
+      "discovery_sources": [
+        "ITA",
+        "NPO",
+        "T3",
+        "T2"
+      ],
+      "acceptance": "Exemptions tied to statutory criteria and taxable exceptions.",
+      "status": "open",
+      "production_eligible": false
+    },
+    {
+      "id": "T12",
+      "depends_on": [
+        "T00",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ],
+      "name": "Registered plans",
+      "scope": "TFSA/RRSP/RRIF/FHSA/RESP/RDSP/RPP/PRPP/DPSP etc.; room history, contributions/deductions, withdrawal/transfer, death/nonresidence, excess and nonqualified/prohibited investments, business income. Wrapper is not taxpayer identity.",
+      "discovery_sources": [
+        "ITA",
+        "TFSA",
+        "RRSP",
+        "FHSA",
+        "TRUSTCODES"
+      ],
+      "acceptance": "Per-owner plan ledger and eligibility/room proof; nonresident and excess cases.",
+      "status": "open",
+      "production_eligible": false
+    },
+    {
+      "id": "T13",
+      "depends_on": [
+        "T00",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12"
+      ],
+      "name": "Distributions and inter-entity tax",
+      "scope": "Salary/bonus, dividends, capital return, shareholder benefits/loans, s112/55/Part IV, RDTOH/GRIP/LRIP/CDA, trust paid/payable deduction and designation, partnership allocations, interest/fees, Part XIII/Reg105/treaty withholding. Payer/recipient, cash vs taxable allocation, refunds.",
+      "discovery_sources": [
+        "ITA",
+        "T2",
+        "PARTIV",
+        "T3",
+        "T5013",
+        "NR4"
+      ],
+      "acceptance": "Payer/recipient ledgers reconcile and all tax/refund/credit interactions traceable.",
+      "status": "open",
+      "production_eligible": false
+    },
+    {
+      "id": "T14",
+      "depends_on": [
+        "T00",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T10",
+        "T12",
+        "T13"
+      ],
+      "name": "Individual annual tax",
+      "scope": "FED and all 13 regional brackets, BPA/phaseouts, credits and deductions, other income, surtax/reduction, QC abatement/return, northern deduction, part-year/nonresident, dividend gross-up/credit, gains inclusion, family facts and foreign income.",
+      "discovery_sources": [
+        "ITA",
+        "RES",
+        "PROV",
+        "GAIN"
+      ],
+      "acceptance": "T1 and regional return schedules by year; threshold and multiple-income tests.",
+      "status": "open",
+      "production_eligible": false
+    },
+    {
+      "id": "T15",
+      "depends_on": [
+        "T00",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "name": "Overrides and relief",
+      "scope": "TOSI, attribution, AMT/carryforward, GAAR and specific anti-avoidance, transfer pricing, FAPI/foreign affiliates, treaties/foreign credits, debt forgiveness, thin cap/EIFEL, loss restrictions, elections and SR&ED or other special credits; no presumed eligibility.",
+      "discovery_sources": [
+        "ITA",
+        "T2",
+        "T3",
+        "T5013",
+        "NR4"
+      ],
+      "acceptance": "Explicit precedence, relief caps and alternative tax calculations; no duplicated benefit.",
+      "status": "open",
+      "production_eligible": false
+    },
+    {
+      "id": "T16",
+      "depends_on": [
+        "T00",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T11"
+      ],
+      "name": "Indirect and transaction taxes",
+      "scope": "GST/HST/QST/PST/RST, supply type/place, associated-person thresholds, exemption vs zero-rated, ITCs, financial services, property transfer/speculation/vacancy/local, excise/customs/sector levies as applicable. Recoverable vs final burden.",
+      "discovery_sources": [
+        "GST",
+        "ITC",
+        "SMALL",
+        "ITA"
+      ],
+      "acceptance": "Inventory each applicable tax/levy and authority by region/period/activity.",
+      "status": "open",
+      "production_eligible": false
+    },
+    {
+      "id": "T17",
+      "depends_on": [
+        "T00",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ],
+      "name": "Lifecycle and multi-year",
+      "scope": "Incorporation, rollover, share sale/reorganization, amalgamation, liquidation, death, trust 21-year/vesting, immigration/emigration/departure, control change, loss/credit/capital/refund opening balances and future cash timing.",
+      "discovery_sources": [
+        "ITA",
+        "GAIN",
+        "T2",
+        "T3"
+      ],
+      "acceptance": "Dated state transitions and opening/closing ledger reconcile.",
+      "status": "open",
+      "production_eligible": false
+    },
+    {
+      "id": "T18",
+      "depends_on": [
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17"
+      ],
+      "name": "Integrated multi-entity calculation",
+      "scope": "Dated graph of persons/entities and transfers; recompute affected bases, bounded reviewed statutory feedback solvers only, next-year balances; lawful scenario feasibility. Separate personal/retained/mixed goals, actual tax vs withholding and deferred tax.",
+      "discovery_sources": [
+        "ITA",
+        "T2",
+        "T3",
+        "T5013"
+      ],
+      "acceptance": "All taxes/cash reconcile to external flows; no internal double-counting; combined structures and years tested.",
+      "status": "open",
+      "production_eligible": false
+    },
+    {
+      "id": "T19",
+      "depends_on": [
+        "T18"
+      ],
+      "name": "Tax coverage and acceptance",
+      "scope": "Map T1/T2/T3/T5013 and regional forms/lines; tax-only acceptance independent of registration fee coverage. Actual liability vs conditional model vs withholding. Three UI surfaces share one engine.",
+      "discovery_sources": [
+        "ITA",
+        "T2",
+        "T3",
+        "T5013",
+        "NR4"
+      ],
+      "acceptance": "Every applicable case independently verified, excluded cases proven, zero unresolved mandatory tax cases.",
+      "status": "open",
+      "production_eligible": false
+    }
+  ],
+  "rule_extension": {
+    "status": "proposed contract only; no runtime activation",
+    "required_fields": [
+      "rule_id",
+      "version",
+      "domain_id",
+      "tax_type",
+      "authority",
+      "effective_from",
+      "effective_to_exclusive",
+      "tax_period_selector",
+      "legal_status",
+      "scope_predicate",
+      "required_facts",
+      "reads",
+      "writes",
+      "depends_on",
+      "operation",
+      "parameters",
+      "rounding",
+      "precedence",
+      "exceptions",
+      "supersedes",
+      "source_evidence",
+      "tests",
+      "review_state"
+    ],
+    "versioning": "Immutable stable ID+version; effective date separate from publication/retrieval date. Reject ambiguous overlapping rules; allow explicit lawful selectors, exceptions and supersession. Preserve original versions for historical reproducibility.",
+    "authority": "Statute/regulation, amendment and application provisions, treaty, case law as relevant; administrative guidance/forms not law. Exact section and source edition, reviewed access/reuse, hash, checked_at.",
+    "facts": {
+      "states": [
+        "known",
+        "unknown",
+        "not_applicable_proven",
+        "conditional"
+      ],
+      "identity": [
+        "taxpayer_id",
+        "entity_id",
+        "event_id",
+        "jurisdiction",
+        "tax_type",
+        "period",
+        "income_class",
+        "currency",
+        "unit"
+      ],
+      "unknown": "Unknown is neither false nor zero. Propagate to dependent result. Separate conditional assumption from verified fact."
+    },
+    "predicate_dsl": {
+      "operators": [
+        "all",
+        "any",
+        "not",
+        "eq",
+        "ne",
+        "lt",
+        "lte",
+        "gt",
+        "gte",
+        "in",
+        "date_in_interval",
+        "exists_known"
+      ],
+      "logic": "three-valued; typed allowlisted fact paths; no arbitrary code, I/O or eval"
+    },
+    "operation_dsl": {
+      "operators": [
+        "sum",
+        "subtract",
+        "multiply",
+        "divide",
+        "min",
+        "max",
+        "clamp",
+        "tiered_rate",
+        "prorate",
+        "round",
+        "lookup_parameter",
+        "allocate",
+        "carry_balance",
+        "bounded_solver",
+        "reviewed_module"
+      ],
+      "numeric": "integer cents, exact decimal/rational intermediates, unit/sign and statutory rounding phase, FX basis",
+      "reviewed_module": "pre-registered pure tested module with typed IO and no arbitrary remote execution"
+    },
+    "composition": {
+      "dependency": "DAG with typed reads/writes, one owner of derived fact, explicit aggregator with unique event IDs where many contributors; legal precedence not list order",
+      "exceptions": "apply exemption, special regime, override, cap and credit according to reviewed legal ordering; overlapping applicability requires explicit rule and test; no last-wins",
+      "feedback": "Detect strongly connected components; reject except reviewed bounded statutory solver with derivation, unique solution or deterministic legal branch enumeration, limit and conservation checks. Cross-year state transition separate from same-period feedback.",
+      "cache": "reverse dependency index; invalidate affected transitive dependents; key includes facts, rule bundle, parameter revision, period and opening balances",
+      "ledger": "explicit taxpayer, payer, recipient, taxable base, cash, credit, tax liability, withholding/remittance, refund, refundable/deferred balance and transfer ID; do not sum internal transfer twice. Track paid vs payable, gross-up and allocation separate."
+    },
+    "publication_gates": [
+      "discover official amendment and permission",
+      "record candidate and legal/effective dates",
+      "validate schema, units, dependency graph",
+      "overlap and exceptions impact analysis",
+      "boundary, negative, interaction and historical tests",
+      "independent statutory/return example verification",
+      "affected full regression and three-surface parity",
+      "immutable manifest+SHA and atomic activation with prior version rollback",
+      "monitor freshness, corrections and supersession; proposed preview only"
+    ],
+    "test_requirements": [
+      "threshold +/-1 cent and dates before/on/after",
+      "resident/nonresident/part-year, multiple jurisdictions and PE",
+      "unknown vs false, eligibility and exemption",
+      "conflict, missing dependency, duplicate event, cycle, unit mismatch",
+      "rounding, caps, state carryforward",
+      "official examples and independent reference",
+      "standalone/combined scenarios and all three views"
+    ],
+    "example_not_law": {
+      "rule_id": "DEMO-ONLY",
+      "version": 1,
+      "status": "synthetic non-production illustration",
+      "reads": [
+        "taxable_income_cents",
+        "synthetic_threshold_cents",
+        "synthetic_rate"
+      ],
+      "scope_predicate": {
+        "op": "all",
+        "args": [
+          {
+            "op": "eq",
+            "fact": "test_fixture",
+            "value": true
+          }
+        ]
+      },
+      "operation": {
+        "op": "multiply",
+        "args": [
+          {
+            "op": "max",
+            "args": [
+              0,
+              {
+                "op": "subtract",
+                "args": [
+                  {
+                    "fact": "taxable_income_cents"
+                  },
+                  {
+                    "fact": "synthetic_threshold_cents"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "parameter": "synthetic_rate"
+          }
+        ]
+      },
+      "writes": [
+        "synthetic_tax_cents"
+      ],
+      "note": "No numeric statutory rate; demonstrates replaceable parameters and guarded rule only."
+    }
+  },
+  "coverage": {
+    "key": [
+      "form_id",
+      "taxpayer_class",
+      "tax_type",
+      "jurisdiction",
+      "year_or_period",
+      "residency_profile",
+      "income_class",
+      "activity",
+      "role",
+      "control_profile",
+      "account_wrapper",
+      "event_type",
+      "structure_topology",
+      "bundle_version"
+    ],
+    "states": [
+      "unassessed",
+      "applicability_unknown",
+      "not_applicable_proven",
+      "reference_only",
+      "implemented_conditional",
+      "implemented_verified",
+      "blocked_source_or_permission",
+      "regression_failed"
+    ],
+    "method": "Generate applicable combinations from proven constraints, record exclusion rule and evidence, inventory unmatched external codes and unassessed cases. Track exact counts by year/domain/region; no false full cross-product or percent from number of sources. Tax-only gate requires all applicable rules verified and no unresolved mandatory coverage cells. Unknown actual taxpayer facts can block a quote even when rule model is implemented.",
+    "baseline": {
+      "legal_sources": "147 total;144 ok;3 policy blocked, not calculation coverage",
+      "existing_ui": "350 cards,132 selected,14 conditional personal links,118 without candidate; tax vs fee dependencies not yet separated",
+      "prior_parity": "5640 existing scenario rows before transport change; not full tax coverage",
+      "tax_only_complete": false,
+      "tax_only_percent": null
+    }
+  },
+  "next_actions": [
+    "Inventory all 350 form IDs and compare external registry/trust code universe",
+    "Separate tax-only model gates from filing fee gates without implying full cash result",
+    "Audit existing source and engine against T00-T19, label every tax-only coverage cell",
+    "Implement rule schema and validator, resolver and tests in existing architecture; do not activate unreviewed rules",
+    "Prioritize residence and period rules, tax bases, all regional individual/corporate and trust regimes before registration costs"
+  ],
+  "form_inventory": {
+    "source_path": "planner-api/legal-crosswalk.json",
+    "source_blob_sha": "7fd577a82b2c70ed3ef0af8a3187bc39ef0fe967",
+    "count": 350,
+    "ids": [
+      "lf_individual_natural_person",
+      "lf_sole_proprietorship",
+      "lf_sole_proprietorship_dba_trade_name",
+      "lf_business_name_registration_only_not_an",
+      "lf_federal_corporation_cbca",
+      "lf_ontario_corporation_obca",
+      "lf_provincial_corporation_other:AB",
+      "lf_provincial_corporation_other:BC",
+      "lf_provincial_corporation_other:MB",
+      "lf_provincial_corporation_other:NB",
+      "lf_provincial_corporation_other:NL",
+      "lf_provincial_corporation_other:NS",
+      "lf_provincial_corporation_other:PE",
+      "lf_provincial_corporation_other:QC",
+      "lf_provincial_corporation_other:SK",
+      "lf_provincial_corporation_other:NT",
+      "lf_provincial_corporation_other:NU",
+      "lf_provincial_corporation_other:YT",
+      "lf_unlimited_liability_corporation_ab_bc_:AB",
+      "lf_unlimited_liability_corporation_ab_bc_:BC",
+      "lf_unlimited_liability_corporation_ab_bc_:NS",
+      "lf_professional_corporation",
+      "lf_co_operative_corporation",
+      "lf_non_share_capital_corporation",
+      "lf_foreign_corporation_registered_extra_p",
+      "lf_branch_permanent_establishment",
+      "lf_numbered_corporation_naming_option",
+      "lf_unlimited_liability_corporation_pei",
+      "lf_general_partnership",
+      "lf_limited_partnership",
+      "lf_limited_liability_partnership",
+      "lf_joint_venture_contractual_unincorporat",
+      "lf_inter_vivos_trust",
+      "lf_testamentary_trust",
+      "lf_family_discretionary_trust",
+      "lf_bare_trust_nominee_arrangement",
+      "lf_alter_ego_trust",
+      "lf_joint_spousal_common_law_partner_trust",
+      "lf_spousal_common_law_partner_trust",
+      "lf_qualified_disability_trust",
+      "lf_unit_trust",
+      "lf_mutual_fund_trust",
+      "lf_master_trust",
+      "lf_employee_trust",
+      "lf_employee_benefit_plan_trust",
+      "lf_employee_life_and_health_trust",
+      "lf_employee_ownership_trust",
+      "lf_retirement_compensation_arrangement_tr",
+      "lf_insurance_segregated_fund_trust",
+      "lf_specified_investment_flow_through_trus",
+      "lf_communal_organization_trust",
+      "lf_blind_revocable_trust",
+      "lf_blind_irrevocable_trust",
+      "lf_amateur_athlete_trust",
+      "lf_qualified_environmental_trust",
+      "lf_land_settlement_government_funded_sett",
+      "lf_other_express_trust",
+      "lf_estate",
+      "lf_graduated_rate_estate",
+      "lf_non_profit_corporation_society",
+      "lf_unincorporated_association",
+      "lf_registered_charity_legal_organization",
+      "lf_co_operative",
+      "lf_public_private_foundation_owner_organi",
+      "lf_federal_government_entity",
+      "lf_provincial_territorial_entity",
+      "lf_municipal_entity",
+      "lf_crown_government_controlled_entity",
+      "lf_other_public_body",
+      "regional:BC:ccc",
+      "regional:BC:benefit",
+      "regional:NS:guarantee",
+      "regional:NS:cic",
+      "regional:NS:pihc",
+      "regional:QC:sep",
+      "regional:QC:syndicate",
+      "regional:QC:group",
+      "regional:QC:commercialtrust",
+      "regional:BC:strata",
+      "regional:ON:condo",
+      "regional:NB:condo",
+      "regional:NL:condo",
+      "regional:NS:condo",
+      "regional:SK:condo",
+      "regional:AB:condo",
+      "regional:MB:condo",
+      "regional:NT:condo",
+      "regional:NU:condo",
+      "regional:PE:condo",
+      "regional:YT:condo",
+      "reference:registry:AB:Agr_Scty",
+      "reference:registry:AB:Cemetery",
+      "reference:registry:AB:Cr_Union",
+      "reference:registry:AB:Loan_Corp",
+      "reference:registry:AB:Mutl_Tel",
+      "reference:registry:AB:NP_PblcCo",
+      "reference:registry:AB:NP_PrvtCo",
+      "reference:registry:AB:Prvt_Act",
+      "reference:registry:AB:PrvtActNP",
+      "reference:registry:AB:RcrtnPblc",
+      "reference:registry:AB:RcrtnPrvt",
+      "reference:registry:AB:Rlgs_Scty",
+      "reference:registry:AB:Rural_Utl",
+      "reference:registry:AB:Trust",
+      "reference:registry:AB:Lodge",
+      "reference:registry:AB:RbcaLodge",
+      "reference:registry:BC:Cemetery",
+      "reference:registry:BC:Libraries",
+      "reference:registry:BC:Parishes",
+      "reference:registry:BC:PF_Scty",
+      "reference:registry:BC:Railways",
+      "reference:registry:BC:Svg_Loan",
+      "reference:registry:BC:TramWays",
+      "reference:registry:BC:Priv_Act",
+      "reference:registry:BC:Trust",
+      "reference:registry:FED:Bank_Act",
+      "reference:registry:FED:BOT%20A_1",
+      "reference:registry:FED:BOT%20A_2",
+      "reference:registry:FED:PFSA",
+      "reference:registry:FED:SpclPrlmt",
+      "reference:registry:MB:MBComDev",
+      "reference:registry:MB:MBCUCP",
+      "reference:registry:MB:MBInsur",
+      "reference:registry:MB:MBNSCoop",
+      "reference:registry:MB:MBRDBond",
+      "reference:registry:MB:MBRegDev",
+      "reference:registry:MB:MBRelSoc",
+      "reference:registry:MB:MBShCoop",
+      "reference:registry:MB:MBSNShr",
+      "reference:registry:MB:MBSShare",
+      "reference:registry:MB:MBTrLoan",
+      "reference:registry:NB:Company",
+      "reference:registry:NB:Cr_Union",
+      "reference:registry:NB:Insurance",
+      "reference:registry:NB:SpclCBAct",
+      "reference:registry:NB:SpclCCAct",
+      "reference:registry:NB:Trust",
+      "reference:registry:NL:NShr_Irnc",
+      "reference:registry:NL:Shr_Irnc",
+      "reference:registry:NS:BlbryAsoc",
+      "reference:registry:NS:Child_Srv",
+      "reference:registry:NS:Coop_Hsng",
+      "reference:registry:NS:Cr_Union",
+      "reference:registry:NS:FPWA",
+      "reference:registry:NS:PCA",
+      "reference:registry:NS:PFCA",
+      "reference:registry:NS:PICA",
+      "reference:registry:NS:Railways",
+      "reference:registry:NS:Rural_Tel",
+      "reference:registry:NS:TLCA",
+      "reference:registry:NS:Phmcy_Act",
+      "reference:registry:NS:Prvt_Act",
+      "reference:registry:NS:Xcpn_Corp",
+      "reference:registry:ON:Coop_NSh",
+      "reference:registry:ON:Coop_Shr",
+      "reference:registry:ON:Cr_Union",
+      "reference:registry:ON:Insurer",
+      "reference:registry:ON:LoanTrust",
+      "reference:registry:ON:SclClbNSh",
+      "reference:registry:ON:SclClbShr",
+      "reference:registry:ON:SplActCrp",
+      "reference:registry:ON:SplCorpSh",
+      "reference:registry:ON:SplNonShr",
+      "reference:registry:PE:Cr_Union",
+      "reference:registry:PE:Insurance",
+      "reference:registry:QC:Mut_Irnc",
+      "reference:registry:QC:SocSecMut",
+      "reference:registry:QC:SyndPro",
+      "reference:registry:SK:4H_Found",
+      "reference:registry:SK:Agri_Food",
+      "reference:registry:SK:AgriMachI",
+      "reference:registry:SK:CmntyBond",
+      "reference:registry:SK:CncrFndtn",
+      "reference:registry:SK:Cr_Union",
+      "reference:registry:SK:Housing",
+      "reference:registry:SK:HrtrlScty",
+      "reference:registry:SK:Insurance",
+      "reference:registry:SK:Irrigate",
+      "reference:registry:SK:Library",
+      "reference:registry:SK:MMHB",
+      "reference:registry:SK:Museum",
+      "reference:registry:SK:NG_Coop",
+      "reference:registry:SK:Prfnl_Asn",
+      "reference:registry:SK:Priv_Act",
+      "reference:registry:SK:Rsctd_Vw",
+      "reference:registry:OSFI:Cdn_Life",
+      "reference:registry:OSFI:CdnFraBnf",
+      "reference:registry:OSFI:CdnMorins",
+      "reference:registry:OSFI:CdnPptCas",
+      "reference:registry:OSFI:Coop_Cred",
+      "reference:registry:OSFI:Coop_Retl",
+      "reference:registry:OSFI:Loan",
+      "reference:registry:OSFI:Trust",
+      "reference:trust:301",
+      "reference:trust:302",
+      "reference:trust:303",
+      "reference:trust:304",
+      "reference:trust:306",
+      "reference:trust:310",
+      "reference:trust:314",
+      "reference:trust:315",
+      "reference:trust:316",
+      "reference:trust:317",
+      "reference:trust:318",
+      "reference:trust:319",
+      "reference:trust:320",
+      "reference:trust:327",
+      "reference:trust:328",
+      "reference:trust:329",
+      "reference:trust:330",
+      "reference:trust:331",
+      "reference:trust:334",
+      "reference:trust:340",
+      "reference:trust:342",
+      "reference:trust:344",
+      "reference:trust:345",
+      "reference:trust:348",
+      "reference:trust:349",
+      "reference:trust:350",
+      "reference:trust:901",
+      "reference:law:bc-member-funded",
+      "reference:law:bc-occupational",
+      "reference:law:ns-nonprofit-coop",
+      "reference:law:yt-member-funded",
+      "reference:law:trust-extra-0",
+      "reference:law:trust-extra-1",
+      "reference:law:trust-extra-2",
+      "reference:law:trust-extra-3",
+      "reference:law:trust-extra-4",
+      "reference:law:trust-extra-5",
+      "reference:law:trust-extra-6",
+      "reference:law:trust-extra-7",
+      "reference:law:trust-extra-8",
+      "reference:law:trust-extra-9",
+      "reference:law:trust-extra-10",
+      "reference:law:indigenous-band",
+      "reference:law:indigenous-government",
+      "reference:law:bc-housing-coop",
+      "reference:law:bc-community-service-coop",
+      "reference:law:on-worker-coop",
+      "reference:law:mb-ukrainian-parish",
+      "reference:law:bc-foreign-llc",
+      "github:elf:AB:60MF",
+      "github:elf:AB:94UQ",
+      "github:elf:AB:B69V",
+      "github:elf:AB:BH5D",
+      "github:elf:AB:DK7L",
+      "github:elf:AB:G65S",
+      "github:elf:AB:PXPK",
+      "github:elf:AB:R0KX",
+      "github:elf:AB:RHVP",
+      "github:elf:AB:TRO6",
+      "github:elf:AB:TS9O",
+      "github:elf:AB:VHXN",
+      "reference:github:ISO%3A20275%3ACA-BC:HLBQ",
+      "github:elf:BC:LRRN",
+      "github:elf:BC:XOYI",
+      "github:elf:CA:59T2",
+      "github:elf:CA:6TRA",
+      "github:elf:CA:M4IF",
+      "github:elf:MB:5ONY",
+      "github:elf:MB:HBCT",
+      "github:elf:MB:Y485",
+      "github:elf:NB:4M62",
+      "reference:github:ISO%3A20275%3ACA-NB:DHGI",
+      "github:elf:NB:JBBW",
+      "github:elf:NB:MY4W",
+      "github:elf:NB:TSQ7",
+      "github:elf:NB:WI0P",
+      "github:elf:NB:ZACY",
+      "github:elf:NL:EBYQ",
+      "github:elf:NT:TPZ2",
+      "github:elf:NT:W126",
+      "github:elf:NS:876U",
+      "github:elf:ON:BOYK",
+      "github:elf:ON:EIDL",
+      "github:elf:ON:ESVK",
+      "github:elf:PE:487P",
+      "github:elf:PE:HK03",
+      "github:elf:PE:JOGO",
+      "github:elf:PE:N745",
+      "github:elf:PE:PFPW",
+      "github:elf:PE:W4DB",
+      "reference:github:ISO%3A20275%3ACA-QC:10UR",
+      "reference:github:ISO%3A20275%3ACA-QC:16GH",
+      "reference:github:ISO%3A20275%3ACA-QC:16RL",
+      "reference:github:ISO%3A20275%3ACA-QC:1VTA",
+      "reference:github:ISO%3A20275%3ACA-QC:27WJ",
+      "reference:github:ISO%3A20275%3ACA-QC:2ODA",
+      "reference:github:ISO%3A20275%3ACA-QC:30IT",
+      "reference:github:ISO%3A20275%3ACA-QC:3C5P",
+      "reference:github:ISO%3A20275%3ACA-QC:3FP6",
+      "reference:github:ISO%3A20275%3ACA-QC:4B4B",
+      "reference:github:ISO%3A20275%3ACA-QC:50Z9",
+      "reference:github:ISO%3A20275%3ACA-QC:52CK",
+      "reference:github:ISO%3A20275%3ACA-QC:6ZCO",
+      "reference:github:ISO%3A20275%3ACA-QC:702U",
+      "reference:github:ISO%3A20275%3ACA-QC:87OW",
+      "reference:github:ISO%3A20275%3ACA-QC:95EN",
+      "reference:github:ISO%3A20275%3ACA-QC:9CB2",
+      "reference:github:ISO%3A20275%3ACA-QC:9CEN",
+      "reference:github:ISO%3A20275%3ACA-QC:9IF2",
+      "reference:github:ISO%3A20275%3ACA-QC:AS7L",
+      "reference:github:ISO%3A20275%3ACA-QC:CG81",
+      "reference:github:ISO%3A20275%3ACA-QC:F9CT",
+      "reference:github:ISO%3A20275%3ACA-QC:GAMO",
+      "reference:github:ISO%3A20275%3ACA-QC:HVWR",
+      "reference:github:ISO%3A20275%3ACA-QC:I3UX",
+      "reference:github:ISO%3A20275%3ACA-QC:J5SC",
+      "reference:github:ISO%3A20275%3ACA-QC:JBU2",
+      "reference:github:ISO%3A20275%3ACA-QC:JI4V",
+      "reference:github:ISO%3A20275%3ACA-QC:JLE0",
+      "reference:github:ISO%3A20275%3ACA-QC:JLZW",
+      "reference:github:ISO%3A20275%3ACA-QC:JQNA",
+      "reference:github:ISO%3A20275%3ACA-QC:JXO5",
+      "reference:github:ISO%3A20275%3ACA-QC:K08P",
+      "reference:github:ISO%3A20275%3ACA-QC:L26C",
+      "reference:github:ISO%3A20275%3ACA-QC:L3XH",
+      "reference:github:ISO%3A20275%3ACA-QC:LN3N",
+      "reference:github:ISO%3A20275%3ACA-QC:MCY8",
+      "reference:github:ISO%3A20275%3ACA-QC:MK1I",
+      "reference:github:ISO%3A20275%3ACA-QC:MQT7",
+      "reference:github:ISO%3A20275%3ACA-QC:MR95",
+      "reference:github:ISO%3A20275%3ACA-QC:NVXN",
+      "reference:github:ISO%3A20275%3ACA-QC:OMUP",
+      "reference:github:ISO%3A20275%3ACA-QC:Q8NY",
+      "reference:github:ISO%3A20275%3ACA-QC:RC3D",
+      "reference:github:ISO%3A20275%3ACA-QC:RPGT",
+      "reference:github:ISO%3A20275%3ACA-QC:S72N",
+      "reference:github:ISO%3A20275%3ACA-QC:TA7J",
+      "reference:github:ISO%3A20275%3ACA-QC:TKAB",
+      "reference:github:ISO%3A20275%3ACA-QC:UVCG",
+      "reference:github:ISO%3A20275%3ACA-QC:V5IH",
+      "reference:github:ISO%3A20275%3ACA-QC:V9GU",
+      "reference:github:ISO%3A20275%3ACA-QC:VGP6",
+      "reference:github:ISO%3A20275%3ACA-QC:VRVJ",
+      "reference:github:ISO%3A20275%3ACA-QC:WGEA",
+      "reference:github:ISO%3A20275%3ACA-QC:XS49",
+      "reference:github:ISO%3A20275%3ACA-QC:XW5K",
+      "reference:github:ISO%3A20275%3ACA-QC:YBMJ",
+      "reference:github:ISO%3A20275%3ACA-QC:YIIS",
+      "reference:github:ISO%3A20275%3ACA-QC:ZGEX",
+      "reference:github:ISO%3A20275%3ACA-QC:ZQQU",
+      "reference:github:ISO%3A20275%3ACA-QC:ZX1F",
+      "github:elf:SK:5EEA",
+      "github:elf:SK:7XZL",
+      "github:elf:SK:FYYY",
+      "reference:github:ISO%3A20275%3ACA-SK:KZDW",
+      "reference:github:REQ%3AQC:MUT",
+      "reference:github:REQ%3AQC:SMU"
+    ],
+    "state": "unassessed_by_this_registry",
+    "reconcile": "Refresh against source hash; assess every new ID and preserve historical IDs; external universe remains open."
+  },
+  "research_protocol": {
+    "status": "open",
+    "inventory_roots": [
+      "Income Tax Act and Regulations, Excise Tax Act and regulations, Excise Act 2001, relevant amending acts and transitional provisions",
+      "FED plus each provincial/territorial statute, regulation, tax administration and year-specific return package; inventory municipality/sector levies if applicable",
+      "Finance federal and provincial tax expenditure inventories and budgets, distinguish proposals from enacted",
+      "CRA forms index, all applicable schedules, line instructions, folios and rulings; provincial counterparts including Revenu Quebec and Alberta",
+      "Treaties, protocols, MLI and relevant jurisprudence; foreign taxes only verified jurisdiction-specific rules or actual documented inputs"
+    ],
+    "unit_of_review": [
+      "authority_id",
+      "section_subsection_paragraph_or_form_line",
+      "edition",
+      "effective_interval",
+      "jurisdiction",
+      "taxpayer_class",
+      "tax_type",
+      "applicability",
+      "cross_references",
+      "rule_ids",
+      "test_ids",
+      "disposition",
+      "source_hash"
+    ],
+    "disposition": [
+      "unread",
+      "reviewed_unmapped",
+      "mapped_to_rule",
+      "noncomputational_with_reason",
+      "not_applicable_with_evidence",
+      "blocked",
+      "superseded_with_history"
+    ],
+    "closure": "Follow statutory cross-references and form-line dependencies to closure. Inventory every source edition, reconcile against other independent inventories, track all unresolved references. No completion claim from repeated checks or number of test cases alone. Report counts read/mapped/excluded/blocked/unmapped per source, tax year and jurisdiction. No blind scraping or rights bypass.",
+    "risk_tests": [
+      "boundary-value and effective-date transitions",
+      "property based ledger conservation and no double credits",
+      "pairwise/t-wise interaction coverage plus exhaustive high-risk rule families",
+      "metamorphic tests only for proved invariants, not assumed monotonic tax",
+      "independent return-line reconciliation, historical replay, differential engine tests",
+      "mutation tests for missing eligibility/incorrect precedence, null, stale version and conflicting rule writers"
+    ]
+  },
+  "dependency_detail": {
+    "residence": [
+      "individual factual ties and deemed status, domestic law then treaty tie-breakers",
+      "arrival/departure and part-year allocation; worldwide vs Canadian-source scope; deemed dispositions and elections",
+      "corporation incorporation and central management/control, treaty override",
+      "trust actual central management/control, deemed-resident rules and contributors/beneficiaries",
+      "partner and beneficiary residence separate from entity residence",
+      "province of residence vs permanent establishment vs payroll vs source and supply nexus",
+      "nonresident withholding, treaty eligibility/beneficial ownership, sections 216/217 elections where applicable, Canadian taxable property and foreign tax credits"
+    ],
+    "registered_plans": [
+      "RRSP room vs deduction limit vs unused contributions, prior-year earned income, annual ceiling, PA/PSPA/PAR and carryforward",
+      "contribution date and first-60-day reporting, deduction year, Schedule 7 and NOA/T1028 evidence",
+      "spousal contributions, attribution on withdrawals, age/maturity, transfers, HBP/LLP repayments, excess contributions and exceptions",
+      "RRSP deduction changes net income and taxable income, then credits/benefits/clawbacks and AMT as applicable; withdrawal income and withholding separate",
+      "TFSA room and residence intervals, prior-year withdrawal restoration, nonresident/excess tax, business/nonqualified/prohibited investments",
+      "FHSA qualifying individual/home, participation room, deduction timing, qualifying/nonqualifying withdrawal and transfer",
+      "RESP/RDSP/RPP/PRPP/DPSP/RRIF and other registered arrangements: distinct plan and taxpayer rules, grants and repayment, death and nonresident cases"
+    ],
+    "net_income_and_credits": [
+      "aggregate all sources and baseline income",
+      "deductions before net income vs after net income, caps and carryforward",
+      "income-tested spouse/dependent/family and benefit calculations; OAS recovery and other clawbacks",
+      "refundable/nonrefundable/transferable credits, provincial ordering and caps",
+      "AMT separate computation, ordinary tax comparison and future credit",
+      "tax withheld/instalments/refund do not change underlying liability"
+    ],
+    "cross_entity": [
+      "deduction by payer vs taxable inclusion by recipient and mismatched timing",
+      "dividend designation and gross-up, corporate pools and refund rules",
+      "trust allocation vs actual cash, deduction restrictions, attribution/TOSI, nonresident beneficiaries",
+      "association and control changes, shared business limit and income/capital grinds",
+      "loss restriction and allocation, related-person transfer, lifecycle and anti-avoidance",
+      "feedback must be explicit statutory solver; no arbitrary cyclic re-evaluation"
+    ],
+    "other_tax_factors": [
+      "foreign currency basis and FX timing",
+      "capital vs income classification, capital loss offset and deemed realization",
+      "province-specific credits, surtax, health premium, minimum tax, payroll and separate returns",
+      "residency and eligibility of every family member; disability, age, tuition, childcare, medical, donations, pension splitting, employment expenses",
+      "GST/HST/QST/PST registration and associated thresholds, exemptions, ITCs and tax-inclusive vs exclusive price",
+      "resource, insurance, financial institution, large group and sector regimes; international minimum tax and local property-related taxes when applicable",
+      "elections, assessments, reassessments, deadlines, penalties/interest separate from prospective lawful tax"
+    ]
+  }
+}
