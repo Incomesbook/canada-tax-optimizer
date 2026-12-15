@@ -1264,7 +1264,24 @@
       }
     ],
     "semantic_rules_reviewed": 0,
-    "next": "Resolve linked instruments and plain-text references, map section-level conditions and amendments to typed rule records. Source target matches do not imply semantic resolution.",
-    "index_storage": "Full per-element compressed index generated locally from immutable official blobs; GitHub manifest and reproducible indexer published, no duplicated French index."
+    "next": "Review locator inventory, annual application provisions, additional regulations and plain-text references; implement typed tax rules with exact source locators and tests.",
+    "index_storage": "Full per-element compressed index generated locally from immutable official blobs; GitHub manifest and reproducible indexer published, no duplicated French index.",
+    "reference_resolution": {
+      "artifact": "planner-api/tax-reference-inventory.json",
+      "sha256": "55620b58c28644a6ac2a02b24a93ed5abc0746f5e613dbbf51e299d09693b6e3",
+      "status": "initial exact/candidate source locator matching complete; legal context review open",
+      "counts": {
+        "pinned_xml": 186,
+        "official_index_only": 7,
+        "pinned_annual_candidate": 10
+      },
+      "lookup_english_records": 5876,
+      "core_act_regulation_relationships": 90,
+      "additional_regulation_documents": 79,
+      "missing_lookup_metadata": [
+        "F-7.8"
+      ],
+      "next": "verify annual candidate texts, exact chapter/date and originating citation, seven official-index-only references; prioritize income tax and mandatory contributions with actual statutory semantics; monitor expanded sources; recursively inventory newly relevant references. Do not claim source closure or activate rules from matches."
+    }
   }
 }
