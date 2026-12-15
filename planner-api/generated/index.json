@@ -302,12 +302,57 @@
       },
       "production_eligible": false
     },
+    "personalReference": {
+      "path": "planner-api/personal-reviewed-reference.json",
+      "bytes": 171926,
+      "sha256": "3f8997320f96d8745f777b0afdc3c671c9f29d952505c0dd358a19c12af4839a",
+      "coverage": {
+        "sourceCount": 41,
+        "rows": 413,
+        "counts": {
+          "atlantic-low-income-reduction": 2,
+          "nl-litr-law": 1,
+          "nb-litr-statutory-base": 1,
+          "dividend-rate": 26,
+          "ownership-legal-reference": 3,
+          "personal-credit-parameters": 56,
+          "mb-family-tax-benefit": 1,
+          "qc-self-qpip-annual": 2,
+          "qc-self-form-publication": 1,
+          "qc-self-schedule-r-historical": 1,
+          "qc-self-schedule-f-historical": 1,
+          "qc-self-schedule-u-historical": 1,
+          "qc-personal-annual": 2,
+          "qc-worker-rule": 1,
+          "qc-bpa-contribution-rule": 1,
+          "nl-litr-maximum": 2,
+          "nl-index-regulation": 1,
+          "nl-litr-base": 1,
+          "nl-litr-history": 2,
+          "nl-bpa-current": 1,
+          "nl-cpi-index": 13,
+          "nb-litr-history": 9,
+          "nb-index-factor": 3,
+          "nu-payroll-rate-sheet": 1,
+          "nu-payroll-employer-guide": 1,
+          "payroll-contributions": 4,
+          "registered-plan-limit": 272,
+          "territorial-employee-payroll-tax": 1,
+          "qc-individual-hsf-thresholds": 2
+        },
+        "creditGroups": 56,
+        "payrollGroups": 4,
+        "production_eligible": false,
+        "automaticRefresh": false
+      },
+      "sourceStatus": "reviewed-snapshot; original timestamps; no automatic refresh"
+    },
     "calculationEngine": "not-yet-integrated"
   },
   "contract": {
     "path": "planner-api/contract.json",
-    "bytes": 2632,
-    "sha256": "dcde005950715820a5ef56011b3bb8deab26dbe2855bafc81e6674387f8d5807"
+    "bytes": 2899,
+    "sha256": "dc43e05bc218c12ea9ba71140840a81a65f3a0e777b6b7f6452aa59f27f6a893"
   },
   "consumers": [
     "financial_catalogue",

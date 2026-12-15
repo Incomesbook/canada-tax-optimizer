@@ -1,0 +1,43 @@
+'use strict';
+// Validate a reviewed public source snapshot, not a second computation engine.
+const hosts=new Set('cdn-contenu.quebec.ca laws.gnb.ca nslegislature.ca publications.saskatchewan.ca www.assembly.nl.ca www.canada.ca www.fin.gov.nt.ca www.gov.mb.ca www.gov.nl.ca www.gov.nu.ca www.ontario.ca www.princeedwardisland.ca www.quebec.ca www.revenuquebec.ca www150.statcan.gc.ca www2.gnb.ca'.split(' '));
+const rowFields=new Set('year region kind edition_year parameters source scope production_eligible section status source_sha256 rate rule_id complete publication_year publication_status dividend credit gross_up statutory_section effective_from_year year_basis credit_base consolidation_date parameter amount_CAD published_value'.split(' '));
+const sourceFields=new Set('url status checked sha256 reference_only cloud_commit delivery_mode cloud_failure'.split(' '));
+const kinds=new Set('personal-credit-parameters payroll-contributions qc-personal-annual qc-worker-rule qc-bpa-contribution-rule mb-family-tax-benefit atlantic-low-income-reduction nb-litr-statutory-base nb-index-factor nb-litr-history nl-litr-law nl-litr-base nl-bpa-current nl-index-regulation nl-litr-maximum nl-cpi-index nl-litr-history territorial-employee-payroll-tax nu-payroll-rate-sheet nu-payroll-employer-guide qc-self-qpip-annual qc-self-form-publication qc-self-schedule-r-historical qc-self-schedule-f-historical qc-self-schedule-u-historical qc-individual-hsf-thresholds ownership-legal-reference dividend-rate registered-plan-limit'.split(' '));
+const decimal=v=>typeof v==='string'&&/^\d+(?:\.\d{1,8})?$/.test(v)&&Number.isFinite(Number(v));
+function publicUrl(value){try{const u=new URL(value);return u.protocol==='https:'&&hosts.has(u.hostname)&&!u.username&&!u.password&&!u.hash;}catch{return false;}}
+function validatePersonalReference(raw,progressive){
+ const d=JSON.parse(raw);
+ if(d.schema!==1||d.production_eligible!==false||d.complete!==false||d.actual_tax_CAD!==null||!Array.isArray(d.rows)||!d.sources||!d.sourceKinds)throw Error('personal reference scope');
+ const keys=Object.keys(d.sources),sourceKinds=d.sourceKinds,kindKeys=Object.keys(sourceKinds);
+ if(kindKeys.length!==kinds.size||kindKeys.some(k=>!kinds.has(k))||keys.length!==41)throw Error('personal reference source coverage');
+ for(const [k,s] of Object.entries(d.sources)){
+  if(!/^[A-Z0-9-]+$/.test(k)||Object.keys(s).some(f=>!sourceFields.has(f))||!publicUrl(s.url)||s.status!=='ok'||!Number.isFinite(Date.parse(s.checked))||!/^[a-f0-9]{64}$/.test(s.sha256)||s.cloud_commit!==undefined&&!/^[a-f0-9]{40}$/.test(s.cloud_commit||''))throw Error('personal source identity '+k);
+ }
+ for(const ks of Object.values(sourceKinds))if(!Array.isArray(ks)||!ks.length||ks.some(k=>!d.sources[k]))throw Error('unknown personal source');
+ const counts={},seen=new Set(),used=new Set();
+ for(const r of d.rows){
+  if(!kinds.has(r.kind)||Object.keys(r).some(k=>!rowFields.has(k))||r.production_eligible===true||r.complete===true||!publicUrl(r.source)||typeof r.scope!=='string'||!r.scope||!['FED','AB','BC','MB','NB','NL','NS','NT','NU','ON','PE','QC','SK','YT','CA-ex-QC'].includes(r.region)||r.year!==undefined&&(!Number.isInteger(r.year)||r.year<1990||r.year>2028))throw Error('personal row scope');
+  const matches=sourceKinds[r.kind].filter(k=>d.sources[k].url===r.source);
+  if(!matches.length||r.source_sha256!==undefined&&!matches.some(k=>d.sources[k].sha256===r.source_sha256))throw Error('personal row source identity');
+  matches.forEach(k=>used.add(k));
+  if(r.parameters&&Object.entries(r.parameters).some(([k,v])=>!/^\w+$/.test(k)||!decimal(v)))throw Error('personal parameter invalid');
+  for(const k of ['rate','credit','gross_up'])if(r[k]!==undefined&&!decimal(r[k]))throw Error('personal rate invalid');
+  if(r.kind==='registered-plan-limit'&&(!['ALDA','DB','DPSP','MP','RRSP','TFSA','YAMPE','YMPE'].includes(r.parameter)||r.amount_CAD!==null&&!decimal(r.amount_CAD)))throw Error('registered plan limit invalid');
+  const id=JSON.stringify([r.kind,r.year,r.region,r.edition_year,r.source,r.parameter,r.dividend,r.rule_id]);
+  if(seen.has(id))throw Error('duplicate personal reference row');seen.add(id);
+  counts[r.kind]=(counts[r.kind]||0)+1;
+ }
+ if(used.size!==keys.length||counts['personal-credit-parameters']!==56||counts['payroll-contributions']!==4||counts['registered-plan-limit']!==272||d.rows.length!==413)throw Error('personal reference incomplete');
+ const credit=d.rows.filter(r=>r.kind==='personal-credit-parameters'),regions=[...new Set(progressive.rows.map(r=>r.region))];
+ for(const [year,edition] of [[2025,2026],[2026,2026],[2026,2027],[2027,2027]])for(const region of regions)if(credit.filter(r=>r.year===year&&r.edition_year===edition&&r.region===region).length!==1)throw Error('personal credit year/edition coverage');
+ const payroll=d.rows.filter(r=>r.kind==='payroll-contributions');
+ for(const year of progressive.coverage.years)for(const region of ['QC','CA-ex-QC']){
+  const r=payroll.find(x=>x.year===year&&x.region===region),p=r?.parameters;
+  if(!p||!['YMPE','YAMPE','basic_exemption','pension_base_rate','pension_first_rate','pension_second_rate','EI_insurable_max','EI_employee_rate','EI_employee_max'].every(k=>decimal(p[k])))throw Error('payroll group coverage');
+  const n=k=>Number(p[k]),cents=v=>Math.round(v*100),first=n('YMPE')-n('basic_exemption'),second=n('YAMPE')-n('YMPE');
+  if(!(first>0&&second>0)||cents(first*n('pension_base_rate'))!==cents(n('pension_base_max'))||cents(first*n('pension_first_rate'))!==cents(n('pension_first_max'))||cents(second*n('pension_second_rate'))!==cents(n('pension_second_max'))||cents(n('EI_insurable_max')*n('EI_employee_rate'))!==cents(n('EI_employee_max')))throw Error('payroll parameter reconciliation');
+ }
+ return {sourceCount:keys.length,rows:d.rows.length,counts,creditGroups:56,payrollGroups:4,production_eligible:false,automaticRefresh:false};
+}
+module.exports={validatePersonalReference};

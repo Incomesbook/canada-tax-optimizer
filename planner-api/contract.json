@@ -15,7 +15,9 @@
     "scope": "evidence; rules require review before production",
     "progressive_reference": "planner-api/generated/progressive-reference.json",
     "progressive_scope": "2026/2027 FED and all 13 regions before credits; QC reviewed snapshot, not live rate refresh; no final tax",
-    "qc_review": "planner-api/qc-reviewed-brackets.json"
+    "qc_review": "planner-api/qc-reviewed-brackets.json",
+    "personal_reference": "planner-api/personal-reviewed-reference.json",
+    "personal_scope": "reviewed public credits, contributions, reductions and statutory limits; not personal eligibility or actual deduction room; original source dates; no automatic refresh"
   },
   "financial": {
     "source": "public provider evidence only",
