@@ -66,8 +66,15 @@ class RecoveryTests(unittest.TestCase):
         self.failed['errors']={'NOC':'timed out'}
         self.write(r.MANIFEST,encode(self.failed))
         self.assertEqual(r.recover(self.root,self.now)['refreshAttempt']['failedSources'],['NOC'])
+    def test_known_gateway_failure_retains_verified_snapshot(self):
+        self.failed['errors']={'EMPLOYMENT':'HTTP Error 502: Bad Gateway','NOC':'HTTP Error 504: Gateway Timeout'}
+        self.write(r.MANIFEST,encode(self.failed))
+        out=r.recover(self.root,self.now)
+        self.assertEqual(out['refreshAttempt']['reason'],'classification-transient-delivery-failure')
+        self.assertEqual(out['refreshAttempt']['failedSources'],['EMPLOYMENT','NOC'])
+        self.assertEqual(out['checkedUtc'],self.prior['checkedUtc']);self.assertEqual(out['sources'],self.prior['sources'])
     def test_no_policy_error_or_unapproved_failures(self):
-        for errors in [{'EMPLOYMENT':'robots denied'},{'EMPLOYMENT':'The read operation timed out','CRA-PROGRESSIVE':'timeout'},{'OTHER':'timed out'},{'EMPLOYMENT':'timed out','NOC':'robots denied'},{'NOC':'schema changed'}]:
+        for errors in [{'EMPLOYMENT':'robots denied'},{'EMPLOYMENT':'The read operation timed out','CRA-PROGRESSIVE':'timeout'},{'OTHER':'timed out'},{'EMPLOYMENT':'timed out','NOC':'robots denied'},{'NOC':'schema changed'},{'EMPLOYMENT':'HTTP Error 403: Forbidden'},{'NOC':'HTTP Error 429: Too Many Requests'},{'OTHER':'HTTP Error 502: Bad Gateway'}]:
             self.failed['errors']=errors
             self.reject_without_mutation('not a recoverable')
     def test_no_changed_tax_bands(self):
