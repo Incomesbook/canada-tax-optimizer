@@ -1311,6 +1311,20 @@
       "all years, regional and other tax scopes",
       "local runtime integration and actual return parity"
     ],
-    "monitor_expansion": "288-source candidate staged locally; blocked publication, active scope still 12; no retry of blocked action"
+    "monitor_expansion": "288-source candidate staged locally; blocked publication, active scope still 12; no retry of blocked action",
+    "sojourner_rule": {
+      "artifact": "planner-api/tax-sojourner-rule.cjs",
+      "status": "conditional-candidate-not-production",
+      "year": 2026,
+      "source": "ITA 250(1)(a), 250(2),(3),(5); CRA Folio S5-F1-C1 paragraphs 1.30-1.38",
+      "remaining": [
+        "factual residential ties and partial-year classification",
+        "actual sojourning vs presence and partial-day evidence",
+        "other 250(1) categories, cessation and treaty adjudication",
+        "1998 grandfather and 126(1.1)(a) separate purpose",
+        "provincial surtax/Quebec relief and PE",
+        "historical and future effective-date review"
+      ]
+    }
   }
 }

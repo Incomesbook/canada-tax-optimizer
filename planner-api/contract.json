@@ -83,7 +83,8 @@
         "quoteAnnualPension": "conditional annual single-profile CPP/QPP; 2025 Schedule 8 line order for self-employment with published year parameters, half-up cent convention, roundingResidualCents explicit; no mixed earnings, actual coverage, T4 reconciliation or final return",
         "quoteFederalBpa": "federal basic personal amount base using assumed net income; not actual entitlement or credit",
         "routePartIResidence": "2026 hypothetical final legal classification with complete dated intervals; Part I route only; unknown and unsupported cases fail closed; no residence determination or tax liability",
-        "quoteSection114Base": "conditional s114 taxable base from caller-supplied pre-determined statutory paragraph (a),(b),(c) amounts; no eligibility inference, no annual tax or production activation"
+        "quoteSection114Base": "conditional s114 taxable base from caller-supplied pre-determined statutory paragraph (a),(b),(c) amounts; no eligibility inference, no annual tax or production activation",
+        "assessSojourner250": "2026 conditional ITA 250(1)(a) threshold from classified calendar-day stays, other deeming exclusions and assumed treaty conclusion; no factual residence or actual tax determination"
       },
       "pension_method_references": [
         {
@@ -113,7 +114,8 @@
         "entity year-end and trust section 94 special computations",
         "provincial and other tax regimes",
         "application provisions by tax year"
-      ]
+      ],
+      "sojourner_component": "planner-api/tax-sojourner-rule.cjs"
     }
   },
   "consumers": [
