@@ -34,7 +34,8 @@ class CorporateTests(unittest.TestCase):
             kind={'CRA-CORP-RATES':'corporate-rates','CRA-BUSINESS-LIMIT':'corporate-business-limit','NL-CORP-SCHEDULE':'corporate-small-schedule'}.get(key,'corporate-regional-rates')
             return lambda raw,year:[dict(x,year=year) for x in BASE['rows'] if x['kind']==kind and x['source']==url]
         parsers={k:(u,parser_for(k,u)) for k,(u,_) in r.PARSERS.items()}
-        with patch.object(r,'PARSERS',parsers):out=r.update(BASE,docs)
+        with patch.object(r,'PARSERS',parsers):out=r.update({**BASE,'refreshAttempt':{'status':'retained-last-verified'}},docs)
+        self.assertNotIn('refreshAttempt',out)
         self.assertEqual([x for x in out['rows'] if x['kind'] not in r.KINDS],[x for x in BASE['rows'] if x['kind'] not in r.KINDS])
         self.assertEqual({k:v for k,v in out['sources'].items() if k not in r.PARSERS},{k:v for k,v in BASE['sources'].items() if k not in r.PARSERS})
         self.assertIsNone(out['actual_tax_CAD'])
@@ -45,6 +46,29 @@ class CorporateTests(unittest.TestCase):
             with self.assertRaises(ValueError):r.refresh(p,lambda _:b'<html>changed</html>')
             self.assertEqual(p.read_bytes(),old)
         with self.assertRaisesRegex(ValueError,'unapproved'):r.fetch_official('https://www.alberta.ca/not-reviewed')
+    def test_http_403_retains_exact_corporate_snapshot(self):
+        from urllib.error import HTTPError
+        for url,stage in [(r.QC_CORP_URL,'document'),(r.AB_CORP_URL,'robots'),(r.CORP_RATE_URL,'document')]:
+            with tempfile.TemporaryDirectory() as t:
+                p=pathlib.Path(t)/'reference.json';p.write_bytes(json.dumps(BASE).encode())
+                def fetch(u):
+                    if u==url:raise HTTPError(u if stage=='document' else 'https://'+r.urlsplit(u).hostname+'/robots.txt',403,'Forbidden',None,None)
+                    return fixture(u)
+                out=r.refresh(p,fetch,allow_retention=True)
+                self.assertEqual(out['rows'],BASE['rows']);self.assertEqual(out['sources'],BASE['sources'])
+                a=out['refreshAttempt'];self.assertEqual(a['status'],'retained-last-verified')
+                self.assertEqual(a['failures'],[{'sourceKey':k,'stage':stage,'httpStatus':403} for k in sorted(r.PARSERS) if r.PARSERS[k][0]==url])
+                self.assertEqual(json.loads(p.read_bytes()),out)
+    def test_other_http_errors_or_unapproved_target_fail_closed(self):
+        from urllib.error import HTTPError
+        for code,target in [(429,r.QC_CORP_URL),(403,'https://example.invalid/'),(500,r.QC_CORP_URL)]:
+            with tempfile.TemporaryDirectory() as t:
+                p=pathlib.Path(t)/'reference.json';old=json.dumps(BASE).encode();p.write_bytes(old)
+                def fetch(u):
+                    if u==r.QC_CORP_URL:raise HTTPError(target,code,'Error',None,None)
+                    return fixture(u)
+                with self.assertRaises(HTTPError):r.refresh(p,fetch,allow_retention=True)
+                self.assertEqual(p.read_bytes(),old)
     def test_undated_changed_rate_rejected(self):
         docs={u:(fixture(u),dt.datetime.now(dt.timezone.utc).isoformat()) for u,_ in r.PARSERS.values()}
         with self.assertRaisesRegex(ValueError,'changed rate requires dated transition evidence'):r.update(BASE,docs)

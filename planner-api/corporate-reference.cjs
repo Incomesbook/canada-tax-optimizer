@@ -13,10 +13,17 @@ function publicUrl(x){try{const u=new URL(x);return u.protocol==='https:'&&!u.us
 function validateCorporateReference(raw){
  const d=JSON.parse(raw);
  if(d.schema!==1||d.production_eligible!==false||d.complete!==false||d.actual_tax_CAD!==null||!Array.isArray(d.rows)||!d.sources)throw Error('corporate reference scope');
+ const attempt=d.refreshAttempt;
  const sourceFields=new Set(['url','checked','status','sha256','cloud_commit','reference_only']),sources=Object.entries(d.sources),counts={},ids=new Set(),used=new Set();
  if(sources.length!==65)throw Error('corporate source coverage');
  for(const [k,s] of sources){
   if(!/^[A-Z0-9-]+$/.test(k)||Object.keys(s).some(f=>!sourceFields.has(f))||!publicUrl(s.url)||s.status!=='ok'||!Number.isFinite(Date.parse(s.checked))||!sha(s.sha256)||s.cloud_commit!==undefined&&(!/^[a-f0-9]{40}$/.test(s.cloud_commit)||s.reference_only!==true))throw Error('corporate source identity '+k);
+ }
+ if(attempt!==undefined){
+  const allowed=['AB-CORP-RATES','CRA-BUSINESS-LIMIT','CRA-CORP-RATES','CRA-CORP-REGIONAL','NL-CORP-SCHEDULE','QC-CORP-RATES'];
+  const a=attempt,at=Date.parse(a?.attemptedUtc),failures=a?.failures;
+  if(!a||Object.keys(a).sort().join(',')!=='attemptedUtc,failures,reason,status'||a.status!=='retained-last-verified'||a.reason!=='corporate-http-403'||!Number.isFinite(at)||!Array.isArray(failures)||!failures.length||failures.length>allowed.length||allowed.some(k=>!d.sources[k]||at<Date.parse(d.sources[k].checked))||failures.some((f,i)=>!f||Object.keys(f).sort().join(',')!=='httpStatus,sourceKey,stage'||!allowed.includes(f.sourceKey)||f.httpStatus!==403||!['robots','document'].includes(f.stage)||i&&failures[i-1].sourceKey>=f.sourceKey))throw Error('corporate refresh attempt');
+  const keys=failures.map(f=>f.sourceKey);if(keys.includes('CRA-CORP-RATES')!==keys.includes('CRA-CORP-REGIONAL')||keys.includes('CRA-CORP-RATES')&&failures.find(f=>f.sourceKey==='CRA-CORP-RATES').stage!==failures.find(f=>f.sourceKey==='CRA-CORP-REGIONAL').stage)throw Error('corporate refresh attempt shared source');
  }
  for(const r of d.rows){
   if(!kinds.has(r.kind)||Object.keys(r).some(k=>!fields.has(k))||r.production_eligible===true||r.complete===true||r.actual_tax_CAD!=null||(!Number.isInteger(r.year)||r.year<2026||(!autoKinds.includes(r.kind)&&r.year!==2026))||![...regions,'FED'].includes(r.region))throw Error('corporate row scope');
@@ -42,6 +49,6 @@ function validateCorporateReference(raw){
  if(qc.small_effective_on_year_start!==true||!date(qc.small_effective)||!rate(qc.small_previous)||on.small!==fed[0].ontario_small||on.general!==fed[0].ontario_general||on.small_previous!==fed[0].ontario_small_previous||on.small_effective!==fed[0].ontario_small_effective||!Array.isArray(sch)||sch.length<4||sch.some((r,i)=>Object.keys(r).sort().join(',')!=='effective,rate'||!date(r.effective)||!rate(r.rate)||i&&r.effective<=sch[i-1].effective)||!sch.some(r=>r.effective===nl.small_effective&&r.rate===nl.small))throw Error('corporate transition consistency');
  const refund=d.rows.find(r=>r.kind==='intercompany-refund-reference');
  if(refund?.cap_numerator!==23||refund?.cap_denominator!==60||refund?.refund_timing!=='claim-not-cash'||JSON.stringify(refund?.pool_order)!=='["NERDTOH","ERDTOH"]'||refund.production_eligible!==false)throw Error('refund reference scope');
- return {rows:d.rows.length,sourceCount:sources.length,kinds:counts,regionalRates:13,ownershipRules:22,production_eligible:false,automaticRefresh:false,automaticRefreshKinds:autoKinds,observationYear:observed[0].year};
+ return {rows:d.rows.length,sourceCount:sources.length,kinds:counts,regionalRates:13,ownershipRules:22,production_eligible:false,automaticRefresh:false,automaticRefreshKinds:autoKinds,observationYear:observed[0].year,...(attempt?{refreshAttempt:attempt}:{})};
 }
 module.exports={validateCorporateReference};

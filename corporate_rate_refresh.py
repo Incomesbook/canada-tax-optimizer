@@ -1,6 +1,8 @@
 """Corporate official rate observation refresh, not taxpayer eligibility. Port of local Account Cost API. Dates remain evidence, not forecast."""
 import datetime as dt
 import json,os,re,tempfile,concurrent.futures
+from urllib.error import HTTPError
+from urllib.parse import urlsplit
 from decimal import Decimal
 import refresh_catalogues as transport
 
@@ -114,7 +116,7 @@ def update(old, documents):
     if old.get('schema')!=1 or old.get('production_eligible') is not False or old.get('complete') is not False or 'actual_tax_CAD' not in old or old['actual_tax_CAD'] is not None:
         raise ValueError('corporate reference scope')
     if set(documents)!={u for u,_ in PARSERS.values()}:raise ValueError('corporate source coverage')
-    out=dict(old);sources=dict(old['sources']);rows=[];years=set()
+    out=dict(old);out.pop('refreshAttempt',None);sources=dict(old['sources']);rows=[];years=set()
     for key,(url,parse) in PARSERS.items():
         raw,checked=documents[url]
         t=dt.datetime.fromisoformat(checked)
@@ -159,15 +161,35 @@ def update(old, documents):
     out['sources']=sources
     return out
 
-def refresh(path,fetch=fetch_official):
+def refresh(path,fetch=fetch_official,*,allow_retention=False):
     old=path.read_bytes()
     urls=list(dict.fromkeys(u for u,_ in PARSERS.values()))
     def read(url):
-        raw=fetch(url)
-        return url,(raw,dt.datetime.now(dt.timezone.utc).isoformat())
+        try:
+            raw=fetch(url)
+            return url,(raw,dt.datetime.now(dt.timezone.utc).isoformat()),None
+        except HTTPError as exc:
+            robots='https://'+urlsplit(url).hostname+'/robots.txt'
+            stage='document' if exc.url==url else 'robots' if exc.url==robots else None
+            if not allow_retention or exc.code!=403 or stage is None:raise
+            return url,None,stage
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
-        docs=dict(pool.map(read,urls))
-    out=update(json.loads(old),docs)
+        results=list(pool.map(read,urls))
+    failures=sorted([{'sourceKey':k,'stage':stage,'httpStatus':403} for url,_,stage in results if stage for k,(u,_) in PARSERS.items() if u==url],key=lambda x:x['sourceKey'])
+    before=json.loads(old)
+    if failures:
+        # Keep the whole corporate observation group coherent, even across year
+        # rollover. No source hash, checked date, value or legal status is advanced.
+        if before.get('schema')!=1 or before.get('production_eligible') is not False or before.get('complete') is not False or before.get('actual_tax_CAD','missing') is not None:
+            raise ValueError('corporate retained scope')
+        if any(before['sources'][k]['url']!=u for k,(u,_) in PARSERS.items()):
+            raise ValueError('corporate retained source identity')
+        out=dict(before)
+        out['refreshAttempt']={'status':'retained-last-verified','reason':'corporate-http-403','attemptedUtc':dt.datetime.now(dt.timezone.utc).isoformat(),'failures':failures}
+        for f in failures:
+            print('::warning title=Corporate source not refreshed::'+f['sourceKey']+' '+f['stage']+' HTTP 403; previous corporate reference retained, not a current refresh',flush=True)
+    else:
+        out=update(before,{url:doc for url,doc,_ in results})
     data=(json.dumps(out,ensure_ascii=False,separators=(',',':'))+'\n').encode('utf8')
     fd,tmp=tempfile.mkstemp(prefix=path.name+'.',suffix='.tmp',dir=path.parent)
     try:
@@ -177,8 +199,9 @@ def refresh(path,fetch=fetch_official):
         if path.read_bytes()!=data:raise ValueError('reference readback')
     finally:
         if os.path.exists(tmp):os.unlink(tmp)
-    for key in PARSERS:print(key,out['sources'][key]['sha256'],flush=True)
+    if not failures:
+        for key in PARSERS:print(key,out['sources'][key]['sha256'],flush=True)
     return out
 
 if __name__=='__main__':
-    refresh(transport.ROOT/'planner-api'/'corporate-reviewed-reference.json')
+    refresh(transport.ROOT/'planner-api'/'corporate-reviewed-reference.json',allow_retention=os.environ.get('GITHUB_ACTIONS')=='true')
