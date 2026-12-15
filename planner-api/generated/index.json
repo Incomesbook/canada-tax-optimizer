@@ -273,27 +273,41 @@
     },
     "progressiveReference": {
       "path": "planner-api/generated/progressive-reference.json",
-      "bytes": 56676,
-      "sha256": "f506f8fd5f85921714970437d5a30c66ee09fdbc0bf353349c0eb5ae5c88d290",
+      "bytes": 61241,
+      "sha256": "beef7afc452c2410c275bacece3c373df2606cf882992478d24152a5498c1360",
       "coverage": {
         "years": [
           2026,
           2027
         ],
-        "regionalGroups": 24,
+        "regionalGroups": 26,
         "federalGroups": 2
       },
-      "missingRegions": [
-        "QC"
-      ],
+      "missingRegions": [],
+      "reviewedQc": {
+        "path": "planner-api/qc-reviewed-brackets.json",
+        "bytes": 3598,
+        "sha256": "15404b7f516185654ee1ba0bfaa6144a199b16097cb050fa284a0ff8c5aa3765"
+      },
+      "bracketCrosscheck": {
+        "groups": 28,
+        "matched": 28,
+        "source": "https://canadataxplanner.com/canada-tax-brackets-2027.csv",
+        "sourceSha256": "e042fe6efda34fe0a13203e83bac05852a6419ffd8668b5610577cadf5e65ffd",
+        "checked": "2026-12-15T00:46:14.912264+00:00",
+        "path": "tax_details/bracket_crosscheck/0.json",
+        "sha256": "2af227091880c920ff1787b781f1727b5a42843de945f5e734b3d45005674988",
+        "bytes": 6640,
+        "authority": "secondary numerical fingerprints only"
+      },
       "production_eligible": false
     },
     "calculationEngine": "not-yet-integrated"
   },
   "contract": {
     "path": "planner-api/contract.json",
-    "bytes": 2537,
-    "sha256": "3effd743ddbe50e74bf578ea6c0b150398c035d2e90067bd9e811325cfd71b93"
+    "bytes": 2632,
+    "sha256": "dcde005950715820a5ef56011b3bb8deab26dbe2855bafc81e6674387f8d5807"
   },
   "consumers": [
     "financial_catalogue",
