@@ -1,20 +1,53 @@
 """Statistics Canada employment trees and historical NOC correspondence."""
-import re, json, time, urllib.parse, urllib.robotparser
+import re, json, time, datetime, email.utils, urllib.error, urllib.parse, urllib.robotparser
 import refresh_catalogues as m
+
+class EmploymentFetch:
+    """Bounded transient retries, sharing the existing crawl-delay clock."""
+    def __init__(self,get,clock=time.monotonic,sleep=time.sleep):
+        self.get,self.clock,self.sleep=get,clock,sleep
+        self.delay,self.last=10,None
+
+    @staticmethod
+    def retry_after(exc):
+        if not isinstance(exc,urllib.error.HTTPError):return 0
+        value=exc.headers.get('Retry-After') if exc.headers else None
+        if not value:return 0
+        try:
+            if value.strip().isdigit():return int(value)
+            date=email.utils.parsedate_to_datetime(value)
+            if date.tzinfo is None:return None
+            return max(0,(date-datetime.datetime.now(datetime.timezone.utc)).total_seconds())
+        except (TypeError,ValueError,OverflowError):return None
+
+    def __call__(self,url):
+        wait=self.delay
+        for attempt in range(3):
+            if self.last is not None:self.sleep(max(0,wait-(self.clock()-self.last)))
+            self.last=self.clock()
+            try:return self.get(url)
+            except (urllib.error.URLError,TimeoutError) as exc:
+                transient=(exc.code in (502,503,504) if isinstance(exc,urllib.error.HTTPError)
+                           else isinstance(exc,TimeoutError) or isinstance(getattr(exc,'reason',None),TimeoutError))
+                if not transient or attempt==2:raise
+                after=self.retry_after(exc)
+                if after is None or after>60:raise
+                self.last=self.clock() # Retry-After starts at the failed response.
+                wait=max(self.delay,10*(2**attempt),after)
+                print('EMPLOYMENT transient retry',attempt+1,'of 2',flush=True)
 
 def employment(k):
     host='https://www23.statcan.gc.ca'
+    request=EmploymentFetch(m.get)
     robot=urllib.robotparser.RobotFileParser()
-    robot.parse(m.get(host+'/robots.txt').decode('utf-8-sig').splitlines())
-    delay=max(10,robot.crawl_delay(m.UA) or 0)
-    last=time.monotonic()
+    robot.parse(request(host+'/robots.txt').decode('utf-8-sig').splitlines())
+    request.delay=max(10,robot.crawl_delay(m.UA) or 0)
+    request.last=request.clock()
     evidence={}
     def fetch(u):
-        nonlocal last
         q=urllib.parse.urlsplit(u)
         if q.scheme!='https' or q.hostname!='www23.statcan.gc.ca' or q.path!='/imdb/p3VD.pl' or not robot.can_fetch(m.UA,u):raise ValueError('invalid URL or robots denied')
-        time.sleep(max(0,delay-(time.monotonic()-last)))
-        last=time.monotonic();b=m.get(u);evidence[u]=m.sha(b);return b
+        b=request(u);evidence[u]=m.sha(b);return b
     out=[]
     for ns,tvd in {'COW':'1305438','LFS':'114258','TYPEWORK':'138491'}.items():
         root=host+'/imdb/p3VD.pl?Function=getVD&TVD='+tvd
