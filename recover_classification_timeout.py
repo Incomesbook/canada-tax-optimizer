@@ -16,7 +16,7 @@ MAX_AGE=dt.timedelta(hours=48)
 MANIFEST='catalogues/manifest.json'
 REASONS={'The read operation timed out','timed out','<urlopen error timed out>'}
 GATEWAY_REASONS={'HTTP Error 502: Bad Gateway','HTTP Error 503: Service Unavailable','HTTP Error 504: Gateway Timeout'}
-RECOVERABLE=frozenset(('EMPLOYMENT','NOC'))
+RECOVERABLE=frozenset(('EMPLOYMENT','NOC','NUANS'))
 
 def git(root,*args):
     return subprocess.check_output(['git','-C',str(root),*args],timeout=30)

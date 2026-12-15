@@ -21,7 +21,7 @@ function validateSharedFilter(contract,manifest){
 function validateRefreshAttempt(m){
  if(!Object.hasOwn(m,'refreshAttempt'))return null;
  const a=m.refreshAttempt,keys=['attemptedUtc','failedSources','reason','retainedCheckedUtc','retainedCommit','status'];
- const failures=a?.failedSources,allowed=['EMPLOYMENT','NOC'];
+ const failures=a?.failedSources,allowed=['EMPLOYMENT','NOC','NUANS'];
  const validFailures=Array.isArray(failures)&&failures.length>0&&failures.length<=allowed.length&&failures.every((k,i)=>allowed.includes(k)&&Object.hasOwn(m.sources||{},k)&&(!i||failures[i-1]<k));
  const reasonOK=['classification-transient-timeout','classification-transient-delivery-failure'].includes(a?.reason)||a?.reason==='EMPLOYMENT-transient-timeout'&&JSON.stringify(failures)==='["EMPLOYMENT"]';
  if(!a||Object.keys(a).sort().join(',')!==keys.join(',')||a.status!=='retained-last-verified'||!reasonOK||!validFailures||a.retainedCheckedUtc!==m.checkedUtc||!/^[a-f0-9]{40}$/.test(a.retainedCommit||'')||!m.sources?.['CRA-PROGRESSIVE'])throw Error('classification retention identity');

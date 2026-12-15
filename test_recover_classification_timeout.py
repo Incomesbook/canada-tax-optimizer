@@ -20,7 +20,7 @@ class RecoveryTests(unittest.TestCase):
         self.run_git('config','core.autocrlf','false')
         self.now=dt.datetime(2026,12,15,15,0,tzinfo=dt.timezone.utc)
         self.prior={'schema':1,'checkedUtc':(self.now-dt.timedelta(hours=2)).isoformat(),'sources':{},'errors':{}}
-        for k,filename in [('EMPLOYMENT','employment'),('NOC','noc'),('CRA-PROGRESSIVE','cra-progressive'),('OTHER','other')]:
+        for k,filename in [('EMPLOYMENT','employment'),('NOC','noc'),('NUANS','nuans'),('CRA-PROGRESSIVE','cra-progressive'),('OTHER','other')]:
             name='catalogues/'+filename+'.json';raw=encode({'kind':k,'rows':[1]})
             self.write(name,raw);self.prior['sources'][k]={'kind':k,'data':ref(name,raw)}
         self.write(r.MANIFEST,encode(self.prior))
@@ -73,8 +73,15 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(out['refreshAttempt']['reason'],'classification-transient-delivery-failure')
         self.assertEqual(out['refreshAttempt']['failedSources'],['EMPLOYMENT','NOC'])
         self.assertEqual(out['checkedUtc'],self.prior['checkedUtc']);self.assertEqual(out['sources'],self.prior['sources'])
+    def test_nuans_and_other_reviewed_delivery_failures(self):
+        self.failed['errors']={'NUANS':'<urlopen error timed out>','EMPLOYMENT':'The read operation timed out','NOC':'HTTP Error 503: Service Unavailable'}
+        self.write(r.MANIFEST,encode(self.failed))
+        out=r.recover(self.root,self.now)
+        self.assertEqual(out['refreshAttempt']['failedSources'],['EMPLOYMENT','NOC','NUANS'])
+        self.assertEqual(out['sources'],self.prior['sources'])
+        self.assertEqual(out['checkedUtc'],self.prior['checkedUtc'])
     def test_no_policy_error_or_unapproved_failures(self):
-        for errors in [{'EMPLOYMENT':'robots denied'},{'EMPLOYMENT':'The read operation timed out','CRA-PROGRESSIVE':'timeout'},{'OTHER':'timed out'},{'EMPLOYMENT':'timed out','NOC':'robots denied'},{'NOC':'schema changed'},{'EMPLOYMENT':'HTTP Error 403: Forbidden'},{'NOC':'HTTP Error 429: Too Many Requests'},{'OTHER':'HTTP Error 502: Bad Gateway'}]:
+        for errors in [{'EMPLOYMENT':'robots denied'},{'EMPLOYMENT':'The read operation timed out','CRA-PROGRESSIVE':'timeout'},{'OTHER':'timed out'},{'EMPLOYMENT':'timed out','NOC':'robots denied'},{'NOC':'schema changed'},{'EMPLOYMENT':'HTTP Error 403: Forbidden'},{'NOC':'HTTP Error 429: Too Many Requests'},{'OTHER':'HTTP Error 502: Bad Gateway'},{'NUANS':'robots denied'},{'NUANS':'HTTP Error 403: Forbidden'},{'NUANS':'HTTP Error 429: Too Many Requests'},{'NUANS':'NUANS coverage'}]:
             self.failed['errors']=errors
             self.reject_without_mutation('not a recoverable')
     def test_no_changed_tax_bands(self):
