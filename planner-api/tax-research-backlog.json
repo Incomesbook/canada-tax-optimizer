@@ -101,7 +101,7 @@
     }
   ],
   "source_coverage": {
-    "federal": "12 monitored core files, not exhaustive",
+    "federal": "six canonical English core documents structurally indexed; bilingual hash observation only; federal closure and semantic review open",
     "regions": {
       "AB": "full statutory and administrative inventory open",
       "BC": "full statutory and administrative inventory open",
@@ -226,5 +226,1045 @@
       "status": "open-tax-first"
     }
   ],
-  "historical_evidence": "147 legal-reference sources previously 144 ok and 3 policy blocked; 350 cards, 132 selected, 14 conditional personal links, 118 missing personal candidate; fee gates not yet separated. Not a tax-only coverage percentage."
+  "historical_evidence": "147 legal-reference sources previously 144 ok and 3 policy blocked; 350 cards, 132 selected, 14 conditional personal links, 118 missing personal candidate; fee gates not yet separated. Not a tax-only coverage percentage.",
+  "language_policy": {
+    "canonical_research_language": "eng",
+    "one_rule_per_legal_provision": true,
+    "legal_authority": "Both enacted official language versions equally authoritative, Official Languages Act s13; https://laws-lois.justice.gc.ca/eng/acts/O-3.01/section-13.html",
+    "secondary_language": "Use French to resolve ambiguity, French-specific amendments or regional material not available in English. Quebec substantive law remains mandatory. Do not deduplicate across jurisdictions. French metadata observation retained as low-cost change sentinel only; no routine parallel semantic processing.",
+    "identity": "Jurisdiction + instrument + canonical legal locator + effective/application interval; language and source hash are provenance, not additional rule IDs. XML ordinals and publisher IDs are locators only, not stable cross-language rule identity.",
+    "comparison": "Six EN/FR document pairs have matching section counts, but XML labels/IDs and element counts differ; no semantic equality claim. French index retained locally as evidence only."
+  },
+  "federal_structural_inventory": {
+    "status": "six initial English core documents indexed; legal semantic mapping open",
+    "source_commit": "37bd482b1bbcff2da542853f6b14c7cf5b6f836f",
+    "manifest": "planner-api/tax-law-index-manifest.json",
+    "manifest_sha256": "600d84f48f00e3e9733de1700f26d5b3226659b99f452017c07de20928995136",
+    "elements": 285741,
+    "sections": 3183,
+    "reference_candidates": 4660,
+    "exact_link_targets": 209,
+    "outside_exact_link_targets": 203,
+    "outside_exact_link_occurrences": 1558,
+    "outside_link_target_inventory": [
+      {
+        "type": "act",
+        "link": "A-1",
+        "occurrences": 2
+      },
+      {
+        "type": "act",
+        "link": "A-10.5",
+        "occurrences": 11
+      },
+      {
+        "type": "act",
+        "link": "A-11.2",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "A-11.9",
+        "occurrences": 5
+      },
+      {
+        "type": "act",
+        "link": "A-13.4",
+        "occurrences": 3
+      },
+      {
+        "type": "act",
+        "link": "A-13.7",
+        "occurrences": 2
+      },
+      {
+        "type": "act",
+        "link": "A-17",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "A-2",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "B-1.01",
+        "occurrences": 45
+      },
+      {
+        "type": "act",
+        "link": "B-2",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "B-3",
+        "occurrences": 42
+      },
+      {
+        "type": "act",
+        "link": "B-9.01",
+        "occurrences": 5
+      },
+      {
+        "type": "act",
+        "link": "B-9.84",
+        "occurrences": 2
+      },
+      {
+        "type": "act",
+        "link": "B-9.857",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "B-9.858",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "B-9.8592",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "B-9.8594",
+        "occurrences": 4
+      },
+      {
+        "type": "act",
+        "link": "B-9.8598",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "C-1.8",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "C-10.10",
+        "occurrences": 7
+      },
+      {
+        "type": "act",
+        "link": "C-10.11",
+        "occurrences": 5
+      },
+      {
+        "type": "act",
+        "link": "C-10.4",
+        "occurrences": 3
+      },
+      {
+        "type": "act",
+        "link": "C-10.58",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "C-10.7",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "C-11.01",
+        "occurrences": 5
+      },
+      {
+        "type": "act",
+        "link": "C-15.1",
+        "occurrences": 2
+      },
+      {
+        "type": "act",
+        "link": "C-16.8",
+        "occurrences": 14
+      },
+      {
+        "type": "act",
+        "link": "C-17",
+        "occurrences": 3
+      },
+      {
+        "type": "act",
+        "link": "C-18.3",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "C-21",
+        "occurrences": 6
+      },
+      {
+        "type": "act",
+        "link": "C-23",
+        "occurrences": 5
+      },
+      {
+        "type": "act",
+        "link": "C-24.2",
+        "occurrences": 2
+      },
+      {
+        "type": "act",
+        "link": "C-24.5",
+        "occurrences": 36
+      },
+      {
+        "type": "act",
+        "link": "C-27.55",
+        "occurrences": 9
+      },
+      {
+        "type": "act",
+        "link": "C-28.5",
+        "occurrences": 11
+      },
+      {
+        "type": "act",
+        "link": "C-29",
+        "occurrences": 2
+      },
+      {
+        "type": "act",
+        "link": "C-29.7",
+        "occurrences": 2
+      },
+      {
+        "type": "act",
+        "link": "C-3",
+        "occurrences": 4
+      },
+      {
+        "type": "act",
+        "link": "C-3.45",
+        "occurrences": 2
+      },
+      {
+        "type": "act",
+        "link": "C-3.5",
+        "occurrences": 17
+      },
+      {
+        "type": "act",
+        "link": "C-3.6",
+        "occurrences": 16
+      },
+      {
+        "type": "act",
+        "link": "C-3.7",
+        "occurrences": 7
+      },
+      {
+        "type": "act",
+        "link": "C-3.75",
+        "occurrences": 4
+      },
+      {
+        "type": "act",
+        "link": "C-31",
+        "occurrences": 2
+      },
+      {
+        "type": "act",
+        "link": "C-36",
+        "occurrences": 12
+      },
+      {
+        "type": "act",
+        "link": "C-38.8",
+        "occurrences": 11
+      },
+      {
+        "type": "act",
+        "link": "C-4.4",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "C-41.01",
+        "occurrences": 5
+      },
+      {
+        "type": "act",
+        "link": "C-42",
+        "occurrences": 7
+      },
+      {
+        "type": "act",
+        "link": "C-44",
+        "occurrences": 7
+      },
+      {
+        "type": "act",
+        "link": "C-45.2",
+        "occurrences": 4
+      },
+      {
+        "type": "act",
+        "link": "C-46",
+        "occurrences": 91
+      },
+      {
+        "type": "act",
+        "link": "C-47",
+        "occurrences": 2
+      },
+      {
+        "type": "act",
+        "link": "C-51",
+        "occurrences": 9
+      },
+      {
+        "type": "act",
+        "link": "C-52",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "C-52.6",
+        "occurrences": 168
+      },
+      {
+        "type": "act",
+        "link": "C-54.011",
+        "occurrences": 75
+      },
+      {
+        "type": "act",
+        "link": "C-6",
+        "occurrences": 2
+      },
+      {
+        "type": "act",
+        "link": "C-7.5",
+        "occurrences": 5
+      },
+      {
+        "type": "act",
+        "link": "C-7.8",
+        "occurrences": 5
+      },
+      {
+        "type": "act",
+        "link": "C-8.3",
+        "occurrences": 12
+      },
+      {
+        "type": "act",
+        "link": "C-8.5",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "D-1.55",
+        "occurrences": 4
+      },
+      {
+        "type": "act",
+        "link": "D-3.4",
+        "occurrences": 2
+      },
+      {
+        "type": "act",
+        "link": "E-14",
+        "occurrences": 48
+      },
+      {
+        "type": "act",
+        "link": "E-2.01",
+        "occurrences": 14
+      },
+      {
+        "type": "act",
+        "link": "E-20",
+        "occurrences": 3
+      },
+      {
+        "type": "act",
+        "link": "E-6.2",
+        "occurrences": 2
+      },
+      {
+        "type": "act",
+        "link": "F-1.4",
+        "occurrences": 2
+      },
+      {
+        "type": "act",
+        "link": "F-11",
+        "occurrences": 27
+      },
+      {
+        "type": "act",
+        "link": "F-11.7",
+        "occurrences": 2
+      },
+      {
+        "type": "act",
+        "link": "F-15",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "F-2.27",
+        "occurrences": 4
+      },
+      {
+        "type": "act",
+        "link": "F-27",
+        "occurrences": 6
+      },
+      {
+        "type": "act",
+        "link": "F-29.4",
+        "occurrences": 6
+      },
+      {
+        "type": "act",
+        "link": "F-29.6",
+        "occurrences": 3
+      },
+      {
+        "type": "act",
+        "link": "F-3.3",
+        "occurrences": 5
+      },
+      {
+        "type": "act",
+        "link": "F-7",
+        "occurrences": 15
+      },
+      {
+        "type": "act",
+        "link": "F-7.8",
+        "occurrences": 11
+      },
+      {
+        "type": "act",
+        "link": "F-8",
+        "occurrences": 2
+      },
+      {
+        "type": "act",
+        "link": "G-10",
+        "occurrences": 3
+      },
+      {
+        "type": "act",
+        "link": "G-11.55",
+        "occurrences": 3
+      },
+      {
+        "type": "act",
+        "link": "G-3.3",
+        "occurrences": 12
+      },
+      {
+        "type": "act",
+        "link": "G-3.7",
+        "occurrences": 3
+      },
+      {
+        "type": "act",
+        "link": "G-4",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "G-5",
+        "occurrences": 3
+      },
+      {
+        "type": "act",
+        "link": "G-9",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "H-0.5",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "H-3.2",
+        "occurrences": 3
+      },
+      {
+        "type": "act",
+        "link": "H-5.7",
+        "occurrences": 27
+      },
+      {
+        "type": "act",
+        "link": "H-5.8",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "H-6",
+        "occurrences": 3
+      },
+      {
+        "type": "act",
+        "link": "I-11",
+        "occurrences": 9
+      },
+      {
+        "type": "act",
+        "link": "I-11.8",
+        "occurrences": 12
+      },
+      {
+        "type": "act",
+        "link": "I-2.5",
+        "occurrences": 6
+      },
+      {
+        "type": "act",
+        "link": "I-21.8",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "I-3",
+        "occurrences": 4
+      },
+      {
+        "type": "act",
+        "link": "I-3.31",
+        "occurrences": 95
+      },
+      {
+        "type": "act",
+        "link": "I-4",
+        "occurrences": 3
+      },
+      {
+        "type": "act",
+        "link": "I-5",
+        "occurrences": 14
+      },
+      {
+        "type": "act",
+        "link": "I-9.2",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "J-1",
+        "occurrences": 6
+      },
+      {
+        "type": "act",
+        "link": "L-1",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "L-2",
+        "occurrences": 6
+      },
+      {
+        "type": "act",
+        "link": "L-7.7",
+        "occurrences": 2
+      },
+      {
+        "type": "act",
+        "link": "L-8",
+        "occurrences": 3
+      },
+      {
+        "type": "act",
+        "link": "M-1.5",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "M-13.6",
+        "occurrences": 6
+      },
+      {
+        "type": "act",
+        "link": "M-5",
+        "occurrences": 2
+      },
+      {
+        "type": "act",
+        "link": "M-6",
+        "occurrences": 3
+      },
+      {
+        "type": "act",
+        "link": "N-11",
+        "occurrences": 7
+      },
+      {
+        "type": "act",
+        "link": "N-26.5",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "N-27.7",
+        "occurrences": 2
+      },
+      {
+        "type": "act",
+        "link": "N-5",
+        "occurrences": 5
+      },
+      {
+        "type": "act",
+        "link": "O-2.4",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "O-2.7",
+        "occurrences": 3
+      },
+      {
+        "type": "act",
+        "link": "O-8",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "O-9",
+        "occurrences": 16
+      },
+      {
+        "type": "act",
+        "link": "P-15.3",
+        "occurrences": 10
+      },
+      {
+        "type": "act",
+        "link": "P-15.8",
+        "occurrences": 3
+      },
+      {
+        "type": "act",
+        "link": "P-21",
+        "occurrences": 2
+      },
+      {
+        "type": "act",
+        "link": "P-24.501",
+        "occurrences": 5
+      },
+      {
+        "type": "act",
+        "link": "P-31.4",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "P-31.55",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "P-36",
+        "occurrences": 4
+      },
+      {
+        "type": "act",
+        "link": "P-4.3",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "P-6",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "P-7.01",
+        "occurrences": 29
+      },
+      {
+        "type": "act",
+        "link": "R-10.6",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "R-11",
+        "occurrences": 3
+      },
+      {
+        "type": "act",
+        "link": "R-4.9",
+        "occurrences": 3
+      },
+      {
+        "type": "act",
+        "link": "R-5.44",
+        "occurrences": 6
+      },
+      {
+        "type": "act",
+        "link": "S-15",
+        "occurrences": 4
+      },
+      {
+        "type": "act",
+        "link": "S-18",
+        "occurrences": 3
+      },
+      {
+        "type": "act",
+        "link": "S-19",
+        "occurrences": 19
+      },
+      {
+        "type": "act",
+        "link": "S-19.6",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "S-22",
+        "occurrences": 6
+      },
+      {
+        "type": "act",
+        "link": "S-22.7",
+        "occurrences": 8
+      },
+      {
+        "type": "act",
+        "link": "S-23",
+        "occurrences": 8
+      },
+      {
+        "type": "act",
+        "link": "S-26",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "S-6.9",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "S-8.35",
+        "occurrences": 12
+      },
+      {
+        "type": "act",
+        "link": "S-8.4",
+        "occurrences": 2
+      },
+      {
+        "type": "act",
+        "link": "S-9",
+        "occurrences": 7
+      },
+      {
+        "type": "act",
+        "link": "T-11.5",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "T-19.8",
+        "occurrences": 6
+      },
+      {
+        "type": "act",
+        "link": "T-2",
+        "occurrences": 23
+      },
+      {
+        "type": "act",
+        "link": "T-3",
+        "occurrences": 3
+      },
+      {
+        "type": "act",
+        "link": "U-0.5",
+        "occurrences": 13
+      },
+      {
+        "type": "act",
+        "link": "U-3.2",
+        "occurrences": 8
+      },
+      {
+        "type": "act",
+        "link": "W-0.8",
+        "occurrences": 5
+      },
+      {
+        "type": "act",
+        "link": "W-11",
+        "occurrences": 2
+      },
+      {
+        "type": "act",
+        "link": "W-11.2",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "W-3",
+        "occurrences": 2
+      },
+      {
+        "type": "act",
+        "link": "W-6",
+        "occurrences": 1
+      },
+      {
+        "type": "act",
+        "link": "const",
+        "occurrences": 7
+      },
+      {
+        "type": "other",
+        "link": "gazette",
+        "occurrences": 29
+      },
+      {
+        "type": "regulation",
+        "link": "C.R.C.,_c._1038",
+        "occurrences": 5
+      },
+      {
+        "type": "regulation",
+        "link": "C.R.C.,_c._1041",
+        "occurrences": 1
+      },
+      {
+        "type": "regulation",
+        "link": "C.R.C.,_c._332",
+        "occurrences": 4
+      },
+      {
+        "type": "regulation",
+        "link": "C.R.C.,_c._870",
+        "occurrences": 7
+      },
+      {
+        "type": "regulation",
+        "link": "SI-83-151",
+        "occurrences": 1
+      },
+      {
+        "type": "regulation",
+        "link": "SOR-2000-217",
+        "occurrences": 1
+      },
+      {
+        "type": "regulation",
+        "link": "SOR-2001-171",
+        "occurrences": 5
+      },
+      {
+        "type": "regulation",
+        "link": "SOR-2001-65",
+        "occurrences": 3
+      },
+      {
+        "type": "regulation",
+        "link": "SOR-2002-227",
+        "occurrences": 2
+      },
+      {
+        "type": "regulation",
+        "link": "SOR-2008-186",
+        "occurrences": 1
+      },
+      {
+        "type": "regulation",
+        "link": "SOR-2010-1291",
+        "occurrences": 1
+      },
+      {
+        "type": "regulation",
+        "link": "SOR-2016-230",
+        "occurrences": 2
+      },
+      {
+        "type": "regulation",
+        "link": "SOR-2018-144",
+        "occurrences": 4
+      },
+      {
+        "type": "regulation",
+        "link": "SOR-2018-145",
+        "occurrences": 4
+      },
+      {
+        "type": "regulation",
+        "link": "SOR-2019-193",
+        "occurrences": 1
+      },
+      {
+        "type": "regulation",
+        "link": "SOR-2022-140",
+        "occurrences": 5
+      },
+      {
+        "type": "regulation",
+        "link": "SOR-2024-157",
+        "occurrences": 2
+      },
+      {
+        "type": "regulation",
+        "link": "SOR-82-498",
+        "occurrences": 4
+      },
+      {
+        "type": "regulation",
+        "link": "SOR-87-49",
+        "occurrences": 1
+      },
+      {
+        "type": "regulation",
+        "link": "SOR-90-594",
+        "occurrences": 1
+      },
+      {
+        "type": "regulation",
+        "link": "SOR-91-30",
+        "occurrences": 4
+      },
+      {
+        "type": "regulation",
+        "link": "SOR-91-51",
+        "occurrences": 9
+      },
+      {
+        "type": "regulation",
+        "link": "SOR-94-785",
+        "occurrences": 2
+      },
+      {
+        "type": "regulation",
+        "link": "SOR-95-169",
+        "occurrences": 1
+      },
+      {
+        "type": "regulation",
+        "link": "SOR-96-188",
+        "occurrences": 4
+      },
+      {
+        "type": "regulation",
+        "link": "SOR-96-332",
+        "occurrences": 13
+      },
+      {
+        "type": "regulation",
+        "link": "SOR-96-40",
+        "occurrences": 20
+      },
+      {
+        "type": "regulation",
+        "link": "SOR-96-445",
+        "occurrences": 9
+      },
+      {
+        "type": "regulation",
+        "link": "SOR-96-46",
+        "occurrences": 1
+      },
+      {
+        "type": "regulation",
+        "link": "SOR-97-321",
+        "occurrences": 1
+      },
+      {
+        "type": "regulation",
+        "link": "SOR-98-282",
+        "occurrences": 1
+      },
+      {
+        "type": "unknown",
+        "link": "2019_29",
+        "occurrences": 2
+      },
+      {
+        "type": "unknown",
+        "link": "2021_23",
+        "occurrences": 3
+      },
+      {
+        "type": "unknown",
+        "link": "2022_10",
+        "occurrences": 4
+      },
+      {
+        "type": "unknown",
+        "link": "2022_5",
+        "occurrences": 1
+      },
+      {
+        "type": "unknown",
+        "link": "2023_14",
+        "occurrences": 1
+      },
+      {
+        "type": "unknown",
+        "link": "2023_26",
+        "occurrences": 6
+      },
+      {
+        "type": "unknown",
+        "link": "2024_15",
+        "occurrences": 5
+      },
+      {
+        "type": "unknown",
+        "link": "2024_17",
+        "occurrences": 9
+      },
+      {
+        "type": "unknown",
+        "link": "2024_20",
+        "occurrences": 4
+      },
+      {
+        "type": "unknown",
+        "link": "2024_32",
+        "occurrences": 1
+      },
+      {
+        "type": "unknown",
+        "link": "2026_1",
+        "occurrences": 2
+      },
+      {
+        "type": "unknown",
+        "link": "2026_2",
+        "occurrences": 2
+      },
+      {
+        "type": "unknown",
+        "link": "2026_22",
+        "occurrences": 6
+      },
+      {
+        "type": "unknown",
+        "link": "2026_25",
+        "occurrences": 1
+      },
+      {
+        "type": "unknown",
+        "link": "2026_3",
+        "occurrences": 4
+      }
+    ],
+    "semantic_rules_reviewed": 0,
+    "next": "Resolve linked instruments and plain-text references, map section-level conditions and amendments to typed rule records. Source target matches do not imply semantic resolution.",
+    "index_storage": "Full per-element compressed index generated locally from immutable official blobs; GitHub manifest and reproducible indexer published, no duplicated French index."
+  }
 }

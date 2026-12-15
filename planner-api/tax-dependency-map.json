@@ -1263,5 +1263,13 @@
       "resource, insurance, financial institution, large group and sector regimes; international minimum tax and local property-related taxes when applicable",
       "elections, assessments, reassessments, deadlines, penalties/interest separate from prospective lawful tax"
     ]
+  },
+  "language_policy": {
+    "canonical_research_language": "eng",
+    "one_rule_per_legal_provision": true,
+    "legal_authority": "Both enacted official language versions equally authoritative, Official Languages Act s13; https://laws-lois.justice.gc.ca/eng/acts/O-3.01/section-13.html",
+    "secondary_language": "Use French to resolve ambiguity, French-specific amendments or regional material not available in English. Quebec substantive law remains mandatory. Do not deduplicate across jurisdictions. French metadata observation retained as low-cost change sentinel only; no routine parallel semantic processing.",
+    "identity": "Jurisdiction + instrument + canonical legal locator + effective/application interval; language and source hash are provenance, not additional rule IDs. XML ordinals and publisher IDs are locators only, not stable cross-language rule identity.",
+    "comparison": "Six EN/FR document pairs have matching section counts, but XML labels/IDs and element counts differ; no semantic equality claim. French index retained locally as evidence only."
   }
 }

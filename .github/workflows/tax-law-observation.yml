@@ -20,6 +20,8 @@ jobs:
         run: node --test planner-api/tax-dependency-validation.test.cjs
       - name: Test source observation
         run: python3 -B -m unittest discover -s planner-api -p test_tax_law_monitor.py
+      - name: Test structural indexer
+        run: python3 -B -m unittest discover -s planner-api -p test_tax_law_index.py
       - name: Observe official core federal law versions
         env:
           GH_TOKEN: ${{ github.token }}
