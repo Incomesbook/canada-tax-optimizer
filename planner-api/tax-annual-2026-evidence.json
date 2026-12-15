@@ -1,0 +1,112 @@
+{
+  "schema": "annual-2026-official-evidence/v1",
+  "checked_on": "2026-12-15",
+  "records": [
+    {
+      "link": "2026_1",
+      "status": "royal_assent_identity_verified",
+      "title": "Canada Groceries and Essentials Benefit Act",
+      "bill": "C-19",
+      "assent": "2026-02-12",
+      "metadata_url": "https://www.parl.ca/legisinfo/en/bill/45-1/c-19",
+      "enacted_text_url": "https://www.parl.ca/DocumentViewer/en/45-1/bill/C-19/royal-assent",
+      "reviewed_locators": [
+        "s.3 (ITA 122.5)",
+        "s.6 coordinating amendments"
+      ],
+      "dependency_candidates": [
+        "benefit eligibility, income and adjusted income, family and shared custody, specified payment months",
+        "Coordination with C-15 depends on assent and effective provisions; avoid duplicate deemed payments"
+      ],
+      "semantic_complete": false
+    },
+    {
+      "link": "2026_2",
+      "status": "royal_assent_identity_verified",
+      "title": "Making Life More Affordable for Canadians Act",
+      "bill": "C-4",
+      "assent": "2026-03-12",
+      "metadata_url": "https://www.parl.ca/legisinfo/en/bill/45-1/c-4",
+      "enacted_text_url": "https://www.parl.ca/DocumentViewer/en/45-1/bill/C-4/royal-assent",
+      "reviewed_locators": [
+        "s.2(1)-(4), ITA 117(2)",
+        "s.2.1",
+        "s.3, ETA 123(1)"
+      ],
+      "dependency_candidates": [
+        "lowest federal marginal rate 2025 14.5%; 2026 onward 14% subject to subsequent amendments",
+        "Audit every credit depending on appropriate percentage, not just brackets",
+        "First-time homebuyer definition depends on age, citizenship/permanent residence, prior occupancy/ownership, spouse and dates; deemed commencement 2025-03-20"
+      ],
+      "semantic_complete": false
+    },
+    {
+      "link": "2026_3",
+      "status": "royal_assent_identity_verified",
+      "title": "Budget 2025 Implementation Act, No. 1",
+      "bill": "C-15",
+      "assent": "2026-03-26",
+      "metadata_url": "https://www.parl.ca/legisinfo/en/bill/45-1/c-15",
+      "enacted_text_url": "https://www.parl.ca/documentviewer/en/45-1/bill/C-15/royal-assent",
+      "reviewed_locators": [
+        "table of provisions, Parts 1-4"
+      ],
+      "dependency_candidates": [
+        "ITA, ITR, GST/HST, digital services tax repeal and transitional rules, underused housing, luxury items, First Nations GST, global minimum tax consequential amendments"
+      ],
+      "semantic_complete": false
+    },
+    {
+      "link": "2026_22",
+      "status": "royal_assent_identity_verified",
+      "title": "Spring Economic Update 2026 Implementation Act",
+      "bill": "C-30",
+      "assent": "2026-06-18",
+      "metadata_url": "https://www.parl.ca/legisinfo/en/bill/45-1/c-30",
+      "enacted_text_url": "https://www.parl.ca/DocumentViewer/en/45-1/bill/C-30/royal-assent",
+      "reviewed_locators": [
+        "ss.2-6",
+        "table of provisions Parts 1-3"
+      ],
+      "dependency_candidates": [
+        "labour mobility deduction changed cap and distance conditions, 2026 onward; indexing after 2026",
+        "qualifying business transfer to trust or wholly owned purchaser, cooperative conversion; disposition after 2023; remaining eligibility predicates must be reviewed",
+        "Home Buyers Plan repayment relief, fuel and alcohol excise, CPP and EI"
+      ],
+      "semantic_complete": false
+    },
+    {
+      "link": "2026_25",
+      "status": "royal_assent_identity_verified",
+      "title": "Canadian Fuel Affordability Act",
+      "bill": "C-38",
+      "assent": "2026-10-29",
+      "metadata_url": "https://www.parl.ca/legisinfo/en/bill/45-1/c-38",
+      "enacted_text_url": "https://www.parl.ca/DocumentViewer/en/45-1/bill/C-38/royal-assent",
+      "reviewed_locators": [
+        "ss.2-3; ETA Schedule I 9.2,9.3"
+      ],
+      "dependency_candidates": [
+        "tax payable date and fuel class; temporary suspension until 2027-01-31 and half regular rates 2027-02-01 through 2027-03-31, separate deemed commencement"
+      ],
+      "semantic_complete": false
+    },
+    {
+      "link": "const",
+      "status": "official_corpus_identified",
+      "title": "Constitution Acts, 1867 to 1982",
+      "url": "https://laws-lois.justice.gc.ca/eng/Const/FullText.html",
+      "semantic_complete": false,
+      "remaining": "map exact originating sections and constitutional references"
+    },
+    {
+      "link": "gazette",
+      "status": "official_publication_identified_issue_unresolved",
+      "title": "Canada Gazette",
+      "url": "https://gazette.gc.ca/accueil-home-eng.html",
+      "semantic_complete": false,
+      "remaining": "identify each issue and statutory instrument; Part I proposals distinct from Part II regulations and Part III acts"
+    }
+  ],
+  "production_eligible": false
+}

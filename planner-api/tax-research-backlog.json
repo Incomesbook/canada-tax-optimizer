@@ -1264,7 +1264,7 @@
       }
     ],
     "semantic_rules_reviewed": 0,
-    "next": "Review locator inventory, annual application provisions, additional regulations and plain-text references; implement typed tax rules with exact source locators and tests.",
+    "next": "Expand automatic metadata observation to existing pinned research corpus, then source-to-rule implementation with priority residence, tax year, income and credit dependencies. No registration or annual cost work.",
     "index_storage": "Full per-element compressed index generated locally from immutable official blobs; GitHub manifest and reproducible indexer published, no duplicated French index.",
     "reference_resolution": {
       "artifact": "planner-api/tax-reference-inventory.json",
@@ -1281,7 +1281,23 @@
       "missing_lookup_metadata": [
         "F-7.8"
       ],
-      "next": "verify annual candidate texts, exact chapter/date and originating citation, seven official-index-only references; prioritize income tax and mandatory contributions with actual statutory semantics; monitor expanded sources; recursively inventory newly relevant references. Do not claim source closure or activate rules from matches."
+      "next": "Annual/context inventory available. Perform semantic rule mapping, date/precedence review and source monitoring expansion; 2026 royal assent identities verified separately. Do not claim legal closure."
+    },
+    "annual_context_review": {
+      "artifact": "planner-api/tax-annual-context-inventory.json",
+      "sha256": "eec718483625828f0e696a220ec462a11278a4e941bb1e175e3ac1aff1d155cf",
+      "evidence": "planner-api/tax-annual-2026-evidence.json",
+      "status": "identity and structural context verified, semantic applicability open",
+      "scope": 18,
+      "pinned_documents": 11,
+      "sections": 5609,
+      "elements": 134158,
+      "explicit_core_mention_candidates": 435,
+      "origin_occurrences": 98,
+      "royal_assent_identity_verified_2026": 5,
+      "constitution_corpus_identified": true,
+      "gazette_publication_identified": true,
+      "remaining": "Review exact Gazette reference context, distinguish standing publication duties from citations to specific issues; Constitution exact provisions; F-7.8 historical relationship and current successor; map all annual sections and transitional provisions to rule registry. XML annual chapters 2026 absent; official Parliament royal-assent texts available, not yet machine-pinned. Reference identity does not establish applicability."
     }
   }
 }
