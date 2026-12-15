@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Verify document catalogue processor
-        run: python3 -B -m unittest -v test_cra_document_sources test_cra_filing_groups test_employment_sources test_registered_limits_refresh
+        run: python3 -B -m unittest -v test_cra_document_sources test_cra_filing_groups test_employment_sources test_registered_limits_refresh test_payroll_reference_refresh
       - name: Fetch and validate public sources
         id: refresh
         if: ${{ !inputs.assemble_only }}
@@ -29,6 +29,7 @@ jobs:
         run: |
           python3 -B refresh_catalogues.py
           python3 -B registered_limits_refresh.py
+          python3 -B payroll_reference_refresh.py
       - name: Assemble verified planner API
         id: planner
         if: ${{ inputs.assemble_only || steps.refresh.outcome == 'success' }}
