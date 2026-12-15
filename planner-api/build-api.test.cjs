@@ -8,11 +8,11 @@ test('verified generated index and every form preserve catalogue membership',()=
  assert.equal(index.production_eligible,false);assert.equal(index.decision_ready,false);assert.equal(index.financial.selectableForms,d.forms.filter(x=>!x.referenceOnly).length);assert.equal(forms.forms.length,d.forms.length);
  const flat=g=>g.flatMap(t=>t.categories.flatMap(c=>c.organizations.flatMap(o=>o.products)));
  for(let i=0;i<d.forms.length;i++){const f=forms.forms[i],original=d.forms[i];assert.equal(f.id,original.id);const a=flat(f.account),b=f.direction.flatMap(x=>flat(x.groups));assert.deepEqual([...new Set(a.map(x=>x.productId))].sort(),original.products.map(x=>x.id).sort());assert.deepEqual([...new Set(b.map(x=>x.productId))].sort(),original.products.map(x=>x.id).sort());}
- for(const r of [index.classification.manifest,...index.classification.artifacts,index.financial.source,index.financial.projections,index.tax.progressiveReference,index.contract])verifyBytes(fs.readFileSync(path.join(root,r.path)),r);
+ for(const r of [index.classification.manifest,...index.classification.artifacts,index.financial.source,index.financial.projections,index.tax.progressiveReference,index.classification.formCodeMapping.source,index.classification.formCodeMapping.index,index.contract])verifyBytes(fs.readFileSync(path.join(root,r.path)),r);
  assert.match(index.tax.commit,/^[a-f0-9]{40}$/);assert.equal(index.tax.calculationEngine,'not-yet-integrated');
 });
 test('exact pinned source rebuild is byte reproducible and tampered tax evidence rejected',{skip:process.env.PLANNER_TEST_ONLINE!=='1'},()=>{
  const index=require('./generated/index.json'),tax=fetchTax(index.tax.commit),b=build(root,tax);
- assert.deepEqual(b.index,index);assert.deepEqual(b.formBytes,fs.readFileSync(path.join(root,'planner-api/generated/forms.json')));assert.deepEqual(b.progressiveBytes,fs.readFileSync(path.join(root,'planner-api/generated/progressive-reference.json')));
+ assert.deepEqual(b.index,index);assert.deepEqual(b.formBytes,fs.readFileSync(path.join(root,'planner-api/generated/forms.json')));assert.deepEqual(b.progressiveBytes,fs.readFileSync(path.join(root,'planner-api/generated/progressive-reference.json')));assert.deepEqual(b.legalCodesBytes,fs.readFileSync(path.join(root,'planner-api/generated/legal-codes.json')));
  const corrupt=Buffer.concat([tax.client,Buffer.from(' ')]);assert.throws(()=>build(root,{...tax,client:corrupt}),/integrity mismatch/);
 });

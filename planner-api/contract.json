@@ -4,7 +4,10 @@
   "production_eligible": false,
   "classifications": {
     "manifest": "catalogues/manifest.json",
-    "source": "Incomesbook/canada-tax-optimizer"
+    "source": "Incomesbook/canada-tax-optimizer",
+    "crosswalk": "planner-api/legal-crosswalk.json",
+    "code_index": "planner-api/generated/legal-codes.json",
+    "unassigned": "retain source code as reference, not inferred applicability"
   },
   "tax": {
     "source": "Incomesbook/canada-open-registry-feed",

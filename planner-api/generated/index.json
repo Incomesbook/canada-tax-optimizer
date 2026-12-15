@@ -192,7 +192,28 @@
         "sha256": "0ea820efa5ae99e408b4a0b286dde43a43bff3c148332f3c9ae8f23d17623e99"
       }
     ],
-    "formCodeMapping": "not-yet-integrated"
+    "formCodeMapping": {
+      "source": {
+        "path": "planner-api/legal-crosswalk.json",
+        "bytes": 26678,
+        "sha256": "47942264c1a8dedc24baea7a9d39fdd3a80117e0fea21cf75a2b0a126ee5cead"
+      },
+      "index": {
+        "path": "planner-api/generated/legal-codes.json",
+        "bytes": 336098,
+        "sha256": "2470d143727a81794fca9498449fae4d13c8d845eecdd627b06af80c6a4b6daf"
+      },
+      "coverage": {
+        "forms": 350,
+        "linkedForms": 304,
+        "unlinkedForms": 46,
+        "uniqueCodes": 632,
+        "records": 661,
+        "mappedCodes": 479,
+        "unassignedCodes": 153
+      },
+      "production_eligible": false
+    }
   },
   "financial": {
     "source": {
@@ -202,8 +223,8 @@
     },
     "projections": {
       "path": "planner-api/generated/forms.json",
-      "bytes": 807988,
-      "sha256": "343cbf407d33b27ad4da5b707b8114160c923a4ee66a0535546cc7a0f72d6cfb"
+      "bytes": 836431,
+      "sha256": "88a348c6cdd5d44d2d0de5c8d6563f2b6216853857c14329f0178032d4a1bf0c"
     },
     "coverage": {
       "forms": 350,
@@ -271,8 +292,8 @@
   },
   "contract": {
     "path": "planner-api/contract.json",
-    "bytes": 2343,
-    "sha256": "2ef6c0d4055a7e2de9342c3643498a0c7e8682a60dee98385e35e84754195cd9"
+    "bytes": 2537,
+    "sha256": "3effd743ddbe50e74bf578ea6c0b150398c035d2e90067bd9e811325cfd71b93"
   },
   "consumers": [
     "financial_catalogue",
