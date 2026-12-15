@@ -80,9 +80,25 @@
       "rounding": "combined component rounded once; federal/regional rounding adjustment explicit",
       "production_eligible": false,
       "additional_entrypoints": {
-        "quoteAnnualPension": "conditional full-year single employee or self-employed CPP/QPP reference; base credit and deduction partition to cents; no mixed earnings, actual coverage, payroll reconciliation or final liability",
+        "quoteAnnualPension": "conditional annual single-profile CPP/QPP; 2025 Schedule 8 line order for self-employment with published year parameters, half-up cent convention, roundingResidualCents explicit; no mixed earnings, actual coverage, T4 reconciliation or final return",
         "quoteFederalBpa": "federal basic personal amount base using assumed net income; not actual entitlement or credit"
-      }
+      },
+      "pension_method_references": [
+        {
+          "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s8/5000-s8-25e.pdf",
+          "year": 2025,
+          "part": 4,
+          "page": 7,
+          "lines": "10-17"
+        },
+        {
+          "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s8/5005-s8-25e.pdf",
+          "year": 2025,
+          "part": 3,
+          "page": 6,
+          "lines": "10-15"
+        }
+      ]
     }
   },
   "consumers": [

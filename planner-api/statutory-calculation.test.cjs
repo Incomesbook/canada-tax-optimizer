@@ -11,11 +11,11 @@ test('fail closed for unknown baseline, excess deduction, stale evidence and gap
 const {quoteAnnualPension,quoteFederalBpa}=require('./statutory-calculation.cjs');
 const personal=require('./personal-reviewed-reference.json');
 const pnow=Math.max(...Object.values(personal.sources).map(s=>Date.parse(s.checked)))+3600000;
-test('annual pension components match public maxima and reconcile every cent',()=>{
+test('annual pension components match published maxima and expose rounding residual',()=>{
  for(const year of [2026,2027])for(const region of ['QC','CA-ex-QC'])for(const profile of ['employee','self-employed']){
   const row=personal.rows.find(r=>r.kind==='payroll-contributions'&&r.year===year&&r.region===region),mult=profile==='employee'?1:2;
   for(const earningsCents of [0,350000,350005,350011,350017,1000000,7460000,7670000,10000000]){
-   const x=quoteAnnualPension({reference:personal,year,region,profile,earningsCents,now:pnow});assert.equal(x.status,'conditional');const c=x.components;assert.equal(c.creditBaseCents+c.deductionCents,c.payableCents);assert.equal(c.baseCents+c.firstAdditionalCents+c.secondAdditionalCents,c.payableCents);assert.equal(x.actualContributionCAD,null);if(earningsCents===10000000)assert.equal(c.payableCents,Math.round(mult*(Number(row.parameters.pension_max)+Number(row.parameters.pension_second_max))*100));
+   const x=quoteAnnualPension({reference:personal,year,region,profile,earningsCents,now:pnow});assert.equal(x.status,'conditional');const c=x.components;assert.equal(c.creditBaseCents+c.deductionCents-c.payableCents,c.roundingResidualCents);assert.equal(c.roundingResidualCents,profile==='self-employed'?c.baseCents%2:0);assert.equal(c.baseCents+c.firstAdditionalCents+c.secondAdditionalCents,c.payableCents);assert.equal(x.actualContributionCAD,null);if(earningsCents===10000000)assert.equal(c.payableCents,Math.round(mult*(Number(row.parameters.pension_max)+Number(row.parameters.pension_second_max))*100));
   }
  }
 });
@@ -31,4 +31,4 @@ test('BPA base reaches both ends of published phaseout and fails closed',()=>{
  assert.equal(quoteAnnualPension({reference:bad,year:2026,region:'CA-ex-QC',profile:'employee',earningsCents:100000,now:pnow}).reason,'parameter-inconsistency');
 });
 
-test('odd-cent self-employed base is allocated once, not twice',()=>{const r=quoteAnnualPension({reference:personal,year:2026,region:'CA-ex-QC',profile:'self-employed',earningsCents:350011,now:pnow});assert.equal(r.components.baseCents,1);assert.equal(r.components.creditBaseCents,1);assert.equal(r.components.deductionCents,0);assert.equal(r.components.payableCents,1);});
+test('odd-cent self-employed base follows Schedule 8 line reuse; residual explicit',()=>{const r=quoteAnnualPension({reference:personal,year:2026,region:'CA-ex-QC',profile:'self-employed',earningsCents:350011,now:pnow});assert.equal(r.components.baseCents,1);assert.equal(r.components.creditBaseCents,1);assert.equal(r.components.deductionCents,1);assert.equal(r.components.payableCents,1);assert.equal(r.components.roundingResidualCents,1);});

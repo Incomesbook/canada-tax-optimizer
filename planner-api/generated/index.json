@@ -409,8 +409,8 @@
     "calculationEngine": "partial-statutory-component",
     "statutoryCalculation": {
       "path": "planner-api/statutory-calculation.cjs",
-      "bytes": 8273,
-      "sha256": "773df25e3081e0bd1717767bde5a5324c5e82c5f9b29779af998f387d9108486",
+      "bytes": 8703,
+      "sha256": "80b84491a1411b9a9dcf35cce0dd94460065177a41d913f267ae491968a10f0e",
       "entrypoint": "quoteStatutoryBrackets",
       "additionalEntrypoints": [
         "quoteAnnualPension",
@@ -423,8 +423,8 @@
   },
   "contract": {
     "path": "planner-api/contract.json",
-    "bytes": 4128,
-    "sha256": "218edb269fbf27bd1dbc84e5f05dc83316e58464628721a56043acc6cfce305a"
+    "bytes": 4652,
+    "sha256": "539292107f26ddca498942fc6e06b2f3b09462cf2061b9a8e20b482b51503dc2"
   },
   "consumers": [
     "financial_catalogue",

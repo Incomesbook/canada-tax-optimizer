@@ -58,8 +58,10 @@ function quoteStatutoryBrackets({reference,year,region,baselineCents,incrementCe
    const p=row.parameters,amt=k=>decimal(p[k],2),rate=k=>decimal(p[k],8),ym=amt('YMPE'),ya=amt('YAMPE'),ex=amt('basic_exemption'),a=rate('pension_base_rate'),b=rate('pension_first_rate'),c=rate('pension_second_rate');
    if(!(ym>ex&&ya>ym&&ya<=MAX&&a>0n&&b>0n&&c>0n&&a+b<D8/2n&&c<D8/2n)||a+b!==rate('pension_rate')||half((ym-ex)*a,D8)!==amt('pension_base_max')||half((ym-ex)*b,D8)!==amt('pension_first_max')||half((ya-ym)*c,D8)!==amt('pension_second_max')||amt('pension_base_max')+amt('pension_first_max')!==amt('pension_max'))throw Error('parameter-inconsistency');
    const x=BigInt(earningsCents),min=(a,b)=>a<b?a:b,pos=x=>x>0n?x:0n,first=pos(min(x,ym)-ex),second=pos(min(x,ya)-ym),mult=profile==='employee'?1n:2n;
-   const base=half(first*a*mult,D8),enhanced1=half(first*b*mult,D8),enhanced2=half(second*c*mult,D8),credit=mult===1n?base:half(base,2n),deduction=base-credit+enhanced1+enhanced2,payable=base+enhanced1+enhanced2;
-   return {...out,status:'conditional',reason:'single-full-year-pensionable-profile-not-return-or-payroll',year,region,profile,earningsCents,components:{baseCents:Number(base),firstAdditionalCents:Number(enhanced1),secondAdditionalCents:Number(enhanced2),payableCents:Number(payable),creditBaseCents:Number(credit),deductionCents:Number(deduction)},source};
+   // CRA 5000-S8 E(25) Part 4 lines 10-17; 5005-S8 E(25) Part 3 lines 10-15.
+   // Reuse the same rounded half-base for the deduction, not a balancing remainder.
+   const base=half(first*a*mult,D8),enhanced1=half(first*b*mult,D8),enhanced2=half(second*c*mult,D8),credit=mult===1n?base:half(base,2n),deduction=(mult===1n?0n:credit)+enhanced1+enhanced2,payable=base+enhanced1+enhanced2;
+   return {...out,status:'conditional',reason:'single-full-year-pensionable-profile-not-return-or-payroll',year,region,profile,earningsCents,components:{baseCents:Number(base),firstAdditionalCents:Number(enhanced1),secondAdditionalCents:Number(enhanced2),payableCents:Number(payable),creditBaseCents:Number(credit),deductionCents:Number(deduction),roundingResidualCents:Number(credit+deduction-payable)},method:profile==='self-employed'?'2025-Schedule-8-order-with-reviewed-year-parameters; half-up cent convention; final return not verified':'annual-required-contribution-reference-not-T4-reconciliation',source};
   }catch(e){return {...out,reason:e.message};}
  }
  function quoteFederalBpa({reference,year,assumedNetIncomeCents,now=Date.now()}={}){
