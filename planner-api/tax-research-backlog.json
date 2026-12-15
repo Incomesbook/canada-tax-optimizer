@@ -1,0 +1,230 @@
+{
+  "schema": "tax-research-backlog/v1",
+  "as_of": "2026-12-15",
+  "priority": "tax-only-first",
+  "complete": false,
+  "acceptance": "Every applicable rule for each canonical and newly discovered legal form, year/period and jurisdiction is mapped to reviewed law, executed, independently tested and reconciled. Unknown remains unresolved, never zero. No source-count proxy for completeness.",
+  "authority_graph": "planner-api/tax-dependency-map.json",
+  "update_contract": {
+    "stages": [
+      "discover change using structured source or authorized adapter",
+      "record versioned source hash and precise effective/application dates",
+      "classify change as editorial, numeric parameter, eligibility, formula, precedence, new tax, repeal, or unknown",
+      "trace statutory cross-references and downstream affected rules, scenarios and return lines",
+      "generate candidate with evidence and tests; do not treat a proposal as law",
+      "validate types, date ranges, exceptions, conflict resolution, dependencies and ledger conservation",
+      "compare old/new rules on affected scenarios and historical regressions",
+      "publish approved immutable manifest atomically; invalidate affected caches and verify all three UI consumers; preserve rollback"
+    ],
+    "automation": "Existing catalogue refresh remains unchanged. Federal monitor observes metadata daily; no rule activation from changed content. Future pre-reviewed parameter adapters may auto-publish only within validated contract; novel semantics require review. Do not silently continue to label affected current calculations complete after a source revision.",
+    "failure": "Last verified bundle remains available with explicit freshness/review status; no substitution or invented rates; no taxpayer records on GitHub."
+  },
+  "sources": [
+    {
+      "id": "justice-xml",
+      "url": "https://github.com/justicecanada/laws-lois-xml",
+      "role": "federal consolidated law and regulations",
+      "status": "initial 12-file bilingual monitor",
+      "licence": "repository LICENSE.md declares Open Government Licence Canada"
+    },
+    {
+      "id": "legisinfo",
+      "url": "https://www.parl.ca/legisinfo/en/bills",
+      "role": "bill stages, assent and JSON/XML discovery",
+      "status": "adapter pending; assent distinct from commencement"
+    },
+    {
+      "id": "federal-tax-measures",
+      "url": "https://www.canada.ca/en/department-finance/services/publications/federal-tax-expenditures.html",
+      "role": "cross-inventory of tax measures",
+      "status": "inventory pending"
+    },
+    {
+      "id": "cra-t4127",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/t4127-payroll-deductions-formulas-computer-programs.html",
+      "role": "dated payroll formula and parameter versions",
+      "status": "reconcile existing importer; formula coverage open"
+    },
+    {
+      "id": "cra-interest",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/prescribed-interest-rates.html",
+      "role": "quarterly prescribed interest",
+      "status": "adapter and penalty rule coverage pending"
+    },
+    {
+      "id": "cra-corp",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/provincial-territorial-corporation-tax.html",
+      "role": "regional corporate tax and PE",
+      "status": "reconcile local and GitHub reference"
+    },
+    {
+      "id": "cra-personal",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/provincial-territorial-tax-credits-individuals.html",
+      "role": "regional individual forms and credits",
+      "status": "all region/period inventories pending"
+    },
+    {
+      "id": "qc-tp1015",
+      "url": "https://www.revenuquebec.ca/en/online-services/forms-and-publications/current-details/tp-1015-f-v/",
+      "role": "Quebec employer formulas; not annual self-employed proof",
+      "status": "check access permission; no bypass"
+    },
+    {
+      "id": "t3mj",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t3mj.html",
+      "role": "multi-jurisdiction trust tax",
+      "status": "form-line crosswalk pending"
+    },
+    {
+      "id": "open-data",
+      "url": "https://open.canada.ca/en/access-our-application-programming-interface-api",
+      "role": "read-only CKAN dataset discovery",
+      "status": "candidate; datasets need scope and licence validation"
+    },
+    {
+      "id": "finance-library",
+      "url": "https://fin-ca.libguides.com/c.php?g=724127&p=5184925",
+      "role": "regional law discovery",
+      "status": "inventory regional legislation and regulation sources"
+    },
+    {
+      "id": "openfisca",
+      "url": "https://openfisca.org/doc/key-concepts/parameters.html",
+      "role": "parameter period and dependency design reference",
+      "status": "design only"
+    },
+    {
+      "id": "policyengine-ca",
+      "url": "https://github.com/PolicyEngine/policyengine-canada",
+      "role": "individual tax-benefit comparison candidate",
+      "status": "AGPL-3.0; no import or install; coverage and compatibility review pending"
+    }
+  ],
+  "source_coverage": {
+    "federal": "12 monitored core files, not exhaustive",
+    "regions": {
+      "AB": "full statutory and administrative inventory open",
+      "BC": "full statutory and administrative inventory open",
+      "MB": "full statutory and administrative inventory open",
+      "NB": "full statutory and administrative inventory open",
+      "NL": "full statutory and administrative inventory open",
+      "NS": "full statutory and administrative inventory open",
+      "NT": "full statutory and administrative inventory open",
+      "NU": "full statutory and administrative inventory open",
+      "ON": "full statutory and administrative inventory open",
+      "PE": "full statutory and administrative inventory open",
+      "QC": "full statutory and administrative inventory open",
+      "SK": "full statutory and administrative inventory open",
+      "YT": "full statutory and administrative inventory open"
+    },
+    "municipal_sector": "applicability inventory open"
+  },
+  "tasks": [
+    {
+      "id": "TX00",
+      "scope": "Rule schema, typed predicates/operations, period and precedence validator, review state, provenance, independent source inventory",
+      "status": "open"
+    },
+    {
+      "id": "TX01",
+      "scope": "Reconcile all 350 existing form IDs and all missing external codes; classify tax subject vs aliases/registration/designations",
+      "status": "open"
+    },
+    {
+      "id": "TX02",
+      "scope": "Individual/corporate/trust residence and treaty rules, source and multi-PE per tax and dated taxpayer",
+      "status": "open"
+    },
+    {
+      "id": "TX03",
+      "scope": "Income classification, baseline income, deductions, FX, losses, capital pools and lifecycle",
+      "status": "open"
+    },
+    {
+      "id": "TX04",
+      "scope": "Full individual tax 13 regions + FED, multiple profiles, credits/benefits/AMT/TOSI, 2026/2027 first then historical/future",
+      "status": "open"
+    },
+    {
+      "id": "TX05",
+      "scope": "Payroll and mandatory contributions, mixed profiles, territorial/QC special rules; 2027 QC QPIP self and NL LITR pending evidence",
+      "status": "open"
+    },
+    {
+      "id": "TX06",
+      "scope": "All corporation regimes, association, small business and passive income, Part IV/XIV, multi-PE, refunds, special sectors",
+      "status": "open"
+    },
+    {
+      "id": "TX07",
+      "scope": "All trust codes, actual/deemed residency, GRE/QDT, ordinary/top rates, QET/RCA/SIFT/EOT/ELHT, exemptions, allocations and T3MJ",
+      "status": "open"
+    },
+    {
+      "id": "TX08",
+      "scope": "Partnerships, cooperatives, charities, NPO, public and other statutory entities; eligibility and special regimes",
+      "status": "open"
+    },
+    {
+      "id": "TX09",
+      "scope": "RRSP/TFSA/FHSA/RESP/RDSP/RPP/PRPP/RRIF and all other plans; room, carryover, deductions, withdrawals, attribution, residence, excess",
+      "status": "open"
+    },
+    {
+      "id": "TX10",
+      "scope": "Treaties, foreign income, withholding, foreign credits, elections and anti-avoidance",
+      "status": "open"
+    },
+    {
+      "id": "TX11",
+      "scope": "Combined personal and mixed ownership chains, statutory feedback, cross-taxpayer ledger and multi-year state",
+      "status": "open"
+    },
+    {
+      "id": "TX12",
+      "scope": "Indirect and transaction tax inventory, GST/HST/PST/QST, recoverability and activity/nexus",
+      "status": "open"
+    },
+    {
+      "id": "TX13",
+      "scope": "Compliance separately from lawful prospective tax: filing/payment deadlines, instalments, late/incorrect filings, remittances, interest quarter/day, special penalty taxes, waiver/relief. Unknown noncompliance never assumed; distinguish actual liabilities and stress scenarios",
+      "status": "open"
+    },
+    {
+      "id": "TX14",
+      "scope": "Effective/marginal rates and tax cash-outflow vs net liability, personal vs retained capital; common denominator and no double-counts",
+      "status": "open"
+    },
+    {
+      "id": "TX15",
+      "scope": "Source update adapters for federal amendments and all 13 regions, historical replay, new-form and missing-rule detection; approved rule release and E2E",
+      "status": "open"
+    },
+    {
+      "id": "TX16",
+      "scope": "Full tax-only coverage ledger, source cross-reference closure, independent reference/return examples, combinatorial and boundary tests, all three consumers",
+      "status": "open"
+    },
+    {
+      "id": "OLD-A15-E2E",
+      "scope": "Post-compression forced browser fallback and full 5640 scenario retest; prior parity 5640 on old transport; current loader 7/7",
+      "status": "deferred-non-tax"
+    },
+    {
+      "id": "OLD-A08-A09-FEES",
+      "scope": "Regional filing expenses AB BC MB NT NU YT, complete annual and one-off prices; do not activate uncertain fees",
+      "status": "deferred-cost-after-tax"
+    },
+    {
+      "id": "OLD-A15-BANK",
+      "scope": "Authorized bank-rate source import and field-level parity; registry exists but no new automation active",
+      "status": "deferred-cost-after-tax"
+    },
+    {
+      "id": "OLD-A16",
+      "scope": "Final coverage and economic acceptance across all forms, amounts, expenses and UI; no forced 91000 target",
+      "status": "open-tax-first"
+    }
+  ],
+  "historical_evidence": "147 legal-reference sources previously 144 ok and 3 policy blocked; 350 cards, 132 selected, 14 conditional personal links, 118 missing personal candidate; fee gates not yet separated. Not a tax-only coverage percentage."
+}

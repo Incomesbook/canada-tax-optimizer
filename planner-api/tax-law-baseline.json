@@ -1,0 +1,57 @@
+{
+  "schema": "federal-tax-source-observation/v1",
+  "repository": "justicecanada/laws-lois-xml",
+  "commit": "37bd482b1bbcff2da542853f6b14c7cf5b6f836f",
+  "observation_only": true,
+  "legal_rules_reviewed": false,
+  "entries": {
+    "eng/acts/C-8.xml": {
+      "sha": "efdc584f34dfabcd1324ce163b46fd2845b1ea8d",
+      "size": 953696
+    },
+    "eng/acts/E-14.1.xml": {
+      "sha": "df2569dfa0ab226b33705092af0919d13d0ab897",
+      "size": 1199042
+    },
+    "eng/acts/E-15.xml": {
+      "sha": "b3cfd84ecbd25e5ad1c298a6cdc9342e091655bb",
+      "size": 4856455
+    },
+    "eng/acts/E-5.6.xml": {
+      "sha": "55ed02729287efb7fcaa3a0933e78f333d4cdd82",
+      "size": 1174145
+    },
+    "eng/acts/I-3.3.xml": {
+      "sha": "ea9e5aadd96601b3ba97ce4aa754535bbe8a008f",
+      "size": 14083038
+    },
+    "eng/regulations/C.R.C.,_c._945.xml": {
+      "sha": "9c760d3097cdcbae99a0246980230ec50ff83fec",
+      "size": 5696749
+    },
+    "fra/lois/C-8.xml": {
+      "sha": "a1e9125399fc70c7980e09d9b68aa61c3f2a9905",
+      "size": 1000065
+    },
+    "fra/lois/E-14.1.xml": {
+      "sha": "ba74ed9b0d5601bd2376c5185b3dff681aaeaff7",
+      "size": 1255386
+    },
+    "fra/lois/E-15.xml": {
+      "sha": "b30c3c4e6250a93210a9c372e5e75840b797438b",
+      "size": 5024880
+    },
+    "fra/lois/E-5.6.xml": {
+      "sha": "61b540f26c31b30f2cdd5e91528c2b1f285b25d2",
+      "size": 1224325
+    },
+    "fra/lois/I-3.3.xml": {
+      "sha": "6caf26e00576cbb2246ebf8371ba1ddeff6eaa7f",
+      "size": 14877874
+    },
+    "fra/reglements/C.R.C.,_ch._945.xml": {
+      "sha": "5eb2024d1533fcd62b45fc38db05bc1aab574ad6",
+      "size": 5995927
+    }
+  }
+}
