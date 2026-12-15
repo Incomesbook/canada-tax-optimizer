@@ -423,12 +423,11 @@
   },
   "contract": {
     "path": "planner-api/contract.json",
-    "bytes": 4652,
-    "sha256": "539292107f26ddca498942fc6e06b2f3b09462cf2061b9a8e20b482b51503dc2"
+    "bytes": 6717,
+    "sha256": "6c5861f89eab8544ede84846b03cf359c56468ccfd65b4177442cae1ec08d6bd"
   },
   "consumers": [
     "financial_catalogue",
-    "comparison_legal_form_menu",
-    "ownership_legal_form_menu"
+    "shared_legal_form_filter"
   ]
 }

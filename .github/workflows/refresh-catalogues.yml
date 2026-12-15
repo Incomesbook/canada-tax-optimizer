@@ -12,7 +12,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: official-classifications-${{ github.ref }}
+  group: official-classifications
   cancel-in-progress: false
 jobs:
   refresh:

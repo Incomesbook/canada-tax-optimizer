@@ -1,6 +1,6 @@
 'use strict';
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
-const {build,fetchTax,verifyBytes}=require('./build-api.cjs');
+const {build,fetchTax,verifyBytes,validateSharedFilter}=require('./build-api.cjs');
 const root=path.resolve(__dirname,'..');
 test('hash and length mismatch rejected',()=>{const x=Buffer.from('test');assert.throws(()=>verifyBytes(x,{path:'bad',bytes:4,sha256:'0'.repeat(64)}));});
 test('verified generated index and every form preserve catalogue membership',()=>{
@@ -15,4 +15,10 @@ test('exact pinned source rebuild is byte reproducible and tampered tax evidence
  const index=require('./generated/index.json'),tax=fetchTax(index.tax.commit),b=build(root,tax);
  assert.deepEqual(b.index,index);assert.deepEqual(b.formBytes,fs.readFileSync(path.join(root,'planner-api/generated/forms.json')));assert.deepEqual(b.progressiveBytes,fs.readFileSync(path.join(root,'planner-api/generated/progressive-reference.json')));assert.deepEqual(b.legalCodesBytes,fs.readFileSync(path.join(root,'planner-api/generated/legal-codes.json')));
  const corrupt=Buffer.concat([tax.client,Buffer.from(' ')]);assert.throws(()=>build(root,{...tax,client:corrupt}),/integrity mismatch/);
+});
+
+test('one shared filter uses verified source IDs and the same public catalogue without duplicated selection state',()=>{
+ const c=require('./contract.json'),m=require('../catalogues/manifest.json'),index=require('./generated/index.json'),f=validateSharedFilter(c,m);
+ assert.deepEqual(index.consumers,c.consumers);assert.equal(f.dimensions.length,9);assert.equal(new Set(f.dimensions.map(x=>x.id)).size,9);
+ for(const change of [x=>x.shared_filter.dimensions.push(x.shared_filter.dimensions[0]),x=>x.shared_filter.dimensions[0].sources.push('UNKNOWN'),x=>x.shared_filter.private_selection_upload=true,x=>x.consumers.push('duplicate_filter'),x=>x.shared_filter.forms.identity='name']){const d=structuredClone(c);change(d);assert.throws(()=>validateSharedFilter(d,m),/shared filter/);}
 });

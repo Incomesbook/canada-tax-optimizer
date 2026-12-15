@@ -103,14 +103,111 @@
   },
   "consumers": [
     "financial_catalogue",
-    "comparison_legal_form_menu",
-    "ownership_legal_form_menu"
+    "shared_legal_form_filter"
   ],
   "assembly": {
     "entrypoint": "planner-api/build-api.cjs",
     "index": "planner-api/generated/index.json",
     "forms": "planner-api/generated/forms.json",
     "source_integrity": "sha256-and-length",
+    "production_eligible": false
+  },
+  "shared_filter": {
+    "schema": "canada-planner-shared-filter/v1",
+    "id": "legal-scenario-scope",
+    "consumers": [
+      "comparison",
+      "ownership"
+    ],
+    "selection_state": "single-local-state",
+    "private_selection_upload": false,
+    "dimensions": [
+      {
+        "id": "activity",
+        "mode": "scenario",
+        "sources": [
+          "NAICS"
+        ]
+      },
+      {
+        "id": "region",
+        "mode": "scenario",
+        "sources": [
+          "RC4018",
+          "CRA-GEOGRAPHY"
+        ]
+      },
+      {
+        "id": "form",
+        "mode": "scenario",
+        "sources": [
+          "NUANS",
+          "ELF",
+          "REQ-QC",
+          "CRA-FILING-GROUPS"
+        ]
+      },
+      {
+        "id": "registration",
+        "mode": "scenario",
+        "sources": [
+          "CRA-GEOGRAPHY",
+          "NUANS"
+        ]
+      },
+      {
+        "id": "naics",
+        "mode": "classification-context",
+        "sources": [
+          "NAICS"
+        ]
+      },
+      {
+        "id": "role",
+        "mode": "scenario",
+        "sources": [
+          "EMPLOYMENT",
+          "T4",
+          "T5013",
+          "CRS",
+          "OOR"
+        ]
+      },
+      {
+        "id": "income",
+        "mode": "scenario",
+        "sources": [
+          "T1",
+          "T1-EFILE",
+          "CRA-FILING-GROUPS"
+        ]
+      },
+      {
+        "id": "pe",
+        "mode": "scenario",
+        "sources": [
+          "T2-PE-FIELDS",
+          "CRA-GEOGRAPHY"
+        ]
+      },
+      {
+        "id": "noc",
+        "mode": "classification-context",
+        "sources": [
+          "NOC",
+          "NOC-CROSSWALK"
+        ]
+      }
+    ],
+    "forms": {
+      "path": "planner-api/generated/forms.json",
+      "identity": "id",
+      "selectable": "referenceOnly=false",
+      "references": "referenceOnly=true; display-only; no inferred eligibility"
+    },
+    "legal_codes": "planner-api/generated/legal-codes.json",
+    "classification_manifest": "catalogues/manifest.json",
+    "tax_index": "planner-api/generated/index.json",
     "production_eligible": false
   }
 }
