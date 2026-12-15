@@ -70,7 +70,7 @@
       "complete"
     ],
     "unknown": "null, never invented zero",
-    "engine_status": "partial public statutory bracket component; existing local engine remains authoritative",
+    "engine_status": "partial public statutory bracket, annual single-profile pension and federal BPA components; existing local engine remains authoritative for other calculations",
     "statutory_component": {
       "path": "planner-api/statutory-calculation.cjs",
       "entrypoint": "quoteStatutoryBrackets",
@@ -78,7 +78,11 @@
       "baseline_required": true,
       "deduction": "explicit hypothetical amount limited to increment; no actual eligibility inference",
       "rounding": "combined component rounded once; federal/regional rounding adjustment explicit",
-      "production_eligible": false
+      "production_eligible": false,
+      "additional_entrypoints": {
+        "quoteAnnualPension": "conditional full-year single employee or self-employed CPP/QPP reference; base credit and deduction partition to cents; no mixed earnings, actual coverage, payroll reconciliation or final liability",
+        "quoteFederalBpa": "federal basic personal amount base using assumed net income; not actual entitlement or credit"
+      }
     }
   },
   "consumers": [

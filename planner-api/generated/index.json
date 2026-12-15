@@ -409,18 +409,22 @@
     "calculationEngine": "partial-statutory-component",
     "statutoryCalculation": {
       "path": "planner-api/statutory-calculation.cjs",
-      "bytes": 3701,
-      "sha256": "3541f5c78ef43364c268b82e8ca8cf3e8a7354f8ebbb1344ae41529aeb81b574",
+      "bytes": 8273,
+      "sha256": "773df25e3081e0bd1717767bde5a5324c5e82c5f9b29779af998f387d9108486",
       "entrypoint": "quoteStatutoryBrackets",
+      "additionalEntrypoints": [
+        "quoteAnnualPension",
+        "quoteFederalBpa"
+      ],
       "inputUnit": "integer CAD cents",
-      "scope": "before credits and adjustments; hypothetical deduction; actual liability unknown",
+      "scope": "brackets before credits and adjustments; hypothetical deduction; annual CPP/QPP and federal BPA bases; actual liability unknown",
       "production_eligible": false
     }
   },
   "contract": {
     "path": "planner-api/contract.json",
-    "bytes": 3660,
-    "sha256": "37375d6dfebf240c1add2c9cd902e032032ac8493b79d327547d1dff9f3a9ad6"
+    "bytes": 4128,
+    "sha256": "218edb269fbf27bd1dbc84e5f05dc83316e58464628721a56043acc6cfce305a"
   },
   "consumers": [
     "financial_catalogue",
