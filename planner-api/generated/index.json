@@ -5,10 +5,20 @@
   "classification": {
     "manifest": {
       "path": "catalogues/manifest.json",
-      "bytes": 320331,
-      "sha256": "17dedbf8fa07896982e79f77450dbf352ec9a8a245aa3db5575e2bbe37990b7f"
+      "bytes": 320634,
+      "sha256": "6cc360e63a373b6da339e147d7b94d859791b13bf8bca3e2bb3a2df8f58a72dd"
     },
     "checked": "2026-12-15T14:14:27.186883+00:00",
+    "refreshAttempt": {
+      "status": "retained-last-verified",
+      "reason": "classification-transient-delivery-failure",
+      "attemptedUtc": "2026-12-15T15:16:40.214981+00:00",
+      "retainedCheckedUtc": "2026-12-15T14:14:27.186883+00:00",
+      "retainedCommit": "ffc2461aee8140e013964489954a9b8dc714d470",
+      "failedSources": [
+        "EMPLOYMENT"
+      ]
+    },
     "sourceCount": 28,
     "artifacts": [
       {
@@ -305,7 +315,7 @@
     "personalReference": {
       "path": "planner-api/personal-reviewed-reference.json",
       "bytes": 171926,
-      "sha256": "eeed179ae80ad7f5b7c174e779c62b9bda6fb7f1db16e484b9f371a8b9fa9157",
+      "sha256": "3dceaead9a91def6b18ea299ca1425f7a963e5b05cfeb8ad55058d12a4873d5a",
       "coverage": {
         "sourceCount": 41,
         "rows": 413,
@@ -354,8 +364,8 @@
     },
     "corporateReference": {
       "path": "planner-api/corporate-reviewed-reference.json",
-      "bytes": 63211,
-      "sha256": "97c51285ee9b3203b0238a484ba8ef904b5d7a9fc0e4ff7c601a85b8c29a9143",
+      "bytes": 63423,
+      "sha256": "1c6806d3b4734b0aea67e0904f7fa7608442185b2585168a06d5bf28914d56e8",
       "coverage": {
         "rows": 114,
         "sourceCount": 65,
@@ -414,9 +424,21 @@
           "corporate-business-limit",
           "corporate-small-schedule"
         ],
-        "observationYear": 2026
+        "observationYear": 2026,
+        "refreshAttempt": {
+          "status": "retained-last-verified",
+          "reason": "corporate-http-403",
+          "attemptedUtc": "2026-12-15T15:16:42.536190+00:00",
+          "failures": [
+            {
+              "sourceKey": "QC-CORP-RATES",
+              "stage": "document",
+              "httpStatus": 403
+            }
+          ]
+        }
       },
-      "sourceStatus": "mixed: automatic dated corporate rate observations; special reviewed facts retain original timestamps"
+      "sourceStatus": "retained-last-verified: corporate HTTP 403; no current corporate refresh"
     },
     "calculationEngine": "partial-statutory-component",
     "statutoryCalculation": {
