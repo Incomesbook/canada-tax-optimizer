@@ -77,4 +77,5 @@ function quoteStatutoryBrackets({reference,year,region,baselineCents,incrementCe
   }catch(e){return {...out,reason:e.message};}
  }
 
-module.exports={quoteStatutoryBrackets,quoteAnnualPension,quoteFederalBpa};
+const {routePartIResidence,quoteSection114Base}=require('./tax-residence-route.cjs');
+module.exports={quoteStatutoryBrackets,quoteAnnualPension,quoteFederalBpa,routePartIResidence,quoteSection114Base};

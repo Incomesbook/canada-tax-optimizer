@@ -26,6 +26,8 @@ jobs:
         run: python3 -B -m unittest discover -s planner-api -p test_tax_reference_resolver.py
       - name: Test annual amendment context indexer
         run: python3 -B -m unittest discover -s planner-api -p test_tax_annual_context.py
+      - name: Test conditional Part I residence component
+        run: node --test planner-api/tax-residence-route.test.cjs planner-api/statutory-calculation.test.cjs
       - name: Observe official core federal law versions
         env:
           GH_TOKEN: ${{ github.token }}

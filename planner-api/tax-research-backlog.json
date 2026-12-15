@@ -1299,5 +1299,18 @@
       "gazette_publication_identified": true,
       "remaining": "Review exact Gazette reference context, distinguish standing publication duties from citations to specific issues; Constitution exact provisions; F-7.8 historical relationship and current successor; map all annual sections and transitional provisions to rule registry. XML annual chapters 2026 absent; official Parliament royal-assent texts available, not yet machine-pinned. Reference identity does not establish applicability."
     }
+  },
+  "residence_rule_component": {
+    "status": "candidate component, tests required; not production",
+    "scope": "2026 hypothetical final Part I residence classification and s114 arithmetic only",
+    "artifact": "planner-api/tax-residence-route.cjs",
+    "remaining": [
+      "actual classification with full exceptions and statutory versions",
+      "Part I income and deduction base eligibility",
+      "nonresident nexus and elections, trust section 94 special calculations",
+      "all years, regional and other tax scopes",
+      "local runtime integration and actual return parity"
+    ],
+    "monitor_expansion": "288-source candidate staged locally; blocked publication, active scope still 12; no retry of blocked action"
   }
 }
