@@ -1,0 +1,68 @@
+{
+  "schema": "canada-planner-api/v1",
+  "status": "candidate-contract-not-production",
+  "production_eligible": false,
+  "classifications": {
+    "manifest": "catalogues/manifest.json",
+    "source": "Incomesbook/canada-tax-optimizer"
+  },
+  "tax": {
+    "source": "Incomesbook/canada-open-registry-feed",
+    "artifact": "tax_client.json",
+    "scope": "evidence; rules require review before production"
+  },
+  "financial": {
+    "source": "public provider evidence only",
+    "grouping_module": "planner-api/account-grouping.cjs",
+    "grouping_modes": [
+      "account",
+      "direction"
+    ],
+    "account_hierarchy": [
+      "legalFormId",
+      "type_and_currency",
+      "category",
+      "providerId",
+      "productId"
+    ],
+    "direction_hierarchy": [
+      "legalFormId",
+      "direction",
+      "type_and_currency",
+      "category",
+      "providerId",
+      "productId"
+    ],
+    "eligibility": "separate; not implied by grouping",
+    "public_projection_only": true,
+    "dataset_status": "not-yet-imported"
+  },
+  "calculation": {
+    "stage1": "tax on same scenario and statutory base",
+    "stage2": "recompute after independently confirmed applicable deductions",
+    "output": [
+      "scenarioId",
+      "year",
+      "ownerResidence",
+      "registration",
+      "permanentEstablishment",
+      "incomeClass",
+      "provincialTaxCAD",
+      "federalTaxCAD",
+      "totalTaxCAD",
+      "contributionsCAD",
+      "expensesCAD",
+      "personalCashCAD",
+      "organizationCashCAD",
+      "otherPeopleCashCAD",
+      "complete"
+    ],
+    "unknown": "null, never invented zero",
+    "engine_status": "existing local engine not yet published"
+  },
+  "consumers": [
+    "financial_catalogue",
+    "comparison_legal_form_menu",
+    "ownership_legal_form_menu"
+  ]
+}
