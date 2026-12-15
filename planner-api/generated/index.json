@@ -355,7 +355,7 @@
     "corporateReference": {
       "path": "planner-api/corporate-reviewed-reference.json",
       "bytes": 63211,
-      "sha256": "9cd11548fe5a6784455dea1e52bdadd1f15db0cd798cc1ef8f7a97c30ee5a353",
+      "sha256": "97c51285ee9b3203b0238a484ba8ef904b5d7a9fc0e4ff7c601a85b8c29a9143",
       "coverage": {
         "rows": 114,
         "sourceCount": 65,
@@ -407,9 +407,16 @@
         "regionalRates": 13,
         "ownershipRules": 22,
         "production_eligible": false,
-        "automaticRefresh": false
+        "automaticRefresh": false,
+        "automaticRefreshKinds": [
+          "corporate-rates",
+          "corporate-regional-rates",
+          "corporate-business-limit",
+          "corporate-small-schedule"
+        ],
+        "observationYear": 2026
       },
-      "sourceStatus": "reviewed-snapshot; original timestamps; no automatic refresh"
+      "sourceStatus": "mixed: automatic dated corporate rate observations; special reviewed facts retain original timestamps"
     },
     "calculationEngine": "partial-statutory-component",
     "statutoryCalculation": {

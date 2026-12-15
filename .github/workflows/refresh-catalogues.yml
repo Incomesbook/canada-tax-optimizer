@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Verify document catalogue processor
-        run: python3 -B -m unittest -v test_cra_document_sources test_cra_filing_groups test_employment_sources test_registered_limits_refresh test_payroll_reference_refresh test_personal_credit_refresh
+        run: python3 -B -m unittest -v test_cra_document_sources test_cra_filing_groups test_employment_sources test_registered_limits_refresh test_payroll_reference_refresh test_personal_credit_refresh test_corporate_rate_refresh
       - name: Fetch and validate public sources
         id: refresh
         if: ${{ !inputs.assemble_only }}
@@ -31,6 +31,7 @@ jobs:
           python3 -B registered_limits_refresh.py
           python3 -B payroll_reference_refresh.py
           python3 -B personal_credit_refresh.py
+          python3 -B corporate_rate_refresh.py
       - name: Assemble verified planner API
         id: planner
         if: ${{ inputs.assemble_only || steps.refresh.outcome == 'success' }}
@@ -45,7 +46,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- catalogues planner-api/generated planner-api/personal-reviewed-reference.json
+          git add -- catalogues planner-api/generated planner-api/personal-reviewed-reference.json planner-api/corporate-reviewed-reference.json
           if ! git diff --cached --quiet; then
             git commit -m "Refresh official classifications and planner API"
             git push
