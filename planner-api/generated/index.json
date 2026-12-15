@@ -240,27 +240,27 @@
   },
   "tax": {
     "repository": "Incomesbook/canada-open-registry-feed",
-    "commit": "c8d9d939f0d41bb92b6c03a8d7c01f6db52baff1",
-    "checked": "2026-12-15T00:46:19.201029+00:00",
+    "commit": "7a815ab22f2c20da97c6bfa511900dd99985a713",
+    "checked": "2026-12-15T06:36:06.793469+00:00",
     "sourceCount": 182,
     "result": {
       "path": "tax_result.json",
       "bytes": 29852,
-      "sha256": "801e9fe97491d0c27703035291ab5d4603439bf7cce003d1bcfa2e94c6ae488a",
-      "url": "https://raw.githubusercontent.com/Incomesbook/canada-open-registry-feed/c8d9d939f0d41bb92b6c03a8d7c01f6db52baff1/tax_result.json"
+      "sha256": "bfe6d4ec584fc4ac6c7f17ab7b1f8b32d75e59d72edbdbf752e182ee37a49a3b",
+      "url": "https://raw.githubusercontent.com/Incomesbook/canada-open-registry-feed/7a815ab22f2c20da97c6bfa511900dd99985a713/tax_result.json"
     },
     "client": {
       "path": "tax_client.json",
       "bytes": 978067,
-      "sha256": "f2233fb81167f3d103f0bbe5fb08a4c197d73fb575dca81623923470a6d9fb7c",
-      "url": "https://raw.githubusercontent.com/Incomesbook/canada-open-registry-feed/c8d9d939f0d41bb92b6c03a8d7c01f6db52baff1/tax_client.json"
+      "sha256": "42be77c959ad04b14b051de802963f50f17e7b7a17b4f0099e13d9c9b83347d8",
+      "url": "https://raw.githubusercontent.com/Incomesbook/canada-open-registry-feed/7a815ab22f2c20da97c6bfa511900dd99985a713/tax_client.json"
     },
     "upstreamProductionEligible": false,
     "upstreamDecisionReady": false,
     "review": {
       "tracked_sources": 27,
       "tracked_items": 27515,
-      "pending_changes": 148,
+      "pending_changes": 149,
       "unavailable_sources": [
         "law_index",
         "nu_payroll",
@@ -274,7 +274,7 @@
     "progressiveReference": {
       "path": "planner-api/generated/progressive-reference.json",
       "bytes": 61241,
-      "sha256": "beef7afc452c2410c275bacece3c373df2606cf882992478d24152a5498c1360",
+      "sha256": "4bb84822e5ba2c8e433c9282d1b2f2d7feb7de8468eaf5a38bd1966185ddbe30",
       "coverage": {
         "years": [
           2026,
@@ -294,7 +294,7 @@
         "matched": 28,
         "source": "https://canadataxplanner.com/canada-tax-brackets-2027.csv",
         "sourceSha256": "e042fe6efda34fe0a13203e83bac05852a6419ffd8668b5610577cadf5e65ffd",
-        "checked": "2026-12-15T00:46:14.912264+00:00",
+        "checked": "2026-12-15T06:35:59.117136+00:00",
         "path": "tax_details/bracket_crosscheck/0.json",
         "sha256": "2af227091880c920ff1787b781f1727b5a42843de945f5e734b3d45005674988",
         "bytes": 6640,
