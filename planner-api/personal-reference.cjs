@@ -17,7 +17,7 @@ function validatePersonalReference(raw,progressive){
  for(const ks of Object.values(sourceKinds))if(!Array.isArray(ks)||!ks.length||ks.some(k=>!d.sources[k]))throw Error('unknown personal source');
  const counts={},seen=new Set(),used=new Set();
  for(const r of d.rows){
-  if(!kinds.has(r.kind)||Object.keys(r).some(k=>!rowFields.has(k))||r.production_eligible===true||r.complete===true||!publicUrl(r.source)||typeof r.scope!=='string'||!r.scope||!['FED','AB','BC','MB','NB','NL','NS','NT','NU','ON','PE','QC','SK','YT','CA-ex-QC'].includes(r.region)||r.year!==undefined&&(!Number.isInteger(r.year)||r.year<1990||r.year>2028))throw Error('personal row scope');
+  if(!kinds.has(r.kind)||Object.keys(r).some(k=>!rowFields.has(k))||r.production_eligible===true||r.complete===true||!publicUrl(r.source)||typeof r.scope!=='string'||!r.scope||!['FED','AB','BC','MB','NB','NL','NS','NT','NU','ON','PE','QC','SK','YT','CA-ex-QC'].includes(r.region)||r.year!==undefined&&(!Number.isInteger(r.year)||r.year<1990||r.year>(r.kind==='registered-plan-limit'?2099:2028)))throw Error('personal row scope');
   const matches=sourceKinds[r.kind].filter(k=>d.sources[k].url===r.source);
   if(!matches.length||r.source_sha256!==undefined&&!matches.some(k=>d.sources[k].sha256===r.source_sha256))throw Error('personal row source identity');
   matches.forEach(k=>used.add(k));
@@ -28,7 +28,11 @@ function validatePersonalReference(raw,progressive){
   if(seen.has(id))throw Error('duplicate personal reference row');seen.add(id);
   counts[r.kind]=(counts[r.kind]||0)+1;
  }
- if(used.size!==keys.length||counts['personal-credit-parameters']!==56||counts['payroll-contributions']!==4||counts['registered-plan-limit']!==272||d.rows.length!==413)throw Error('personal reference incomplete');
+ if(used.size!==keys.length||counts['personal-credit-parameters']!==56||counts['payroll-contributions']!==4||counts['registered-plan-limit']<272||d.rows.length-counts['registered-plan-limit']!==141)throw Error('personal reference incomplete');
+ const limits=d.rows.filter(r=>r.kind==='registered-plan-limit'),limitGroups=[{keys:['MP','DB','RRSP','DPSP','YMPE','YAMPE'],start:1990,end:2028},{keys:['TFSA','ALDA'],start:2009,end:2027}],limitValues=new Map();
+ for(const r of limits){const id=r.year+'|'+r.parameter;if(r.region!=='FED'||!Number.isInteger(r.year)||r.scope!=='published statutory annual dollar limit; not individual contribution or deduction room'||r.source!==d.sources['CRA-REGISTERED-LIMITS']?.url||limitValues.has(id))throw Error('registered plan limit identity');const v=r.published_value;if(r.amount_CAD===null?!['-','n/a','(Old limits)','1/9 the money purchase limit'].includes(v):typeof v!=='string'||!/^\$(?:[1-9]\d{0,2}(?:,\d{3})+|\d+)(?:\.\d{2})?$/.test(v)||Number(v.slice(1).replace(/,/g,''))!==Number(r.amount_CAD)||!(Number(r.amount_CAD)>0&&Number(r.amount_CAD)<=10000000))throw Error('registered plan published value');limitValues.set(id,r.amount_CAD===null?null:Number(r.amount_CAD));}
+ for(const g of limitGroups){const rs=limits.filter(r=>g.keys.includes(r.parameter)),last=Math.max(...rs.map(r=>r.year));if(last<g.end||rs.length!==(last-g.start+1)*g.keys.length)throw Error('registered plan history coverage');for(let y=g.start;y<=last;y++)for(const k of g.keys)if(!limitValues.has(y+'|'+k))throw Error('registered plan history coverage');}
+ for(const y of new Set(limits.map(r=>r.year))){const [mp,dp,ym,ya]=['MP','DPSP','YMPE','YAMPE'].map(k=>limitValues.get(y+'|'+k));if(mp!=null&&dp!=null&&mp!==2*dp||ym!=null&&ya!=null&&ya<=ym)throw Error('registered plan reconciliation');}
  const credit=d.rows.filter(r=>r.kind==='personal-credit-parameters'),regions=[...new Set(progressive.rows.map(r=>r.region))];
  for(const [year,edition] of [[2025,2026],[2026,2026],[2026,2027],[2027,2027]])for(const region of regions)if(credit.filter(r=>r.year===year&&r.edition_year===edition&&r.region===region).length!==1)throw Error('personal credit year/edition coverage');
  const payroll=d.rows.filter(r=>r.kind==='payroll-contributions');
@@ -38,6 +42,6 @@ function validatePersonalReference(raw,progressive){
   const n=k=>Number(p[k]),cents=v=>Math.round(v*100),first=n('YMPE')-n('basic_exemption'),second=n('YAMPE')-n('YMPE');
   if(!(first>0&&second>0)||cents(first*n('pension_base_rate'))!==cents(n('pension_base_max'))||cents(first*n('pension_first_rate'))!==cents(n('pension_first_max'))||cents(second*n('pension_second_rate'))!==cents(n('pension_second_max'))||cents(n('EI_insurable_max')*n('EI_employee_rate'))!==cents(n('EI_employee_max')))throw Error('payroll parameter reconciliation');
  }
- return {sourceCount:keys.length,rows:d.rows.length,counts,creditGroups:56,payrollGroups:4,production_eligible:false,automaticRefresh:false};
+ return {sourceCount:keys.length,rows:d.rows.length,counts,creditGroups:56,payrollGroups:4,production_eligible:false,automaticRefresh:false,automaticRefreshKinds:['registered-plan-limit']};
 }
 module.exports={validatePersonalReference};

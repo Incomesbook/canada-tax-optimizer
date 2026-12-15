@@ -305,7 +305,7 @@
     "personalReference": {
       "path": "planner-api/personal-reviewed-reference.json",
       "bytes": 171926,
-      "sha256": "5454bd7a9bd6f12a6ca29b809d3e8cf591ddce11d8c036989e0515b0b8d5c83e",
+      "sha256": "b82ac1de6810c96938768491779acc724b68706a715803a5f845dce6a2380f75",
       "coverage": {
         "sourceCount": 41,
         "rows": 413,
@@ -343,9 +343,12 @@
         "creditGroups": 56,
         "payrollGroups": 4,
         "production_eligible": false,
-        "automaticRefresh": false
+        "automaticRefresh": false,
+        "automaticRefreshKinds": [
+          "registered-plan-limit"
+        ]
       },
-      "sourceStatus": "reviewed-snapshot; original timestamps; no automatic refresh"
+      "sourceStatus": "mixed: automatic registered-plan limits; other reviewed facts retain original timestamps"
     },
     "corporateReference": {
       "path": "planner-api/corporate-reviewed-reference.json",
