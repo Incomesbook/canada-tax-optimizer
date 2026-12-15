@@ -35,7 +35,9 @@
     ],
     "eligibility": "separate; not implied by grouping",
     "public_projection_only": true,
-    "dataset_status": "not-yet-imported"
+    "dataset_status": "staged-public-candidate-snapshot",
+    "snapshot": "planner-api/public-catalogue.json",
+    "projection_module": "planner-api/public-catalogue.cjs"
   },
   "calculation": {
     "stage1": "tax on same scenario and statutory base",
@@ -64,5 +66,12 @@
     "financial_catalogue",
     "comparison_legal_form_menu",
     "ownership_legal_form_menu"
-  ]
+  ],
+  "assembly": {
+    "entrypoint": "planner-api/build-api.cjs",
+    "index": "planner-api/generated/index.json",
+    "forms": "planner-api/generated/forms.json",
+    "source_integrity": "sha256-and-length",
+    "production_eligible": false
+  }
 }

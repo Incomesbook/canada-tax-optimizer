@@ -3,10 +3,16 @@ on:
   schedule:
     - cron: '17 9 * * *'
   workflow_dispatch:
+    inputs:
+      assemble_only:
+        description: Validate and assemble the planner API from current verified catalogues without refreshing sources
+        required: false
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
-  group: official-classifications
+  group: official-classifications-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   refresh:
@@ -18,17 +24,28 @@ jobs:
         run: python3 -B -m unittest -v test_cra_document_sources test_cra_filing_groups
       - name: Fetch and validate public sources
         id: refresh
+        if: ${{ !inputs.assemble_only }}
         continue-on-error: true
         run: python3 -B refresh_catalogues.py
-      - name: Publish only catalogue data
+      - name: Assemble verified planner API
+        id: planner
+        if: ${{ inputs.assemble_only || steps.refresh.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLANNER_TEST_ONLINE: '1'
+        run: |
+          node planner-api/build-api.cjs
+          node --test planner-api/account-grouping.test.cjs planner-api/public-catalogue.test.cjs planner-api/build-api.test.cjs
+      - name: Publish coherent catalogue and planner API snapshot
+        if: ${{ steps.planner.outcome == 'success' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- catalogues
+          git add -- catalogues planner-api/generated
           if ! git diff --cached --quiet; then
-            git commit -m "Refresh official classifications"
+            git commit -m "Refresh official classifications and planner API"
             git push
           fi
       - name: Report failed source checks
-        if: steps.refresh.outcome == 'failure'
+        if: ${{ steps.refresh.outcome == 'failure' }}
         run: exit 1

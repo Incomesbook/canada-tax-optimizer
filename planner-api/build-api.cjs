@@ -1,0 +1,44 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),{execFileSync}=require('node:child_process');
+const {validatePublicCatalogue,projectPublicForm}=require('./public-catalogue.cjs');
+const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+const parse=b=>JSON.parse(b.toString('utf8'));
+const describe=(p,b)=>({path:p,bytes:b.length,sha256:sha(b)});
+function verifyBytes(b,ref){if(!ref||b.length!==ref.bytes||sha(b)!==ref.sha256)throw Error('artifact integrity mismatch: '+ref?.path);return b;}
+function read(root,relative){if(!/^(catalogues|planner-api)\/[A-Za-z0-9_./-]+\.json$/.test(relative)||relative.split('/').includes('..'))throw Error('invalid source path');return fs.readFileSync(path.join(root,relative));}
+function build(root,tax){
+ const manifestRaw=read(root,'catalogues/manifest.json'),m=parse(manifestRaw);
+ if(m.schema!==1||!m.sources||Object.keys(m.errors||{}).length)throw Error('classification manifest incomplete');
+ const artifacts=[];
+ for(const [kind,entry] of Object.entries(m.sources)){
+  const refs=['data','structure','elements'].filter(k=>entry[k]).map(k=>entry[k]);
+  if(!refs.length)throw Error('missing classification artifact '+kind);
+  for(const r of refs){const b=verifyBytes(read(root,r.path),r);parse(b);artifacts.push({kind,...describe(r.path,b)});}
+ }
+ const result=parse(tax.result),client=parse(tax.client);
+ if(!/^[a-f0-9]{40}$/.test(tax.commit)||result.schema!==1||client.schema!==1||result.client?.path!=='tax_client.json'||!Number.isFinite(Date.parse(result.checked)))throw Error('invalid tax source identity');
+ verifyBytes(tax.client,result.client);
+ if(client.checked!==result.checked)throw Error('tax source timestamp mismatch');
+ const raw=read(root,'planner-api/public-catalogue.json'),catalogue=parse(raw),coverage=validatePublicCatalogue(catalogue);
+ const forms={schema:'canada-planner-form-projections/v1',production_eligible:false,forms:catalogue.forms.map(f=>({id:f.id,sourceId:f.sourceId,registrationRegion:f.registrationRegion,referenceOnly:f.referenceOnly,account:projectPublicForm(f,'account').groups,direction:projectPublicForm(f,'direction').branches}))};
+ const formBytes=Buffer.from(JSON.stringify(forms)+'\n');
+ const contract=read(root,'planner-api/contract.json');
+ const index={schema:'canada-planner-api-index/v1',production_eligible:false,decision_ready:false,classification:{manifest:describe('catalogues/manifest.json',manifestRaw),checked:m.checkedUtc,sourceCount:Object.keys(m.sources).length,artifacts,formCodeMapping:'not-yet-integrated'},financial:{source:describe('planner-api/public-catalogue.json',raw),projections:describe('planner-api/generated/forms.json',formBytes),coverage,selectableForms:catalogue.forms.filter(f=>!f.referenceOnly).length,refreshStatus:'staged-snapshot-not-live-provider-refresh',eligibility:'unconfirmed'},tax:{repository:'Incomesbook/canada-open-registry-feed',commit:tax.commit,checked:result.checked,sourceCount:result.source_count,result:{...describe('tax_result.json',tax.result),url:'https://raw.githubusercontent.com/Incomesbook/canada-open-registry-feed/'+tax.commit+'/tax_result.json'},client:{...describe('tax_client.json',tax.client),url:'https://raw.githubusercontent.com/Incomesbook/canada-open-registry-feed/'+tax.commit+'/tax_client.json'},upstreamProductionEligible:result.production_eligible===true,upstreamDecisionReady:result.decision_ready===true,review:result.change_summary||null,calculationEngine:'not-yet-integrated'},contract:describe('planner-api/contract.json',contract),consumers:['financial_catalogue','comparison_legal_form_menu','ownership_legal_form_menu']};
+ return {index,formBytes};
+}
+function publish(root,built){
+ const dir=path.join(root,'planner-api','generated');fs.mkdirSync(dir,{recursive:true});
+ for(const [name,b] of [['forms.json',built.formBytes],['index.json',Buffer.from(JSON.stringify(built.index,null,2)+'\n')]]){
+  const dst=path.join(dir,name),tmp=dst+'.tmp';fs.writeFileSync(tmp,b,{flag:'wx'});fs.renameSync(tmp,dst);
+ }
+}
+function fetchTax(commit){
+ const gh=args=>execFileSync('gh',args,{maxBuffer:8*1024*1024,timeout:30000});
+ const repo='repos/Incomesbook/canada-open-registry-feed';
+ if(!commit)commit=JSON.parse(gh(['api','--method','GET',repo+'/git/ref/heads/main'])).object.sha;
+ if(!/^[a-f0-9]{40}$/.test(commit))throw Error('invalid tax commit');
+ const raw=p=>gh(['api','--method','GET','-H','Accept: application/vnd.github.raw+json',repo+'/contents/'+p+'?ref='+commit]);
+ return {commit,result:raw('tax_result.json'),client:raw('tax_client.json')};
+}
+if(require.main===module){const root=path.resolve(__dirname,'..'),tax=fetchTax(process.env.PLANNER_TAX_REF),built=build(root,tax);publish(root,built);console.log(JSON.stringify({sources:built.index.classification.sourceCount,artifacts:built.index.classification.artifacts.length,financial:built.index.financial.coverage,taxCommit:tax.commit,production_eligible:false}));}
+module.exports={build,fetchTax,verifyBytes,publish};

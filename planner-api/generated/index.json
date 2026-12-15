@@ -1,0 +1,265 @@
+{
+  "schema": "canada-planner-api-index/v1",
+  "production_eligible": false,
+  "decision_ready": false,
+  "classification": {
+    "manifest": {
+      "path": "catalogues/manifest.json",
+      "bytes": 320331,
+      "sha256": "72698bf3d4acb90cc378497e5d91e5a57d7a0c6620de66b912a20947431e347f"
+    },
+    "checked": "2026-12-14T13:46:37.218076+00:00",
+    "sourceCount": 28,
+    "artifacts": [
+      {
+        "kind": "NUANS",
+        "path": "catalogues/nuans.json",
+        "bytes": 93738,
+        "sha256": "3cfda0a684502145e2cf279b87a94cc7993005395f461e8f3f18ce8596086608"
+      },
+      {
+        "kind": "T3",
+        "path": "catalogues/t3.json",
+        "bytes": 10570,
+        "sha256": "c8c1bd5dfd99d13d72e69728de1d4be43dc46d2d2b7f37ec1918d9d4e38e08a7"
+      },
+      {
+        "kind": "NAICS",
+        "path": "catalogues/naics/2022-v1.0/structure.json",
+        "bytes": 699874,
+        "sha256": "12a3716d97cb8798c2e39db05ce33623a76188671adc215bd40116ca2e278e12"
+      },
+      {
+        "kind": "NAICS",
+        "path": "catalogues/naics/2022-v1.0/elements.json",
+        "bytes": 2242738,
+        "sha256": "bca82082d374b0155870edf03d3e2c873bd80941c87d5be87f35363e07bd0924"
+      },
+      {
+        "kind": "RC4018",
+        "path": "catalogues/rc4018.json",
+        "bytes": 4766,
+        "sha256": "51fb9cad72c13b05bea5f98edf5d7b875bb7e92e234ec0b281988b3347e3723b"
+      },
+      {
+        "kind": "NOC",
+        "path": "catalogues/noc/2026-v1.0/structure.json",
+        "bytes": 411352,
+        "sha256": "68a0e33e07f7b1cc292808a40d4cfe485190f6d6b533b62256eef10903158cd9"
+      },
+      {
+        "kind": "NOC",
+        "path": "catalogues/noc/2026-v1.0/elements.json",
+        "bytes": 3559250,
+        "sha256": "3979e4acce46b7ba52997339973fa84fe9ca6cd0bb1faf6c2614218f859cc3ce"
+      },
+      {
+        "kind": "T5013",
+        "path": "catalogues/t5013.json",
+        "bytes": 2805,
+        "sha256": "514caa9e1c9843ac11c4ac758289850eb7cb83134a2c61a75bb3a7031669490c"
+      },
+      {
+        "kind": "T1",
+        "path": "catalogues/t1.json",
+        "bytes": 17909,
+        "sha256": "0d71bda753736c09215ae6c7364e1b46929173231c8ae51b93aebd735b5130bf"
+      },
+      {
+        "kind": "T2",
+        "path": "catalogues/t2.json",
+        "bytes": 1392,
+        "sha256": "6163fc2ffb58fed56615ba30c419d09656111caee710c8f1ad5a020a4b2e5ef8"
+      },
+      {
+        "kind": "CRS",
+        "path": "catalogues/crs.json",
+        "bytes": 6076,
+        "sha256": "ac0d52c62f4e6bf32064ae9057a3868a8470611d72e3eaf0d5d04d42d2358228"
+      },
+      {
+        "kind": "T4",
+        "path": "catalogues/t4.json",
+        "bytes": 1806,
+        "sha256": "bcb688bce038a5b3d27f0e39874f35f6f3d51dea8e09e9af3461153bb05a2947"
+      },
+      {
+        "kind": "EMPLOYMENT",
+        "path": "catalogues/employment.json",
+        "bytes": 7447,
+        "sha256": "69c832de3efbb4f28494ffa8854dd321e7640857f97dfdd10b805944bfb0e05e"
+      },
+      {
+        "kind": "NOC-CROSSWALK",
+        "path": "catalogues/noc-correspondence-2021-2026.json",
+        "bytes": 385890,
+        "sha256": "233a30846a55a60e9329aea56a51c1c245770b22565ded84d1987bf5429443a4"
+      },
+      {
+        "kind": "REQ-QC",
+        "path": "catalogues/req-qc.json",
+        "bytes": 5957,
+        "sha256": "e350b9d31b7396d2802747a7de044bccaf4c410826e996e5bcd20ea183ca2103"
+      },
+      {
+        "kind": "ELF",
+        "path": "catalogues/elf.json",
+        "bytes": 100990,
+        "sha256": "5c5d7d901898e0926edb8aa6ef20ba3f90d3f2586970c6ea20e794993c510619"
+      },
+      {
+        "kind": "OOR",
+        "path": "catalogues/oor.json",
+        "bytes": 120270,
+        "sha256": "be0704f111cc4494f6179e0f2aeb4e51a8209f2f1aad511778f644f669baa0ca"
+      },
+      {
+        "kind": "T3-EFILE",
+        "path": "catalogues/t3-efile.json",
+        "bytes": 578711,
+        "sha256": "6af27b0c87515029d996bd6af31cff30f3c793e860e9fe37caecbd0147e6358f"
+      },
+      {
+        "kind": "GIFI",
+        "path": "catalogues/gifi.json",
+        "bytes": 410913,
+        "sha256": "defa234c9b5b27ce0aa66dfd611d1a01379b0b3d01096dec1e600a00a90a4124"
+      },
+      {
+        "kind": "T1-EFILE",
+        "path": "catalogues/t1-efile.json",
+        "bytes": 718805,
+        "sha256": "e94551239b2cf9b8434809dc06ff48f38f6d1f2444c0a2415090b077f36e55e2"
+      },
+      {
+        "kind": "T2-PE-FIELDS",
+        "path": "catalogues/t2-pe-fields.json",
+        "bytes": 7950,
+        "sha256": "a16bfdb59ef9a4d6fc13f02a02e0a841b048636b4fd1d0b2f18552c5545b090b"
+      },
+      {
+        "kind": "CRA-GEOGRAPHY",
+        "path": "catalogues/cra-geography.json",
+        "bytes": 15017,
+        "sha256": "f2ff451feeb041bf1b550c66384c78c0108562f5e15488f39212eb041899c365"
+      },
+      {
+        "kind": "CRA-XML-INDEX",
+        "path": "catalogues/cra-xml-index.json",
+        "bytes": 24181,
+        "sha256": "e0a4ea8f1bdbb3148981921ad918f341930f288b74bed49d94ed9b1eb8c25f6e"
+      },
+      {
+        "kind": "CRA-XSD",
+        "path": "catalogues/cra-xsd.json",
+        "bytes": 3141972,
+        "sha256": "9d88b43a9d8c80c5983fa4558055b6ff348941e1f6dc913955c484fda95dd48f"
+      },
+      {
+        "kind": "CRA-HTML-SPECS",
+        "path": "catalogues/cra-html-specs.json",
+        "bytes": 8244170,
+        "sha256": "e0df93341f74ca2f947673b725bb95425f516a07266c20c3b92186eb45267488"
+      },
+      {
+        "kind": "CRA-FORMS",
+        "path": "catalogues/cra-forms.json",
+        "bytes": 436680,
+        "sha256": "ebfc6260cead16ec3e6112c2d169530d078b48c4501274a9643c98d7e9c7b501"
+      },
+      {
+        "kind": "CRA-PUBLICATIONS",
+        "path": "catalogues/cra-publications.json",
+        "bytes": 380137,
+        "sha256": "645e754f9445f884c77ffa93fef5e939c7c8af73a8742ea1c75806dec6230c6b"
+      },
+      {
+        "kind": "CRA-DOCUMENT-LINKS",
+        "path": "catalogues/cra-document-links.json",
+        "bytes": 751891,
+        "sha256": "f2006a5500eaae1d21c8b2223bc8ca256420ef72794b04d6365df7aa79c4684f"
+      },
+      {
+        "kind": "CRA-FILING-GROUPS",
+        "path": "catalogues/cra-filing-groups.json",
+        "bytes": 613027,
+        "sha256": "0b267650e280c551d5371daa1c5f9ddd0f494e951e584ed6109377ffadb9db6a"
+      },
+      {
+        "kind": "CRA-PROGRESSIVE",
+        "path": "catalogues/cra-progressive.json",
+        "bytes": 19512,
+        "sha256": "0ea820efa5ae99e408b4a0b286dde43a43bff3c148332f3c9ae8f23d17623e99"
+      }
+    ],
+    "formCodeMapping": "not-yet-integrated"
+  },
+  "financial": {
+    "source": {
+      "path": "planner-api/public-catalogue.json",
+      "bytes": 430960,
+      "sha256": "541a3c42a42a90305ebeda122b499f6d7f787290d8014756d1907637c1570fef"
+    },
+    "projections": {
+      "path": "planner-api/generated/forms.json",
+      "bytes": 807988,
+      "sha256": "343cbf407d33b27ad4da5b707b8114160c923a4ee66a0535546cc7a0f72d6cfb"
+    },
+    "coverage": {
+      "forms": 350,
+      "formsWithProducts": 29,
+      "uniqueProducts": 1086,
+      "accountOccurrences": 1178,
+      "organizationBranches": 1072,
+      "directionOccurrences": 1346
+    },
+    "selectableForms": 132,
+    "refreshStatus": "staged-snapshot-not-live-provider-refresh",
+    "eligibility": "unconfirmed"
+  },
+  "tax": {
+    "repository": "Incomesbook/canada-open-registry-feed",
+    "commit": "c8d9d939f0d41bb92b6c03a8d7c01f6db52baff1",
+    "checked": "2026-12-15T00:46:19.201029+00:00",
+    "sourceCount": 182,
+    "result": {
+      "path": "tax_result.json",
+      "bytes": 29852,
+      "sha256": "801e9fe97491d0c27703035291ab5d4603439bf7cce003d1bcfa2e94c6ae488a",
+      "url": "https://raw.githubusercontent.com/Incomesbook/canada-open-registry-feed/c8d9d939f0d41bb92b6c03a8d7c01f6db52baff1/tax_result.json"
+    },
+    "client": {
+      "path": "tax_client.json",
+      "bytes": 978067,
+      "sha256": "f2233fb81167f3d103f0bbe5fb08a4c197d73fb575dca81623923470a6d9fb7c",
+      "url": "https://raw.githubusercontent.com/Incomesbook/canada-open-registry-feed/c8d9d939f0d41bb92b6c03a8d7c01f6db52baff1/tax_client.json"
+    },
+    "upstreamProductionEligible": false,
+    "upstreamDecisionReady": false,
+    "review": {
+      "tracked_sources": 27,
+      "tracked_items": 27515,
+      "pending_changes": 148,
+      "unavailable_sources": [
+        "law_index",
+        "nu_payroll",
+        "qc_schedule_k_discovery"
+      ],
+      "baseline_legal_interpretation_complete": false,
+      "decision_ready": false,
+      "status": "review_required",
+      "production_eligible": false
+    },
+    "calculationEngine": "not-yet-integrated"
+  },
+  "contract": {
+    "path": "planner-api/contract.json",
+    "bytes": 2164,
+    "sha256": "627ab9a4b79729d20e19a79c5024fbd425ccf6075c7cf004996d4f611757fa1d"
+  },
+  "consumers": [
+    "financial_catalogue",
+    "comparison_legal_form_menu",
+    "ownership_legal_form_menu"
+  ]
+}
