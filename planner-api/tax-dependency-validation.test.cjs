@@ -27,7 +27,7 @@ test('synthetic complete coverage is not production tax approval',()=>assert.equ
 const coordination=()=>({b:require('./tax-research-backlog.json'),m:m(),s:require('./project-source-registry.json'),t:require('./project-tool-registry.json'),manifest:require('../catalogues/manifest.json')});
 const checkCoord=x=>validateCoordination(x.b,x.m,x.s,x.t,x.manifest,path.resolve(__dirname,'..'));
 test('canonical action map routes all retained requirements and source tools without claiming acceptance',()=>{
- const x=checkCoord(coordination());assert.equal(x.actions,16);assert.equal(x.requirements,84);assert.equal(x.criteria,260);assert.equal(x.interfaces,20);assert.equal(x.locators,257);assert.equal(x.historyComplete,false);assert.equal(x.implementationComplete,false);
+ const x=checkCoord(coordination());assert.equal(x.actions,16);assert.equal(x.requirements,84);assert.equal(x.criteria,260);assert.equal(x.interfaces,20);assert.equal(x.locators,257);assert.equal(x.catalogues,51);assert.equal(x.historyComplete,false);assert.equal(x.implementationComplete,false);
 });
 for(const [name,patch] of [
  ['missing user requirement',x=>x.b.project_coordination.requirement_trace.user_groups[0].requirements.pop()],
@@ -41,5 +41,8 @@ for(const [name,patch] of [
  ['unrouted official interface',x=>x.t.official_service_routes.CRA.pop()],
  ['unknown evidence map',x=>x.s.official_resource_inventory.historical_official_document_locators[0].map_ids.push('unknown')],
  ['secret query in locator',x=>x.s.official_resource_inventory.historical_official_document_locators[0].url+='?token=synthetic'],
+ ['missing catalogue',x=>x.s.official_resource_inventory.catalogue_artifact_inventory.paths.pop()],
+ ['duplicate catalogue role',x=>x.s.official_resource_inventory.catalogue_artifact_inventory.roles['coordination-registries'].push('planner-api/contract.json')],
+ ['unknown condition catalogue',x=>x.s.official_resource_inventory.catalogue_artifact_inventory.condition_selectors[0].path='missing.json'],
  ['missing adapter',x=>x.s.official_resource_inventory.current_adapters[0].path='missing.py']
 ])test('coordination rejects '+name,()=>{const x=structuredClone(coordination());patch(x);assert.throws(()=>checkCoord(x))});

@@ -2416,7 +2416,92 @@
         "planner-api/tax-reference-inventory.json",
         "planner-api/tax-research-backlog.json"
       ],
-      "policy": "Use existing manifest, legal crosswalk, code index, projections, dependency map, legal/reference/annual context inventories and source/tool registries by identity; no duplicate datasets. New artifacts reconcile by path and semantic purpose."
+      "policy": "Use existing manifest, legal crosswalk, code index, projections, dependency map, legal/reference/annual context inventories and source/tool registries by identity; no duplicate datasets. New artifacts reconcile by path and semantic purpose.",
+      "roles": {
+        "classification-and-official-documents": [
+          "catalogues/cra-document-links.json",
+          "catalogues/cra-filing-groups.json",
+          "catalogues/cra-forms.json",
+          "catalogues/cra-geography.json",
+          "catalogues/cra-html-specs.json",
+          "catalogues/cra-progressive.json",
+          "catalogues/cra-publications.json",
+          "catalogues/cra-xml-index.json",
+          "catalogues/cra-xsd.json",
+          "catalogues/crs.json",
+          "catalogues/elf.json",
+          "catalogues/employment.json",
+          "catalogues/gifi.json",
+          "catalogues/naics/2022-v1.0/elements.json",
+          "catalogues/naics/2022-v1.0/structure.json",
+          "catalogues/noc-correspondence-2021-2026.json",
+          "catalogues/noc/2026-v1.0/elements.json",
+          "catalogues/noc/2026-v1.0/structure.json",
+          "catalogues/nuans.json",
+          "catalogues/oor.json",
+          "catalogues/rc4018.json",
+          "catalogues/req-qc.json",
+          "catalogues/t1-efile.json",
+          "catalogues/t1.json",
+          "catalogues/t2-pe-fields.json",
+          "catalogues/t2.json",
+          "catalogues/t3-efile.json",
+          "catalogues/t3.json",
+          "catalogues/t4.json",
+          "catalogues/t5013.json"
+        ],
+        "classification-manifest": [
+          "catalogues/manifest.json"
+        ],
+        "banking-source-index": [
+          "catalogues/banking-rate-sources.json"
+        ],
+        "legal-identity-and-crosswalk": [
+          "planner-api/public-catalogue.json",
+          "planner-api/legal-crosswalk.json",
+          "planner-api/generated/forms.json",
+          "planner-api/generated/legal-codes.json"
+        ],
+        "calculation-contract-and-references": [
+          "planner-api/contract.json",
+          "planner-api/generated/index.json",
+          "planner-api/generated/progressive-reference.json",
+          "planner-api/personal-reviewed-reference.json",
+          "planner-api/corporate-reviewed-reference.json",
+          "planner-api/qc-reviewed-brackets.json"
+        ],
+        "conditions-dependencies-and-law-evidence": [
+          "planner-api/tax-dependency-map.json",
+          "planner-api/tax-annual-context-inventory.json",
+          "planner-api/tax-reference-inventory.json",
+          "planner-api/tax-law-baseline.json",
+          "planner-api/tax-law-index-manifest.json",
+          "planner-api/tax-annual-2026-evidence.json"
+        ],
+        "coordination-registries": [
+          "planner-api/tax-research-backlog.json",
+          "planner-api/project-source-registry.json",
+          "planner-api/project-tool-registry.json"
+        ]
+      },
+      "condition_selectors": [
+        {
+          "path": "planner-api/contract.json",
+          "selector": "shared_filter",
+          "purpose": "common nine-axis scope"
+        },
+        {
+          "path": "planner-api/generated/index.json",
+          "selector": "tax.residenceConditions",
+          "purpose": "canonical residence condition graph; other tax axes pending"
+        },
+        {
+          "path": "catalogues/cra-filing-groups.json",
+          "selector": "root",
+          "purpose": "official filing group relationships, not automatic legal eligibility"
+        }
+      ],
+      "dedup_policy": "One artifact identity per canonical path and semantic purpose. New versions preserve distinct effective dates; aliases reference canonical IDs. Source URL normalization is discovery only. Tool identity is capability plus authority and permission. No new duplicate dataset or engine."
     }
   }
 }

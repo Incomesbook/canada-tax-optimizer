@@ -117,11 +117,21 @@ function validateCoordination(backlog,dependencyMap,sourceRegistry,toolRegistry,
  sameSet(uniqueStrings([...routes.CRA,...routes['Canada.ca'],...routes.other_government],'official tool routes'),interfaces,'official interface/tool parity');
  const docs=uniqueStrings(inv.historical_official_document_locators.map(x=>x.url),'official locators');
  for(const x of inv.historical_official_document_locators){const u=new URL(x.url);assert(u.protocol==='https:'&&['www.canada.ca','canada.ca','laws-lois.justice.gc.ca'].includes(u.hostname)&&!u.username&&!u.password&&!u.search&&!u.hash&&x.status==='historical-locator-candidate','invalid public locator');for(const id of uniqueStrings(x.map_ids,'locator evidence map'))assert(maps.has(id),'unknown locator evidence map')}
+ const ci=inv.catalogue_artifact_inventory;
+ const cataloguePaths=uniqueStrings(ci.paths,'canonical catalogue paths'),actualPaths=[];
+ function catalogueWalk(rel){for(const e of fs.readdirSync(path.join(root,rel),{withFileTypes:true})){const p=rel+'/'+e.name;if(e.isDirectory())catalogueWalk(p);else if(e.isFile()&&p.endsWith('.json'))actualPaths.push(p);}}
+ catalogueWalk('catalogues');catalogueWalk('planner-api');
+ sameSet(cataloguePaths,uniqueStrings(actualPaths,'actual JSON catalogue paths'),'catalogue inventory');
+ const rolePaths=uniqueStrings(Object.values(ci.roles).flat(),'catalogue role paths');
+ sameSet(rolePaths,cataloguePaths,'catalogue role inventory');
+ for(const x of ci.condition_selectors)assert(cataloguePaths.has(x.path)&&x.selector&&x.purpose,'condition catalogue reference');
+ uniqueStrings(ci.condition_selectors.map(x=>x.path+'#'+x.selector),'condition catalogue identities');
+ assert(ci.dedup_policy,'catalogue dedup policy');
  const adapters=uniqueStrings(inv.current_adapters.map(x=>x.path),'source adapters');
  for(const p of adapters)assert(/^(?:planner-api\/)?[a-z_]+\.py$/.test(p)&&fs.existsSync(path.join(root,p)),'missing adapter '+p);
  const tools=uniqueStrings(toolRegistry.tools.map(x=>x.id),'tool IDs');
  for(const ref of Object.values(c.registries))assert(fs.existsSync(path.join(root,ref)),'missing registry '+ref);
- return {valid:true,actions:actions.size,requirements:t.user_requirements_count,criteria:t.historical_criteria_count,domains:domains.size,interfaces:interfaces.size,locators:docs.size,adapters:adapters.size,tools:tools.size,historyComplete:false,implementationComplete:false};
+ return {valid:true,actions:actions.size,requirements:t.user_requirements_count,criteria:t.historical_criteria_count,domains:domains.size,interfaces:interfaces.size,locators:docs.size,catalogues:cataloguePaths.size,adapters:adapters.size,tools:tools.size,historyComplete:false,implementationComplete:false};
 }
 
 module.exports={validateMap,auditCoverage,blobSha,validateCoordination};
