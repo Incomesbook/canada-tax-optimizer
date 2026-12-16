@@ -167,7 +167,8 @@
           "NUANS",
           "ELF",
           "REQ-QC",
-          "CRA-FILING-GROUPS"
+          "CRA-FILING-GROUPS",
+          "T3"
         ]
       },
       {
@@ -237,6 +238,14 @@
       "selector": "tax.residenceConditions",
       "schema": "canada-residence-condition-graph/v1",
       "auto": "all nodes and types",
+      "complete": false,
+      "production_eligible": false
+    },
+    "legal_code_conditions": {
+      "path": "planner-api/generated/legal-codes.json",
+      "schema": "legal-code-condition-roles/v1",
+      "code_selector": "codes[].condition",
+      "form_selector": "forms[].taxIdentity",
       "complete": false,
       "production_eligible": false
     }

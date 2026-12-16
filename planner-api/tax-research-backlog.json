@@ -1428,7 +1428,7 @@
           "TX01",
           "TX16"
         ],
-        "evidence": "350 form IDs and 632 code keys verified in catalogue/UI; full tax applicability open.",
+        "evidence": "A04 legal-code source role projection: 632 unique codes, 661 records, 48 T3 reporting conditions, 584 identity-context codes; 479 mapped and 153 unassigned, 350 forms incl 46 unlinked. Identity classification is not statutory eligibility or a money result. T3 added to form-axis contract. All new/unknown legal predicates unresolved.",
         "dependsOn": [
           "A02",
           "A03"
@@ -2345,7 +2345,7 @@
           "A08/TX06",
           "A02/TX15"
         ],
-        "step": "Classify each legal form/code reference and each nested role/income/PE/registration/activity condition by stable path and legal predicate; resolve activity AUTO discrepancy; reuse GitHub common engine, then import and test. Continue remaining A05 statutory money closure, not UI redo.",
+        "step": "A04: verify source-role projection import and consumer use, resolve unassigned codes and unlinked form identities by authoritative evidence; map real trust conditions to reviewed tax predicates. Parallel A06 activity AUTO, A07 income and A08 PE, remaining A05 money closure.",
         "state": "open"
       },
       "maintenance": "Read objective first every continuation. Reuse canonical ID/path; reconcile duplicates by source/authority, edition and purpose, not title alone. Preserve versions, aliases and evidence. Review old A8 by scope; A08 registration/PE remains partial; post-tax fee/account route remains deferred. Maintain one queue."

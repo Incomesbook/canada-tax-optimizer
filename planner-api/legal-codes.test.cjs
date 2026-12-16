@@ -17,3 +17,29 @@ test('stale crosswalk, duplicate form and invented code fail closed',()=>{
  const x=structuredClone(crosswalk);x.forms[0].keys=['NO:SUCH|CODE'];assert.throws(()=>projectLegalCodes(x,catalogue,sources));
  const y=structuredClone(crosswalk);y.forms[0].id=y.forms[1].id;assert.throws(()=>projectLegalCodes(y,catalogue,sources));
 });
+
+test('every legal identifier has one source role, not a new tax subject',()=>{
+ const x=projectLegalCodes(crosswalk,catalogue,sources),byId=new Map(catalogue.forms.map(f=>[f.id,f]));
+ assert.equal(x.conditionCoverage.classifiedCodes,x.coverage.uniqueCodes);
+ assert.equal(x.conditionCoverage.trustReportingConditions,48);
+ assert.equal(x.conditionCoverage.identityContextCodes,584);
+ assert.equal(x.conditionCoverage.unassignedCodes,153);
+ assert.equal(x.conditionCoverage.actualLiabilityComplete,false);
+ for(const c of x.codes){
+  const owner=x.forms.find(f=>f.officialCodeKeys.includes(c.key));
+  assert.equal(c.condition.formId,owner?.id??null);
+  assert.equal(c.condition.referenceOnly,owner?byId.get(owner.id).referenceOnly:null);
+  assert.equal(c.condition.taxRelevant,c.records[0].kind==='T3');
+  assert.equal(c.condition.independentTaxSubject,false);
+  assert.equal(c.condition.actualTaxCAD,null);
+  assert.equal(c.condition.applicability,c.records[0].kind==='T3'?'unresolved':'identity-context');
+ }
+ assert.equal(x.forms.filter(f=>f.taxIdentity.selectionRole==='scenario-candidate').length,132);
+ assert.equal(x.forms.filter(f=>f.taxIdentity.selectionRole==='reference-only').length,218);
+ assert.equal(x.forms.filter(f=>f.taxIdentity.codeEvidence==='unlinked').length,46);
+ assert.ok(x.forms.every(f=>f.taxIdentity.actualTaxCAD===null&&f.taxIdentity.applicability==='unresolved'));
+});
+test('conflicting source roles for a code are rejected before publication',()=>{
+ const s=structuredClone(sources);s.T3.rows.push({...s.NUANS.rows[0]});
+ assert.throws(()=>projectLegalCodes(crosswalk,catalogue,s),/unreviewed legal code source role/);
+});

@@ -200,8 +200,8 @@
       },
       "index": {
         "path": "planner-api/generated/legal-codes.json",
-        "bytes": 336098,
-        "sha256": "2470d143727a81794fca9498449fae4d13c8d845eecdd627b06af80c6a4b6daf"
+        "bytes": 512923,
+        "sha256": "49d622459d7e2992b007c82a4ee13fe5277fbcc3bcf39babdb3c104f67a05f27"
       },
       "coverage": {
         "forms": 350,
@@ -211,6 +211,14 @@
         "records": 661,
         "mappedCodes": 479,
         "unassignedCodes": 153
+      },
+      "conditionCoverage": {
+        "schema": "legal-code-condition-roles/v1",
+        "classifiedCodes": 632,
+        "trustReportingConditions": 48,
+        "identityContextCodes": 584,
+        "unassignedCodes": 153,
+        "actualLiabilityComplete": false
       },
       "production_eligible": false
     }
@@ -905,8 +913,8 @@
   },
   "contract": {
     "path": "planner-api/contract.json",
-    "bytes": 9443,
-    "sha256": "7cb0c75292dae5dce72d18af0b734162a09b33360353bde9a396b629843dc05b"
+    "bytes": 9752,
+    "sha256": "a70cf21a485ccdd9d651a578fa1754cffbe4e8a1b424cff7d6bc8f7b1edde624"
   },
   "consumers": [
     "financial_catalogue",
