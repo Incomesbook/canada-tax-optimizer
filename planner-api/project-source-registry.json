@@ -307,6 +307,13 @@
         "kind": "guidance",
         "use": "Audit-trail evidence",
         "status": "official-documentation-observed-2026-12-16; integration-not-proven"
+      },
+      {
+        "id": "cra-nonresident-tax-calculator",
+        "url": "https://www.canada.ca/en/revenue-agency/services/e-services/non-resident-tax-calculator-disclaimer.html",
+        "kind": "reference-calculator",
+        "use": "Independent Part XIII withholding cross-check for applicable payment and treaty facts; not general tax liability or confirmed public API.",
+        "status": "official-documentation-verified-2026-12-16; actual calculator execution and integration not yet tested"
       }
     ],
     "notes": "Official documentation verified 2026-12-16; endpoint execution and full adapter coverage require separate tests. No login, filing, or new paid service authorized."
@@ -2502,6 +2509,48 @@
         }
       ],
       "dedup_policy": "One artifact identity per canonical path and semantic purpose. New versions preserve distinct effective dates; aliases reference canonical IDs. Source URL normalization is discovery only. Tool identity is capability plus authority and permission. No new duplicate dataset or engine."
-    }
+    },
+    "cross_entity_rule_sources": [
+      {
+        "id": "corporate-residence",
+        "canonical_locator": "https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/businesses-international-non-resident-taxes/residency-a-corporation.html",
+        "status": "official-documentation-verified-2026-12-16; rule-integration-open"
+      },
+      {
+        "id": "individual-departure",
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/individuals-leaving-entering-canada-non-residents/leaving-canada-emigrants.html",
+        "status": "official-documentation-verified-2026-12-16; rule-integration-open"
+      },
+      {
+        "id": "departure-property",
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/individuals-leaving-entering-canada-non-residents/dispositions-property.html",
+        "status": "official-documentation-verified-2026-12-16; rule-integration-open"
+      },
+      {
+        "id": "ccpc-control",
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/type-corporation.html",
+        "status": "official-documentation-verified-2026-12-16; rule-integration-open"
+      },
+      {
+        "id": "corporate-period",
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4012/t2-corporation-income-tax-guide-chapter-1-page-1-t2-return.html",
+        "status": "official-documentation-verified-2026-12-16; rule-integration-open"
+      },
+      {
+        "id": "part-xiii-rates",
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/payments-non-residents/nr4-part-xiii-tax/part-xiii-withholding-tax/rates-part-xiii-tax.html",
+        "status": "official-documentation-verified-2026-12-16; rule-integration-open"
+      },
+      {
+        "id": "treaty-beneficial-owner",
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/payments-non-residents/nr4-part-xiii-tax/part-xiii-withholding-tax/beneficial-ownership-tax-treaty-benefits.html",
+        "status": "official-documentation-verified-2026-12-16; rule-integration-open"
+      },
+      {
+        "id": "individual-residence",
+        "canonical_locator": "https://www.canada.ca/en/revenue-agency/services/tax/technical-information/income-tax/income-tax-folios-index/series-5-international-residency/folio-1-residency/income-tax-folio-s5-f1-c1-determining-individual-s-residence-status.html",
+        "status": "official-documentation-verified-2026-12-16; rule-integration-open"
+      }
+    ]
   }
 }

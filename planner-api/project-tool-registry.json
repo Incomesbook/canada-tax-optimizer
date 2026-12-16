@@ -122,7 +122,8 @@
       "cra-t2-software",
       "cra-gsthst-software",
       "cra-digital-services",
-      "cra-record-keeping"
+      "cra-record-keeping",
+      "cra-nonresident-tax-calculator"
     ],
     "policy": "Prefer official machine-readable free permitted access; distinguish public specs, reference calculators, notifications and restricted filing/identity services. No protected taxpayer/filing service access without authorization; no undocumented IP access.",
     "adapter_registry": "planner-api/project-source-registry.json#official_resource_inventory.current_adapters",

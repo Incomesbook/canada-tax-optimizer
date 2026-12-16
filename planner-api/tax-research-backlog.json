@@ -1428,7 +1428,7 @@
           "TX01",
           "TX16"
         ],
-        "evidence": "A04 legal-code source role projection: 632 unique codes, 661 records, 48 T3 reporting conditions, 584 identity-context codes; 479 mapped and 153 unassigned, 350 forms incl 46 unlinked. Identity classification is not statutory eligibility or a money result. T3 added to form-axis contract. All new/unknown legal predicates unresolved.",
+        "evidence": "A04 legal-code source role projection: 632 unique codes, 661 records, 48 T3 reporting conditions, 584 identity-context codes; 479 mapped and 153 unassigned, 350 forms incl 46 unlinked. Identity classification is not statutory eligibility or a money result. T3 added to form-axis contract. All new/unknown legal predicates unresolved. V366.19 pinned import and actual browser selection/restore verified; full trust predicate execution remains open.",
         "dependsOn": [
           "A02",
           "A03"
@@ -1711,7 +1711,7 @@
     "requirement_trace": {
       "schema": "project-requirement-trace/v1",
       "history_complete": false,
-      "user_requirements_count": 84,
+      "user_requirements_count": 86,
       "historical_criteria_count": 260,
       "status": "mapped-not-accepted",
       "user_groups": [
@@ -1903,6 +1903,24 @@
             "A14",
             "A15",
             "A16"
+          ],
+          "status": "mapped-not-accepted"
+        },
+        {
+          "requirements": [
+            "U085",
+            "U086"
+          ],
+          "actions": [
+            "A04",
+            "A05",
+            "A06",
+            "A07",
+            "A08",
+            "A09",
+            "A10",
+            "A11",
+            "A14"
           ],
           "status": "mapped-not-accepted"
         }
@@ -2345,7 +2363,7 @@
           "A08/TX06",
           "A02/TX15"
         ],
-        "step": "A04: verify source-role projection import and consumer use, resolve unassigned codes and unlinked form identities by authoritative evidence; map real trust conditions to reviewed tax predicates. Parallel A06 activity AUTO, A07 income and A08 PE, remaining A05 money closure.",
+        "step": "A04: resolve unassigned codes/unlinked identities and T3 substantive predicates; source-role import verified. A05/A08/A09: cross-entity owner/corporation dated fact and control scenario, A06 role/activity AUTO, A07 income; no false tax or eligibility.",
         "state": "open"
       },
       "maintenance": "Read objective first every continuation. Reuse canonical ID/path; reconcile duplicates by source/authority, edition and purpose, not title alone. Preserve versions, aliases and evidence. Review old A8 by scope; A08 registration/PE remains partial; post-tax fee/account route remains deferred. Maintain one queue."
@@ -2392,6 +2410,13 @@
         "status": "verified-selection-and-conditional-component-only",
         "commit": "4f5b54bbbe3781f1dfb6a3f2ca7f7cf4002a89e9",
         "evidence": "216/216 GitHub Node locally, 217/217 UI tests, exact source hash, 28 sources, 350 forms, 7 types and 47 nested; actual browser 47->42->47, no actual tax or net-cash claim; 7 negative transport cases."
+      },
+      {
+        "id": "A04-legal-code-role-consumer-parity",
+        "status": "verified-identity-classification-only",
+        "commit": "d368ef3d7458c3920411002b458fc72fac85380a",
+        "run": 49783444796,
+        "evidence": "632 codes (48 trust reporting,584 identity context),661 records,350 forms preserved. 222 Node and 68 Python cloud tests; 218 local UI tests. Actual browser 350->349 forms,48->47 T3, AUTO restores; 153 codes unassigned,46 forms unlinked; no actual tax."
       }
     ],
     "cross_map_remaining": [
@@ -2494,6 +2519,66 @@
           "next": "Context"
         }
       ]
-    }
+    },
+    "cross_entity_acceptance": [
+      {
+        "id": "A05-A08-OWNER-EMIGRATION-CORPORATION-REMAINS",
+        "status": "required-not-implemented",
+        "actions": [
+          "A05",
+          "A08",
+          "A09",
+          "A10",
+          "A11",
+          "A14"
+        ],
+        "requirements": [
+          "U085",
+          "U086"
+        ],
+        "facts": [
+          "individual-tax-residence-timeline",
+          "corporation-independent-residence-timeline",
+          "direct-indirect-control-and-ownership-timeline",
+          "corporate-ccpc-status-by-period",
+          "incorporation-continuance-central-management-and-control",
+          "treaty-country-and-beneficial-owner",
+          "property-cost-and-fair-market-value-at-departure",
+          "corporate-pe-and-income-source",
+          "payment-type-amount-date-and-recipient",
+          "tax-year-and-currency"
+        ],
+        "requiredRules": [
+          "ITA 114 individual part-year",
+          "ITA 128.1 departure and deemed disposition with exceptions",
+          "ITA 250 corporate residence and treaty",
+          "ITA 125 CCPC/SBD applicability and control",
+          "ITA 249(3.1) CCPC status change year-end where applicable",
+          "ITA 212 Part XIII and treaty eligibility"
+        ],
+        "assertions": [
+          "Owner departure alone never changes corporate residence.",
+          "Recompute control and CCPC on relevant dates; do not assume all emigrant owners control their corporation.",
+          "Split applicable periods and retain corporate vs personal liabilities separately.",
+          "Dividend/other payment timing and recipient status trigger separate applicable withholding, treaty and reporting rules; do not apply Part XIII to all income.",
+          "Evaluate departures and property exceptions; no automatic tax on all shares.",
+          "Missing decisive facts remain unresolved and actualTaxCAD/netCash stay unknown; no false best scenario.",
+          "Test before/after departure, retained profit/no payment, dividend, salary, control/no control, treaty/no treaty, unchanged or changed corporate residence, PE and missing facts."
+        ],
+        "sourceRefs": [
+          "corporate-residence",
+          "individual-departure",
+          "departure-property",
+          "ccpc-control",
+          "corporate-period",
+          "part-xiii-rates",
+          "treaty-beneficial-owner",
+          "individual-residence"
+        ],
+        "referenceCalculator": "cra-nonresident-tax-calculator",
+        "actualTaxCAD": null,
+        "actualNetCashCAD": null
+      }
+    ]
   }
 }

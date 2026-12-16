@@ -27,7 +27,7 @@ test('synthetic complete coverage is not production tax approval',()=>assert.equ
 const coordination=()=>({b:require('./tax-research-backlog.json'),m:m(),s:require('./project-source-registry.json'),t:require('./project-tool-registry.json'),manifest:require('../catalogues/manifest.json')});
 const checkCoord=x=>validateCoordination(x.b,x.m,x.s,x.t,x.manifest,path.resolve(__dirname,'..'));
 test('canonical action map routes all retained requirements and source tools without claiming acceptance',()=>{
- const x=checkCoord(coordination());assert.equal(x.actions,16);assert.equal(x.requirements,84);assert.equal(x.criteria,260);assert.equal(x.interfaces,20);assert.equal(x.locators,257);assert.equal(x.catalogues,51);assert.equal(x.historyComplete,false);assert.equal(x.implementationComplete,false);
+ const x=checkCoord(coordination());assert.equal(x.actions,16);assert.equal(x.requirements,86);assert.equal(x.criteria,260);assert.equal(x.interfaces,21);assert.equal(x.locators,257);assert.equal(x.catalogues,51);assert.equal(x.historyComplete,false);assert.equal(x.implementationComplete,false);
 });
 for(const [name,patch] of [
  ['missing user requirement',x=>x.b.project_coordination.requirement_trace.user_groups[0].requirements.pop()],
@@ -46,3 +46,13 @@ for(const [name,patch] of [
  ['unknown condition catalogue',x=>x.s.official_resource_inventory.catalogue_artifact_inventory.condition_selectors[0].path='missing.json'],
  ['missing adapter',x=>x.s.official_resource_inventory.current_adapters[0].path='missing.py']
 ])test('coordination rejects '+name,()=>{const x=structuredClone(coordination());patch(x);assert.throws(()=>checkCoord(x))});
+
+test('cross-entity scenario stays open and references existing actions, requirements and official sources',()=>{
+ const x=coordination(),c=x.b.project_coordination,q=c.cross_entity_acceptance[0],sources=x.s.official_resource_inventory.cross_entity_rule_sources;
+ assert.equal(q.status,'required-not-implemented');assert.equal(q.actualTaxCAD,null);assert.equal(q.actualNetCashCAD,null);
+ assert.ok(q.facts.includes('individual-tax-residence-timeline')&&q.facts.includes('corporation-independent-residence-timeline'));
+ const actions=new Set(c.master_actions.map(a=>a.id)),reqs=new Set(c.requirement_trace.user_groups.flatMap(g=>g.requirements));
+ assert.ok(q.actions.every(a=>actions.has(a)));assert.ok(q.requirements.every(a=>reqs.has(a)));
+ assert.equal(new Set(sources.map(s=>s.id)).size,sources.length);assert.ok(q.sourceRefs.every(a=>sources.some(s=>s.id===a)));
+ assert.ok(x.t.official_service_routes.CRA.includes(q.referenceCalculator));
+});
