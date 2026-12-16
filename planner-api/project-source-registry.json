@@ -128,4 +128,84 @@
     }
   ],
   "remaining": "Complete historical public URL discovery, issuer/broker tariff registry and per-field update/coverage audit. Existing list sizes are not proof of completeness."
+,
+  "official_automation_policy": {
+    "status": "documented-capabilities-not-all-integrated",
+    "tasks": [
+      "A02",
+      "A05",
+      "A10",
+      "A15",
+      "TX00",
+      "TX02",
+      "TX05",
+      "TX15",
+      "TX16"
+    ],
+    "requirement": "Before implementing or updating any filter, nested tax condition, rate, limit or formula, discover and prioritize official documented APIs, datasets, schemas, technical specifications, reference calculators and update notification mechanisms from CRA, Canada.ca and other competent Canadian authorities. Reuse existing adapters; record coverage, limitations, effective dates, version/hash and tests. Treat every tax-relevant child condition recursively, preserving parent-child links and applicability; no silent exclusions or zero substitutes. Do not treat filing constraints as substantive tax rules. Do not use undocumented/private endpoints or IP addresses to bypass restrictions.",
+    "interfaces": [
+      {
+        "id": "open-government-ckan",
+        "url": "https://open.canada.ca/en/access-our-application-programming-interface-api",
+        "kind": "public-read-only-api",
+        "use": "dataset discovery, metadata and recent change stream; GET only, verify each dataset and licence",
+        "status": "official-documentation-verified; integration-reconcile-existing-adapter"
+      },
+      {
+        "id": "cra-xml-xsd",
+        "url": "https://www.canada.ca/en/revenue-agency/services/e-services/filing-information-returns-electronically-t4-t5-other-types-returns-overview/xml-specs.html",
+        "kind": "public-specifications",
+        "use": "field identity, format and reporting rules; reconcile CRA-XML-INDEX/CRA-XSD and effective-year versions; not complete tax law"
+      },
+      {
+        "id": "cra-rc4018",
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html",
+        "kind": "public-technical-specification",
+        "use": "residency reporting relationships and validation; map to substantive law separately"
+      },
+      {
+        "id": "cra-t4127",
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas.html",
+        "kind": "public-formulas",
+        "use": "versioned payroll formulas; activate by effective date, not publication date"
+      },
+      {
+        "id": "cra-pdoc",
+        "url": "https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-businesses/payroll-deductions-online-calculator.html",
+        "kind": "reference-calculator",
+        "use": "independent payroll checks outside Quebec; not a general annual tax engine or confirmed public API"
+      },
+      {
+        "id": "cra-efile",
+        "url": "https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-individuals/efile-electronic-filers/overview.html",
+        "kind": "restricted-service",
+        "use": "documentation only unless certification, authorization and separate explicit filing approval obtained"
+      },
+      {
+        "id": "cra-autofill",
+        "url": "https://www.canada.ca/en/revenue-agency/services/e-services/about-auto-fill-return.html",
+        "kind": "restricted-service",
+        "use": "certified software and authorized representatives; no taxpayer retrieval in public repository or unauthorized access"
+      },
+      {
+        "id": "statcan-wds",
+        "url": "https://www.statcan.gc.ca/en/developers/wds",
+        "kind": "public-data-api",
+        "use": "official data and metadata; verify relevant classification versions and dataset identity"
+      },
+      {
+        "id": "statcan-rdaas",
+        "url": "https://www.statcan.gc.ca/en/developers",
+        "kind": "public-reference-data",
+        "use": "codesets, classifications and concordances; reconcile NAICS/NOC adapters"
+      },
+      {
+        "id": "boc-valet",
+        "url": "https://www.bankofcanada.ca/valet/docs/",
+        "kind": "public-data-api",
+        "use": "official FX and published financial series; not substitute for bank-specific tariff or product terms"
+      }
+    ],
+    "notes": "Official documentation verified 2026-12-16; endpoint execution and full adapter coverage require separate tests. No login, filing, or new paid service authorized."
+  }
 }
