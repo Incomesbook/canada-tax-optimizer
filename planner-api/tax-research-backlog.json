@@ -1366,4 +1366,227 @@
       ]
     }
   }
+,
+  "project_coordination": {
+    "schema": "project-coordination/v1",
+    "as_of": "2026-12-16",
+    "scope": "Accounts and Transfers only; tax first; no trading execution or other workspace blocks",
+    "objective": "Maximize lawful personal, retained or mixed net cash for the same income/capital goal, horizon, facts and costs. One catalogue, one statutory arithmetic owner, one reconciled ledger.",
+    "registries": {
+      "sources": "planner-api/project-source-registry.json",
+      "tools": "planner-api/project-tool-registry.json",
+      "dependencies": "planner-api/tax-dependency-map.json"
+    },
+    "master_actions": [
+      {
+        "id": "A01",
+        "scope": "History and continuity",
+        "status": "partial",
+        "tax_tasks": [
+          "TX00",
+          "TX16"
+        ],
+        "evidence": "Historical MAP and notes recovered in part; full transcript/source inventory open."
+      },
+      {
+        "id": "A02",
+        "scope": "Official sources and refresh",
+        "status": "partial",
+        "tax_tasks": [
+          "TX15"
+        ],
+        "evidence": "Scheduled catalogue transport verified; required NU and QC source gaps remain."
+      },
+      {
+        "id": "A03",
+        "scope": "Tax years and effective dates",
+        "status": "partial",
+        "tax_tasks": [
+          "TX00",
+          "TX15"
+        ],
+        "evidence": "Rule-level dated coverage incomplete."
+      },
+      {
+        "id": "A04",
+        "scope": "All legal forms and codes",
+        "status": "partial",
+        "tax_tasks": [
+          "TX01",
+          "TX16"
+        ],
+        "evidence": "350 form IDs and 632 code keys verified in catalogue/UI; full tax applicability open."
+      },
+      {
+        "id": "A05",
+        "scope": "Residence and nested conditions",
+        "status": "partial",
+        "tax_tasks": [
+          "TX02",
+          "TX10"
+        ],
+        "evidence": "Seven reporting-type selections; one conditional resident route, six unresolved; nested facts open."
+      },
+      {
+        "id": "A06",
+        "scope": "Roles and activities",
+        "status": "partial",
+        "tax_tasks": [
+          "TX01",
+          "TX03",
+          "TX04",
+          "TX06",
+          "TX08"
+        ],
+        "evidence": "Limited template routes; NAICS/NOC context only; complete predicates open."
+      },
+      {
+        "id": "A07",
+        "scope": "Income deductions losses expenses",
+        "status": "partial",
+        "tax_tasks": [
+          "TX03",
+          "TX04",
+          "TX14"
+        ],
+        "evidence": "Conditional components exist; annual integration open."
+      },
+      {
+        "id": "A08",
+        "scope": "Registration and PE",
+        "status": "partial",
+        "tax_tasks": [
+          "TX01",
+          "TX02",
+          "TX06",
+          "TX07",
+          "TX10"
+        ],
+        "evidence": "Registration and PE present; multi-PE, foreign nexus and eligibility open."
+      },
+      {
+        "id": "A09",
+        "scope": "All applicable tax regimes",
+        "status": "partial",
+        "tax_tasks": [
+          "TX04",
+          "TX05",
+          "TX06",
+          "TX07",
+          "TX08",
+          "TX09",
+          "TX10",
+          "TX12",
+          "TX13"
+        ],
+        "evidence": "Component QA is not annual liability proof."
+      },
+      {
+        "id": "A10",
+        "scope": "Single tax and money engine",
+        "status": "open",
+        "tax_tasks": [
+          "TX03",
+          "TX11",
+          "TX14",
+          "TX16"
+        ],
+        "evidence": "Same goal, facts and costs across comparison and optimization; do not force target result."
+      },
+      {
+        "id": "A11",
+        "scope": "AUTO all lawful alternatives",
+        "status": "open",
+        "tax_tasks": [
+          "TX00",
+          "TX11",
+          "TX14",
+          "TX16"
+        ],
+        "evidence": "Complete applicability, evaluation and unresolved accounting."
+      },
+      {
+        "id": "A12",
+        "scope": "Ownership accounts and risk",
+        "status": "open",
+        "tax_tasks": [
+          "TX09",
+          "TX11",
+          "TX14"
+        ],
+        "evidence": "Multi-entity/family distributions; fees and broker constraints after tax-first acceptance."
+      },
+      {
+        "id": "A13",
+        "scope": "Shared filter UI",
+        "status": "partial",
+        "tax_tasks": [
+          "TX01",
+          "TX02",
+          "TX16"
+        ],
+        "evidence": "Preserve hierarchy, codes, colors, layout; bind all tax-relevant leaves."
+      },
+      {
+        "id": "A14",
+        "scope": "Full functional acceptance",
+        "status": "partial",
+        "tax_tasks": [
+          "TX16"
+        ],
+        "evidence": "Prior 215 UI contract tests recorded; recursive and E2E completeness open."
+      },
+      {
+        "id": "A15",
+        "scope": "GitHub to runtime",
+        "status": "partial",
+        "tax_tasks": [
+          "TX15",
+          "TX16"
+        ],
+        "evidence": "Catalogue delivery verified; strict contract/export/index/dependency parity and freshness open."
+      },
+      {
+        "id": "A16",
+        "scope": "Accounts and Transfers acceptance",
+        "status": "open",
+        "tax_tasks": [
+          "TX16"
+        ],
+        "evidence": "Complete tax and cash evidence across all consumers required."
+      }
+    ],
+    "execution_order": [
+      "Maintain existing A01-A16 and TX00-TX16; update with verified deltas, no duplicate plan.",
+      "A15/TX15 strict contract/index/exports/dependencies and source freshness, parallel TX01/TX02.",
+      "A04-A09 recursive tax conditions to rule/fact closure, CRA and enacted law.",
+      "A10-A11 integrate existing components into common calculation and lawful scenario enumerator.",
+      "A12-A16 verified costs and account constraints after tax-first acceptance, cash conservation and E2E."
+    ],
+    "filter_contract": {
+      "axes": [
+        "legal-form",
+        "residence",
+        "registration",
+        "role",
+        "income",
+        "permanent-establishment",
+        "activity"
+      ],
+      "context_only": [
+        "NAICS",
+        "NOC"
+      ],
+      "goal": "Shared target income/capital, year, objective and actual facts.",
+      "recursive": "Enumerate every descendant, stable ID and parent path; distinguish alternative, factual predicate, amount/date, group control, alias/reporting document and context; map legal source and rule dependencies.",
+      "selection": "Checked tax parameters must be considered in applicability and calculation. Group controls and aliases inherit rule references, not duplicate liabilities. AUTO explores every legally feasible alternative; never assume mutually exclusive facts simultaneously, fictional residence, or EFILE restrictions as tax eligibility.",
+      "acceptance": "Every selected node/scenario must be accounted for as evaluated, legally excluded with reason, or unresolved with missing facts/rule/source. Unknown is not zero; block unqualified optimum if potentially superior applicable branches are unresolved."
+    },
+    "historical_coverage": {
+      "status": "partial",
+      "known": "Existing MAP and notes cover portions of November 18 through December 16; complete history and source list not established.",
+      "privacy": "Private conversation IDs, taxpayer data and local paths stay outside public repository."
+    },
+    "release_policy": "Single writer, pinned source/commit, reversible non-force publication, candidate validation, remote readback and separate runtime checks. Novel legal semantics require reviewed evidence."
+  }
 }

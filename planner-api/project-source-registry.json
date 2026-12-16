@@ -1,0 +1,131 @@
+{
+  "schema": "project-source-registry/v1",
+  "as_of": "2026-12-16",
+  "status": "partial-index",
+  "policy": "Canonical registries remain owners of their entries. This is a categorized pointer index, not a duplicate source dataset. Counts are observed baselines, not fixed limits; resolve current versions, enumerate every entry, deduplicate by legal/source identity without merging different purposes or effective dates. Record permissions, source authority, version/hash, observed/effective dates, update adapter, downstream rule IDs and failures. No secret or taxpayer data. Official law and official administration take precedence over secondary calculators.",
+  "categories": [
+    {
+      "id": "tax-law-and-administration",
+      "registries": [
+        {
+          "repo": "Incomesbook/canada-open-registry-feed",
+          "path": "tax_sources.json",
+          "observed_commit": "30e3cbb52d759fe8255781e1e5bed5cd55212eb3",
+          "observed_count": 182
+        },
+        {
+          "repo": "Incomesbook/canada-tax-optimizer",
+          "path": "planner-api/tax-research-backlog.json",
+          "selector": "sources",
+          "observed_count": 13
+        },
+        {
+          "repo": "Incomesbook/canada-tax-optimizer",
+          "path": "planner-api/tax-reference-inventory.json"
+        },
+        {
+          "repo": "Incomesbook/canada-tax-optimizer",
+          "path": "planner-api/tax-law-index-manifest.json"
+        }
+      ],
+      "official_roots": [
+        "https://www.canada.ca/en/revenue-agency.html",
+        "https://laws-lois.justice.gc.ca/eng/",
+        "https://github.com/justicecanada/laws-lois-xml",
+        "https://www.parl.ca/legisinfo/en/bills"
+      ],
+      "tasks": [
+        "TX00",
+        "TX02",
+        "TX15",
+        "TX16"
+      ]
+    },
+    {
+      "id": "classifications-and-legal-identities",
+      "registries": [
+        {
+          "repo": "Incomesbook/canada-tax-optimizer",
+          "path": "catalogues/manifest.json",
+          "observed_count": 28
+        },
+        {
+          "repo": "Incomesbook/canada-tax-optimizer",
+          "path": "planner-api/legal-crosswalk.json"
+        }
+      ],
+      "official_roots": [
+        "https://www.statcan.gc.ca/",
+        "https://ised-isde.canada.ca/",
+        "https://www.gleif.org/",
+        "https://www.quebec.ca/"
+      ],
+      "tasks": [
+        "TX01",
+        "TX15"
+      ]
+    },
+    {
+      "id": "banks-and-financial-products",
+      "registries": [
+        {
+          "repo": "Incomesbook/canada-tax-optimizer",
+          "path": "catalogues/banking-rate-sources.json",
+          "observed_count": 9
+        },
+        {
+          "repo": "Incomesbook/canada-open-registry-feed",
+          "path": "registry.json",
+          "selector": "sources",
+          "observed_groups": [
+            "OSFI",
+            "AMF-QC",
+            "VASP-ON",
+            "FINTRAC"
+          ]
+        }
+      ],
+      "official_roots": [
+        "https://www.canada.ca/en/financial-consumer-agency.html",
+        "https://www.osfi-bsif.gc.ca/",
+        "https://www.bankofcanada.ca/",
+        "https://www.cdic.ca/"
+      ],
+      "tasks": [
+        "TX09",
+        "OLD-A15-BANK"
+      ],
+      "note": "Regulatory registration is not a product tariff or tax eligibility; verify issuer product terms."
+    },
+    {
+      "id": "broker-and-exchange-costs",
+      "registries": [],
+      "status": "inventory-incomplete",
+      "note": "Recover existing tariff catalogues and official provider documentation after tax-first acceptance; do not publish private provider account data.",
+      "tasks": [
+        "OLD-A08-A09-FEES",
+        "OLD-A16"
+      ]
+    },
+    {
+      "id": "independent-validation-and-research",
+      "registries": [
+        {
+          "repo": "Incomesbook/canada-open-registry-feed",
+          "path": "tax_sources.json",
+          "selector": "sources (secondary/reference/calculator roles)"
+        },
+        {
+          "repo": "Incomesbook/canada-tax-optimizer",
+          "path": "planner-api/tax-research-backlog.json",
+          "selector": "sources (design and comparison candidates)"
+        }
+      ],
+      "tasks": [
+        "TX16"
+      ],
+      "note": "Independent references cannot override enacted rules; review licence and coverage before importing."
+    }
+  ],
+  "remaining": "Complete historical public URL discovery, issuer/broker tariff registry and per-field update/coverage audit. Existing list sizes are not proof of completeness."
+}

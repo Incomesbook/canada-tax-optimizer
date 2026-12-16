@@ -1,0 +1,92 @@
+{
+  "schema": "project-tool-registry/v1",
+  "as_of": "2026-12-16",
+  "status": "partial-capability-index",
+  "policy": "Choose authorized capability, verify availability and scope before use; no paid services or new subscription without explicit approval. Read-only branches parallel, one writer per scope, no secret/private records or machine paths in public repo. Record actual test evidence in local MAP and task status in backlog.",
+  "tools": [
+    {
+      "id": "history",
+      "name": "Project memory / Next Chart / local MAP",
+      "purpose": "recover requirements; exact archive misses remain unresolved; no access-control bypass"
+    },
+    {
+      "id": "files",
+      "name": "INCOMESBOOK Filesystem / Gateway / Windows MCP",
+      "purpose": "read, atomic guarded writes, backup, readback; fallback only when authorized"
+    },
+    {
+      "id": "search",
+      "name": "MCP Search / bounded filesystem index",
+      "purpose": "locate known project objects; avoid duplicate scans"
+    },
+    {
+      "id": "code",
+      "name": "Codebase Memory / static search",
+      "purpose": "dependency and caller impact; index only needed scope"
+    },
+    {
+      "id": "change",
+      "name": "MCP Change Guard / Git",
+      "purpose": "plan, backup, hash, rollback, non-force publish"
+    },
+    {
+      "id": "github",
+      "name": "GitHub read-only MCP / authorized Git CLI",
+      "purpose": "pinned reads and approved repository publication; no credential exposure"
+    },
+    {
+      "id": "official-web",
+      "name": "Official source adapters / bounded crawler / public web",
+      "purpose": "CRA and legal source research, robots and access restrictions, no bypass"
+    },
+    {
+      "id": "docs",
+      "name": "Context7 / official documentation",
+      "purpose": "library and API contracts; verify version"
+    },
+    {
+      "id": "calculate",
+      "name": "Existing planner-api statutory components / Node.js / Python",
+      "purpose": "single arithmetic owner and candidate QA; no separate competing calculator"
+    },
+    {
+      "id": "qa",
+      "name": "Node test / Python unittest / independent reference examples",
+      "purpose": "schema, recursive coverage, boundary, cash conservation and regression"
+    },
+    {
+      "id": "ui",
+      "name": "Playwright DOM",
+      "purpose": "actual application parity; no system mouse/keyboard; respect browser restrictions"
+    },
+    {
+      "id": "refresh",
+      "name": "GitHub Actions / existing scheduled import",
+      "purpose": "source version checks and actual end-to-end propagation"
+    },
+    {
+      "id": "health",
+      "name": "MCP Control Center",
+      "purpose": "health, capability, documentation policy audit"
+    }
+  ],
+  "automation_entrypoints": [
+    {
+      "path": ".github/workflows/refresh-catalogues.yml",
+      "role": "catalogue and planner API refresh"
+    },
+    {
+      "path": ".github/workflows/tax-law-observation.yml",
+      "role": "law observation, not automatic legal activation"
+    },
+    {
+      "path": "planner-api/build-api.cjs",
+      "role": "contract and generated manifest"
+    },
+    {
+      "path": "planner-api/statutory-calculation.cjs",
+      "role": "statutory calculation entrypoint"
+    }
+  ],
+  "remaining": "Verify each relevant tool in context before use; full history of all tools and source adapters not established."
+}
