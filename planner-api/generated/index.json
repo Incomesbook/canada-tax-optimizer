@@ -5,20 +5,10 @@
   "classification": {
     "manifest": {
       "path": "catalogues/manifest.json",
-      "bytes": 320634,
-      "sha256": "6cc360e63a373b6da339e147d7b94d859791b13bf8bca3e2bb3a2df8f58a72dd"
+      "bytes": 320331,
+      "sha256": "787389d5a6f4ee82105f7e31139ccda6a3c67ad19704fff3d5582721e0c784f8"
     },
-    "checked": "2026-12-15T14:14:27.186883+00:00",
-    "refreshAttempt": {
-      "status": "retained-last-verified",
-      "reason": "classification-transient-delivery-failure",
-      "attemptedUtc": "2026-12-15T15:16:40.214981+00:00",
-      "retainedCheckedUtc": "2026-12-15T14:14:27.186883+00:00",
-      "retainedCommit": "ffc2461aee8140e013964489954a9b8dc714d470",
-      "failedSources": [
-        "EMPLOYMENT"
-      ]
-    },
+    "checked": "2026-12-16T09:21:52.454919+00:00",
     "sourceCount": 28,
     "artifacts": [
       {
@@ -151,7 +141,7 @@
         "kind": "CRA-GEOGRAPHY",
         "path": "catalogues/cra-geography.json",
         "bytes": 15017,
-        "sha256": "b114461a937f318d8bd69de41a0b6bc03bc8263589d4570309d375911ae0e960"
+        "sha256": "ba45fb128440a01c05709f0c044c78a00a40ead7309e40c711c08e4d1569aa7c"
       },
       {
         "kind": "CRA-XML-INDEX",
@@ -169,7 +159,7 @@
         "kind": "CRA-HTML-SPECS",
         "path": "catalogues/cra-html-specs.json",
         "bytes": 8244170,
-        "sha256": "ea5d5e3ee61c903d79d82fa0ea4c0a456a3cdf52fcfda0ea57697d998bd24ea4"
+        "sha256": "5b824d8ccab01583e8f78499e31c0ccccacc6bd87c7827936741d83b212d1473"
       },
       {
         "kind": "CRA-FORMS",
@@ -181,7 +171,7 @@
         "kind": "CRA-PUBLICATIONS",
         "path": "catalogues/cra-publications.json",
         "bytes": 380137,
-        "sha256": "645e754f9445f884c77ffa93fef5e939c7c8af73a8742ea1c75806dec6230c6b"
+        "sha256": "5cd2432b000f4307dd82c1112f5b5d88c5c47ec9718377fd87931c3f8a00e5b3"
       },
       {
         "kind": "CRA-DOCUMENT-LINKS",
@@ -250,27 +240,27 @@
   },
   "tax": {
     "repository": "Incomesbook/canada-open-registry-feed",
-    "commit": "7a253bbcd4d4f58d6d0370bb2589a29b051d3bc8",
-    "checked": "2026-12-15T12:31:46.578126+00:00",
+    "commit": "30e3cbb52d759fe8255781e1e5bed5cd55212eb3",
+    "checked": "2026-12-16T06:26:48.873124+00:00",
     "sourceCount": 182,
     "result": {
       "path": "tax_result.json",
       "bytes": 29852,
-      "sha256": "3acde0aa913cd5422b20da030f0371c0e7d8c091c8443238b7122af1797d6c5a",
-      "url": "https://raw.githubusercontent.com/Incomesbook/canada-open-registry-feed/7a253bbcd4d4f58d6d0370bb2589a29b051d3bc8/tax_result.json"
+      "sha256": "342958fc0566e4ac23d66137146f2e7fcbdc829865c998bc172c77c351925a2c",
+      "url": "https://raw.githubusercontent.com/Incomesbook/canada-open-registry-feed/30e3cbb52d759fe8255781e1e5bed5cd55212eb3/tax_result.json"
     },
     "client": {
       "path": "tax_client.json",
       "bytes": 978068,
-      "sha256": "87f262b6f655203fc9fdc82612d47a49d05ab1d4a6fa2a69be0f27da5b80f512",
-      "url": "https://raw.githubusercontent.com/Incomesbook/canada-open-registry-feed/7a253bbcd4d4f58d6d0370bb2589a29b051d3bc8/tax_client.json"
+      "sha256": "06f850d18fd38ba4414b52bbf0e541ec0290128d39901cc329375d65b1d537ba",
+      "url": "https://raw.githubusercontent.com/Incomesbook/canada-open-registry-feed/30e3cbb52d759fe8255781e1e5bed5cd55212eb3/tax_client.json"
     },
     "upstreamProductionEligible": false,
     "upstreamDecisionReady": false,
     "review": {
       "tracked_sources": 27,
       "tracked_items": 27515,
-      "pending_changes": 150,
+      "pending_changes": 152,
       "unavailable_sources": [
         "law_index",
         "nu_payroll",
@@ -284,7 +274,7 @@
     "progressiveReference": {
       "path": "planner-api/generated/progressive-reference.json",
       "bytes": 61241,
-      "sha256": "101b2fca06413bc5abc5b48a3101044d1116c018b214117c4c42a69dd66d8c51",
+      "sha256": "478bd3b787283469ca2ba6beabe5337f4d746232c72ad82abbd9b878fec47f2f",
       "coverage": {
         "years": [
           2026,
@@ -304,7 +294,7 @@
         "matched": 28,
         "source": "https://canadataxplanner.com/canada-tax-brackets-2027.csv",
         "sourceSha256": "e042fe6efda34fe0a13203e83bac05852a6419ffd8668b5610577cadf5e65ffd",
-        "checked": "2026-12-15T12:31:41.983294+00:00",
+        "checked": "2026-12-16T06:26:44.202145+00:00",
         "path": "tax_details/bracket_crosscheck/0.json",
         "sha256": "2af227091880c920ff1787b781f1727b5a42843de945f5e734b3d45005674988",
         "bytes": 6640,
@@ -315,7 +305,7 @@
     "personalReference": {
       "path": "planner-api/personal-reviewed-reference.json",
       "bytes": 171926,
-      "sha256": "3dceaead9a91def6b18ea299ca1425f7a963e5b05cfeb8ad55058d12a4873d5a",
+      "sha256": "1646e037d729d78ba20a669965e432ae4ff44270f33b5c9daef524e9234d2134",
       "coverage": {
         "sourceCount": 41,
         "rows": 413,
@@ -365,7 +355,7 @@
     "corporateReference": {
       "path": "planner-api/corporate-reviewed-reference.json",
       "bytes": 63423,
-      "sha256": "1c6806d3b4734b0aea67e0904f7fa7608442185b2585168a06d5bf28914d56e8",
+      "sha256": "ab0d2e11600ec832653818ef24b568097e0ac0ee7bd5339116ee5223fadad7a6",
       "coverage": {
         "rows": 114,
         "sourceCount": 65,
@@ -428,7 +418,7 @@
         "refreshAttempt": {
           "status": "retained-last-verified",
           "reason": "corporate-http-403",
-          "attemptedUtc": "2026-12-15T15:16:42.536190+00:00",
+          "attemptedUtc": "2026-12-16T09:21:54.071027+00:00",
           "failures": [
             {
               "sourceKey": "QC-CORP-RATES",
@@ -443,8 +433,8 @@
     "calculationEngine": "partial-statutory-component",
     "statutoryCalculation": {
       "path": "planner-api/statutory-calculation.cjs",
-      "bytes": 8703,
-      "sha256": "80b84491a1411b9a9dcf35cce0dd94460065177a41d913f267ae491968a10f0e",
+      "bytes": 9208,
+      "sha256": "3d07815dc9c17ca19291938b90d1006bac8b43db11c17ecbb0148dbc572e3065",
       "entrypoint": "quoteStatutoryBrackets",
       "additionalEntrypoints": [
         "quoteAnnualPension",
@@ -457,8 +447,8 @@
   },
   "contract": {
     "path": "planner-api/contract.json",
-    "bytes": 6717,
-    "sha256": "6c5861f89eab8544ede84846b03cf359c56468ccfd65b4177442cae1ec08d6bd"
+    "bytes": 8769,
+    "sha256": "72e1dc3b7d1ef6d5cc1f88c3a42e28ff6372e4c73fcffe6ff188c3842f4aeb08"
   },
   "consumers": [
     "financial_catalogue",
