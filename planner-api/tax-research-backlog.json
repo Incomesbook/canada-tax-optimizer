@@ -1711,7 +1711,7 @@
     "requirement_trace": {
       "schema": "project-requirement-trace/v1",
       "history_complete": false,
-      "user_requirements_count": 81,
+      "user_requirements_count": 84,
       "historical_criteria_count": 260,
       "status": "mapped-not-accepted",
       "user_groups": [
@@ -1884,6 +1884,25 @@
           "actions": [
             "A13",
             "A14"
+          ],
+          "status": "mapped-not-accepted"
+        },
+        {
+          "requirements": [
+            "U082",
+            "U083",
+            "U084"
+          ],
+          "actions": [
+            "A01",
+            "A02",
+            "A04",
+            "A05",
+            "A08",
+            "A10",
+            "A14",
+            "A15",
+            "A16"
           ],
           "status": "mapped-not-accepted"
         }
@@ -2323,9 +2342,10 @@
           "A04/TX01",
           "A02/TX15"
         ],
-        "step": "Implement source-backed recursive residency/filter condition input and evaluation in the existing GitHub common calculation contract; do not promote unresolved tax arithmetic.",
+        "step": "A05: canonical residence graph and conditional selection evaluator; next verify local importer/consumer parity, remaining six tax axes and full monetary rules.",
         "state": "open"
-      }
+      },
+      "maintenance": "Read objective first every continuation. Reuse canonical ID/path; reconcile duplicates by source/authority, edition and purpose, not title alone. Preserve versions, aliases and evidence. Review old A8 by scope; A08 registration/PE remains partial; post-tax fee/account route remains deferred. Maintain one queue."
     },
     "action_trace_contract": {
       "schema": "project-action-trace/v1",

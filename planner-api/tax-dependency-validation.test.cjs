@@ -27,7 +27,7 @@ test('synthetic complete coverage is not production tax approval',()=>assert.equ
 const coordination=()=>({b:require('./tax-research-backlog.json'),m:m(),s:require('./project-source-registry.json'),t:require('./project-tool-registry.json'),manifest:require('../catalogues/manifest.json')});
 const checkCoord=x=>validateCoordination(x.b,x.m,x.s,x.t,x.manifest,path.resolve(__dirname,'..'));
 test('canonical action map routes all retained requirements and source tools without claiming acceptance',()=>{
- const x=checkCoord(coordination());assert.equal(x.actions,16);assert.equal(x.requirements,81);assert.equal(x.criteria,260);assert.equal(x.interfaces,20);assert.equal(x.locators,257);assert.equal(x.historyComplete,false);assert.equal(x.implementationComplete,false);
+ const x=checkCoord(coordination());assert.equal(x.actions,16);assert.equal(x.requirements,84);assert.equal(x.criteria,260);assert.equal(x.interfaces,20);assert.equal(x.locators,257);assert.equal(x.historyComplete,false);assert.equal(x.implementationComplete,false);
 });
 for(const [name,patch] of [
  ['missing user requirement',x=>x.b.project_coordination.requirement_trace.user_groups[0].requirements.pop()],

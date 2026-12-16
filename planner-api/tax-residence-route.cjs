@@ -77,4 +77,56 @@ function quoteSection114Base(input){
   section114aIncomeCents:a,section114bDeductionsCents:b,section114cDeductionsCents:c,source:SOURCE,sectionSha256:SECTIONS['114'],route,
   note:'The caller must independently determine the statutory amounts, all deductions and the annual return. No personal tax quote.'};
 }
-module.exports={routePartIResidence,quoteSection114Base,SOURCE,SECTIONS};
+
+const RESIDENCE_TYPES=['1','2','3','4','5','6','7'],RESIDENCE_STATUSES=['1','2','3','4','5'],RESIDENCE_REGIONS='AB BC MB NB NL NS NT NU ON PE QC SK YT'.split(' ');
+const RC4018='https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html';
+const ITA='https://laws-lois.justice.gc.ca/eng/acts/I-3.3/';
+const exactSet=(a,b)=>Array.isArray(a)&&a.length===b.length&&new Set(a).size===a.length&&a.every(x=>b.includes(x));
+// Reporting hierarchy only: selection is neither a factual declaration nor legal eligibility.
+function buildResidenceConditionGraph(types=RESIDENCE_TYPES,statuses=RESIDENCE_STATUSES,regions=RESIDENCE_REGIONS){
+ if(!exactSet(types,RESIDENCE_TYPES)||!exactSet(statuses,RESIDENCE_STATUSES)||!exactSet(regions,RESIDENCE_REGIONS))throw Error('residence condition source inventory changed; review required');
+ const nodes=[],add=(id,parent,kind,rule,source,entrypoint=null)=>nodes.push({id,parent,kind,rule,source,entrypoint});
+ for(const t of RESIDENCE_TYPES){
+  if(t==='2'||t==='3')for(const s of t==='2'?['1','2','5']:['1','2','3','4']){
+   const k=t+'/'+s;add(k,t,'status','T1:17700:'+s,RC4018,'routePartIResidence');
+   if(s==='1'||s==='2')for(const n of ['115','116','216','217'])add(k+'/ITA '+n,k,'income-route','ITA '+n,ITA+'section-'+n+'.html',n==='115'?'routePartIResidence':null);
+   if(t==='2'&&s==='5'){add(k+'/T1248',k,'reporting-condition','T1248',RC4018);for(const region of RESIDENCE_REGIONS)add(k+'/province/'+region,k,'jurisdiction','residential-ties',RC4018);}
+   if(t==='3'&&s==='2')add(k+'/ITA 250(5)',k,'treaty-condition','ITA 250(5)',ITA+'section-250.html','routePartIResidence');
+   if(t==='3'&&s==='3')add(k+'/ITA 250(1)(a)',k,'residence-condition','ITA 250(1)(a)',ITA+'section-250.html','assessSojourner250');
+   if(t==='3'&&s==='4')add(k+'/ITA 250(1)',k,'residence-condition','ITA 250(1)',ITA+'section-250.html','assessSpecialDeeming250');
+  }
+  if(t==='4'||t==='5')add(t+'/ITA 114',t,'period-condition','ITA 114',ITA+'section-114.html','quoteSection114Base');
+  if(t==='5')for(const n of ['T1243','T1244','T1161'])add(t+'/'+n,t,'departure-condition',n,'https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/'+n.toLowerCase()+'.html');
+  if(t==='6'||t==='7')add(t+'/RC4018 '+t,t,'income-nexus-condition','RC4018 '+t,RC4018);
+ }
+ return {schema:'canada-residence-condition-graph/v1',production_eligible:false,complete:false,reportingEdition:2025,types:[...RESIDENCE_TYPES],statuses:[...RESIDENCE_STATUSES],regions:[...RESIDENCE_REGIONS],nodes};
+}
+// A selected condition is considered, not assumed true. Only a reviewed
+// hypothetical section 114 input can produce a conditional monetary component.
+function evaluateResidenceSelection(input={}){
+ const g=buildResidenceConditionGraph(),ids=g.nodes.map(n=>n.id),valid=(xs,allowed)=>Array.isArray(xs)&&new Set(xs).size===xs.length&&xs.every(x=>allowed.includes(x));
+ const base={schema:'canada-residence-selection-result/v1',complete:false,production_eligible:false,actualTaxCAD:null,actualResidency:null,actualNetCashCAD:null,route:null,section114:null};
+ if(!input||!['auto','manual'].includes(input.mode))return {...base,status:'unavailable',reason:'invalid-selection-mode',rows:[]};
+ const types=input.mode==='auto'?g.types:input.selectedTypes,selected=input.mode==='auto'?ids:input.selectedConditions;
+ if(!valid(types,g.types)||!valid(selected,ids)||(input.mode==='auto'&&(Object.hasOwn(input,'selectedTypes')&&!exactSet(input.selectedTypes,g.types)||Object.hasOwn(input,'selectedConditions')&&!exactSet(input.selectedConditions,ids))))return {...base,status:'unavailable',reason:'invalid-selection',rows:[]};
+ const picked=new Set(selected),active=new Set(types),enabled=new Set();
+ const rows=g.nodes.map(n=>{const on=picked.has(n.id)&&(active.has(n.parent)||enabled.has(n.parent));if(on)enabled.add(n.id);return {...n,status:on?'unresolved':'not-selected',reason:on?'tax-facts-and-verified-rule-required':'not-selected-or-parent-not-selected'}});
+ let route=null,section114=null;
+ if(input.residenceFacts){
+  route=routePartIResidence(input.residenceFacts);
+  // Never infer a reporting type merely from a Part I route. Direction for
+  // the narrow 114 case requires a single nonresident/resident transition.
+  if(route.route==='individual-section-114'&&input.section114Amounts){
+   const intervals=input.residenceFacts.intervals;
+   const k=intervals.length===2?(isResident(intervals[0].status)?'5':'4'):null;
+   const id=k&&k+'/ITA 114';
+   if(id&&enabled.has(id)){
+    const q=quoteSection114Base({...input.section114Amounts,residenceFacts:input.residenceFacts});
+    if(q.status==='conditional-taxable-base-component'){section114=q;const row=rows.find(n=>n.id===id);row.status='conditional-component';row.reason='hypothetical-section-114-base-only-not-final-tax';}
+   }
+  }
+ }
+ return {...base,status:'partial-selection',reason:'full-annual-tax-and-applicability-not-established',selectedTypes:[...types],selectedConditions:[...enabled],rows,route,section114,unresolved:rows.filter(n=>n.status==='unresolved').map(n=>n.id)};
+}
+
+module.exports={routePartIResidence,quoteSection114Base,buildResidenceConditionGraph,evaluateResidenceSelection,SOURCE,SECTIONS};

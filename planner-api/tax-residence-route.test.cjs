@@ -37,3 +37,9 @@ for(const [name,mutate] of [
  ['fractional cent',x=>x.section114cDeductionsCents=.1],['overflow',x=>x.section114bDeductionsCents=Number.MAX_SAFE_INTEGER],
  ['unclassified money',x=>x.amountBasis='gross-income'],['wrong route',x=>x.residenceFacts=all()]
 ])test(name,()=>{const x=amounts();mutate(x);a.equal(q(x).taxableIncomeCents,null)});
+
+const {buildResidenceConditionGraph:graph,evaluateResidenceSelection:evalSelection}=require('./statutory-calculation.cjs');
+test('AUTO includes every condition without assuming tax facts',()=>{const g=graph(),x=evalSelection({mode:'auto'});a.equal(g.nodes.length,47);a.equal(x.selectedConditions.length,47);a.equal(x.unresolved.length,47);a.equal(x.actualTaxCAD,null);a.equal(x.complete,false);a.throws(()=>graph(['1'],g.statuses,g.regions));});
+test('manual hierarchy and distinct cross references',()=>{const g=graph(),x=evalSelection({mode:'manual',selectedTypes:g.types,selectedConditions:g.nodes.map(n=>n.id).filter(id=>id!=='2/1')});a.equal(x.selectedConditions.length,42);a.ok(!x.selectedConditions.includes('2/1/ITA 216'));a.ok(x.selectedConditions.includes('3/1/ITA 216'));});
+test('section114 only evaluated when the selected condition and reviewed facts agree',()=>{const {residenceFacts,...section114Amounts}=amounts();const x=evalSelection({mode:'auto',residenceFacts,section114Amounts});a.equal(x.section114.taxableIncomeCents,6700000);a.equal(x.rows.find(n=>n.id==='4/ITA 114').status,'conditional-component');a.equal(x.actualTaxCAD,null);const y=evalSelection({mode:'manual',selectedTypes:['5'],selectedConditions:['5/ITA 114'],residenceFacts,section114Amounts});a.equal(y.section114,null);a.equal(y.actualNetCashCAD,null);});
+test('malformed selection rejected, AUTO cannot silently omit nodes',()=>{a.equal(evalSelection({mode:'manual',selectedTypes:['4'],selectedConditions:['unknown']}).status,'unavailable');a.equal(evalSelection({mode:'auto',selectedConditions:[]}).status,'unavailable');});

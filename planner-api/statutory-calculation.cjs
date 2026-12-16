@@ -77,9 +77,9 @@ function quoteStatutoryBrackets({reference,year,region,baselineCents,incrementCe
   }catch(e){return {...out,reason:e.message};}
  }
 
-const {routePartIResidence,quoteSection114Base}=require('./tax-residence-route.cjs');
+const {routePartIResidence,quoteSection114Base,buildResidenceConditionGraph,evaluateResidenceSelection}=require('./tax-residence-route.cjs');
 const {assessSojourner250}=require('./tax-sojourner-rule.cjs');
 const {evaluateSpecialDeeming250}=require('./tax-special-deeming.cjs');
 const assessSpecialDeeming250=input=>evaluateSpecialDeeming250(input,quoteFederalBpa);
 const {reconcileIndividualResidence250}=require('./tax-residence-timeline.cjs');
-module.exports={quoteStatutoryBrackets,quoteAnnualPension,quoteFederalBpa,routePartIResidence,quoteSection114Base,assessSojourner250,assessSpecialDeeming250,reconcileIndividualResidence250};
+module.exports={quoteStatutoryBrackets,quoteAnnualPension,quoteFederalBpa,routePartIResidence,quoteSection114Base,assessSojourner250,assessSpecialDeeming250,reconcileIndividualResidence250,buildResidenceConditionGraph,evaluateResidenceSelection};
