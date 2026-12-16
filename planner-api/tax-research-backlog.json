@@ -1580,7 +1580,15 @@
       "goal": "Shared target income/capital, year, objective and actual facts.",
       "recursive": "Enumerate every descendant, stable ID and parent path; distinguish alternative, factual predicate, amount/date, group control, alias/reporting document and context; map legal source and rule dependencies.",
       "selection": "Checked tax parameters must be considered in applicability and calculation. Group controls and aliases inherit rule references, not duplicate liabilities. AUTO explores every legally feasible alternative; never assume mutually exclusive facts simultaneously, fictional residence, or EFILE restrictions as tax eligibility.",
-      "acceptance": "Every selected node/scenario must be accounted for as evaluated, legally excluded with reason, or unresolved with missing facts/rule/source. Unknown is not zero; block unqualified optimum if potentially superior applicable branches are unresolved."
+      "acceptance": "Every selected node/scenario must be accounted for as evaluated, legally excluded with reason, or unresolved with missing facts/rule/source. Unknown is not zero; block unqualified optimum if potentially superior applicable branches are unresolved.",
+      "engine_execution": {
+        "owner": "Common tax calculation engine maintained in Incomesbook/canada-tax-optimizer; local consumers use the same verified version and contract, not a separate tax-rule implementation.",
+        "auto_default": "All available filter choices and recursively discovered descendants selected by default in AUTO. NAICS/NOC remain contextual classifications, not independent tax regimes.",
+        "engine_obligation": "Every selected tax condition is an additional applicability/calculation input to the common engine, including dependencies within dependencies, for every relevant taxpayer, period, jurisdiction and legally feasible combination. Source-backed rule/fact mapping must precede calculation. Selection is not proof of legal entitlement; required legal conditions cannot be disabled to evade tax.",
+        "acceptance": "Trace every selected condition ID through the published GitHub contract to the applicable rule or fact, evaluation outcome and tax/net-cash result in both consumers. Test AUTO default, manual selection, parent/child cascade, scenario interactions and boundary cases. A selected parameter must be evaluated, legally excluded with a reason, or explicitly unresolved; unresolved is never zero and cannot silently disappear from optimization.",
+        "scope": "All seven tax-related dimensions and all descendants; preserve context classifications, existing sources, identifiers and rules. No duplicated engine. Tax-first scope.",
+        "state": "required-not-yet-fully-implemented"
+      }
     },
     "historical_coverage": {
       "status": "partial",
