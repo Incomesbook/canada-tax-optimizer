@@ -2417,6 +2417,12 @@
         "commit": "d368ef3d7458c3920411002b458fc72fac85380a",
         "run": 49783444796,
         "evidence": "632 codes (48 trust reporting,584 identity context),661 records,350 forms preserved. 222 Node and 68 Python cloud tests; 218 local UI tests. Actual browser 350->349 forms,48->47 T3, AUTO restores; 153 codes unassigned,46 forms unlinked; no actual tax."
+      },
+      {
+        "id": "TX07-trust-federal-base",
+        "status": "verified-conditional-component-only",
+        "commit": "dce63d6abe3a860ce0eccf97f6e1e7e21ba48c17",
+        "evidence": "2026 federal base for T3 codes 300/900/903/904; reused existing GRE/QDT eligibility module with missing/conflicting facts blocked. 249 offline tests passed, one pinned online rebuild and tamper test independently passed; actual pinned importer verified 350 forms,632 codes,11 exports,5 dependencies. No actual liability, provincial completeness, UI monetary execution or net cash. TX07 remains open."
       }
     ],
     "cross_map_remaining": [
