@@ -68,6 +68,21 @@
       "id": "health",
       "name": "MCP Control Center",
       "purpose": "health, capability, documentation policy audit"
+    },
+    {
+      "id": "local-pdf",
+      "name": "Text-layer PDF extraction / local PaddleOCR",
+      "purpose": "CRA forms, scans and tables; direct text first; OCR only when necessary. Local installation found, callable OCR MCP not discovered; E2E not established."
+    },
+    {
+      "id": "ui-reference",
+      "name": "Local Storybook / official ECharts",
+      "purpose": "Design and accessibility regression; local installation found, callable MCP not discovered; actual DOM tests required."
+    },
+    {
+      "id": "official-crawl",
+      "name": "MCP Crawl4AI / permitted official document adapters",
+      "purpose": "Bounded public discovery and change detection; verify access and health, obey source terms, no bypass."
     }
   ],
   "automation_entrypoints": [
@@ -88,5 +103,36 @@
       "role": "statutory calculation entrypoint"
     }
   ],
-  "remaining": "Verify each relevant tool in context before use; full history of all tools and source adapters not established."
+  "remaining": "Verify each relevant tool in context before use; full history of all tools and source adapters not established.",
+  "official_service_routes": {
+    "source_of_truth": "planner-api/project-source-registry.json#official_automation_policy",
+    "CRA": [
+      "cra-xml-xsd",
+      "cra-rc4018",
+      "cra-t4127",
+      "cra-pdoc",
+      "cra-efile",
+      "cra-autofill",
+      "cra-forms-publications",
+      "cra-t3-rc4657",
+      "cra-electronic-validation",
+      "cra-mailing-list",
+      "cra-open-data",
+      "cra-efile-news",
+      "cra-t2-software",
+      "cra-gsthst-software",
+      "cra-digital-services",
+      "cra-record-keeping"
+    ],
+    "policy": "Prefer official machine-readable free permitted access; distinguish public specs, reference calculators, notifications and restricted filing/identity services. No protected taxpayer/filing service access without authorization; no undocumented IP access.",
+    "adapter_registry": "planner-api/project-source-registry.json#official_resource_inventory.current_adapters",
+    "Canada.ca": [
+      "open-government-ckan"
+    ],
+    "other_government": [
+      "statcan-wds",
+      "statcan-rdaas",
+      "boc-valet"
+    ]
+  }
 }

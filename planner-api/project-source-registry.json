@@ -127,8 +127,7 @@
       "note": "Independent references cannot override enacted rules; review licence and coverage before importing."
     }
   ],
-  "remaining": "Complete historical public URL discovery, issuer/broker tariff registry and per-field update/coverage audit. Existing list sizes are not proof of completeness."
-,
+  "remaining": "Complete historical public URL discovery, issuer/broker tariff registry and per-field update/coverage audit. Existing list sizes are not proof of completeness.",
   "official_automation_policy": {
     "status": "documented-capabilities-not-all-integrated",
     "tasks": [
@@ -149,63 +148,2218 @@
         "url": "https://open.canada.ca/en/access-our-application-programming-interface-api",
         "kind": "public-read-only-api",
         "use": "dataset discovery, metadata and recent change stream; GET only, verify each dataset and licence",
-        "status": "official-documentation-verified; integration-reconcile-existing-adapter"
+        "status": "actual-public-GET-verified; source qualification and automatic integration still partial",
+        "probe": {
+          "date": "2026-12-16",
+          "method": "GET",
+          "url": "https://open.canada.ca/data/en/api/3/action/package_search?fq=organization%3Acra-arc&rows=1",
+          "http_status": 200,
+          "success": true,
+          "matching_datasets": 350,
+          "returned": 1,
+          "sample_id": "8e4fbdda-f73e-4c49-b0f3-79b86d4a81fb",
+          "organization": "cra-arc",
+          "scope": "metadata discovery only; not 350 reviewed tax rules; no credential or submission"
+        },
+        "existing_upstream": {
+          "repository": "Incomesbook/canada-open-registry-feed",
+          "commit": "30e3cbb52d759fe8255781e1e5bed5cd55212eb3",
+          "path": "tax_sources.json",
+          "enabled_source_ids": [
+            "official-ckan-gst",
+            "official-ckan-ontario",
+            "official-ckan-laws",
+            "official-ckan-law-index",
+            "official-gst-csv"
+          ],
+          "note": "Verified declared enabled entries in existing canonical registry; reuse them, not duplicate adapters; complete current source qualification remains open."
+        }
       },
       {
         "id": "cra-xml-xsd",
         "url": "https://www.canada.ca/en/revenue-agency/services/e-services/filing-information-returns-electronically-t4-t5-other-types-returns-overview/xml-specs.html",
         "kind": "public-specifications",
-        "use": "field identity, format and reporting rules; reconcile CRA-XML-INDEX/CRA-XSD and effective-year versions; not complete tax law"
+        "use": "field identity, format and reporting rules; reconcile CRA-XML-INDEX/CRA-XSD and effective-year versions; not complete tax law",
+        "status": "official-documentation-reference; live integration and per-field coverage not established"
       },
       {
         "id": "cra-rc4018",
         "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html",
         "kind": "public-technical-specification",
-        "use": "residency reporting relationships and validation; map to substantive law separately"
+        "use": "residency reporting relationships and validation; map to substantive law separately",
+        "status": "official-documentation-reference; live integration and per-field coverage not established"
       },
       {
         "id": "cra-t4127",
         "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas.html",
         "kind": "public-formulas",
-        "use": "versioned payroll formulas; activate by effective date, not publication date"
+        "use": "versioned payroll formulas; activate by effective date, not publication date",
+        "status": "official-documentation-reference; live integration and per-field coverage not established"
       },
       {
         "id": "cra-pdoc",
         "url": "https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-businesses/payroll-deductions-online-calculator.html",
         "kind": "reference-calculator",
-        "use": "independent payroll checks outside Quebec; not a general annual tax engine or confirmed public API"
+        "use": "independent payroll checks outside Quebec; not a general annual tax engine or confirmed public API",
+        "status": "official-documentation-reference; live integration and per-field coverage not established"
       },
       {
         "id": "cra-efile",
         "url": "https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-individuals/efile-electronic-filers/overview.html",
         "kind": "restricted-service",
-        "use": "documentation only unless certification, authorization and separate explicit filing approval obtained"
+        "use": "documentation only unless certification, authorization and separate explicit filing approval obtained",
+        "status": "restricted-documentation-only; not authorized or activated"
       },
       {
         "id": "cra-autofill",
         "url": "https://www.canada.ca/en/revenue-agency/services/e-services/about-auto-fill-return.html",
         "kind": "restricted-service",
-        "use": "certified software and authorized representatives; no taxpayer retrieval in public repository or unauthorized access"
+        "use": "certified software and authorized representatives; no taxpayer retrieval in public repository or unauthorized access",
+        "status": "restricted-documentation-only; not authorized or activated"
       },
       {
         "id": "statcan-wds",
         "url": "https://www.statcan.gc.ca/en/developers/wds",
         "kind": "public-data-api",
-        "use": "official data and metadata; verify relevant classification versions and dataset identity"
+        "use": "official data and metadata; verify relevant classification versions and dataset identity",
+        "status": "official-documentation-reference; live integration and per-field coverage not established"
       },
       {
         "id": "statcan-rdaas",
         "url": "https://www.statcan.gc.ca/en/developers",
         "kind": "public-reference-data",
-        "use": "codesets, classifications and concordances; reconcile NAICS/NOC adapters"
+        "use": "codesets, classifications and concordances; reconcile NAICS/NOC adapters",
+        "status": "official-documentation-reference; live integration and per-field coverage not established"
       },
       {
         "id": "boc-valet",
         "url": "https://www.bankofcanada.ca/valet/docs/",
         "kind": "public-data-api",
-        "use": "official FX and published financial series; not substitute for bank-specific tariff or product terms"
+        "use": "official FX and published financial series; not substitute for bank-specific tariff or product terms",
+        "status": "official-documentation-reference; live integration and per-field coverage not established"
+      },
+      {
+        "id": "cra-forms-publications",
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications.html",
+        "kind": "document-index",
+        "use": "Official forms and year editions",
+        "status": "official-documentation-observed-2026-12-16; integration-not-proven"
+      },
+      {
+        "id": "cra-t3-rc4657",
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4657/chapter-1.html",
+        "kind": "technical-specification",
+        "use": "T3 reporting and validation, not substantive eligibility",
+        "status": "official-documentation-observed-2026-12-16; integration-not-proven"
+      },
+      {
+        "id": "cra-electronic-validation",
+        "url": "https://www.canada.ca/en/revenue-agency/services/e-services/filing-information-returns-electronically-t4-t5-other-types-returns-overview/electronic-filing-validation-error-warning.html",
+        "kind": "validation-reference",
+        "use": "Cross-field validation",
+        "status": "official-documentation-observed-2026-12-16; integration-not-proven"
+      },
+      {
+        "id": "cra-mailing-list",
+        "url": "https://www.canada.ca/en/revenue-agency/news/e-services/canada-revenue-electronic-mailing-lists/subscribe-a-canada-revenue-agency-electronic-mailing-list.html",
+        "kind": "notification-documentation",
+        "use": "Change notices; no subscription performed",
+        "status": "official-documentation-observed-2026-12-16; integration-not-proven"
+      },
+      {
+        "id": "cra-open-data",
+        "url": "https://search.open.canada.ca/opendata/?owner_org=cra-arc",
+        "kind": "dataset-discovery",
+        "use": "CRA datasets/statistics, not legal rules",
+        "status": "official-documentation-observed-2026-12-16; integration-not-proven"
+      },
+      {
+        "id": "cra-efile-news",
+        "url": "https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-individuals/efile-electronic-filers/efile-news-program-updates.html",
+        "kind": "change-notices",
+        "use": "Observe filing specification updates",
+        "status": "official-documentation-observed-2026-12-16; integration-not-proven"
+      },
+      {
+        "id": "cra-t2-software",
+        "url": "https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-businesses/corporation-internet-filing/software.html",
+        "kind": "certification-documentation",
+        "use": "Restricted filing, no filing or credentials",
+        "status": "official-documentation-observed-2026-12-16; integration-not-proven"
+      },
+      {
+        "id": "cra-gsthst-software",
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/calculate-prepare-report/software-gst-hst-internet-file-transfer.html",
+        "kind": "certification-documentation",
+        "use": "GST/HST software standards, no filing",
+        "status": "official-documentation-observed-2026-12-16; integration-not-proven"
+      },
+      {
+        "id": "cra-digital-services",
+        "url": "https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-tax-preparers.html",
+        "kind": "service-directory",
+        "use": "Discover services, permission separate",
+        "status": "official-documentation-observed-2026-12-16; integration-not-proven"
+      },
+      {
+        "id": "cra-record-keeping",
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/ic05-1/electronic-record-keeping.html",
+        "kind": "guidance",
+        "use": "Audit-trail evidence",
+        "status": "official-documentation-observed-2026-12-16; integration-not-proven"
       }
     ],
     "notes": "Official documentation verified 2026-12-16; endpoint execution and full adapter coverage require separate tests. No login, filing, or new paid service authorized."
+  },
+  "official_resource_inventory": {
+    "status": "discovered-not-individually-validated",
+    "canonical_manifest": "catalogues/manifest.json",
+    "manifest_source_ids": [
+      "CRA-DOCUMENT-LINKS",
+      "CRA-FILING-GROUPS",
+      "CRA-FORMS",
+      "CRA-GEOGRAPHY",
+      "CRA-HTML-SPECS",
+      "CRA-PROGRESSIVE",
+      "CRA-PUBLICATIONS",
+      "CRA-XML-INDEX",
+      "CRA-XSD",
+      "CRS",
+      "ELF",
+      "EMPLOYMENT",
+      "GIFI",
+      "NAICS",
+      "NOC",
+      "NOC-CROSSWALK",
+      "NUANS",
+      "OOR",
+      "RC4018",
+      "REQ-QC",
+      "T1",
+      "T1-EFILE",
+      "T2",
+      "T2-PE-FIELDS",
+      "T3",
+      "T3-EFILE",
+      "T4",
+      "T5013"
+    ],
+    "historical_official_document_locators": [
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/C-8/FullText.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/C-8/section-113.1.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/E-15/section-148.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/E-5.6/FullText.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/page-191.html/page-124.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/page-191.html/page-178.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-104.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-107.3.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-111.1.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-111.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-114.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-115.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-117.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-118.7.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-120.4.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-122.html/page-168.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-125.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-127.41.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-129.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-13.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-135.1.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-143.1.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-146.6.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-149.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-16.1.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-18.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-185.1.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-20.1.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-20.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-204.1.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-204.2.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-207.01-20260326.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-207.01.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-210.2.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-211.6.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-218.2.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-248.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-249.1.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-250.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-257.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-3.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-44.1.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-55.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-60.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-67.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-81.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-82.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-89.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-96.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/O-3.01/section-13.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/c-44/section-42.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/i-3.3/page-249.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/i-3.3/section-121.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/i-3.3/section-122.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/i-3.3/section-125.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/i-3.3/section-149.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/i-3.3/section-2.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/i-3.3/section-20.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.%2C_c._945/section-1100.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.%2C_c._945/section-3400.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.%2C_c._945/section-4802.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://laws-lois.justice.gc.ca/eng/regulations/SI-97-5/",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s15/5000-s15-25e.pdf",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s15/5000-s15-25e.txt",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s7/5000-s7-25e.pdf",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s8/5000-s8-25e.pdf",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s8/5005-s8-25e.pdf",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-c/5006-c-25e.pdf",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/rc243-sch-b/rc243-sch-b-26e.pdf",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1-ovp/t1-ovp-25e.pdf",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch16/t2sch16-26e.pdf",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2sch17/t2sch17-22e.pdf",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t3m/t3m-26e.pdf",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t3on/t3on-26e.pdf",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t3qdt-ws/t3qdt-ws-25e.pdf",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t691/t691-25e.pdf",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/department-finance/programs/tax-policy/indigenous.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/department-finance/services/publications/federal-tax-expenditures/2026/part-1.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/department-finance/services/publications/federal-tax-expenditures/2026/part-7.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/department-finance/services/publications/report-impact-reducing-lowest-marginal-personal-income-tax-rate-non-refundable-tax-credits.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/news/cra-multimedia-library/businesses-video-gallery/webinar-carp-reviewing-your-corporate-tax-return-and-common-mistakes.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/programs/about-canada-revenue-agency-cra/federal-government-budgets/income-sprinkling/guidance-split-income-rules-adults.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/charities-giving/about-registered-charities/what-difference-between-a-registered-charity-a-non-profit-organization.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/charities-giving/charities/apply-become-registered-charity/about-becoming-registered-charity.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/charities-giving/charities/apply-become-registered-charity/before-apply/governing-documents.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/charities-giving/charities/apply-become-registered-charity/who-eligible.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/charities-giving/charities/charities-giving-glossary.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/charities-giving/charities/operating-a-registered-charity/annual-spending-requirement-disbursement-quota/disbursement-quota-calculation.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/e-services/filing-information-returns-electronically-t4-t5-other-types-returns-overview/filing-information-returns-electronically-t4-t5-other-types-returns-what-you-should-know-before.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/e-services/filing-information-returns-electronically-t4-t5-other-types-returns-overview/t619-2026/agr-1-2026.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/e-services/filing-information-returns-electronically-t4-t5-other-types-returns-overview/t619-2026/t3-2026.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/e-services/filing-information-returns-electronically-t4-t5-other-types-returns-overview/xml-specs.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s8.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/rc243-sch-b.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t1-ovp.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t1248.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2125.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2142.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2200.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch38.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch53.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2sch8.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t3ab.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t3app.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t3m.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t3on.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t3qdt-ws.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t691.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t777.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jan-122nd-edition-effective-january-1-2026/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jul-123rd-edition-effective-july-1-2026/t4127-jul-payroll-deductions-formulas.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4032-payroll-deductions-tables/t4032on-jan/t4032on-january-general-information.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/ic78-5/communal-organizations.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4088/general-index-financial-information-gifi.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4110/employee-self-employed.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4657/chapter-1.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4002/t4002-4.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4002/t4002-6.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4012/t2-corporation-income-tax-guide-before-you-start.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4012/t2-corporation-income-tax-guide-chapter-3-page-3-t2-return.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4012/t2-corporation-income-tax-guide-chapter-4-page-4-t2-return.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4012/t2-corporation-income-tax-guide-chapter-6-pages-6-7-t2-return.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4012/t2-corporation-income-tax-guide-chapter-7-page-8-t2-return.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4012/t2-corporation-income-tax-guide-chapter-8-page-9-t2-return.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4013/t3-trust-guide.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4015/t5-guide-return-investment-income.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4037/capital-gains.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4040/rrsps-other-registered-plans-retirement.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4044/employment-expenses.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4058/non-residents-income-tax.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4068/guide-partnership-information-return-t5013-forms.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4117/income-tax-guide-non-profit-organization-information-return.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t5013-inst/statement-partnership-income-instructions-recipient.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/small-businesses-self-employed-income/business-income-tax-reporting/business-expenses/motor-vehicle-expenses.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/small-businesses-self-employed-income/business-income-tax-reporting/business-expenses/running-a-business-your-home.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/small-businesses-self-employed-income/business-income-tax-reporting/business-expenses/types-operating-expenses.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/small-businesses-self-employed-income/business-income-tax-reporting/business-income.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/small-businesses-self-employed-income/setting-your-business/corporation.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/small-businesses-self-employed-income/setting-your-business/partnership.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/small-businesses-self-employed-income/setting-your-business/sole-proprietorship.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/business-registration/maintain-business/change-operating-name.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/completing-slips-summaries/financial-slips-summaries/part-xviii-information-return-international-exchange-information-on-financial-accounts/completing-part-xviii-information-return-slips-summary.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/completing-slips-summaries/financial-slips-summaries/return-investment-income-t5/unclaimed-amounts-dividends-interest.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/completing-slips-summaries/financial-slips-summaries/rrsp-contribution-receipt-return/contribution-year.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/corporation-income-tax-return.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/corporation-income-tax-return/tax-implications-personal-services-business/what-psb.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/corporation-payments/paying-your-balance-corporation-tax/balance-day.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/corporation-tax-rates.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/eligible-dividends.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/eligible-dividends/designation-eligible-dividends.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/eligible-dividends/general-rate-income-pool-grip.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/provincial-territorial-corporation-tax/british-columbia-provincial-corporation-tax.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/provincial-territorial-corporation-tax/british-columbia-provincial-corporation-tax/british-columbia-qualifying-environmental-trust-tax-credit.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/provincial-territorial-corporation-tax/manitoba-provincial-corporation-tax.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/provincial-territorial-corporation-tax/ontario-provincial-corporation-tax/ontario-qualifying-environmental-trust-tax-credit.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/provincial-territorial-corporation-tax/ontario-provincial-corporation-tax/ontario-small-business-deduction.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/provincial-territorial-corporation-tax/permanent-establishment.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/provincial-territorial-corporation-tax/saskatchewan-provincial-corporation-tax/saskatchewan-qualifying-environmental-trust-tax-credit.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/provincial-territorial-corporation-tax/yukon-territorial-corporation-tax.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/calculate-prepare-report/input-tax-credit.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/calculating-deductions/determining-tax-treatment/shareholder.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-enhancement/employers-2024-cpp-changes.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/income-tax/increasing-income-tax-deductions.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/special-payments/patronage-allowances.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/special-payments/special-payments-chart.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/sole-proprietorships-partnerships.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/sole-proprietorships-partnerships/business-expenses.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/sole-proprietorships-partnerships/business-expenses/current-capital-expenses.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/sole-proprietorships-partnerships/business-records.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/sole-proprietorships-partnerships/report-business-income-expenses/claiming-capital-cost-allowance/calculate-deduction-capital-cost-allowance.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/sole-proprietorships-partnerships/report-business-income-expenses/claiming-capital-cost-allowance/classes.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/sole-proprietorships-partnerships/report-business-income-expenses/claiming-capital-cost-allowance/personal-use-property.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/sole-proprietorships-partnerships/report-business-income-expenses/completing-form-t2125/expenses-section-form-t2125.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/sole-proprietorships-partnerships/report-business-income-expenses/completing-form-t2125/line-8710-interest.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/sole-proprietorships-partnerships/report-business-income-expenses/completing-form-t2125/line-9060-salaries-wages-benefits-including-employer-s-contributions.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/sole-proprietorships-partnerships/report-business-income-expenses/completing-form-t2125/part-11-calculation-capital-cost-allowance-claim.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/sole-proprietorships-partnerships/t5013-partnership-information-return-filing-requirements/reporting-partnership-income.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/life-events/doing-taxes-someone-died/prepare-returns/what-to-file.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/life-events/spouse-common-law-partner/completing-your-income-tax-return-spouse-common-law-partner.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/all-years.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-20800-rrsp-deduction.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-25200-non-capital-losses-other-years.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-30300-spouse-common-law-partner-amount.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31000-cpp-qpp-contributions-on-self-employment-other-earnings.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-32600-amounts-transferred-your-spouse-common-law-partner.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-40425-federal-dividend-tax-credit.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-address-information/your-province-territory-residence.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-12000-taxable-amount-dividends-eligible-other-than-eligible-taxable-canadian-corporations.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-12700-capital-gains/calculating-reporting-your-capital-gains-losses.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-12700-capital-gains/capital-losses-deductions.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-12700-capital-gains/completing-schedule-3.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-13000-other-income.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/types-income.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/tax-slips/understand-your-tax-slips/rrsp-contribution-receipt-slip-information-individuals.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/tax-slips/understand-your-tax-slips/t5-slips/t5008-statement-securities-transactions-slip-information-individuals.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/closing-your-fhsa.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/contributing-your-fhsa.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/fhsa-tax-payable-assessments-reassessments.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/investments-your-fhsa.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/opening-your-fhsas.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/reporting-fhsa-activities-income-benefit-return.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/tax-deductions-fhsa-contributions.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/transfers-into-your-fhsas.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/what-happens-contribute-transfer-too-much.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/withdrawals-transfers-out-your-fhsas.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-disability-savings-plan-rdsp/rdsp-limits-transfers-rollovers.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-education-savings-plans-resps/resp-contributions.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/contributions-affect-your-rrsp-prpp-deduction-limit.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/determine-you-have-complete-a-t1.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/questions-answers-about-contributing-rrsp.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/what-happens-you-over-your-rrsp-prpp-deduction-limit.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/what-unused-rrsp-prpp-contributions.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/making-withdrawals/tax-rates-on-withdrawals.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/making-withdrawals/withdrawing-your-rrsps.html/1000",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/contributing/before.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/contributing/calculate-room.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/definitions-tfsa.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/non-resident.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/owing-tax/excess.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/owing-tax/non-resident.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/tax-payable-on-tfsas/examples-qualifying-portion-a-withdrawal.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/tax-payable-on-tfsas/examples-tax-payable-on-excess-tfsa-amount.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/businesses-international-non-resident-taxes/income-tax-information-non-resident-corporations.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/businesses-international-non-resident-taxes/residency-a-corporation.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/individuals-leaving-entering-canada-non-residents/deemed-residents.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/individuals-leaving-entering-canada-non-residents/factual-residents-temporarily-outside-canada.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/individuals-leaving-entering-canada-non-residents/non-residents-canada.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/information-been-moved/determining-your-residency-status.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/first-home-savings-account/register-qualifying-arrangement.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/first-home-savings-account/tax-implications.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/technical-information/income-tax-audit-manual-domestic-compliance-programs-branch-dcpb-24.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/technical-information/income-tax/income-tax-folios-index/series-3-property-investments-savings-plans/series-3-property-investments-savings-plan-folio-10-registered-plans-individuals/income-tax-folio-s3-f10-c1-qualified-investments-rrsps-resps-rrifs-rdsps-fhsas.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/technical-information/income-tax/income-tax-folios-index/series-3-property-investments-savings-plans/series-3-property-investments-savings-plan-folio-6-interest/income-tax-folio-s3-f6-c1-interest-deductibility.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/technical-information/income-tax/income-tax-folios-index/series-3-property-investments-savings-plans/series-3-property-investments-savings-plans-folio-4-capital-cost-allowance/income-tax-folio-s3-f4-c1-general-discussion-capital-cost-allowance.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/technical-information/income-tax/income-tax-folios-index/series-4-businesses/folio-3-general-principles-business-income-calculation/income-tax-folio-s4-f3-c2-provincial-income-allocation.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/technical-information/income-tax/income-tax-folios-index/series-5-international-residency/folio-1-residency/income-tax-folio-s5-f1-c1-determining-individual-s-residence-status.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/technical-information/income-tax/income-tax-folios-index/series-6-trusts/series-6/income-tax-folio-s6-f1-c1-residence-a-trust-estate.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/trust-administrators/specified-investment-flow-through-sift-trust-income-distribution-tax/provincial-territorial-sift-tax-component.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/trust-administrators/t3-return/enhanced-reporting-rules-trusts-bare-trusts-faq.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/trust-administrators/t3-return/filing-trust-return/who-should-file.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/trust-administrators/t3-return/residency-contact-us-information.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/trust-administrators/types-trusts.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/services/taxes/income-tax/personal-income-tax/after-you-file/change-return.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/services/taxes/income-tax/personal-income-tax/who-should-file-tax.html",
+        "map_ids": [
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      },
+      {
+        "url": "https://www.canada.ca/en/services/taxes/income-tax/trust-income-tax/retirement-compensation-arrangements-guide.html",
+        "map_ids": [
+          "broker-cost-intelligence",
+          "legal-structure"
+        ],
+        "status": "historical-locator-candidate"
+      }
+    ],
+    "normalization": "Allowlisted public document paths; strip query and fragment for discovery only; canonical records keep exact versions. No private or unreviewed nonofficial links exported from logs. Full history/source qualification incomplete.",
+    "historical_anchors": {
+      "numbered_sources": 54,
+      "normalized_external_links": 117,
+      "status": "historical membership recorded; fresh per-source gates pending"
+    },
+    "upstream_registry": "Incomesbook/canada-open-registry-feed:tax_sources.json and registry.json",
+    "current_adapters": [
+      {
+        "path": "cra_code_sources.py",
+        "status": "repository-file-present; live/per-field coverage not proven"
+      },
+      {
+        "path": "cra_document_sources.py",
+        "status": "repository-file-present; live/per-field coverage not proven"
+      },
+      {
+        "path": "cra_html_sources.py",
+        "status": "repository-file-present; live/per-field coverage not proven"
+      },
+      {
+        "path": "cra_xml_sources.py",
+        "status": "repository-file-present; live/per-field coverage not proven"
+      },
+      {
+        "path": "registered_limits_refresh.py",
+        "status": "repository-file-present; live/per-field coverage not proven"
+      },
+      {
+        "path": "payroll_reference_refresh.py",
+        "status": "repository-file-present; live/per-field coverage not proven"
+      },
+      {
+        "path": "personal_credit_refresh.py",
+        "status": "repository-file-present; live/per-field coverage not proven"
+      },
+      {
+        "path": "corporate_rate_refresh.py",
+        "status": "repository-file-present; live/per-field coverage not proven"
+      },
+      {
+        "path": "refresh_catalogues.py",
+        "status": "repository-file-present; live/per-field coverage not proven"
+      },
+      {
+        "path": "planner-api/tax_law_monitor.py",
+        "status": "repository-file-present; live/per-field coverage not proven"
+      }
+    ]
   }
 }

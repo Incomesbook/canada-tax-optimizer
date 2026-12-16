@@ -1365,8 +1365,7 @@
         "source-to-rule automated review and local runtime parity"
       ]
     }
-  }
-,
+  },
   "project_coordination": {
     "schema": "project-coordination/v1",
     "as_of": "2026-12-16",
@@ -1386,7 +1385,11 @@
           "TX00",
           "TX16"
         ],
-        "evidence": "Historical MAP and notes recovered in part; full transcript/source inventory open."
+        "evidence": "Historical MAP and notes recovered in part; full transcript/source inventory open.",
+        "dependsOn": [],
+        "nextStep": "History, all known requirements, evidence MAP reconciliation and startup read gate",
+        "acceptance": "No missing known IDs; inaccessible history explicit; fresh successor read proof.",
+        "gate": "Dependencies constrain final acceptance, not safe independent partial research."
       },
       {
         "id": "A02",
@@ -1395,7 +1398,11 @@
         "tax_tasks": [
           "TX15"
         ],
-        "evidence": "Scheduled catalogue transport verified; required NU and QC source gaps remain."
+        "evidence": "Scheduled catalogue transport verified; required NU and QC source gaps remain.",
+        "dependsOn": [],
+        "nextStep": "Official CRA/Canada.ca source and tool qualification, 54/117 historical links, source freshness",
+        "acceptance": "Permitted actual read, version, effective date, rule/test and unresolved status.",
+        "gate": "Dependencies constrain final acceptance, not safe independent partial research."
       },
       {
         "id": "A03",
@@ -1405,7 +1412,13 @@
           "TX00",
           "TX15"
         ],
-        "evidence": "Rule-level dated coverage incomplete."
+        "evidence": "Rule-level dated coverage incomplete.",
+        "dependsOn": [
+          "A02"
+        ],
+        "nextStep": "Tax years, amendment/application dates, thresholds and replay",
+        "acceptance": "Boundary, historic and prospective tests; no unsupported carry-forward.",
+        "gate": "Dependencies constrain final acceptance, not safe independent partial research."
       },
       {
         "id": "A04",
@@ -1415,7 +1428,14 @@
           "TX01",
           "TX16"
         ],
-        "evidence": "350 form IDs and 632 code keys verified in catalogue/UI; full tax applicability open."
+        "evidence": "350 form IDs and 632 code keys verified in catalogue/UI; full tax applicability open.",
+        "dependsOn": [
+          "A02",
+          "A03"
+        ],
+        "nextStep": "Legal identities, aliases, new codes, historical missing/manual combinations",
+        "acceptance": "Every ID tax subject or explicit legal disposition, no silent unknown.",
+        "gate": "Dependencies constrain final acceptance, not safe independent partial research."
       },
       {
         "id": "A05",
@@ -1425,7 +1445,15 @@
           "TX02",
           "TX10"
         ],
-        "evidence": "Seven reporting-type selections; one conditional resident route, six unresolved; nested facts open."
+        "evidence": "V366.17 UI: seven types and 47 nested conditions, cascade/AUTO verified; only conditional type 1 route, six top-level unresolved; common engine binding remains open.",
+        "dependsOn": [
+          "A02",
+          "A03",
+          "A04"
+        ],
+        "nextStep": "All RC4018 types and nested facts, treaty, income nexus, periods and PE in common engine",
+        "acceptance": "Every selected condition evaluated, legally excluded or unresolved with evidence; 47 UI nodes not law closure.",
+        "gate": "Dependencies constrain final acceptance, not safe independent partial research."
       },
       {
         "id": "A06",
@@ -1438,7 +1466,14 @@
           "TX06",
           "TX08"
         ],
-        "evidence": "Limited template routes; NAICS/NOC context only; complete predicates open."
+        "evidence": "Limited template routes; NAICS/NOC context only; complete predicates open.",
+        "dependsOn": [
+          "A03",
+          "A04"
+        ],
+        "nextStep": "Roles/activity, mixed employment/business, payroll",
+        "acceptance": "Verified predicates, NAICS/NOC context only.",
+        "gate": "Dependencies constrain final acceptance, not safe independent partial research."
       },
       {
         "id": "A07",
@@ -1449,7 +1484,15 @@
           "TX04",
           "TX14"
         ],
-        "evidence": "Conditional components exist; annual integration open."
+        "evidence": "Conditional components exist; annual integration open.",
+        "dependsOn": [
+          "A03",
+          "A04",
+          "A06"
+        ],
+        "nextStep": "Income, deductions, losses, FX, cash/tax dates and expense treatment",
+        "acceptance": "Applicable rules, boundary, no duplicate or capital-as-income.",
+        "gate": "Dependencies constrain final acceptance, not safe independent partial research."
       },
       {
         "id": "A08",
@@ -1462,7 +1505,15 @@
           "TX07",
           "TX10"
         ],
-        "evidence": "Registration and PE present; multi-PE, foreign nexus and eligibility open."
+        "evidence": "Registration and PE present; multi-PE, foreign nexus and eligibility open.",
+        "dependsOn": [
+          "A03",
+          "A04",
+          "A05"
+        ],
+        "nextStep": "Registration, jurisdiction, source, multi-PE",
+        "acceptance": "Independent facts and cross-region allocation proof.",
+        "gate": "Dependencies constrain final acceptance, not safe independent partial research."
       },
       {
         "id": "A09",
@@ -1479,7 +1530,16 @@
           "TX12",
           "TX13"
         ],
-        "evidence": "Component QA is not annual liability proof."
+        "evidence": "Component QA is not annual liability proof.",
+        "dependsOn": [
+          "A05",
+          "A06",
+          "A07",
+          "A08"
+        ],
+        "nextStep": "All regimes; S018 tax QA candidate reconciliation before promotion",
+        "acceptance": "Official rules, annual liability, independent tests; conditional QA not production.",
+        "gate": "Dependencies constrain final acceptance, not safe independent partial research."
       },
       {
         "id": "A10",
@@ -1491,7 +1551,14 @@
           "TX14",
           "TX16"
         ],
-        "evidence": "Same goal, facts and costs across comparison and optimization; do not force target result."
+        "evidence": "Same goal, facts and costs across comparison and optimization; do not force target result.",
+        "dependsOn": [
+          "A07",
+          "A09"
+        ],
+        "nextStep": "One engine for all three surfaces; reconcile same-input 78540.28 vs about 91000",
+        "acceptance": "One tax/cash ledger; tax-only parity; personal/retained/mixed, dates, FX and balances.",
+        "gate": "Dependencies constrain final acceptance, not safe independent partial research."
       },
       {
         "id": "A11",
@@ -1503,7 +1570,13 @@
           "TX14",
           "TX16"
         ],
-        "evidence": "Complete applicability, evaluation and unresolved accounting."
+        "evidence": "Complete applicability, evaluation and unresolved accounting.",
+        "dependsOn": [
+          "A10"
+        ],
+        "nextStep": "AUTO all choices and descendants; legal scenario enumeration",
+        "acceptance": "Every selected ID traced, no incomplete winner; minimum 500 actual scenario checks.",
+        "gate": "Dependencies constrain final acceptance, not safe independent partial research."
       },
       {
         "id": "A12",
@@ -1514,7 +1587,14 @@
           "TX11",
           "TX14"
         ],
-        "evidence": "Multi-entity/family distributions; fees and broker constraints after tax-first acceptance."
+        "evidence": "Multi-entity/family distributions; fees and broker constraints after tax-first acceptance.",
+        "dependsOn": [
+          "A10",
+          "A11"
+        ],
+        "nextStep": "Post-tax account/cost/financing, S018/S017 cost engines",
+        "acceptance": "Specific account/provider, lawful availability, full costs/risk; no trading.",
+        "gate": "Dependencies constrain final acceptance, not safe independent partial research."
       },
       {
         "id": "A13",
@@ -1525,7 +1605,13 @@
           "TX02",
           "TX16"
         ],
-        "evidence": "Preserve hierarchy, codes, colors, layout; bind all tax-relevant leaves."
+        "evidence": "Preserve hierarchy, codes, colors, layout; bind all tax-relevant leaves.",
+        "dependsOn": [
+          "A04"
+        ],
+        "nextStep": "Shared filter/card/three-surface layout, result/action/dependency prefix route",
+        "acceptance": "Actual DOM, screenshots, all descendants, no duplicate state or lost features.",
+        "gate": "Dependencies constrain final acceptance, not safe independent partial research."
       },
       {
         "id": "A14",
@@ -1534,7 +1620,16 @@
         "tax_tasks": [
           "TX16"
         ],
-        "evidence": "Prior 215 UI contract tests recorded; recursive and E2E completeness open."
+        "evidence": "216/216 prior UI contract tests; GitHub 198/198 Node and 68/68 Python at 2f546ee. Recursive rule and monetary acceptance open.",
+        "dependsOn": [
+          "A09",
+          "A10",
+          "A11",
+          "A13"
+        ],
+        "nextStep": "Recursive source-rule-money-result trace and functional acceptance",
+        "acceptance": "Per-condition and per-requirement independent evidence; no omitted ID.",
+        "gate": "Dependencies constrain final acceptance, not safe independent partial research."
       },
       {
         "id": "A15",
@@ -1544,7 +1639,13 @@
           "TX15",
           "TX16"
         ],
-        "evidence": "Catalogue delivery verified; strict contract/export/index/dependency parity and freshness open."
+        "evidence": "Contract/export/dependency parity verified at 2f546ee, Actions 49777060082 success. Source freshness and actual consumer import parity open.",
+        "dependsOn": [
+          "A02"
+        ],
+        "nextStep": "Contract/export/dependency parity verified; remaining source freshness and consumer import",
+        "acceptance": "Same-version GitHub/runtime readback and rollback.",
+        "gate": "Dependencies constrain final acceptance, not safe independent partial research."
       },
       {
         "id": "A16",
@@ -1553,15 +1654,26 @@
         "tax_tasks": [
           "TX16"
         ],
-        "evidence": "Complete tax and cash evidence across all consumers required."
+        "evidence": "Complete tax and cash evidence across all consumers required.",
+        "dependsOn": [
+          "A01",
+          "A11",
+          "A12",
+          "A13",
+          "A14",
+          "A15"
+        ],
+        "nextStep": "Final Accounts and Transfers acceptance",
+        "acceptance": "All current scope closed, deferred scope explicit, no unauthorized trading.",
+        "gate": "Dependencies constrain final acceptance, not safe independent partial research."
       }
     ],
     "execution_order": [
-      "Maintain existing A01-A16 and TX00-TX16; update with verified deltas, no duplicate plan.",
-      "A15/TX15 strict contract/index/exports/dependencies and source freshness, parallel TX01/TX02.",
-      "A04-A09 recursive tax conditions to rule/fact closure, CRA and enacted law.",
-      "A10-A11 integrate existing components into common calculation and lawful scenario enumerator.",
-      "A12-A16 verified costs and account constraints after tax-first acceptance, cash conservation and E2E."
+      "A01 history and A02 official source/tool qualification in parallel; preserve incomplete inventory status.",
+      "A04/TX01 and A05/TX02 first technical branches: canonical identities and source-backed recursive condition execution in the existing common GitHub engine. Reuse the verified A15 assembly subgate.",
+      "A03/A06/A07/A08/A09 complete dated rule/fact dependencies including S018 candidate tax QA; then A10/A11 one ledger and lawful AUTO enumeration.",
+      "A13/A14/A15 ongoing regression, source-to-rule-to-action trace, all three consumers and import parity.",
+      "A12 deferred costs/account constraints after tax acceptance; A16 final scope gate. No trading execution."
     ],
     "filter_contract": {
       "axes": [
@@ -1595,6 +1707,684 @@
       "known": "Existing MAP and notes cover portions of November 18 through December 16; complete history and source list not established.",
       "privacy": "Private conversation IDs, taxpayer data and local paths stay outside public repository."
     },
-    "release_policy": "Single writer, pinned source/commit, reversible non-force publication, candidate validation, remote readback and separate runtime checks. Novel legal semantics require reviewed evidence."
+    "release_policy": "Single writer, pinned source/commit, reversible non-force publication, candidate validation, remote readback and separate runtime checks. Novel legal semantics require reviewed evidence.",
+    "requirement_trace": {
+      "schema": "project-requirement-trace/v1",
+      "history_complete": false,
+      "user_requirements_count": 81,
+      "historical_criteria_count": 260,
+      "status": "mapped-not-accepted",
+      "user_groups": [
+        {
+          "requirements": [
+            "U001",
+            "U002",
+            "U007",
+            "U008",
+            "U009",
+            "U010",
+            "U027",
+            "U033",
+            "U062",
+            "U066",
+            "U067",
+            "U080",
+            "U081"
+          ],
+          "actions": [
+            "A01",
+            "A14",
+            "A16"
+          ],
+          "status": "mapped-not-accepted"
+        },
+        {
+          "requirements": [
+            "U025",
+            "U026",
+            "U028",
+            "U029",
+            "U031",
+            "U032",
+            "U034",
+            "U077",
+            "U078"
+          ],
+          "actions": [
+            "A02",
+            "A03",
+            "A15"
+          ],
+          "status": "mapped-not-accepted"
+        },
+        {
+          "requirements": [
+            "U011",
+            "U012",
+            "U013",
+            "U014",
+            "U015",
+            "U020"
+          ],
+          "actions": [
+            "A04",
+            "A13",
+            "A14"
+          ],
+          "status": "mapped-not-accepted"
+        },
+        {
+          "requirements": [
+            "U016",
+            "U017",
+            "U018",
+            "U019"
+          ],
+          "actions": [
+            "A05",
+            "A08",
+            "A09",
+            "A14"
+          ],
+          "status": "mapped-not-accepted"
+        },
+        {
+          "requirements": [
+            "U003",
+            "U004",
+            "U005",
+            "U006",
+            "U021",
+            "U022",
+            "U023",
+            "U024",
+            "U063",
+            "U064",
+            "U065",
+            "U069",
+            "U076"
+          ],
+          "actions": [
+            "A09",
+            "A10",
+            "A11",
+            "A16"
+          ],
+          "status": "mapped-not-accepted"
+        },
+        {
+          "requirements": [
+            "U035",
+            "U036",
+            "U038",
+            "U040",
+            "U046",
+            "U072",
+            "U073"
+          ],
+          "actions": [
+            "A07",
+            "A10",
+            "A12"
+          ],
+          "status": "mapped-not-accepted"
+        },
+        {
+          "requirements": [
+            "U030",
+            "U037",
+            "U042",
+            "U043",
+            "U044",
+            "U047",
+            "U070",
+            "U071"
+          ],
+          "actions": [
+            "A12",
+            "A15",
+            "A16"
+          ],
+          "status": "mapped-not-accepted"
+        },
+        {
+          "requirements": [
+            "U039",
+            "U041",
+            "U045",
+            "U068",
+            "U079"
+          ],
+          "actions": [
+            "A10",
+            "A13",
+            "A16"
+          ],
+          "status": "mapped-not-accepted"
+        },
+        {
+          "requirements": [
+            "U048",
+            "U049",
+            "U050",
+            "U051",
+            "U052",
+            "U053",
+            "U054",
+            "U055",
+            "U056",
+            "U057",
+            "U058",
+            "U059",
+            "U060",
+            "U061",
+            "U074",
+            "U075"
+          ],
+          "actions": [
+            "A13",
+            "A14"
+          ],
+          "status": "mapped-not-accepted"
+        }
+      ],
+      "criteria_groups": [
+        {
+          "criteria": [
+            "C001",
+            "C002",
+            "C003",
+            "C159",
+            "C177",
+            "C178",
+            "C179",
+            "C190",
+            "C191",
+            "C192",
+            "C193",
+            "C194",
+            "C195",
+            "C196",
+            "C197",
+            "C198",
+            "C199",
+            "C200",
+            "C201",
+            "C202",
+            "C203",
+            "C204",
+            "C214",
+            "C215",
+            "C216",
+            "C217",
+            "C254"
+          ],
+          "actions": [
+            "A02",
+            "A03",
+            "A15"
+          ],
+          "domains": [
+            "T00",
+            "T19"
+          ],
+          "phase": "current",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "criteria": [
+            "C004",
+            "C005",
+            "C006",
+            "C010",
+            "C015",
+            "C116",
+            "C117",
+            "C121",
+            "C122",
+            "C123",
+            "C124",
+            "C125",
+            "C126",
+            "C127",
+            "C128"
+          ],
+          "actions": [
+            "A04",
+            "A05",
+            "A06",
+            "A08",
+            "A09"
+          ],
+          "domains": [
+            "T01",
+            "T02",
+            "T03",
+            "T04",
+            "T05"
+          ],
+          "phase": "current",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "criteria": [
+            "C011",
+            "C025",
+            "C026",
+            "C027",
+            "C028",
+            "C029",
+            "C030",
+            "C031",
+            "C032",
+            "C033",
+            "C034",
+            "C073",
+            "C074",
+            "C118",
+            "C130",
+            "C131",
+            "C132",
+            "C133",
+            "C134",
+            "C135",
+            "C136",
+            "C137",
+            "C138",
+            "C149",
+            "C150",
+            "C151",
+            "C152",
+            "C153",
+            "C154",
+            "C167",
+            "C168",
+            "C169",
+            "C172",
+            "C173",
+            "C174",
+            "C175",
+            "C176",
+            "C211",
+            "C212",
+            "C213"
+          ],
+          "actions": [
+            "A07",
+            "A09",
+            "A10"
+          ],
+          "domains": [
+            "T05",
+            "T06",
+            "T12",
+            "T14",
+            "T15",
+            "T16"
+          ],
+          "phase": "current",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "criteria": [
+            "C013",
+            "C016",
+            "C017",
+            "C018",
+            "C024",
+            "C036",
+            "C056",
+            "C057",
+            "C064",
+            "C079",
+            "C106",
+            "C110",
+            "C113",
+            "C114",
+            "C129",
+            "C139",
+            "C140",
+            "C186"
+          ],
+          "actions": [
+            "A10",
+            "A11",
+            "A16"
+          ],
+          "domains": [
+            "T13",
+            "T17",
+            "T18",
+            "T19"
+          ],
+          "phase": "current",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "criteria": [
+            "C007",
+            "C008",
+            "C009",
+            "C012",
+            "C014",
+            "C019",
+            "C035",
+            "C061",
+            "C062",
+            "C063",
+            "C080",
+            "C107",
+            "C120",
+            "C141",
+            "C142",
+            "C143",
+            "C144",
+            "C145",
+            "C146",
+            "C147",
+            "C148",
+            "C155",
+            "C156",
+            "C157",
+            "C158",
+            "C160",
+            "C161",
+            "C162",
+            "C163",
+            "C164",
+            "C165",
+            "C166",
+            "C170",
+            "C171",
+            "C180",
+            "C181",
+            "C182",
+            "C183",
+            "C184",
+            "C185",
+            "C187",
+            "C188",
+            "C189",
+            "C205",
+            "C206",
+            "C207",
+            "C208",
+            "C209",
+            "C210",
+            "C218",
+            "C219"
+          ],
+          "actions": [
+            "A12",
+            "A16"
+          ],
+          "domains": [
+            "T06",
+            "T17",
+            "T18"
+          ],
+          "phase": "post-tax",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "criteria": [
+            "C037",
+            "C038",
+            "C039",
+            "C040",
+            "C041",
+            "C042",
+            "C043",
+            "C044",
+            "C045",
+            "C046",
+            "C047",
+            "C048",
+            "C049",
+            "C050",
+            "C051",
+            "C053",
+            "C054",
+            "C055",
+            "C058",
+            "C059",
+            "C060",
+            "C065",
+            "C066",
+            "C067",
+            "C068",
+            "C069",
+            "C070",
+            "C071",
+            "C072",
+            "C075",
+            "C076",
+            "C077",
+            "C078",
+            "C098",
+            "C099",
+            "C100",
+            "C108",
+            "C115",
+            "C119"
+          ],
+          "actions": [
+            "A12",
+            "A16"
+          ],
+          "domains": [
+            "T05",
+            "T06",
+            "T18"
+          ],
+          "phase": "post-tax-cost",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "criteria": [
+            "C052",
+            "C081",
+            "C082",
+            "C083",
+            "C084",
+            "C085",
+            "C086",
+            "C087",
+            "C088",
+            "C089",
+            "C090",
+            "C091",
+            "C092",
+            "C093",
+            "C094",
+            "C095",
+            "C096",
+            "C097",
+            "C101",
+            "C102",
+            "C103",
+            "C104",
+            "C105",
+            "C109",
+            "C111",
+            "C112"
+          ],
+          "actions": [
+            "A12",
+            "A16"
+          ],
+          "domains": [
+            "T18"
+          ],
+          "phase": "separate-trading-authorization",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "criteria": [
+            "C020",
+            "C021",
+            "C022",
+            "C023",
+            "C220",
+            "C221",
+            "C222",
+            "C223",
+            "C224",
+            "C225",
+            "C226",
+            "C227",
+            "C228",
+            "C229",
+            "C230",
+            "C231",
+            "C232",
+            "C233",
+            "C234",
+            "C235",
+            "C236",
+            "C237",
+            "C238",
+            "C239",
+            "C240",
+            "C241",
+            "C242",
+            "C243",
+            "C244",
+            "C245",
+            "C246",
+            "C247",
+            "C248",
+            "C249",
+            "C250",
+            "C251",
+            "C252",
+            "C253",
+            "C255",
+            "C256",
+            "C257",
+            "C258",
+            "C259",
+            "C260"
+          ],
+          "actions": [
+            "A01",
+            "A13",
+            "A14",
+            "A15",
+            "A16"
+          ],
+          "domains": [
+            "T19"
+          ],
+          "phase": "current-scope-and-preservation",
+          "status": "mapped-not-accepted"
+        }
+      ],
+      "closure": "Each applicable ID requires specific feature/rule, acceptance case and evidence. Historical criteria can overlap. Deferred phases require authorization. Mapping is not implementation."
+    },
+    "canonical_map": {
+      "owner": "planner-api/tax-research-backlog.json",
+      "role": "sole execution queue; linked registries and dependency graph are canonical inputs, not competing plans",
+      "evidence_maps": [
+        {
+          "id": "legal-structure",
+          "file": "MAP_LEGAL_STRUCTURE.md",
+          "sha256": "d469a001e5337855b2de5f6c54661f341ff6783ecfb42a2a43fa21be054bb4ab",
+          "bytes": 4995597,
+          "lines": 46888,
+          "status": "evidence-snapshot-not-independent-execution-plan",
+          "review": "complete machine read; targeted semantic review; full historical semantic coverage not established"
+        },
+        {
+          "id": "broker-cost-intelligence",
+          "file": "MAP_BROKER_COST_INTELLIGENCE.md",
+          "sha256": "d3ac08271a1b4b6e0beb12fc9841434948f24a0c4d8585829ca02e08ddc558cf",
+          "bytes": 1795493,
+          "lines": 3125,
+          "status": "evidence-snapshot-not-independent-execution-plan",
+          "review": "complete machine read; targeted semantic review; full historical semantic coverage not established"
+        },
+        {
+          "id": "broker-cost-archive",
+          "file": "MAP_BROKER_COST_INTELLIGENCE.md",
+          "sha256": "32e8c86a597ea99368188b79dc89378a2502edf270daa8052d6d34c9f88aa927",
+          "bytes": 1384,
+          "lines": 2,
+          "status": "evidence-snapshot-not-independent-execution-plan",
+          "review": "complete machine read; targeted semantic review; full historical semantic coverage not established"
+        }
+      ],
+      "archive_policy": "Preserve private local MAP history; never publish private transcripts, credentials or machine paths. Record verified deltas in this queue.",
+      "scope": "S019 tax-first Accounts and Transfers; S018/S017 costs after tax acceptance; no trading. Other project work outside scope.",
+      "next_action": {
+        "id": "A05",
+        "tax_task": "TX02",
+        "parallel": [
+          "A04/TX01",
+          "A02/TX15"
+        ],
+        "step": "Implement source-backed recursive residency/filter condition input and evaluation in the existing GitHub common calculation contract; do not promote unresolved tax arithmetic.",
+        "state": "open"
+      }
+    },
+    "action_trace_contract": {
+      "schema": "project-action-trace/v1",
+      "status": "required-not-fully-implemented",
+      "fields": [
+        "actionId",
+        "requirementIds",
+        "domainIds",
+        "taxTaskIds",
+        "dependsOn",
+        "status",
+        "nextStep",
+        "acceptance",
+        "sourceRefs",
+        "evidenceRefs",
+        "testIds",
+        "inputSnapshot",
+        "ruleVersion",
+        "scenarioId",
+        "resultRef",
+        "rollbackRef"
+      ],
+      "result_route": "Stable unique prefix: step result -> matching action -> active dependency graph node. Same scenario and exact owner/account/provider/cost/documents/authority/sequence. Unknown prevents unqualified winner. Preserve third catalogue, five blocks and prior functionality.",
+      "money_trace": "Same goal/facts/owner/currency/period; tax-only before cost; actual tax vs withholding/deferred, cash timing and opening/closing balances; personal/retained/mixed separate."
+    },
+    "verified_subgates": [
+      {
+        "id": "A15-contract-parity",
+        "status": "verified",
+        "commit": "2f546ee8ebd2887ca624ad746b4140620c4c2c85",
+        "run": 49777060082,
+        "evidence": "8/8 exports, 4/4 dependency hashes; 198 Node and 68 Python tests; assembly only, freshness and runtime import open"
+      },
+      {
+        "id": "A05-ui-residence-selection",
+        "status": "verified-ui-only",
+        "evidence": "V366.17 local browser 7/7 types, 47/47 nested; cascade/AUTO, 216/216 tests; no full engine evaluation"
+      }
+    ],
+    "cross_map_remaining": [
+      {
+        "id": "TX09-S018-QA",
+        "task": "TX09",
+        "status": "candidate-not-published",
+        "evidence": "S018 2026-12-15 FHSA/RRSP bridge MAP records 1085/1085 in 47 files; historical evidence only, no independent revalidation this cycle",
+        "next": "Reconcile code and law against current engine, raw facts, annual settlement and tests before promotion."
+      },
+      {
+        "id": "S018-tariffs",
+        "task": "OLD-A08-A09-FEES",
+        "status": "deferred-cost-after-tax",
+        "next": "Reconcile tariff/profile and source manifests for every provider/account/currency/direction."
+      },
+      {
+        "id": "S017-cost-core",
+        "task": "OLD-A16",
+        "status": "deferred-cost-after-tax",
+        "next": "Reconcile existing fee calculator after tax acceptance. No MAP*.md in scoped S017 inventory."
+      }
+    ]
   }
 }

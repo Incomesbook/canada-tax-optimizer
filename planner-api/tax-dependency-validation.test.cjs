@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const {validateMap,auditCoverage}=require('./tax-dependency-validation.cjs');
+const {validateMap,auditCoverage,validateCoordination}=require('./tax-dependency-validation.cjs');
 const raw=fs.readFileSync(path.join(__dirname,'legal-crosswalk.json'));
 const m=()=>JSON.parse(fs.readFileSync(path.join(__dirname,'tax-dependency-map.json')));
 test('actual registry identity and graph',()=>{const x=validateMap(m(),raw);assert.equal(x.forms,350);assert.equal(x.domains,20);assert.equal(x.edges,118);assert.equal(x.taxOnlyComplete,false)});
@@ -23,3 +23,23 @@ test('coverage closure detects lack of proof',()=>assert.equal(auditCoverage(['s
 test('coverage closure rejects duplicate case',()=>assert.throws(()=>auditCoverage(['synthetic'],[proof,proof],review)));
 test('coverage closure detects extra case',()=>assert.equal(auditCoverage(['synthetic'],[proof,{...proof,key:'extra'}],review).complete,false));
 test('synthetic complete coverage is not production tax approval',()=>assert.equal(auditCoverage(['synthetic'],[proof],review).complete,true));
+
+const coordination=()=>({b:require('./tax-research-backlog.json'),m:m(),s:require('./project-source-registry.json'),t:require('./project-tool-registry.json'),manifest:require('../catalogues/manifest.json')});
+const checkCoord=x=>validateCoordination(x.b,x.m,x.s,x.t,x.manifest,path.resolve(__dirname,'..'));
+test('canonical action map routes all retained requirements and source tools without claiming acceptance',()=>{
+ const x=checkCoord(coordination());assert.equal(x.actions,16);assert.equal(x.requirements,81);assert.equal(x.criteria,260);assert.equal(x.interfaces,20);assert.equal(x.locators,257);assert.equal(x.historyComplete,false);assert.equal(x.implementationComplete,false);
+});
+for(const [name,patch] of [
+ ['missing user requirement',x=>x.b.project_coordination.requirement_trace.user_groups[0].requirements.pop()],
+ ['duplicate historical criterion',x=>x.b.project_coordination.requirement_trace.criteria_groups[0].criteria.push(x.b.project_coordination.requirement_trace.criteria_groups[0].criteria[0])],
+ ['invalid action dependency',x=>x.b.project_coordination.master_actions[0].dependsOn.push('A99')],
+ ['action cycle',x=>x.b.project_coordination.master_actions[0].dependsOn.push('A16')],
+ ['unknown domain reference',x=>x.b.project_coordination.requirement_trace.criteria_groups[0].domains.push('T99')],
+ ['false history closure',x=>x.b.project_coordination.requirement_trace.history_complete=true],
+ ['false requirement acceptance',x=>x.b.project_coordination.requirement_trace.user_groups[0].status='accepted'],
+ ['lost source',x=>x.s.official_resource_inventory.manifest_source_ids.pop()],
+ ['unrouted official interface',x=>x.t.official_service_routes.CRA.pop()],
+ ['unknown evidence map',x=>x.s.official_resource_inventory.historical_official_document_locators[0].map_ids.push('unknown')],
+ ['secret query in locator',x=>x.s.official_resource_inventory.historical_official_document_locators[0].url+='?token=synthetic'],
+ ['missing adapter',x=>x.s.official_resource_inventory.current_adapters[0].path='missing.py']
+])test('coordination rejects '+name,()=>{const x=structuredClone(coordination());patch(x);assert.throws(()=>checkCoord(x))});
