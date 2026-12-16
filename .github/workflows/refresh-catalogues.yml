@@ -40,7 +40,7 @@ jobs:
           PLANNER_TEST_ONLINE: '1'
         run: |
           node planner-api/build-api.cjs
-          node --test planner-api/account-grouping.test.cjs planner-api/public-catalogue.test.cjs planner-api/build-api.test.cjs planner-api/progressive-reference.test.cjs planner-api/legal-codes.test.cjs planner-api/qc-reference.test.cjs planner-api/personal-reference.test.cjs planner-api/corporate-reference.test.cjs planner-api/statutory-calculation.test.cjs
+          node --test planner-api/*.test.cjs
       - name: Publish coherent catalogue and planner API snapshot
         if: ${{ steps.planner.outcome == 'success' }}
         run: |

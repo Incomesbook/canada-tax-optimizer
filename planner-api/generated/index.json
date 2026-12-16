@@ -438,10 +438,37 @@
       "entrypoint": "quoteStatutoryBrackets",
       "additionalEntrypoints": [
         "quoteAnnualPension",
-        "quoteFederalBpa"
+        "quoteFederalBpa",
+        "routePartIResidence",
+        "quoteSection114Base",
+        "assessSojourner250",
+        "assessSpecialDeeming250",
+        "reconcileIndividualResidence250"
+      ],
+      "dependencies": [
+        {
+          "path": "planner-api/tax-residence-route.cjs",
+          "bytes": 7854,
+          "sha256": "40e1e114ae4ba75a3119ed816bb65a840f159d1744f3655576497e4693b27217"
+        },
+        {
+          "path": "planner-api/tax-residence-timeline.cjs",
+          "bytes": 8173,
+          "sha256": "162edaee18300a2733cfa2a43c334a74c34858bc2bd9521dc06ab2cdc613062c"
+        },
+        {
+          "path": "planner-api/tax-sojourner-rule.cjs",
+          "bytes": 5856,
+          "sha256": "05c268ed21780293c62927e760cad46753be9c304329a46d77c65ef6a91fc13b"
+        },
+        {
+          "path": "planner-api/tax-special-deeming.cjs",
+          "bytes": 8306,
+          "sha256": "8fec358d52d67d3f635187fa9bcc137e87e630d9a9ed16c15453a558bf5cfec0"
+        }
       ],
       "inputUnit": "integer CAD cents",
-      "scope": "brackets before credits and adjustments; hypothetical deduction; annual CPP/QPP and federal BPA bases; actual liability unknown",
+      "scope": "Conditional statutory components only; see contract for each entrypoint, year, facts, and limitations; actual liability unknown",
       "production_eligible": false
     }
   },
