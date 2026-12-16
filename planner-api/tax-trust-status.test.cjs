@@ -1,0 +1,25 @@
+'use strict';
+const {test}=require('node:test'),a=require('node:assert/strict');
+const {assessGRE:g,assessQDT:q,quoteQDTFederalRecovery:r}=require('./tax-trust-status.cjs');
+function gre(){return {deathDate:'2024-05-01',periodStart:'2026-01-01',periodEndExclusive:'2027-01-01',conditions:{aroseOnDeath:true,testamentaryThroughout:true,requiredIdentityProvidedAllReturns:true,firstReturnDesignation:true,noOtherEstateDesignation:true,reviewedNoOtherStatusChange:true},evidenceRef:'synthetic'}}
+function qdt(){return {scopeReview:'reviewed-2026-calendar-year-complete-trust-election-and-payment-history-no-GRE-overlap-assumed',conditions:{testamentaryAroseOnDeathAtYearEnd:true,factuallyResidentThroughout:true,jointPrescribedElectionIncludedInReturn:true},electors:[{id:'B1',namedInInstrument:true,individual:true,dtcEligibleForBeneficiaryYear:true,noOtherJointElection:true,identityProvided:true}],history:{priorQDT:true,priorElectorRemainsAtYearEnd:true,yearEndsImmediatelyBeforeCeasingCanadianResidence:false,payments:[],review:'reviewed-complete-prior-election-and-current-payment-classifications'},evidenceRef:'synthetic'}}
+test('GRE full year confirmed facts',()=>{const x=g(gre());a.equal(x.eligible,true);a.equal(x.anniversary,'2027-05-01')});
+test('GRE first return designation required',()=>{const x=gre();x.conditions.firstReturnDesignation=false;a.equal(g(x).eligible,false)});
+test('GRE other estate designation disqualifies',()=>{const x=gre();x.conditions.noOtherEstateDesignation=false;a.equal(g(x).eligible,false)});
+test('GRE expired',()=>{const x=gre();x.deathDate='2022-05-01';a.equal(g(x).eligible,false)});
+test('GRE anniversary during calendar year and exact endpoint fail closed',()=>{for(const d of ['2023-06-01','2024-01-01','2024-02-29','2026-03-01']){const x=gre();x.deathDate=d;a.equal(g(x).status,'unavailable')}});
+test('unknown GRE fact not false',()=>{const x=gre();x.conditions.testamentaryThroughout=null;a.equal(g(x).eligible,null)});
+test('QDT eligibility and recovery distinct',()=>{const x=qdt();a.equal(q(x).eligible,true);a.equal(q(x).recoveryApplies,false);x.conditions.jointPrescribedElectionIncludedInReturn=false;a.equal(q(x).eligible,false);a.equal(q(x).recoveryApplies,false)});
+test('QDT first year no prior recovery',()=>{const x=qdt();x.history.priorQDT=false;x.history.priorElectorRemainsAtYearEnd=false;a.equal(q(x).eligible,true);a.equal(q(x).recoveryApplies,false)});
+for(const k of ['namedInInstrument','individual','dtcEligibleForBeneficiaryYear','noOtherJointElection','identityProvided'])test('QDT fails '+k,()=>{const x=qdt();x.electors[0][k]=false;a.equal(q(x).eligible,false);a.equal(q(x).recoveryApplies,false)});
+test('last prior elector absent triggers recovery',()=>{const x=qdt();x.history.priorElectorRemainsAtYearEnd=false;a.deepEqual(q(x).recoveryReasons,['122(2)(a)']);a.equal(q(x).eligible,false)});
+test('emigration triggers recovery',()=>{const x=qdt();x.history.yearEndsImmediatelyBeforeCeasingCanadianResidence=true;a.deepEqual(q(x).recoveryReasons,['122(2)(b)'])});
+test('non-exempt distribution triggers recovery',()=>{const x=qdt();x.history.payments=[{amountCents:1,classification:'other-beneficiary-interest'}];a.deepEqual(q(x).recoveryReasons,['122(2)(c)']);a.equal(q(x).eligible,false)});
+test('all four exempt classifications do not trigger',()=>{const x=qdt();x.history.payments=['elector-current-or-prior','deducted-current-104-6-b','enforced-prior-deducted-104-6-b','creditor-not-beneficiary-interest'].map(classification=>({classification,amountCents:100}));a.equal(q(x).eligible,true);a.equal(q(x).recoveryApplies,false)});
+test('duplicate elector and unknown payments fail closed',()=>{const x=qdt();x.electors.push(x.electors[0]);a.equal(q(x).status,'unavailable');const y=qdt();y.history.payments=[{amountCents:100,classification:'unknown'}];a.equal(q(y).status,'unavailable')});
+function recovery(){const x=qdt();x.history.priorElectorRemainsAtYearEnd=false;return {qdtFacts:x,prior:{year:2025,taxableIncomeCents:10000000,federalTaxPaidCents:1700000,provincialTaxPaidCents:700000,review:'reviewed-2025-first-and-only-prior-QDT-year-no-prior-recovery-no-prior-distributions-no-gross-up-credits-AMT-other-tax-or-assessment-adjustments-assumed'},evidenceRef:'synthetic'}}
+test('worksheet federal recovery 33k minus 17k',()=>{const z=r(recovery());a.equal(z.status,'conditional-QDT-federal-recovery');a.equal(z.conditionalFederalRecoveryCents,1600000);a.equal(z.worksheet.line5,7600000);a.equal(z.conditionalProvincialRecoveryCents,null);a.equal(z.actualTaxCAD,null)});
+test('no trigger zero recovery only',()=>{const x=recovery();x.qdtFacts=qdt();x.prior=null;const z=r(x);a.equal(z.conditionalFederalRecoveryCents,0);a.equal(z.conditionalProvincialRecoveryCents,0)});
+test('unreviewed prior distributions/credits rejected',()=>{const x=recovery();x.prior.review='unknown';a.equal(r(x).status,'unavailable')});
+test('other prior year rejected',()=>{const x=recovery();x.prior.year=2024;a.equal(r(x).status,'unavailable')});
+test('impossible tax rejected',()=>{const x=recovery();x.prior.federalTaxPaidCents=4000000;a.equal(r(x).status,'unavailable')});

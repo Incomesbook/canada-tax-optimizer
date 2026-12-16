@@ -441,8 +441,8 @@
     "calculationEngine": "partial-statutory-component",
     "statutoryCalculation": {
       "path": "planner-api/statutory-calculation.cjs",
-      "bytes": 9320,
-      "sha256": "650751a898a944770e6bdd33fd90c20d8455337802c14449ee97f5a02b702706",
+      "bytes": 12052,
+      "sha256": "a2a3370ec069ae8461b73b0e062f59e18163e0a6243b18faa32444b8ef0f6db7",
       "entrypoint": "quoteStatutoryBrackets",
       "additionalEntrypoints": [
         "quoteAnnualPension",
@@ -453,7 +453,8 @@
         "assessSpecialDeeming250",
         "reconcileIndividualResidence250",
         "buildResidenceConditionGraph",
-        "evaluateResidenceSelection"
+        "evaluateResidenceSelection",
+        "quoteTrustFederalBase"
       ],
       "dependencies": [
         {
@@ -475,6 +476,11 @@
           "path": "planner-api/tax-special-deeming.cjs",
           "bytes": 8306,
           "sha256": "8fec358d52d67d3f635187fa9bcc137e87e630d9a9ed16c15453a558bf5cfec0"
+        },
+        {
+          "path": "planner-api/tax-trust-status.cjs",
+          "bytes": 7155,
+          "sha256": "47c29aaaa6439df609880b61020a71462e9c4e2704bd5433385003f8be5f55a4"
         }
       ],
       "inputUnit": "integer CAD cents",
@@ -913,8 +919,8 @@
   },
   "contract": {
     "path": "planner-api/contract.json",
-    "bytes": 9752,
-    "sha256": "a70cf21a485ccdd9d651a578fa1754cffbe4e8a1b424cff7d6bc8f7b1edde624"
+    "bytes": 10089,
+    "sha256": "52abebd45419535869d63042fa819a87e826b31070e606c5f48794544e8cc0ba"
   },
   "consumers": [
     "financial_catalogue",

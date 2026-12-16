@@ -25,7 +25,7 @@ function describeStatutoryComponent(root,contract){
  if(c?.path!=='planner-api/statutory-calculation.cjs'||c.entrypoint!=='quoteStatutoryBrackets'||c.production_eligible!==false||r?.production_eligible!==false||!c.additional_entrypoints||typeof c.additional_entrypoints!=='object'||Array.isArray(c.additional_entrypoints))throw Error('statutory contract identity');
  const additional=Object.keys(c.additional_entrypoints);
  if(additional.includes(c.entrypoint)||additional.some(k=>typeof c.additional_entrypoints[k]!=='string'||!c.additional_entrypoints[k].trim()))throw Error('statutory contract entrypoints');
- const declared=[r.path,r.sojourner_component,r.special_deeming_component,r.timeline_component];
+ const declared=[r.path,r.sojourner_component,r.special_deeming_component,r.timeline_component,...(c.trust_status_component===undefined?[]:[c.trust_status_component])];
  if(declared.some(p=>!valid(p)||p===c.path)||new Set(declared).size!==declared.length)throw Error('statutory contract dependencies');
  const file=path.resolve(root,c.path),api=require(file),names=[c.entrypoint,...additional];
  if(Object.keys(api).length!==names.length||names.some(n=>!Object.hasOwn(api,n)||typeof api[n]!=='function'))throw Error('statutory export mismatch');

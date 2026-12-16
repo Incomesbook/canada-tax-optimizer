@@ -82,4 +82,25 @@ const {assessSojourner250}=require('./tax-sojourner-rule.cjs');
 const {evaluateSpecialDeeming250}=require('./tax-special-deeming.cjs');
 const assessSpecialDeeming250=input=>evaluateSpecialDeeming250(input,quoteFederalBpa);
 const {reconcileIndividualResidence250}=require('./tax-residence-timeline.cjs');
-module.exports={quoteStatutoryBrackets,quoteAnnualPension,quoteFederalBpa,routePartIResidence,quoteSection114Base,assessSojourner250,assessSpecialDeeming250,reconcileIndividualResidence250,buildResidenceConditionGraph,evaluateResidenceSelection};
+
+// TX07: a federal base-tax component, never a determination of trust status.
+// ITA 117, 122(1)(a), 122(3), 248(1) GRE; CRA T4013 Schedule 11 lines 8-9.
+// The selected T3 code is reporting context, not evidence of legal eligibility.
+// Reviewed hypothetical facts are mandatory; allocation, special regimes,
+// province, credits, minimum tax, recovery and distributions remain separate.
+const {assessGRE,assessQDT}=require('./tax-trust-status.cjs');
+function quoteTrustFederalBase({reference,year,t3Code,taxableIncomeCents,facts,statusFacts,now=Date.now()}={}){
+ const out={status:'unavailable',reason:'invalid-input',year,t3Code,production_eligible:false,complete:false,actualTaxCAD:null,actualNetCashCAD:null,federalBaseCents:null};
+ if(year!==2026||!['300','900','903','904'].includes(t3Code)||!money(taxableIncomeCents)||!Number.isFinite(now))return out;
+ if(!facts||facts.reviewedYear!==year||facts.residentThroughoutTaxPeriod!==true||facts.partIBaseApplicable!==true||facts.specialRegimesExcluded!==true||facts.taxableAmountAfterAllocationsReviewed!==true||typeof facts.greAppliesForPeriod!=='boolean'||typeof facts.qdtAppliesForPeriod!=='boolean')return {...out,reason:'unresolved-trust-facts'};
+ if(facts.greAppliesForPeriod&&facts.qdtAppliesForPeriod)return {...out,reason:'overlapping-special-status-unreviewed'};
+ if((t3Code==='903'&&!facts.greAppliesForPeriod)||(t3Code==='904'&&!facts.qdtAppliesForPeriod)||(['300','900'].includes(t3Code)&&(facts.greAppliesForPeriod||facts.qdtAppliesForPeriod)))return {...out,reason:'reporting-code-fact-conflict'};
+ if(t3Code==='903'||t3Code==='904'){const review=t3Code==='903'?assessGRE(statusFacts):assessQDT(statusFacts);if(review.eligible!==true)return {...out,reason:'special-trust-status-unresolved-or-ineligible'};}
+ if(reference?.schema!==1||reference.production_eligible!==false||reference.complete!==false||!Array.isArray(reference.rows)||!reference.coverage?.years?.includes(year)||reference.missingRegions?.length!==0||reference.bracketCrosscheck?.matched!==28||!reference.sources)return {...out,reason:'reference-unavailable'};
+ try{
+  const f=compile(reference,year,'FED',now),x=BigInt(taxableIncomeCents),progressive=facts.greAppliesForPeriod||facts.qdtAppliesForPeriod;
+  return {...out,status:'conditional',reason:'federal-base-only-before-other-taxes-credits-and-adjustments',regime:progressive?'graduated':'highest-individual-rate',federalBaseCents:round(progressive?integrate(f.bands,0n,x):x*f.bands.at(-1).rate),source:f.source,ruleRefs:progressive?['ITA 117',...(facts.greAppliesForPeriod?['ITA 248(1) GRE']:[]),...(facts.qdtAppliesForPeriod?['ITA 122(3) QDT']:[])]:['ITA 122(1)(a)']};
+ }catch(e){return {...out,reason:e.message};}
+}
+
+module.exports={quoteTrustFederalBase,quoteStatutoryBrackets,quoteAnnualPension,quoteFederalBpa,routePartIResidence,quoteSection114Base,assessSojourner250,assessSpecialDeeming250,reconcileIndividualResidence250,buildResidenceConditionGraph,evaluateResidenceSelection};

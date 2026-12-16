@@ -74,6 +74,7 @@
     "statutory_component": {
       "path": "planner-api/statutory-calculation.cjs",
       "entrypoint": "quoteStatutoryBrackets",
+      "trust_status_component": "planner-api/tax-trust-status.cjs",
       "amount_unit": "integer CAD cents",
       "baseline_required": true,
       "deduction": "explicit hypothetical amount limited to increment; no actual eligibility inference",
@@ -88,7 +89,8 @@
         "assessSpecialDeeming250": "2026 conditional ITA 250(1)(b,c,d,d.1,f,g) predicates from linked hypothetical events, existing maximum federal BPA evidence and cessation/treaty review; no actual legal determination; no special basis is not proof of nonresidence",
         "reconcileIndividualResidence250": "2026 individual Part I candidate: reconcile separate hypothetical reviewed factual, statutory and treaty decisions per date, single linked 250(2) cessation only with other deeming excluded, unknown periods block final route; no actual legal decision or liability",
         "buildResidenceConditionGraph": "Verified 2025 RC4018 reporting hierarchy; 47 nested condition IDs, not exhaustive substantive law. Source inventory changes require review.",
-        "evaluateResidenceSelection": "AUTO/manual selection and conditional Section 114 base from reviewed hypothetical facts and amounts; unresolved rows remain unknown, no actual liability or net cash."
+        "evaluateResidenceSelection": "AUTO/manual selection and conditional Section 114 base from reviewed hypothetical facts and amounts; unresolved rows remain unknown, no actual liability or net cash.",
+        "quoteTrustFederalBase": "2026 conditional federal base tax for reviewed T3 300/900/903/904 facts, ITA 117/122/248 and CRA T4013 Schedule 11; excludes special regimes and other taxes, credits, allocation and net cash; no eligibility or production activation."
       },
       "pension_method_references": [
         {
