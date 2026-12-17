@@ -93,7 +93,17 @@ function dependencyProjection(plan,focus=''){
  const nodes=all.filter(k=>shown.has(k)),edges=nodes.flatMap(k=>plan.graph.edges[k].filter(d=>shown.has(d)).map(d=>[d,k]));
  return {nodes,edges,reverse};
 }
-if(typeof module!=='undefined'&&module.exports){module.exports={roll,validate,validatePlan,displayNumber,dependencyProjection,SOURCE,INTERVAL};return;}
+
+function executionRoute(v){
+ const p=v.plan;if(!p)return null;
+ const numeric=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.min(x.length,y.length);i++){if(x[i]!==y[i])return x[i]-y[i]}return x.length-y.length};
+ const deferred=p.order.filter(k=>v.ids.get(k).status==='deferred'),ids=p.order.filter(k=>!deferred.includes(k)),done=new Set(),queue=[];
+ while(queue.length<ids.length){const available=ids.filter(k=>!done.has(k)&&p.graph.edges[k].every(d=>done.has(d))).sort(numeric);if(!available.length)throw Error('execution route blocked by graph');const k=available[0];done.add(k);queue.push(k)}
+ const accepted=new Set(p.effectiveVerified),rows=queue.map(k=>{const n=v.ids.get(k),deps=p.graph.edges[k],blocked=deps.filter(d=>!accepted.has(d)),audit=p.auditPending(k),status=accepted.has(k)?'accepted':blocked.length?'blocked':audit.length?'audit':'ready';const mode=n.work_scope==='application'&&v.c.execution_dependency_review.map_readiness.status!=='accepted'?'read-only-until-map-gate':n.work_scope==='application'?'application-gated':'map-work';return {number:k,status,mode,blocked,audit}});
+ const next=rows.find(x=>!['accepted','blocked'].includes(x.status)&&x.mode==='map-work')||rows.find(x=>!['accepted','blocked'].includes(x.status))||null;
+ return {rows,deferred,next};
+}
+if(typeof module!=='undefined'&&module.exports){module.exports={roll,validate,validatePlan,displayNumber,dependencyProjection,executionRoute,SOURCE,INTERVAL};return;}
 const $=id=>document.getElementById(id),el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=displayNumber(text);if(cls)n.className=cls;return n};
 let data=null,view=null,selected=null,opened=new Set(),busy=false,lastText='',lastSuccess=null,lastCommit='',registry=null;const local=location.hostname==='127.0.0.1'&&location.port==='8997';const disclosures=new Set();
 function sync(msg,cls){$('sync').textContent=msg;$('sync').className='sync '+cls}
@@ -183,6 +193,22 @@ function renderTree(){if(!view)return;const tree=$('tree');const scroll=window.s
  function build(n,force=false){if(!force&&!matches(n))return null;const group=Array.isArray(n.children),r=roll(n),state=nodeStatus(n);const row=el(group?'summary':'button',undefined,'node'+(selected===n.number?' selected':'')+(activeBranch(n.number)?' active':''));if(!group)row.type='button';row.append(el('span',group?'▸':'·','arrow'),el('span',n.number,'num'));const l=el('span',label(n),'label');if(n.priority)l.classList.add('priority');row.append(l,el('span','● '+names[state]+(group?' '+r.verified+'/'+r.total:''),'status '+colors[state]));row.dataset.number=n.number;
  if(!group){row.onclick=()=>select(n.number);return row}const d=el('details');if(!n.number.includes('.'))d.dataset.root=n.number;d.open=opened.has(n.number)||query;row.addEventListener('click',()=>{selected=n.number;renderDetail();tree.querySelectorAll('.selected').forEach(x=>x.classList.remove('selected'));row.classList.add('selected')});d.addEventListener('toggle',()=>{if(!query){if(d.open)opened.add(n.number);else opened.delete(n.number)}});const branch=el('div',undefined,'branch');const ownQuery=query&&((n.number+' '+label(n)+' '+(n.id||'')).toLowerCase().includes($('search').value.trim().toLowerCase()))&&$('filter').value==='all';for(const child of n.children){const x=build(child,force||ownQuery);if(x)branch.append(x)}const refs=navRefs(n.number);if(refs)branch.prepend(refs);const cats=catalogueMenu(n.number);if(cats)branch.prepend(cats);d.append(row,branch);return d;}
  for(const a of view.a){const x=build(a);if(x)tree.append(x)}if(!tree.childElementCount)tree.append(el('p','Нет подходящих пунктов.','empty'));window.scrollTo(0,scroll)}
+
+function renderExecutionRoute(){
+ const panel=$('execution-route');if(!panel||!view?.plan)return;
+ const q=executionRoute(view),cfg=view.c.execution_dependency_review.execution_route;
+ if(!cfg)return;
+ panel.replaceChildren(el('h2','Начать работу по карте'),el('p',cfg.baseline,'note'));
+ if(q.next){const n=view.ids.get(q.next.number);panel.append(el('strong','Следующее действие: '+n.number+' · '+label(n)),el('p',view.plan.plans[n.number].test_and_expected),targetButton(n.number,'Открыть следующий пункт '+n.number))}
+ else panel.append(el('p','Нет следующего доступного пункта: проверить незакрытые ограничения.'));
+ panel.append(el('p',cfg.rule),el('p',cfg.gate,'muted'));
+ const list=disclosure('full-execution-route','Полный порядок выполнения · '+q.rows.length+' применимых пунктов','catalogues');list.id='execution-route-list';
+ const state={accepted:'Принято в записанном scope',blocked:'Ждёт предшественников',audit:'Сначала открытые обязательства аудита',ready:'Можно начать проверку'};
+ const mode={'map-work':'Карта / история / приёмка','read-only-until-map-gate':'Исследование без записи в приложение','application-gated':'Запись только после проверки scope и prerequisites'};
+ for(const x of q.rows){const n=view.ids.get(x.number),row=el('div',undefined,'nav-row');row.dataset.routeNumber=x.number;row.append(targetButton(x.number,x.number+' · '+label(n)),el('small',state[x.status]+' · '+mode[x.mode],'muted'));if(x.blocked.length)row.append(el('small','Зависит от: '+x.blocked.join(', ')));if(x.audit.length)row.append(el('small','Аудит: '+x.audit.join(', ')));list.append(row)}
+ panel.append(list,el('p','Отдельно, за пределами разрешения: '+q.deferred.join(', ')+'; не входит в рабочий маршрут.','muted'));
+}
+
 function render(b){const v=validate(b),first=!view;data=b;view=v;const c=v.c,w=c.current_work,s=v.stats;
  $('goal').textContent=b.MAIN_OBJECTIVE;$('priority').textContent=c.action_map_presentation?.automation_priority||'';$('revision').textContent='GitHub · main · '+(w?.updated_at?'статус '+new Date(w.updated_at).toLocaleString('ru-RU'):'версия '+(c.as_of||b.as_of||'—'));
  const stat=$('stats');stat.replaceChildren(el('strong',s.verified+'/'+s.total+' · '+s.pct.toFixed(1)+'% принято'));for(const k of Object.keys(names))stat.append(el('span','● '+s[k]+' '+names[k],'stat '+colors[k]));stat.append(el('span','Gate '+v.a.filter(x=>x.status==='verified').length+'/'+v.a.length,'muted'));
@@ -192,7 +218,7 @@ function render(b){const v=validate(b),first=!view;data=b;view=v;const c=v.c,w=c
  const active=w?.active||[];for(const n of active){const x=v.ids.get(n),btn=el('button',n+' · '+label(x));btn.onclick=()=>{ $('search').value='';$('filter').value='all';select(n);document.querySelector('[data-number="'+n+'"]')?.scrollIntoView({block:'center'})};cur.append(btn,document.createTextNode(' '))}
  cur.append(el('p',w?.note||c.canonical_map?.next_action?.step||'Нет записанного текущего действия.'));cur.append(el('p','Показывает опубликованные контрольные точки, не скрытые действия чата.','muted'));if(v.plan)cur.append(el('p','Проект карты: '+v.plan.order.length+' листьев / '+v.plan.graph.edge_count+' связей; '+c.requirement_trace.user_requirements_count+' U и '+c.requirement_trace.historical_criteria_count+' C имеют плановые привязки. Строго подтверждённые с учётом предшественников и аудита: '+v.plan.effectiveVerified.length+'/'+(v.plan.order.length-1)+'. '+(c.execution_dependency_review.map_readiness.status==='accepted'?'Карта принята по записанному доказательству.':'Карта не принята: смысловая проверка и полнота истории открыты. Реализация приложения до приёмки не начинается.'),'note'));
  if(v.plan){const q=el('div');q.append(el('p','Кандидаты с подтверждёнными предшественниками (не разрешение на запись): '+v.plan.ready.length,'muted'));q.append(el('p','Из них без открытых обязательств аудита: '+v.plan.acceptanceReady.length+'; фактические тесты всё равно обязательны.','muted'));for(const k of v.plan.ready)q.append(targetButton(k,k),document.createTextNode(' '));cur.append(q)}
- if(first){selected=active[0]||v.a[0].number;openPath(selected)}if(!v.ids.has(selected))selected=v.a[0].number;renderAgentNav();renderTree();renderDetail();renderDependencyTree();}
+ if(first){selected=active[0]||v.a[0].number;openPath(selected)}if(!v.ids.has(selected))selected=v.a[0].number;renderAgentNav();renderTree();renderDetail();renderDependencyTree();renderExecutionRoute();}
  async function get(url){const r=await fetch(url,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('HTTP '+r.status);return r}
  async function refresh(){if(busy)return;busy=true;try{
  let sha,raw,sourceRegistry,checked,stale=false;

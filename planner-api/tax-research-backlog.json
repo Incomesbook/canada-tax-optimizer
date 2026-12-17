@@ -14217,16 +14217,10 @@
     "current_work": {
       "state": "checkpoint",
       "active": [
-        "1.2.2",
-        "1.1.4",
-        "1.1.5",
-        "1.3.1",
-        "1.3.2",
-        "11.2.8",
-        "15.1.7"
+        "1.1.3"
       ],
-      "note": "1.2.2: отдельное интерактивное дерево всех зависимостей из канонического DAG; плановые связи не доказательство исполнения. U098: детализированы полный генератор структур, алгоритм, доказательство оптимальности, история/независимый аудит и обслуживание карты. Реализация и окончательная приёмка открыты.",
-      "updated_at": "2026-12-17T17:58:01.374Z",
+      "note": "Карта — рабочий базовый план всех известных требований. Начать с 1.1.3 (актуальные инструкции и книга замечаний, проверка свежего чата), затем 1.1.4 и дальнейшие доступные пункты по вычисляемому маршруту; независимые разрешённые ветки не блокировать. История и независимая приёмка открыты.",
+      "updated_at": "2026-12-17T18:02:56.564Z",
       "last_changed": "1.2.2"
     },
     "agent_execution_contract": {
@@ -21618,7 +21612,7 @@
             "dag_edges": 504,
             "cycles": 0
           },
-          "limits": "Known-scope planning only. 98 U / 260 C, 181 leaves and 504 candidate dependencies. Explicit implementation and acceptance tasks cover the optimizer search, historical gaps and map maintenance. Full historical corpus and independent semantic review remain unaccepted."
+          "limits": "Known-scope planning only. 98 U / 260 C, 181 leaves and 504 candidate dependencies. Explicit implementation and acceptance tasks cover the optimizer search, historical gaps and map maintenance. Full historical corpus and independent semantic review remain unaccepted. Рабочий маршрут всех применимых листьев вычисляется автоматически; формальная приёмка отдельна."
         }
       },
       "independent_audit": {
@@ -21893,6 +21887,14 @@
           "edge_count": 504,
           "waves": 33
         }
+      },
+      "execution_route": {
+        "schema": "execution-route/v1",
+        "status": "known-scope-operational-planning-baseline",
+        "baseline": "Рабочая карта всех известных требований: начать с первого незакрытого доступного пункта, затем двигаться по единому проверяемому маршруту до 16.1.1. Полнота неизвестного исторического корпуса и независимая приёмка не объявляются выполненными.",
+        "rule": "Порядок вычисляется топологически из канонических зависимостей, при равной доступности — по единому цифровому номеру. Проверенные в строгом scope пропустить, узко проверенные с незакрытыми предшественниками или аудитом довести до приёмки. На каждом листе: владельцы/источники и U/C → входы и prerequisites → минимальная обратимая правка или исследование → тест и runtime → доказательство и rollback → checkpoint/readback. При сбое зафиксировать точный блокер и продолжить независимые разрешённые ветки; не принимать зависимый лист раньше предшественников.",
+        "gate": "Начать выполнение карты можно немедленно с задач истории, документации, независимой приёмки и разрешённых исследований. Изменения приложения — только после формальной приёмки карты либо отдельного явного разрешения ограниченного scope; никакой торговой активности. Неполная история не стирает существующую очередь и не закрывается фиктивно.",
+        "algorithm": "Kahn topological order with numeric tie-break; exclude deferred leaf; dynamic next from exact strict acceptance and audit/predecessor closure; prioritize map/governance tasks until map gate. No second manually maintained list."
       }
     }
   }

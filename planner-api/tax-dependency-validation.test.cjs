@@ -302,3 +302,13 @@ test('1.2.2 complete dependency projection accounts for all nodes and edges',()=
  assert.throws(()=>live.dependencyProjection(p,'999'));assert.equal(all.reverse.get('16.1.6').length,0);
  assert.ok(require('./render-action-map.cjs').render().includes('http://127.0.0.1:8997/#dependency-tree'));
 });
+
+test('complete ordered execution route starts with first action and ends at final gate without skipping applicable work',()=>{
+ const live=require('./action-map-live.js'),v=live.validate(coordination().b),q=live.executionRoute(v);
+ assert.equal(q.rows.length,180);assert.equal(new Set(q.rows.map(x=>x.number)).size,180);
+ assert.equal(q.rows[0].number,'1.1.1');assert.equal(q.rows.at(-1).number,'16.1.1');assert.deepEqual(q.deferred,['16.1.6']);
+ const index=new Map(q.rows.map((x,i)=>[x.number,i]));for(const row of q.rows)for(const d of v.plan.graph.edges[row.number])assert.ok(index.get(d)<index.get(row.number));
+ assert.equal(q.next.number,'1.1.3');assert.ok(q.rows.filter(x=>x.status==='accepted').length===v.plan.effectiveVerified.length);
+ assert.ok(q.rows.filter(x=>v.ids.get(x.number).work_scope==='application').every(x=>x.mode==='read-only-until-map-gate'));
+ assert.ok(require('./render-action-map.cjs').render().includes('Порядок выполнения от первого пункта до последнего'));
+});
