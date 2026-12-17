@@ -1779,7 +1779,7 @@
                 "number": "2.2.1",
                 "title": "Инвентаризировать все репозитории, файлы и БД: объём, rows, рост, Git objects/LFS, artifacts, caches, logs, backups",
                 "status": "partial",
-                "evidence_or_acceptance": "Нужны реальные baseline и измеримый бюджет. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): account inventory в локальном checkpoint. Инвентарь GitHub 40 repo, 43 branches, 4 tags, 27013 tree records, 15147 уникальных blob SHA. Локальные БД, LFS payload, historical objects, artifacts/cache/retention и динамика роста не приняты. Инвентарь GitHub не означает измеренный размер полного git object store, LFS, Actions artifacts и локальных DB; именно эти measurements остаются в пункте. Проверено 15147/15147 Git blobs; 46/46 tip trees. | Расширенная GitHub-сверка 17.12: 40/40 полных зеркал, Git fsck и refs; 13924 достижимых commit записей по репозиториям; независимая побайтовая индексация 38/40, два больших memory-репозитория ещё сканируются, не считать это полной смысловой приёмкой. Метаданные 40/40 аккаунта: 7 workflows, 710 runs, 22 artifacts, 4 releases, 1 issue, 1 pull; 66731642 B artifacts, 0 B caches, 237937 B release assets. Проверено 30/30 доступных payload artifacts/release assets; ошибки 0. 22 Pages packages: 2654 source files exact SHA matches, 0 changed, 42 generated assets (CSS and HTML). Локальные DB/log/cache рост отдельно.",
+                "evidence_or_acceptance": "Нужны реальные baseline и измеримый бюджет. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): account inventory в локальном checkpoint. Инвентарь GitHub 40 repo, 43 branches, 4 tags, 27013 tree records, 15147 уникальных blob SHA. Локальные БД, LFS payload, historical objects, artifacts/cache/retention и динамика роста не приняты. Инвентарь GitHub не означает измеренный размер полного git object store, LFS, Actions artifacts и локальных DB; именно эти measurements остаются в пункте. Проверено 15147/15147 Git blobs; 46/46 tip trees. | Расширенная GitHub-сверка 17.12: 40/40 полных зеркал, Git fsck, advertised refs и побайтовая индексация всех достижимых объектов; 13924 commit-записей по репозиториям; {\"commit\":13924,\"tree\":42826,\"blob\":51068}; 28896 уникальных исторических blobs вне tip-инвентаря; LFS pointer OID 0; errors 0. Это не независимая смысловая приёмка и не доказательство доступа к удалённым/неadvertised refs. LFS pointers не найдены. Метаданные 40/40 аккаунта: 7 workflows, 710 runs, 22 artifacts, 4 releases, 1 issue, 1 pull; 66731642 B artifacts, 0 B caches, 237937 B release assets. Проверено 30/30 доступных payload artifacts/release assets; ошибки 0. 22 Pages packages: 2654 source files exact SHA matches, 0 changed, 42 generated assets (CSS and HTML). Локальные DB/log/cache рост отдельно.",
                 "priority": true,
                 "work_scope": "application",
                 "github_audit": {
@@ -1854,7 +1854,7 @@
                 "number": "2.2.6",
                 "title": "Безопасная архитектура ограниченного роста Git history, pack/gc/compaction",
                 "status": "open",
-                "evidence_or_acceptance": "Overwrite не стирает старые blobs; no force-push без отдельного разрешения. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): refresh.yml; tax_change_ledger.py; инвентарь аккаунта. Последние снимки/ledger существуют; bounded history/LFS/retention, доказанный rollback и endurance отсутствуют. Git tip inventory не измеряет накопление истории. | Расширенная GitHub-сверка 17.12: 40/40 полных зеркал, Git fsck и refs; 13924 достижимых commit записей по репозиториям; независимая побайтовая индексация 38/40, два больших memory-репозитория ещё сканируются, не считать это полной смысловой приёмкой. Полная readable history не означает bounded growth и не даёт разрешения переписывать Git history.",
+                "evidence_or_acceptance": "Overwrite не стирает старые blobs; no force-push без отдельного разрешения. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): refresh.yml; tax_change_ledger.py; инвентарь аккаунта. Последние снимки/ledger существуют; bounded history/LFS/retention, доказанный rollback и endurance отсутствуют. Git tip inventory не измеряет накопление истории. | Расширенная GitHub-сверка 17.12: 40/40 полных зеркал, Git fsck, advertised refs и побайтовая индексация всех достижимых объектов; 13924 commit-записей по репозиториям; {\"commit\":13924,\"tree\":42826,\"blob\":51068}; 28896 уникальных исторических blobs вне tip-инвентаря; LFS pointer OID 0; errors 0. Это не независимая смысловая приёмка и не доказательство доступа к удалённым/неadvertised refs. LFS pointers не найдены. Полная readable history не означает bounded growth и не даёт разрешения переписывать Git history.",
                 "priority": true,
                 "work_scope": "application",
                 "github_audit": {
@@ -15619,7 +15619,7 @@
       "active": [
         "1.1.3"
       ],
-      "note": "Карта — рабочий базовый план всех известных требований. Начать с 1.1.3 (актуальные инструкции и книга замечаний, проверка свежего чата), затем 1.1.4 и дальнейшие доступные пункты по вычисляемому маршруту; независимые разрешённые ветки не блокировать. История и независимая приёмка открыты. GitHub: 40 repositories inventory; 181/181 leaves crosswalk; 15147/15147 blob verification. Production updates failed; history and independent acceptance open. Расширенная проверка истории, каталога, workflow/artifact metadata; 4 зависимости уточнены, 508 edges. 40/40 полных зеркал, Git fsck и refs; 13924 достижимых commit записей по репозиториям; независимая побайтовая индексация 38/40, два больших memory-репозитория ещё сканируются, не считать это полной смысловой приёмкой. Не закрывать independent review, full chat history, external legal applicability и production gates фиктивно.",
+      "note": "Карта — рабочий базовый план всех известных требований. Начать с 1.1.3 (актуальные инструкции и книга замечаний, проверка свежего чата), затем 1.1.4 и дальнейшие доступные пункты по вычисляемому маршруту; независимые разрешённые ветки не блокировать. История и независимая приёмка открыты. GitHub: 40 repositories inventory; 181/181 leaves crosswalk; 15147/15147 blob verification. Production updates failed; history and independent acceptance open. Расширенная проверка истории, каталога, workflow/artifact metadata; 4 зависимости уточнены, 508 edges. 40/40 полных зеркал, Git fsck, advertised refs и побайтовая индексация всех достижимых объектов; 13924 commit-записей по репозиториям; {\"commit\":13924,\"tree\":42826,\"blob\":51068}; 28896 уникальных исторических blobs вне tip-инвентаря; LFS pointer OID 0; errors 0. Это не независимая смысловая приёмка и не доказательство доступа к удалённым/неadvertised refs. LFS pointers не найдены. Не закрывать independent review, full chat history, external legal applicability и production gates фиктивно.",
       "updated_at": "2026-12-17T18:57:02.426Z",
       "last_changed": "1.2.2"
     },
@@ -23351,19 +23351,19 @@
       "date": "2026-12-17",
       "base_commit": "ae5be71572060dd3206b61e5fcd6af89af3cb7d0",
       "history": {
-        "total": 40,
-        "finished": 38,
-        "mirrored_history_count": 40,
+        "repos": 40,
+        "finished": 40,
         "commits": 13924,
         "objects": {
           "commit": 13924,
           "tree": 42826,
           "blob": 51068
         },
-        "errors": [],
-        "note": "All 40 mirrored, fsck before commit log; independent byte-level indexing pending in two large memory repos. Counts are per-repository, not global dedup.",
-        "sha256": "c7a6d25108a53aae540d8fa9a286f57d0095bf7a588557701c4b8c599bf821e5",
-        "pending_repositories": 2
+        "new_unique_blobs": 28896,
+        "lfs_unique": 0,
+        "lfs_estimated_bytes": 0,
+        "errors": 0,
+        "sha256": "3665248e388511474a014a6773405780f5cfdb90fcd3635be4aae77442924de8"
       },
       "metadata": {
         "repos": 40,
