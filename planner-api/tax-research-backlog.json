@@ -1496,15 +1496,15 @@
               {
                 "number": "1.2.1",
                 "title": "HTML напрямую получает канонический GitHub JSON, не локальную копию",
-                "status": "partial",
-                "evidence_or_acceptance": "Страница и fetch реализуются; публичный GitHub Pages readback и DOM требуются.",
+                "status": "verified",
+                "evidence_or_acceptance": "GitHub Pages deployment 50033556246 success; HTTP 200; browser loaded canonical raw GitHub JSON and rendered all 16 stages /145 leaves. Commit 022207e.",
                 "priority": true
               },
               {
                 "number": "1.2.2",
                 "title": "Раскрываемое дерево, линии, статусы, приоритеты, переход к матрице, поиск и детали",
-                "status": "partial",
-                "evidence_or_acceptance": "HTML/JS подготовлены; browser E2E требуется.",
+                "status": "verified",
+                "evidence_or_acceptance": "Browser DOM 2026-12-17: 16 roots, 145 leaves, matrix 11.2 has 12 leaves, catalogue menus opened in 11 and 12, planned targets present; unit checks 45/45. Scope tree and menus; full visual audit of historical Workspace separate.",
                 "priority": true
               },
               {
@@ -1518,7 +1518,7 @@
                 "number": "1.2.4",
                 "title": "Автоматическое обновление открытой страницы и честный статус последней связи, сохранить дерево при сбое",
                 "status": "partial",
-                "evidence_or_acceptance": "Polling 15 секунд; проверка реальной загрузки и восстановления требуется.",
+                "evidence_or_acceptance": "GitHub raw loaded, visible last-sync time; next checkpoint will test automatic remote revision change without page reload.",
                 "priority": true
               }
             ]
@@ -6785,13 +6785,6 @@
             "url": null,
             "scope": "local / historical",
             "status": "Historical inventory; current complete path/coverage not independently verified"
-          },
-          {
-            "name": "Каталог обязательных и добровольных платежей",
-            "url": null,
-            "scope": "planned",
-            "status": "Не создан / полнота не принята",
-            "target": "12.1.9"
           }
         ],
         "15": [
@@ -6841,13 +6834,11 @@
     "current_work": {
       "state": "checkpoint",
       "active": [
-        "1.2.1",
-        "1.2.2",
         "1.2.4"
       ],
-      "note": "HTML-наблюдение: разработаны прямое чтение GitHub, дерево и контрольные точки. QA налогового каталога: 238/238, реальный browser E2E ещё открыт. Следом проверка страницы и возврат к 4.1.3/15.1.3.",
-      "updated_at": "2026-12-17T10:36:24.555364+00:00",
-      "last_changed": "4.1.3"
+      "note": "GitHub Pages работает: 16 этапов, 145 подпунктов, 51 каталог optimizer и 305 upstream JSON в группах; матрица 11.2 — 12 задач. Проверка обновления открытой страницы. Затем 4.1.3/15.1.3.",
+      "updated_at": "2026-12-17T10:40:49.068945+00:00",
+      "last_changed": "1.2.2"
     }
   }
 }
