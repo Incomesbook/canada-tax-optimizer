@@ -27,7 +27,7 @@ test('synthetic complete coverage is not production tax approval',()=>assert.equ
 const coordination=()=>({b:require('./tax-research-backlog.json'),m:m(),s:require('./project-source-registry.json'),t:require('./project-tool-registry.json'),manifest:require('../catalogues/manifest.json')});
 const checkCoord=x=>validateCoordination(x.b,x.m,x.s,x.t,x.manifest,path.resolve(__dirname,'..'));
 test('canonical action map routes all retained requirements and source tools without claiming acceptance',()=>{
- const x=checkCoord(coordination());assert.equal(x.actions,16);assert.equal(x.requirements,97);assert.equal(x.criteria,260);assert.equal(x.interfaces,21);assert.equal(x.locators,257);assert.equal(x.catalogues,51);assert.equal(x.historyComplete,false);assert.equal(x.implementationComplete,false);
+ const x=checkCoord(coordination());assert.equal(x.actions,16);assert.equal(x.requirements,98);assert.equal(x.criteria,260);assert.equal(x.interfaces,21);assert.equal(x.locators,257);assert.equal(x.catalogues,51);assert.equal(x.historyComplete,false);assert.equal(x.implementationComplete,false);
 });
 for(const [name,patch] of [
  ['missing user requirement',x=>x.b.project_coordination.requirement_trace.user_groups[0].requirements.pop()],
@@ -60,7 +60,7 @@ test('cross-entity scenario stays open and references existing actions, requirem
 test('single named action map contains all requirements and criteria',()=>{
  const c=coordination().b.project_coordination,t=c.requirement_trace;
  assert.equal(c.title,'Карта действий');assert.equal(c.canonical_map.owner,'planner-api/tax-research-backlog.json');
- for(const [details,groups,key,count] of [[t.requirement_details,t.user_groups,'requirements',97],[t.criterion_details,t.criteria_groups,'criteria',260]]){
+ for(const [details,groups,key,count] of [[t.requirement_details,t.user_groups,'requirements',98],[t.criterion_details,t.criteria_groups,'criteria',260]]){
   assert.equal(details.length,count);assert.deepEqual(details.map(x=>x.id).sort(),groups.flatMap(g=>g[key]).sort());
   assert.ok(details.every(x=>x.status==='mapped-not-accepted'&&typeof (x.requirement||x.criterion)==='string'&&(x.requirement||x.criterion).length>0));
  }
@@ -106,7 +106,7 @@ test('live map reads canonical GitHub data and matches the generated rollup',()=
  assert.equal(live.SOURCE,'https://raw.githubusercontent.com/Incomesbook/canada-tax-optimizer/main/planner-api/tax-research-backlog.json');
  assert.equal(live.INTERVAL,60000);for(const k of ['verified','partial','open','deferred','total','state'])assert.equal(x.stats[k],z[k]);
  assert.ok(x.ids.has('11.2.12'));assert.equal(x.ids.get('11.2').children.length,12);
- assert.equal(x.c.requirement_trace.user_requirements_count,97);
+ assert.equal(x.c.requirement_trace.user_requirements_count,98);
  assert.throws(()=>live.validate({...b,project_coordination:{...x.c,current_work:{active:['999']}}}));
 });
 test('checkpoint writer validates exact leaves, evidence and gates',()=>{
@@ -277,4 +277,19 @@ test('grouping and cost acceptance include exact predecessors and warm evidence 
  const x=b.project_coordination.action_map_presentation.legal_form_grouping.source.dom_evidence;
  assert.deepEqual(x.icon_cards,{catalogue:350,compare:350,owner:350,icons_each:10,bad_card_count:0});
  assert.equal(x.cold_offline_recovery,'not-tested');assert.equal(r.map_readiness.status,'not-accepted');
+});
+
+test('U098 ownership solver and unresolved map acceptance are traceable without promotion',()=>{
+ const b=coordination().b,c=b.project_coordination,r=c.execution_dependency_review,v=require('./action-map-live.js').validate(b);
+ const u=c.requirement_trace.requirement_details.find(x=>x.id==='U098');
+ assert.equal(c.requirement_trace.user_requirements_count,98);
+ for(const k of ['1.1.4','1.1.5','1.3.1','1.3.2','11.2.1','11.2.8','11.2.9','11.2.12','15.1.7','15.2.4']) {
+  assert.ok(u.planned_leaf_ids.includes(k));assert.ok(v.plan.byLeaf.get(k).U.includes('U098'));
+  assert.ok(r.leaf_plan[k].test_and_expected.length>100);
+ }
+ assert.match(v.ids.get('11.2.8').evidence_or_acceptance,/branch-and-bound/);
+ assert.match(v.ids.get('11.2.12').evidence_or_acceptance,/exhaustive oracle/);
+ assert.equal(r.map_readiness.status,'not-accepted');assert.equal(c.requirement_trace.history_complete,false);
+ assert.equal(v.ids.get('11.2.8').status,'open');
+ assert.ok(require('./render-action-map.cjs').render().includes('Сертификат покрытия и результата'));
 });

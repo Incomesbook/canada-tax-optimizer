@@ -1470,17 +1470,17 @@
               },
               {
                 "number": "1.1.4",
-                "title": "Восстановить все чаты и вложения 12.11–17.12, 32 исторических этапа",
+                "title": "Восстановить всю релевантную историю и вложения, включая 7 неполных записей",
                 "status": "partial",
-                "evidence_or_acceptance": "Доступные выдержки, 4 файла из поиска; 12–27 ноября и часть дат/вложений недоступны; Next Chart 0.",
+                "evidence_or_acceptance": "Доступные выдержки, 4 файла из поиска; 12–27 ноября и часть дат/вложений недоступны; Next Chart 0. | Обязательное действие и критерий: Составить локальный инвентарь всех чатов/вложений за период 12.11–17.12 и поздних уточнений, включая семь длинных записей раннего чата. Раскрыть до EOF, сверить число сообщений ролей, attachments, SHA и даты; каждую запись нормализовать или связать с существующим U. Недоступные объекты перечислить с причиной и доступным маршрутом восстановления. Не подменять полноту видимыми концами диалога.",
                 "priority": true,
                 "work_scope": "project_governance"
               },
               {
                 "number": "1.1.5",
-                "title": "Каждый U/C связать с конкретным листом, тестом, доказательством",
+                "title": "Полная трассировка U/C и независимая смысловая проверка DAG",
                 "status": "partial",
-                "evidence_or_acceptance": "Групповые A/TX/T связи есть, индивидуальная приёмка нет. Аудит 17.12: групповая A/T трассировка есть; полный leaf/test/evidence mapping отсутствует и остаётся открытым. U096 распространяется на все действия. Update 17.12: 6effd38 establishes 181 planned leaf/test links and all known 96 U/260 C reverse links; actual individual acceptance and missing history remain open.",
+                "evidence_or_acceptance": "Групповые A/TX/T связи есть, индивидуальная приёмка нет. Аудит 17.12: групповая A/T трассировка есть; полный leaf/test/evidence mapping отсутствует и остаётся открытым. U096 распространяется на все действия. Update 17.12: 6effd38 establishes 181 planned leaf/test links and all known 96 U/260 C reverse links; actual individual acceptance and missing history remain open. | Обязательное действие и критерий: Для каждого U/C leaf→вход→источник→owner→ожидаемый тест→evidence; независимый проверяющий должен сверить все конечные листья и все направленные зависимости с точным snapshot, причины, направление, обязательность или отсутствие связи, потенциальные missing edges и фазу. Отдельно задокументировать findings, unresolved и повторную независимую проверку исправлений. Собственный повторный обзор, топология и 25 прежних audit findings не являются независимой приёмкой всего графа.",
                 "priority": true,
                 "work_scope": "project_governance"
               },
@@ -1540,17 +1540,17 @@
             "children": [
               {
                 "number": "1.3.1",
-                "title": "Восстановить все исходные чаты и вложения 12.11–17.12, сопоставить каждое требование и исключить повторы",
+                "title": "Смысловая сверка исторического корпуса и каждого вложения",
                 "status": "partial",
-                "evidence_or_acceptance": "Два поиска в памяти проектов: восстановлены фрагменты 25/29/30 ноября и 2–14 декабря, 92 ранее нормализованных U и 260 C; полные исходные стенограммы и 12–24 ноября не подтверждены. Не считать этот scope закрытым.",
+                "evidence_or_acceptance": "Два поиска в памяти проектов: восстановлены фрагменты 25/29/30 ноября и 2–14 декабря, 92 ранее нормализованных U и 260 C; полные исходные стенограммы и 12–24 ноября не подтверждены. Не считать этот scope закрытым. | Обязательное действие и критерий: Сличить все сообщения и вложения с U/C и конкретными листьями; отмечать дубликат/новое/противоречие/неприменимое с причиной. Отдельно восстановить семь неполных записей и прочие пропуски. Локальные приватные ссылки и файлы не публиковать. Gate открыт до нулевого необъяснённого остатка.",
                 "priority": true,
                 "work_scope": "project_governance"
               },
               {
                 "number": "1.3.2",
-                "title": "Привязать действительные документы, приложения, код, версии и доказательства к пунктам; читать карту замечаний один раз в новом чате",
+                "title": "Сверить владельцев, источники и зависимости — независимая приёмка карты",
                 "status": "partial",
-                "evidence_or_acceptance": "22 verified document paths, 48 local code/data references, 71 public code links, application port8971 and QA8993; DOM verified planner→Счета и переводы and comparison270/structure287/catalogue. Full historical attachment and per-requirement trace open. Update 17.12: 6effd38 links every leaf to an execution profile, planned test and domain/source candidates. Exact legal source/owner requires review before each write.",
+                "evidence_or_acceptance": "22 verified document paths, 48 local code/data references, 71 public code links, application port8971 and QA8993; DOM verified planner→Счета и переводы and comparison270/structure287/catalogue. Full historical attachment and per-requirement trace open. Update 17.12: 6effd38 links every leaf to an execution profile, planned test and domain/source candidates. Exact legal source/owner requires review before each write. | Обязательное действие и критерий: Для каждого листа и ребра подтвердить реальный owner/source, prerequisites, downstream, тест и rollback; independent reviewer не автор карты, проверяет pinned snapshot всех 181 листьев/504 связей и 98 U/260 C. Если граф меняется, повторить impacted closure и итоговую проверку; не объявлять accepted без независимого evidence.",
                 "priority": true,
                 "work_scope": "project_governance"
               },
@@ -2511,7 +2511,7 @@
           "A12"
         ],
         "nextStep": "AUTO enumerates every legally feasible choice and descendant using the condition-aware layer; mutually exclusive facts stay in separate scenarios and all unknowns remain visible.",
-        "acceptance": "Every selected ID is evaluated, legally excluded with reason, or unresolved with missing fact/source; no unknown-to-zero conversion, no incomplete winner; preserve minimum 500 actual scenario checks.",
+        "acceptance": "Every selected ID is evaluated, legally excluded with reason, or unresolved with missing fact/source; no unknown-to-zero conversion, no incomplete winner; preserve minimum 500 actual scenario checks. Полное пространство задано/версионировано; все структуры и распределения покрыты либо безопасно отсечены с доказанными bounds; неполный или неизвестный результат не optimum. Независимый oracle и сертификат.",
         "gate": "Dependencies constrain final acceptance, not safe independent partial research.",
         "number": "11",
         "title_ru": "AUTO, матрица владения и оптимизация",
@@ -2524,49 +2524,49 @@
             "children": [
               {
                 "number": "11.1.1",
-                "title": "AUTO все допустимые альтернативы, manual, взаимоисключающие факты",
+                "title": "AUTO перебирает всё заданное пространство, manual закрепляет только явно выбранные параметры",
                 "status": "partial",
-                "evidence_or_acceptance": "UI частично; solver не принят.",
+                "evidence_or_acceptance": "UI частично; solver не принят. | Обязательное действие и критерий: AUTO строит пространство из полного актуального каталога и графа условий; не ограничивать отображаемой страницей, предустановленной схемой или top-N. Manual фиксирует выбор, остальные оси остаются AUTO. Проверить несовместимые и неизвестные факты, отсутствие молчаливых дефолтов.",
                 "priority": true,
                 "work_scope": "application"
               },
               {
                 "number": "11.1.2",
-                "title": "Матрица individual/sole/corporations/partnerships/trusts/family/multi-entity/cross-border",
+                "title": "Генератор всех бизнес-структур, а не фиксированный список схем",
                 "status": "partial",
-                "evidence_or_acceptance": "Частичные settlements, полный search отсутствует.",
+                "evidence_or_acceptance": "Частичные settlements, полный search отсутствует. | Обязательное действие и критерий: Комбинировать физлиц, ИП, партнёрства, корпорации, классы долей, трасты, семейные и международные варианты, прямые/многоуровневые владения и управление на основании каталога; одна картинка OpCo/HoldCo — лишь пример. Допуск каждого узла и связи проверяется независимо; не считать все 350 ID самостоятельными налогоплательщиками.",
                 "priority": true,
                 "work_scope": "application"
               },
               {
                 "number": "11.1.3",
-                "title": "Personal cash flow, business retained capital, mixed minimum personal goal",
+                "title": "Единственный контракт цели и сопоставимых входных условий",
                 "status": "partial",
-                "evidence_or_acceptance": "Ограниченные модели; оптимум не доказан.",
+                "evidence_or_acceptance": "Ограниченные модели; оптимум не доказан. | Обязательное действие и критерий: Отдельные цели: чистые доступные личные деньги, retained business capital, минимальная личная сумма + максимум retained, рост капитала; зафиксировать период, валюту, исходный капитал, доход, риск и ликвидность, правила веса/приоритета; не складывать личные и корпоративные средства как одинаково доступные.",
                 "priority": true,
                 "work_scope": "application"
               },
               {
                 "number": "11.1.4",
-                "title": "Участники, ownership/control, allocations/distributions, защита активов, риски",
+                "title": "Состав участников, контроль, распределение и ограничения",
                 "status": "open",
-                "evidence_or_acceptance": "Нужен multi-entity solver и eligibility.",
+                "evidence_or_acceptance": "Нужен multi-entity solver и eligibility. | Обязательное действие и критерий: P1/P2/P3 и расширяемый набор владельцев/бенефициаров; реальные роли, доли, голоса, экономические права, связи, legal beneficial ownership, ограничения управления, совместимость и риски. Независимые правила допуска и отдельный граф денежных потоков.",
                 "priority": true,
                 "work_scope": "application"
               },
               {
                 "number": "11.1.5",
-                "title": "Все сочетания, доказанный pruning, не выбирать неизвестного победителя",
+                "title": "Полное покрытие пространства: сертификат перебора/отсечения",
                 "status": "open",
-                "evidence_or_acceptance": "Полный алгоритм не принят.",
+                "evidence_or_acceptance": "Полный алгоритм не принят. | Обязательное действие и критерий: Каждая ветвь оценена, доказанно недопустима, канонически эквивалентна, безопасно отсечена с верхней границей либо unresolved. Неизвестное или прерванное не равно нулю и не считается покрытым. Журнал причин с агрегированными счётчиками, воспроизводимый checkpoint, без бесконечного хранения всех комбинаций.",
                 "priority": true,
                 "work_scope": "application"
               },
               {
                 "number": "11.1.6",
-                "title": "Максимальный законный чистый остаток и sensitivity по одинаковым inputs",
+                "title": "Сертифицированный максимум чистого остатка после всех затрат",
                 "status": "open",
-                "evidence_or_acceptance": "Конечный optimum открыт. Tax-only исследование разрешено независимо; окончательная денежная приёмка требует A12 и повторной оптимизации через общий ledger, включая налоговые эффекты расходов.",
+                "evidence_or_acceptance": "Конечный optimum открыт. Tax-only исследование разрешено независимо; окончательная денежная приёмка требует A12 и повторной оптимизации через общий ledger, включая налоговые эффекты расходов. | Обязательное действие и критерий: Финальный результат только когда для всех неоцененных ветвей доказана невозможность превзойти итог и не осталось существенных неизвестных, либо исчерпан finite scope. Тайм-аут возвращает incumbent с gap/границей и статусом неполноты, не победителя. Tax-only предварительный; после 12 повторить поиск с затратами, их налоговыми эффектами, FX и маршрутом.",
                 "priority": true,
                 "work_scope": "application"
               }
@@ -2579,97 +2579,97 @@
             "children": [
               {
                 "number": "11.2.1",
-                "title": "Формализовать входы матрицы: ID формы, P1/P2/P3, бенефициары, налоговые годы, доходы и капитал",
+                "title": "Контракт пространства поиска: конечные границы, оси и входы",
                 "status": "partial",
-                "evidence_or_acceptance": "Общие фильтры QA существуют; полный input contract и factual eligibility не приняты.",
+                "evidence_or_acceptance": "Общие фильтры QA существуют; полный input contract и factual eligibility не приняты. | Обязательное действие и критерий: Версионировать snapshot форм/правил/счетов/цен, факты, валюту, юрисдикцию, резидентство, участника, роль, вид дохода/деятельность, начальные активы и обязательства, цель, горизонт, шаги событий, максимальное число субъектов/уровней, допустимые доли и суммы. Непрерывные переменные решать точно либо с объявленной погрешностью; неизвестная или неограниченная область — не доказанный глобальный оптимум. Границы видимы и изменяемы; при расширении повторный поиск.",
                 "priority": true,
                 "work_scope": "application"
               },
               {
                 "number": "11.2.2",
-                "title": "Граф субъектов и владения: доли/голоса/контроль, association, родство, трасты, partnership, OpCo/HoldCo, нерезиденты",
+                "title": "Типизированный граф всех комбинаций владения",
                 "status": "partial",
-                "evidence_or_acceptance": "Исторический graph UI и узкие linked settlements; все допустимые ребра и ограничения открыты.",
+                "evidence_or_acceptance": "Исторический graph UI и узкие linked settlements; все допустимые ребра и ограничения открыты. | Обязательное действие и критерий: Узлы: лица, sole business, partnership, corporation, trust, иные допустимые ID каталога, счета и активы. Рёбра: юридическое/бенефициарное владение, голосование, контроль, партнёрство, trustee/beneficiary, ассоциация; доли, классы, дата, роль, юрисдикция. Различать отношения владения и направленные денежные события. Генерировать топологии, уровни и размещение деятельности/активов; исключать только юридически или доменно недопустимые циклы, не путать с возвратом денег во времени.",
                 "priority": true,
                 "work_scope": "application"
               },
               {
                 "number": "11.2.3",
-                "title": "Матрица юридической допустимости каждой формы × региона × резидентства × деятельности × роли × PE × источника дохода",
+                "title": "Матрица предикатов допуска всех узлов, связей и сценариев",
                 "status": "open",
-                "evidence_or_acceptance": "Проверенные нормы, исключения и причины; ни одно неизвестное сочетание не считать допустимым.",
+                "evidence_or_acceptance": "Проверенные нормы, исключения и причины; ни одно неизвестное сочетание не считать допустимым. | Обязательное действие и критерий: Каждый предикат с точным официальным источником, версией, датой действия и фактом; допустимо / недопустимо с причиной / unknown. Проверять сочетания форм, регионов, резидентства, деятельности, ролей, PE, дохода, контроля/association, регистрации, счёта и выплат. Справочная форма маршрутизируется к правильному налогоплательщику. Отсутствующий факт не освобождение.",
                 "priority": true,
                 "work_scope": "application"
               },
               {
                 "number": "11.2.4",
-                "title": "Сценарии распределения: личный минимум, retained business, смешанная цель, salary/dividend, trust/partner, межсубъектные переводы",
+                "title": "Генерация всех разрешённых распределений и переходов денег",
                 "status": "partial",
-                "evidence_or_acceptance": "Narrow QA settlements; общий распределительный решатель не принят.",
+                "evidence_or_acceptance": "Narrow QA settlements; общий распределительный решатель не принят. | Обязательное действие и критерий: По каждому субъекту и периоду: поступления, реальная оплата труда, дивиденды, распределение partnership/trust, вклады, документированный заём/погашение/проценты, межсубъектные переводы, реинвестирование, продажа/закрытие, succession. Дата, плательщик, получатель, основание, сумма, валюта и налог обеих сторон. Доли/суммы/тайминг оптимизируются внутри ограничений; не предполагать реальные услуги или льготы.",
                 "priority": true,
                 "work_scope": "application"
               },
               {
                 "number": "11.2.5",
-                "title": "Единый налоговый и cash ledger всех субъектов: налоги, credits, contributions, liabilities, фактические/начисленные выплаты",
+                "title": "Единый расчёт через ledger: налог, денежные потоки и остатки каждого узла",
                 "status": "open",
-                "evidence_or_acceptance": "A09/A10 полное покрытие, не удваивать доход или удержания.",
+                "evidence_or_acceptance": "A09/A10 полное покрытие, не удваивать доход или удержания. | Обязательное действие и критерий: Один движок 9–10 для каждого графа, периода и ветви: открытие/остаток, gross, расходы, налоги, начисления/уплата, credits, обязательства, выплаты, retained, closing cash; взаимные потоки и FX у обеих сторон, консолидация устраняет внутренний оборот, но не реальные налоги. Не смешивать прибыль, cash и введённый капитал; сверять баланс и прослеживаемость до правила.",
                 "priority": true,
                 "work_scope": "application"
               },
               {
                 "number": "11.2.6",
-                "title": "Условия счетов, регистрация, FX, капитал и financing, доступность продукта, тарифы и расходы после налогового gate",
+                "title": "Расширение каждой структуры всеми допустимыми счетами, продуктами и маршрутами",
                 "status": "open",
-                "evidence_or_acceptance": "Связать с A12; не активировать торговлю. Tax-only исследование разрешено независимо; окончательная денежная приёмка требует A12 и повторной оптимизации через общий ledger, включая налоговые эффекты расходов.",
+                "evidence_or_acceptance": "Связать с A12; не активировать торговлю. Tax-only исследование разрешено независимо; окончательная денежная приёмка требует A12 и повторной оптимизации через общий ledger, включая налоговые эффекты расходов. | Обязательное действие и критерий: Для каждого владельца использовать Account Hub и полную группировку счетов / LONG–SHORT, банки, брокеры, биржи, продукт, валюта, ограничения, капитал, проценты, тарифы, расходы до/во время/после перехода. Применимость по субъекту и дате; сравнение не запускает торговлю. После налоговой приёмки получить полные расходы 12 и пересчитать весь search, а не проверить лишь tax-only лидера.",
                 "priority": true,
                 "work_scope": "application"
               },
               {
                 "number": "11.2.7",
-                "title": "Защита активов, личная ответственность, ограничения контроля, законные исключения, contract/sector risks",
+                "title": "Риски и защита активов как проверяемые ограничения",
                 "status": "open",
-                "evidence_or_acceptance": "Правила и evidence по каждой допустимой структуре, не обещать абсолютную защиту.",
+                "evidence_or_acceptance": "Правила и evidence по каждой допустимой структуре, не обещать абсолютную защиту. | Обязательное действие и критерий: Явные критерии liability, гарантии, asset segregation, контроль, страховка, регуляторные/секторальные риски, семейные/наследственные последствия и обязательства обслуживания; источник и причины по каждой структуре. Не превращать неизвестную защиту в балл или обещание.",
                 "priority": true,
                 "work_scope": "application"
               },
               {
                 "number": "11.2.8",
-                "title": "Алгоритм построения и перебора всех допустимых комбинаций, pruning proof, отсутствие дублей и циклов",
+                "title": "Движок генерации и полного поиска всех допустимых схем бизнеса",
                 "status": "open",
-                "evidence_or_acceptance": "Протокол покрытия, canonical key и exhaustive small-case comparison.",
+                "evidence_or_acceptance": "Протокол покрытия, canonical key и exhaustive small-case comparison. | Обязательное действие и критерий: Алгоритм: 1) immutable input/rules snapshot и конечная область; 2) перечислить типизированные графы по числу узлов, уровням, ролям, долям/контролю и топологии; 3) расширять допустимыми юрисдикциями, регистрацией, деятельностью, потоками, счетами, валютой, финансированием, распределением/временем; 4) частичные предикаты с доказанным reject; 5) каноническая маркировка графа с сохранением фиксированных лиц, различимых прав и фактов; 6) exhaustive enumeration для малых задач, constraint solver/branch-and-bound или иной доказуемо эквивалентный метод для больших; 7) границы objective должны быть допустимыми с учётом нелинейных налогов, дискретных порогов и FX; эвристика только порядок перебора; 8) единый evaluator, checkpoint frontier и сертификат покрытия/оптимальности. Не обрезать миллион/миллиард вариантов тайным лимитом. Unknown, paused, incomplete и infeasible различны.",
                 "priority": true,
                 "work_scope": "application"
               },
               {
                 "number": "11.2.9",
-                "title": "Сопоставимые сценарии: общие исходные данные, objective/constraints, cash-flow reconciliation, sensitivity и tie-break",
+                "title": "Оптимизация objective, сертификат результата и sensitivity",
                 "status": "open",
-                "evidence_or_acceptance": "Доказать оптимальность относительно полного допустимого пространства, не выбирать неизвестный результат. Tax-only исследование разрешено независимо; окончательная денежная приёмка требует A12 и повторной оптимизации через общий ledger, включая налоговые эффекты расходов.",
+                "evidence_or_acceptance": "Доказать оптимальность относительно полного допустимого пространства, не выбирать неизвестный результат. Tax-only исследование разрешено независимо; окончательная денежная приёмка требует A12 и повторной оптимизации через общий ledger, включая налоговые эффекты расходов. | Обязательное действие и критерий: Одни и те же факты и исходные деньги для всех вариантов; многокритериальные режимы явно заданного приоритета/Pareto, детерминированный tie-break, допустимые риски, cash minimum, затраты на переход/обслуживание/ликвидацию. Сравнить с baseline и альтернативами, показать gap и границы, влияние изменения ставок/дохода/затрат/структуры. Проверить повторный полный поиск с 12; если неизвестная ветвь может победить, итог не сертифицирован.",
                 "priority": true,
                 "work_scope": "application"
               },
               {
                 "number": "11.2.10",
-                "title": "Визуальная матрица: группы и связи, условия/статусы, раскрываемые сценарии, суммы P/F/TOTAL/LEFT, объяснение выбора",
+                "title": "Визуальная матрица всех вариантов и вложенный граф выбранной структуры",
                 "status": "partial",
-                "evidence_or_acceptance": "Исторический matrix UI есть, полный денежный результат и связность не приняты.",
+                "evidence_or_acceptance": "Исторический matrix UI есть, полный денежный результат и связность не приняты. | Обязательное действие и критерий: Матрица — проекция search, не таблица заранее перечисленных схем. Показывать область поиска, evaluated/excluded/equivalent/pruned/unresolved/pending, best known vs certified, причины и proof; раскрывать владельцев → субъекты → счета/иконки → LONG/SHORT, площадки/продукты → условия/код/документы → денежные потоки и остатки P/F/TOTAL/LEFT по лицам и группе. Пагинация UI не ограничивает solver.",
                 "priority": true,
                 "work_scope": "application"
               },
               {
                 "number": "11.2.11",
-                "title": "Выход матрицы → конкретная карта действий, документы, счета, получатели/маршрут, порядок и цены",
+                "title": "Выход лучшей структуры в единую исполнимую карту действий",
                 "status": "open",
-                "evidence_or_acceptance": "Сверить фактическое применение с A12/A16, без второй модели.",
+                "evidence_or_acceptance": "Сверить фактическое применение с A12/A16, без второй модели. | Обязательное действие и критерий: Граф и конкретная последовательность создания/перехода/обслуживания/закрытия, регистрации, документов и налоговых форм, участников, счетов, маршрутов, суммы по шагу, цена, срок, остаток и риски. Условия и зависимости из того же evaluator; не другая модель. При incomplete вывод только условный. Без исполнения финансовых операций.",
                 "priority": true,
                 "work_scope": "application"
               },
               {
                 "number": "11.2.12",
-                "title": "Независимая приёмка матрицы: все формы/регионы/условия, negative/edge cases, минимум 500 содержательных сценариев",
+                "title": "Независимая проверка полноты и оптимальности матрицы",
                 "status": "open",
-                "evidence_or_acceptance": "Acceptance dataset, полнота и воспроизводимые проверки, отдельный gate. Tax-only исследование разрешено независимо; окончательная денежная приёмка требует A12 и повторной оптимизации через общий ledger, включая налоговые эффекты расходов.",
+                "evidence_or_acceptance": "Acceptance dataset, полнота и воспроизводимые проверки, отдельный gate. Tax-only исследование разрешено независимо; окончательная денежная приёмка требует A12 и повторной оптимизации через общий ledger, включая налоговые эффекты расходов. | Обязательное действие и критерий: Минимум 500 содержательных уникальных сценариев и полное покрытие каталога/правил/осей с disposition; малые задачи перебрать независимым простым exhaustive oracle и сверить canonical set/значения/optimum; adversarial cases на топологии, симметрии, пороги, unknown, тайм-аут, неверное отсечение, разные цели, расходы, группы, цикл, потери/двойной счёт. Большие fixture: bounds/gap, повторяемость при parallel/resume, ограниченная память/диск. Сравнить независимые официально обоснованные денежные эталоны и три поверхности.",
                 "priority": true,
                 "work_scope": "application"
               }
@@ -2682,49 +2682,49 @@
             "children": [
               {
                 "number": "11.3.1",
-                "title": "Раздельно моделировать P1/P2/P3, совместных владельцев, доли голосов и экономические права; не смешивать баланс счёта и долю дохода",
+                "title": "Участники и права в каждой комбинации",
                 "status": "partial",
-                "evidence_or_acceptance": "Исторически выбор участников и joint accounts существуют; полный multi-subject расчёт не доказан.",
+                "evidence_or_acceptance": "Исторически выбор участников и joint accounts существуют; полный multi-subject расчёт не доказан. | Обязательное действие и критерий: Раздельные идентичности, роли, доли капитала/голосов/распределения и совместные счета; корректность суммы долей, права различимых классов и дат; не считать одинаковыми разные факты.",
                 "priority": true,
                 "work_scope": "application"
               },
               {
                 "number": "11.3.2",
-                "title": "Составить допустимые переходы между физлицом, ИП, партнёрами, корпорациями, HoldCo/TradeCo/InvestCo, трастом и бенефициарами",
+                "title": "Грамматика разрешённых связей и переходов",
                 "status": "open",
-                "evidence_or_acceptance": "Для каждого перехода нужен правовой предикат, характер выплаты/перевода, налоги у обеих сторон и отсутствие двойного счёта.",
+                "evidence_or_acceptance": "Для каждого перехода нужен правовой предикат, характер выплаты/перевода, налоги у обеих сторон и отсутствие двойного счёта. | Обязательное действие и критерий: Каждая комбинация генерируется из типизированных узлов/рёбер; составить таблицу разрешённых отношений и денежных переходов, source/rule/predicate, обе стороны, время, ограничения, условия неприменимости. Не жестко ограничивать шаблонами TradeCo/HoldCo/InvestCo/trust.",
                 "priority": true,
                 "work_scope": "application"
               },
               {
                 "number": "11.3.3",
-                "title": "Отделить юридическую форму, фактического налогоплательщика, регистрационный код, владельца и получателя; исключения только по закону",
+                "title": "Юридический субъект, право, код, налогоплательщик и получатель раздельно",
                 "status": "open",
-                "evidence_or_acceptance": "A04/A05/A08/A09, матрица по всей Канаде; никаких автоматических освобождений справочных ID.",
+                "evidence_or_acceptance": "A04/A05/A08/A09, матрица по всей Канаде; никаких автоматических освобождений справочных ID. | Обязательное действие и критерий: У каждого узла точный stable ID и CRA-код либо sourced absence; документ и применимость по году, роли и юрисдикции; не дублировать tax base.",
                 "priority": true,
                 "work_scope": "application"
               },
               {
                 "number": "11.3.4",
-                "title": "Обеспечить цель по чистому личному доходу, чистой прибыли бизнеса, росту капитала или сочетанию; оптимальный результат без подгонки",
+                "title": "Разные цели на общем ledger",
                 "status": "partial",
-                "evidence_or_acceptance": "UI режимы есть; полный solver, ограничения и доказательство optimum открыты.",
+                "evidence_or_acceptance": "UI режимы есть; полный solver, ограничения и доказательство optimum открыты. | Обязательное действие и критерий: Чистый личный cash, retained капитал, смешанная цель, рост капитала с временным горизонтом и будущими обязательствами. Не использовать единую сумму без указания доступности; проверить конфликт целей.",
                 "priority": true,
                 "work_scope": "application"
               },
               {
                 "number": "11.3.5",
-                "title": "Выводить лучший допустимый вариант и точные причины исключения/неопределённости альтернатив, документы, расходы и шаги; кандидаты только в деталях",
+                "title": "Объяснить доказанный оптимум и все классы исключённых альтернатив",
                 "status": "open",
-                "evidence_or_acceptance": "Не заставлять пользователя выбирать из неподтверждённых вариантов, не объявлять optimum при недостающих данных.",
+                "evidence_or_acceptance": "Не заставлять пользователя выбирать из неподтверждённых вариантов, не объявлять optimum при недостающих данных. | Обязательное действие и критерий: Вернуть ключ графа, исходный snapshot, objective, constraints, proof/gap, сравнение baseline, причины exclusion/unknown, результаты по участникам и суммы каждого шага. Без доказательства — best known, не «лучший».",
                 "priority": true,
                 "work_scope": "application"
               },
               {
                 "number": "11.3.6",
-                "title": "Сверить матрицу с историческими Legal Structure, цепочкой решений, движением денег и графом взаимосвязей; сохранить принятый дизайн",
+                "title": "Сверить матрицу и существующий Workspace, не создавать вторую систему",
                 "status": "partial",
-                "evidence_or_acceptance": "Fable model/UI и архивные формы существуют; полное сопоставление каждого узла и фактического результата не принято.",
+                "evidence_or_acceptance": "Fable model/UI и архивные формы существуют; полное сопоставление каждого узла и фактического результата не принято. | Обязательное действие и критерий: Перенести все исторические группировки, иконки и маршруты в существующий интерфейс V6, одинаковые ID/входы/результаты во всех трёх поверхностях; интеграционные тесты с реальным runtime.",
                 "priority": true,
                 "work_scope": "application"
               }
@@ -3263,9 +3263,9 @@
               },
               {
                 "number": "14.1.8",
-                "title": "Coverage source→rule→fact→tax→ledger→UI; индивидуальная приёмка U/C",
+                "title": "Индивидуальная приёмка всей цепочки и закрытие замечаний",
                 "status": "open",
-                "evidence_or_acceptance": "Все известные U и 260 C требуют доказательств.",
+                "evidence_or_acceptance": "Все известные U и 260 C требуют доказательств. | Обязательное действие и критерий: После доставки сверить coverage source→rule→fact→tax→ledger→UI, все U/C и audit obligations; полная история и независимый смысловой аудит карты — отдельные обязательные evidence, не подменять тестами приложения.",
                 "priority": true,
                 "work_scope": "application"
               }
@@ -3359,9 +3359,9 @@
               },
               {
                 "number": "15.1.7",
-                "title": "Автоматическая генерация карты и проверка readback",
+                "title": "Автоматическая генерация, валидация, публикация и обслуживание карты",
                 "status": "partial",
-                "evidence_or_acceptance": "Требуется новая публикация и --check.",
+                "evidence_or_acceptance": "Требуется новая публикация и --check. | Обязательное действие и критерий: Из одного JSON автоматически генерировать MD/HTML-проекцию, проверять decimal numbering, leaf/edge coverage, U/C, audit, статусы, исходники и ссылки; syntax/schema, regression, readback immutable SHA, atomic release/rollback, не публиковать ошибочный snapshot. Постоянное обслуживание при каждой правке.",
                 "priority": true,
                 "work_scope": "map_support"
               }
@@ -3374,33 +3374,33 @@
             "children": [
               {
                 "number": "15.2.1",
-                "title": "Показывать текущий commit GitHub, время проверки и последнее достоверное состояние; получать immutable commit payload",
+                "title": "Контроль актуальности и достоверности карты по immutable commit",
                 "status": "verified",
-                "evidence_or_acceptance": "Actual local HTTP health pinned 73d68cf, matching SHA256, public browser requested GitHub HEAD then immutable commit map and registry. Both display commit and last check; no raw-main CDN lag for immutable data.",
+                "evidence_or_acceptance": "Actual local HTTP health pinned 73d68cf, matching SHA256, public browser requested GitHub HEAD then immutable commit map and registry. Both display commit and last check; no raw-main CDN lag for immutable data. | Обязательное действие и критерий: Проверять upstream commit, SHA, схему и время; если feed недоступен, сохранять последний валидный snapshot с видимым stale/error, не показывать ложное обновление; несколько consumers должны иметь одинаковый commit.",
                 "priority": true,
                 "work_scope": "map_support"
               },
               {
                 "number": "15.2.2",
-                "title": "Loopback 127.0.0.1:8997, только чтение, обновление GitHub раз в минуту, один in-memory снимок, без накопления",
+                "title": "Один bounded read-only снимок карты и устойчивость порта",
                 "status": "verified",
-                "evidence_or_acceptance": "Windows task Running; HTTP health 200, actual bind127.0.0.1:8997, 60s, 3/3 Python relay tests (single snapshot replacement, retain on failure, read-only routing). Controlled stop/start new PID and fresh GitHub readback.",
+                "evidence_or_acceptance": "Windows task Running; HTTP health 200, actual bind127.0.0.1:8997, 60s, 3/3 Python relay tests (single snapshot replacement, retain on failure, read-only routing). Controlled stop/start new PID and fresh GitHub readback. | Обязательное действие и критерий: Loopback 8997, без записи учетных/приватных данных; timeout/backoff, one in-flight fetch, bounded cache/log retention, atomic replace, не накапливать копии. Непрерывное обновление открытой страницы, restart/recovery, проверка port ownership, health и несогласованного snapshot.",
                 "priority": true,
                 "work_scope": "map_support"
               },
               {
                 "number": "15.2.3",
-                "title": "Windows autostart после перезагрузки/входа пользователя, restart policy и проверка существующего порта",
+                "title": "Автозапуск и восстановление карты после сбоя/перезагрузки",
                 "status": "partial",
-                "evidence_or_acceptance": "Registered Incomesbook-ActionMap-Relay, current-user logon trigger, Limited, RestartCount3/PT1M, no execution timeout; stop/start E2E PID changed and health fresh. First principal check failed on name representation and rolled back; corrected SID comparison. Full physical reboot and pre-login operation not tested; public GitHub Pages independent of PC.",
+                "evidence_or_acceptance": "Registered Incomesbook-ActionMap-Relay, current-user logon trigger, Limited, RestartCount3/PT1M, no execution timeout; stop/start E2E PID changed and health fresh. First principal check failed on name representation and rolled back; corrected SID comparison. Full physical reboot and pre-login operation not tested; public GitHub Pages independent of PC. | Обязательное действие и критерий: Проверить автозапуск после входа, контролируемый stop/start, реальную перезагрузку только с согласованием, сетевой сбой, отказ upstream, занятый порт, восстановление и rollback; не утверждать pre-login, пока не проверено.",
                 "priority": true,
                 "work_scope": "map_support"
               },
               {
                 "number": "15.2.4",
-                "title": "Проверить тёплый интерфейс, разные фоны основных веток, раскрытие, источники сверху, сохранение статусов при сбое",
+                "title": "Живая карта: полная видимость структуры, номеров, ссылок и ошибок",
                 "status": "verified",
-                "evidence_or_acceptance": "Browser DOM local/public: 16 root backgrounds distinct, text rgb(215,198,172), 181 leaves, 350-form selector, catalogue titles/purpose and 277 source links; actual temporary service stop displayed failed connection and preserved 16 roots; UI proof only.",
+                "evidence_or_acceptance": "Browser DOM local/public: 16 root backgrounds distinct, text rgb(215,198,172), 181 leaves, 350-form selector, catalogue titles/purpose and 277 source links; actual temporary service stop displayed failed connection and preserved 16 roots; UI proof only. | Обязательное действие и критерий: Проверить desktop/narrow/zoom, поиск, раскрытие всех листьев и зависимостей, иконки, статусы, ветки 11, U/C и открытые history/audit, доступность и last good snapshot при ошибке. Сверить MD и живую страницу.",
                 "priority": true,
                 "work_scope": "map_support"
               }
@@ -3532,7 +3532,7 @@
     "requirement_trace": {
       "schema": "project-requirement-trace/v1",
       "history_complete": false,
-      "user_requirements_count": 97,
+      "user_requirements_count": 98,
       "historical_criteria_count": 260,
       "status": "mapped-not-accepted",
       "user_groups": [
@@ -3933,6 +3933,19 @@
             "A12",
             "A13",
             "A14"
+          ],
+          "status": "mapped-not-accepted"
+        },
+        {
+          "title": "Перебор структур и обслуживание карты",
+          "requirements": [
+            "U098"
+          ],
+          "actions": [
+            "A01",
+            "A11",
+            "A14",
+            "A15"
           ],
           "status": "mapped-not-accepted"
         }
@@ -5558,6 +5571,51 @@
           ],
           "leaf_trace_status": "candidate-not-accepted",
           "verification_contract": "Map presentation and actual runtime evidence separately; complete parity and icon semantics require E2E.",
+          "scope_disposition": "current"
+        },
+        {
+          "id": "U098",
+          "title": "Полный генератор структур бизнеса и окончательная приёмка карты",
+          "requirement": "Матрица оптимизации владения бизнесом обязана генерировать и перебирать все допустимые бизнес-структуры и их комбинации в явно определенной, расширяемой области, а не заранее нарисованные схемы. Формализовать алгоритм типизированного графа, оси, предикаты, канонизацию, полный поиск/безопасное отсечение, единый налогово-денежный ledger, затраты, цели, доказательство оптимальности/границы и маршрут действий. Проверять объективную полноту, unknown и ограничения, отдельную независимую приёмку. Все открытые условия истории (семь длинных записей и вложения) и независимого смыслового аудита всех связей должны находиться в карте как задачи; обслуживать карту, публикацию, recovery, статусы и нумерацию. Прежние требования сохранить.",
+          "status": "mapped-not-accepted",
+          "planned_leaf_ids": [
+            "1.1.4",
+            "1.1.5",
+            "1.3.1",
+            "1.3.2",
+            "11.1.1",
+            "11.1.2",
+            "11.1.3",
+            "11.1.4",
+            "11.1.5",
+            "11.1.6",
+            "11.2.1",
+            "11.2.2",
+            "11.2.3",
+            "11.2.4",
+            "11.2.5",
+            "11.2.6",
+            "11.2.7",
+            "11.2.8",
+            "11.2.9",
+            "11.2.10",
+            "11.2.11",
+            "11.2.12",
+            "11.3.1",
+            "11.3.2",
+            "11.3.3",
+            "11.3.4",
+            "11.3.5",
+            "11.3.6",
+            "14.1.8",
+            "15.1.7",
+            "15.2.1",
+            "15.2.2",
+            "15.2.3",
+            "15.2.4"
+          ],
+          "leaf_trace_status": "candidate-not-accepted",
+          "verification_contract": "Независимый exhaustive oracle, покрытие, доказанный gap/optimum; history and independent graph verification separate; actual map maintenance E2E.",
           "scope_disposition": "current"
         }
       ],
@@ -8812,7 +8870,7 @@
         ],
         "deferred_policy": "Trading authorization criteria remain separate; planning and execution evidence are not interchangeable. No authorization by mapping.",
         "history_complete": false,
-        "source": "Existing 97 U and 260 C text; proposed individual links do not establish historical completeness or implementation.",
+        "source": "Existing 98 U and 260 C text; proposed individual links do not establish historical completeness or implementation.",
         "book_snapshot": {
           "sha256": "a423fba00fd1865ab3740e19b4d72e00d307d8f9d54035943a5899737ad78c43",
           "bytes": 160245,
@@ -14086,7 +14144,65 @@
             {
               "label": "Матрица измерений и допустимых комбинаций",
               "target": "11.2.8",
-              "detail": "Строки/столбцы — проекция всех измерений, не число доказанных структур; AUTO не ограничивается видимой страницей."
+              "detail": "Не одна схема и не список готовых вариантов: все допустимые топологии и параметры в явно определённой расширяемой области; AUTO перебирает независимо от страниц UI. 11.2.8 — алгоритм; 11.2.12 — независимый oracle.",
+              "children": [
+                {
+                  "label": "Входы и границы пространства поиска",
+                  "target": "11.2.1",
+                  "detail": "Версия каталога, факты, горизонт, допустимые число субъектов/уровней, суммы и доли, цель; непрерывные параметры и точность явно."
+                },
+                {
+                  "label": "Грамматика графов и законная применимость",
+                  "target": "11.2.2",
+                  "children": [
+                    {
+                      "label": "Участники, классы прав, контроль и топологии",
+                      "target": "11.3.1"
+                    },
+                    {
+                      "label": "Условия связей, допуска, переходов и источники",
+                      "target": "11.3.2"
+                    },
+                    {
+                      "label": "Датированные предикаты: допустимо / исключено / неизвестно",
+                      "target": "11.2.3"
+                    }
+                  ]
+                },
+                {
+                  "label": "Расширение графа всеми допустимыми денежными сценариями",
+                  "target": "11.2.4",
+                  "children": [
+                    {
+                      "label": "Единый налоговый и денежный ledger",
+                      "target": "11.2.5"
+                    },
+                    {
+                      "label": "Счета, LONG/SHORT, продукты, банки, брокеры, биржи, валюты и затраты",
+                      "target": "11.2.6"
+                    },
+                    {
+                      "label": "Риски и ограничения",
+                      "target": "11.2.7"
+                    }
+                  ]
+                },
+                {
+                  "label": "Полный поиск и безопасное отсечение",
+                  "target": "11.2.8",
+                  "detail": "Канонический ключ, exhaustive oracle, constraint/branch-and-bound с доказанными bounds; checkpoint; без фиктивного глобального максимума."
+                },
+                {
+                  "label": "Сертификат покрытия и результата",
+                  "target": "11.2.9",
+                  "detail": "Evaluated, excluded, equivalent, bounded-pruned, unresolved, pending; gap, область и причины; все затраты включены. При неполноте только best known."
+                },
+                {
+                  "label": "Независимые эталонные сценарии и приёмка",
+                  "target": "11.2.12",
+                  "detail": "500+ содержательных сценариев, независимое малое полное перечисление, большая задача, fail/resume, детерминизм, source/ledger parity."
+                }
+              ]
             },
             {
               "label": "Выбор законного максимального чистого остатка и маршрут",
@@ -14101,15 +14217,16 @@
     "current_work": {
       "state": "checkpoint",
       "active": [
+        "1.1.4",
         "1.1.5",
-        "1.2.2",
+        "1.3.1",
         "1.3.2",
-        "13.1.5",
-        "13.3.2"
+        "11.2.8",
+        "15.1.7"
       ],
-      "note": "Единая нумерация; 350 ID ×3 и 1050 карточек ×10 иконок в загруженном DOM; уточнены зависимости условий, счетов, тарифов, матрицы и доставки. История и независимая смысловая приёмка остаются открытыми.",
-      "updated_at": "2026-12-17T14:48:50.534227+00:00",
-      "last_changed": "1.1.5"
+      "note": "U098: детализированы полный генератор структур, алгоритм, доказательство оптимальности, история/независимый аудит и обслуживание карты. Реализация и окончательная приёмка открыты.",
+      "updated_at": "2026-12-17T17:51:41.389Z",
+      "last_changed": "11.2.8"
     },
     "agent_execution_contract": {
       "schema": "agent-execution-contract/v1",
@@ -14142,7 +14259,7 @@
         "https://networkx.org/documentation/stable/reference/algorithms/dag.html",
         "https://www.designtokens.org/tr/2025.10/format/"
       ],
-      "coverage": "Все 97 известных U и 260 C сохранены; полнота исторического архива и индивидуальные доказательства остаются открытыми."
+      "coverage": "Все 98 известных U и 260 C сохранены; полнота исторического архива и индивидуальные доказательства остаются открытыми."
     },
     "execution_dependency_review": {
       "schema": "leaf-dependency-review/v1",
@@ -15367,7 +15484,7 @@
         },
         "1.1.4": {
           "testId": "PLAN-1.1.4",
-          "test_and_expected": "Enumerate dated chats and attachments for the stated interval; compare against the recoverable archive; record every inaccessible item and its cause.",
+          "test_and_expected": "Enumerate dated chats and attachments for the stated interval; compare against the recoverable archive; record every inaccessible item and its cause. | Составить локальный инвентарь всех чатов/вложений за период 12.11–17.12 и поздних уточнений, включая семь длинных записей раннего чата. Раскрыть до EOF, сверить число сообщений ролей, attachments, SHA и даты; каждую запись нормализовать или связать с существующим U. Недоступные объекты перечислить с причиной и доступным маршрутом восстановления. Не подменять полноту видимыми концами диалога.",
           "status": "planned-not-executed",
           "profile": "1",
           "domainIds": [],
@@ -15377,7 +15494,7 @@
         },
         "1.1.5": {
           "testId": "PLAN-1.1.5",
-          "test_and_expected": "Enumerate U/C and leaf IDs; check both directions, source/rule/test targets and evidence; deliberately remove a link and require a failed gate. Map acceptance: known U/C to specific leaf, planned test, evidence target and reverse anchor; actual test execution and final proof belong to 14.1.8 and 16.1.1. History completeness remains a distinct condition.",
+          "test_and_expected": "Enumerate U/C and leaf IDs; check both directions, source/rule/test targets and evidence; deliberately remove a link and require a failed gate. Map acceptance: known U/C to specific leaf, planned test, evidence target and reverse anchor; actual test execution and final proof belong to 14.1.8 and 16.1.1. History completeness remains a distinct condition. | Для каждого U/C leaf→вход→источник→owner→ожидаемый тест→evidence; независимый проверяющий должен сверить все конечные листья и все направленные зависимости с точным snapshot, причины, направление, обязательность или отсутствие связи, потенциальные missing edges и фазу. Отдельно задокументировать findings, unresolved и повторную независимую проверку исправлений. Собственный повторный обзор, топология и 25 прежних audit findings не являются независимой приёмкой всего графа.",
           "status": "planned-not-executed",
           "profile": "1",
           "domainIds": [],
@@ -15437,7 +15554,7 @@
         },
         "1.3.1": {
           "testId": "PLAN-1.3.1",
-          "test_and_expected": "Compare recovered chat/attachment inventory to historical dates and known 32-step IDs; reconcile duplicates, gaps and late corrections.",
+          "test_and_expected": "Compare recovered chat/attachment inventory to historical dates and known 32-step IDs; reconcile duplicates, gaps and late corrections. | Сличить все сообщения и вложения с U/C и конкретными листьями; отмечать дубликат/новое/противоречие/неприменимое с причиной. Отдельно восстановить семь неполных записей и прочие пропуски. Локальные приватные ссылки и файлы не публиковать. Gate открыт до нулевого необъяснённого остатка.",
           "status": "planned-not-executed",
           "profile": "1",
           "domainIds": [],
@@ -15447,7 +15564,7 @@
         },
         "1.3.2": {
           "testId": "PLAN-1.3.2",
-          "test_and_expected": "Resolve each source/code/document locator and hash; verify selected leaf shows relevant U/C and real path; planned target remains labeled. Map acceptance verifies source/document/code locators and scope; legal applicability and actual runtime proof are later leaf acceptance, not map-design prerequisites.",
+          "test_and_expected": "Resolve each source/code/document locator and hash; verify selected leaf shows relevant U/C and real path; planned target remains labeled. Map acceptance verifies source/document/code locators and scope; legal applicability and actual runtime proof are later leaf acceptance, not map-design prerequisites. | Для каждого листа и ребра подтвердить реальный owner/source, prerequisites, downstream, тест и rollback; independent reviewer не автор карты, проверяет pinned snapshot всех 181 листьев/504 связей и 98 U/260 C. Если граф меняется, повторить impacted closure и итоговую проверку; не объявлять accepted без независимого evidence.",
           "status": "planned-not-executed",
           "profile": "1",
           "domainIds": [],
@@ -18142,7 +18259,7 @@
         },
         "11.1.1": {
           "testId": "PLAN-11.1.1",
-          "test_and_expected": "Enumerate AUTO legal alternatives, manual and mutually exclusive facts; mandatory rules cannot be disabled; unresolved cannot win.",
+          "test_and_expected": "Enumerate AUTO legal alternatives, manual and mutually exclusive facts; mandatory rules cannot be disabled; unresolved cannot win. | AUTO строит пространство из полного актуального каталога и графа условий; не ограничивать отображаемой страницей, предустановленной схемой или top-N. Manual фиксирует выбор, остальные оси остаются AUTO. Проверить несовместимые и неизвестные факты, отсутствие молчаливых дефолтов.",
           "status": "planned-not-executed",
           "profile": "11",
           "domainIds": [
@@ -18181,7 +18298,7 @@
         },
         "11.1.2": {
           "testId": "PLAN-11.1.2",
-          "test_and_expected": "Compare individual/sole/corporate/partner/trust/family/multientity/cross-border structures against explicit input and legality matrix.",
+          "test_and_expected": "Compare individual/sole/corporate/partner/trust/family/multientity/cross-border structures against explicit input and legality matrix. | Комбинировать физлиц, ИП, партнёрства, корпорации, классы долей, трасты, семейные и международные варианты, прямые/многоуровневые владения и управление на основании каталога; одна картинка OpCo/HoldCo — лишь пример. Допуск каждого узла и связи проверяется независимо; не считать все 350 ID самостоятельными налогоплательщиками.",
           "status": "planned-not-executed",
           "profile": "11",
           "domainIds": [
@@ -18220,7 +18337,7 @@
         },
         "11.1.3": {
           "testId": "PLAN-11.1.3",
-          "test_and_expected": "For same facts, evaluate personal cash, retained capital and mixed minimum personal goal separately; no retained cash treated as personal.",
+          "test_and_expected": "For same facts, evaluate personal cash, retained capital and mixed minimum personal goal separately; no retained cash treated as personal. | Отдельные цели: чистые доступные личные деньги, retained business capital, минимальная личная сумма + максимум retained, рост капитала; зафиксировать период, валюту, исходный капитал, доход, риск и ликвидность, правила веса/приоритета; не складывать личные и корпоративные средства как одинаково доступные.",
           "status": "planned-not-executed",
           "profile": "11",
           "domainIds": [
@@ -18259,7 +18376,7 @@
         },
         "11.1.4": {
           "testId": "PLAN-11.1.4",
-          "test_and_expected": "Test shares, control, ownership, allocation, distribution and asset-risk rules for each entity relation; validate official sources.",
+          "test_and_expected": "Test shares, control, ownership, allocation, distribution and asset-risk rules for each entity relation; validate official sources. | P1/P2/P3 и расширяемый набор владельцев/бенефициаров; реальные роли, доли, голоса, экономические права, связи, legal beneficial ownership, ограничения управления, совместимость и риски. Независимые правила допуска и отдельный граф денежных потоков.",
           "status": "planned-not-executed",
           "profile": "11",
           "domainIds": [
@@ -18298,7 +18415,7 @@
         },
         "11.1.5": {
           "testId": "PLAN-11.1.5",
-          "test_and_expected": "Compare search against exhaustive small instances; prove pruning and reject unresolved winner or duplicate legal scenario.",
+          "test_and_expected": "Compare search against exhaustive small instances; prove pruning and reject unresolved winner or duplicate legal scenario. | Каждая ветвь оценена, доказанно недопустима, канонически эквивалентна, безопасно отсечена с верхней границей либо unresolved. Неизвестное или прерванное не равно нулю и не считается покрытым. Журнал причин с агрегированными счётчиками, воспроизводимый checkpoint, без бесконечного хранения всех комбинаций.",
           "status": "planned-not-executed",
           "profile": "11",
           "domainIds": [
@@ -18337,7 +18454,7 @@
         },
         "11.1.6": {
           "testId": "PLAN-11.1.6",
-          "test_and_expected": "With all applicable costs and financing, compare legal net cash and sensitivity on identical inputs; preserve provisional tax-only result.",
+          "test_and_expected": "With all applicable costs and financing, compare legal net cash and sensitivity on identical inputs; preserve provisional tax-only result. | Финальный результат только когда для всех неоцененных ветвей доказана невозможность превзойти итог и не осталось существенных неизвестных, либо исчерпан finite scope. Тайм-аут возвращает incumbent с gap/границей и статусом неполноты, не победителя. Tax-only предварительный; после 12 повторить поиск с затратами, их налоговыми эффектами, FX и маршрутом.",
           "status": "planned-not-executed",
           "profile": "11",
           "domainIds": [
@@ -18376,7 +18493,7 @@
         },
         "11.2.1": {
           "testId": "PLAN-11.2.1",
-          "test_and_expected": "Validate matrix schema with stable form/participant/beneficiary IDs, period, income and principal; reject invalid/missing combinations. Preserve configurable personal/family spending target, capital contribution/retention, growth and estate objectives; example goals are inputs, not guaranteed income.",
+          "test_and_expected": "Validate matrix schema with stable form/participant/beneficiary IDs, period, income and principal; reject invalid/missing combinations. Preserve configurable personal/family spending target, capital contribution/retention, growth and estate objectives; example goals are inputs, not guaranteed income. | Версионировать snapshot форм/правил/счетов/цен, факты, валюту, юрисдикцию, резидентство, участника, роль, вид дохода/деятельность, начальные активы и обязательства, цель, горизонт, шаги событий, максимальное число субъектов/уровней, допустимые доли и суммы. Непрерывные переменные решать точно либо с объявленной погрешностью; неизвестная или неограниченная область — не доказанный глобальный оптимум. Границы видимы и изменяемы; при расширении повторный поиск.",
           "status": "planned-not-executed",
           "profile": "11",
           "domainIds": [
@@ -18430,7 +18547,7 @@
         },
         "11.2.2": {
           "testId": "PLAN-11.2.2",
-          "test_and_expected": "Exercise ownership graph for shares, votes, control, association, family, trust/partnership, OpCo/HoldCo and nonresident; no illegal cycles. Test entity/owner/control/beneficial ownership, custody versus ownership, asset/liability/reserve, and incorporation/closure costs; no inferred entity benefit. Preserve TradeCo/HoldCo/InvestCo and family-trust alternatives; explicit owner/account/role/control edges and cash flow separate from ownership.",
+          "test_and_expected": "Exercise ownership graph for shares, votes, control, association, family, trust/partnership, OpCo/HoldCo and nonresident; no illegal cycles. Test entity/owner/control/beneficial ownership, custody versus ownership, asset/liability/reserve, and incorporation/closure costs; no inferred entity benefit. Preserve TradeCo/HoldCo/InvestCo and family-trust alternatives; explicit owner/account/role/control edges and cash flow separate from ownership. | Узлы: лица, sole business, partnership, corporation, trust, иные допустимые ID каталога, счета и активы. Рёбра: юридическое/бенефициарное владение, голосование, контроль, партнёрство, trustee/beneficiary, ассоциация; доли, классы, дата, роль, юрисдикция. Различать отношения владения и направленные денежные события. Генерировать топологии, уровни и размещение деятельности/активов; исключать только юридически или доменно недопустимые циклы, не путать с возвратом денег во времени.",
           "status": "planned-not-executed",
           "profile": "11",
           "domainIds": [
@@ -18460,7 +18577,7 @@
         },
         "11.2.3": {
           "testId": "PLAN-11.2.3",
-          "test_and_expected": "Enumerate form x region x residence x activity x role x PE x income eligibility with evidence, prohibited and unresolved separate.",
+          "test_and_expected": "Enumerate form x region x residence x activity x role x PE x income eligibility with evidence, prohibited and unresolved separate. | Каждый предикат с точным официальным источником, версией, датой действия и фактом; допустимо / недопустимо с причиной / unknown. Проверять сочетания форм, регионов, резидентства, деятельности, ролей, PE, дохода, контроля/association, регистрации, счёта и выплат. Справочная форма маршрутизируется к правильному налогоплательщику. Отсутствующий факт не освобождение.",
           "status": "planned-not-executed",
           "profile": "11",
           "domainIds": [
@@ -18514,7 +18631,7 @@
         },
         "11.2.4": {
           "testId": "PLAN-11.2.4",
-          "test_and_expected": "Compare personal minimum, retained, mixed, salary/dividend, trust/partner and interentity transfers; reconcile each cash flow. Evaluate actual salary/dividends, intercompany distributions, shareholder principal/interest repayment, trustee/beneficiary and future inheritance; salary requires real qualifying work and facts, never fabricate employment or deductions.",
+          "test_and_expected": "Compare personal minimum, retained, mixed, salary/dividend, trust/partner and interentity transfers; reconcile each cash flow. Evaluate actual salary/dividends, intercompany distributions, shareholder principal/interest repayment, trustee/beneficiary and future inheritance; salary requires real qualifying work and facts, never fabricate employment or deductions. | По каждому субъекту и периоду: поступления, реальная оплата труда, дивиденды, распределение partnership/trust, вклады, документированный заём/погашение/проценты, межсубъектные переводы, реинвестирование, продажа/закрытие, succession. Дата, плательщик, получатель, основание, сумма, валюта и налог обеих сторон. Доли/суммы/тайминг оптимизируются внутри ограничений; не предполагать реальные услуги или льготы.",
           "status": "planned-not-executed",
           "profile": "11",
           "domainIds": [
@@ -18568,7 +18685,7 @@
         },
         "11.2.5": {
           "testId": "PLAN-11.2.5",
-          "test_and_expected": "Reconcile all subject tax/cash ledgers, credits, contributions, liabilities, accrual and actual distributions; no duplicate entries.",
+          "test_and_expected": "Reconcile all subject tax/cash ledgers, credits, contributions, liabilities, accrual and actual distributions; no duplicate entries. | Один движок 9–10 для каждого графа, периода и ветви: открытие/остаток, gross, расходы, налоги, начисления/уплата, credits, обязательства, выплаты, retained, closing cash; взаимные потоки и FX у обеих сторон, консолидация устраняет внутренний оборот, но не реальные налоги. Не смешивать прибыль, cash и введённый капитал; сверять баланс и прослеживаемость до правила.",
           "status": "planned-not-executed",
           "profile": "11",
           "domainIds": [
@@ -18596,7 +18713,7 @@
         },
         "11.2.6": {
           "testId": "PLAN-11.2.6",
-          "test_and_expected": "Check accounts, registration, FX, capital/financing, product eligibility, tariffs and expenses after tax acceptance on same scenario.",
+          "test_and_expected": "Check accounts, registration, FX, capital/financing, product eligibility, tariffs and expenses after tax acceptance on same scenario. | Для каждого владельца использовать Account Hub и полную группировку счетов / LONG–SHORT, банки, брокеры, биржи, продукт, валюта, ограничения, капитал, проценты, тарифы, расходы до/во время/после перехода. Применимость по субъекту и дате; сравнение не запускает торговлю. После налоговой приёмки получить полные расходы 12 и пересчитать весь search, а не проверить лишь tax-only лидера.",
           "status": "planned-not-executed",
           "profile": "11",
           "domainIds": [
@@ -18650,7 +18767,7 @@
         },
         "11.2.7": {
           "testId": "PLAN-11.2.7",
-          "test_and_expected": "Verify asset protection, liability, control and legal exceptions by jurisdiction and contract/sector facts; unresolved risks explicit. Test actual cash timing, transfer/loan/withdrawal constraints, tax deferral versus permanent savings and transition/closure sensitivity.",
+          "test_and_expected": "Verify asset protection, liability, control and legal exceptions by jurisdiction and contract/sector facts; unresolved risks explicit. Test actual cash timing, transfer/loan/withdrawal constraints, tax deferral versus permanent savings and transition/closure sensitivity. | Явные критерии liability, гарантии, asset segregation, контроль, страховка, регуляторные/секторальные риски, семейные/наследственные последствия и обязательства обслуживания; источник и причины по каждой структуре. Не превращать неизвестную защиту в балл или обещание.",
           "status": "planned-not-executed",
           "profile": "11",
           "domainIds": [
@@ -18704,7 +18821,7 @@
         },
         "11.2.8": {
           "testId": "PLAN-11.2.8",
-          "test_and_expected": "Build all admissible combinations in small exhaustive fixture and large bounded fixture; prove pruning, no duplicates/cycles. Enumerate structurally eligible graph alternatives; account/venue/fee/capital-route expansion and cost acceptance follow 12.2.6. Provisional tax-only candidates cannot become final optimum.",
+          "test_and_expected": "Build all admissible combinations in small exhaustive fixture and large bounded fixture; prove pruning, no duplicates/cycles. Enumerate structurally eligible graph alternatives; account/venue/fee/capital-route expansion and cost acceptance follow 12.2.6. Provisional tax-only candidates cannot become final optimum. | Алгоритм: 1) immutable input/rules snapshot и конечная область; 2) перечислить типизированные графы по числу узлов, уровням, ролям, долям/контролю и топологии; 3) расширять допустимыми юрисдикциями, регистрацией, деятельностью, потоками, счетами, валютой, финансированием, распределением/временем; 4) частичные предикаты с доказанным reject; 5) каноническая маркировка графа с сохранением фиксированных лиц, различимых прав и фактов; 6) exhaustive enumeration для малых задач, constraint solver/branch-and-bound или иной доказуемо эквивалентный метод для больших; 7) границы objective должны быть допустимыми с учётом нелинейных налогов, дискретных порогов и FX; эвристика только порядок перебора; 8) единый evaluator, checkpoint frontier и сертификат покрытия/оптимальности. Не обрезать миллион/миллиард вариантов тайным лимитом. Unknown, paused, incomplete и infeasible различны.",
           "status": "planned-not-executed",
           "profile": "11",
           "domainIds": [
@@ -18758,7 +18875,7 @@
         },
         "11.2.9": {
           "testId": "PLAN-11.2.9",
-          "test_and_expected": "Use identical objective/constraints/input snapshot; reconcile cash and sensitivity, deterministic tie-break, explicit unresolved cases.",
+          "test_and_expected": "Use identical objective/constraints/input snapshot; reconcile cash and sensitivity, deterministic tie-break, explicit unresolved cases. | Одни и те же факты и исходные деньги для всех вариантов; многокритериальные режимы явно заданного приоритета/Pareto, детерминированный tie-break, допустимые риски, cash minimum, затраты на переход/обслуживание/ликвидацию. Сравнить с baseline и альтернативами, показать gap и границы, влияние изменения ставок/дохода/затрат/структуры. Проверить повторный полный поиск с 12; если неизвестная ветвь может победить, итог не сертифицирован.",
           "status": "planned-not-executed",
           "profile": "11",
           "domainIds": [
@@ -18812,7 +18929,7 @@
         },
         "11.2.10": {
           "testId": "PLAN-11.2.10",
-          "test_and_expected": "Real browser matrix: groups, links, expansion, condition/status, P/F/TOTAL/LEFT and explanation; compare with same scenario ledger. Nested subject graph plus common account-card projection, distinct ownership and cash-flow edges; compare and owner matrices use identical source IDs. Each expandable entity/node must describe internal ownership, role, accounts, actual/conditional money-in, money-out, tax, expenses, retained/available balances, source links and control/risk indicators. Ownership arrows distinct from cash flow.",
+          "test_and_expected": "Real browser matrix: groups, links, expansion, condition/status, P/F/TOTAL/LEFT and explanation; compare with same scenario ledger. Nested subject graph plus common account-card projection, distinct ownership and cash-flow edges; compare and owner matrices use identical source IDs. Each expandable entity/node must describe internal ownership, role, accounts, actual/conditional money-in, money-out, tax, expenses, retained/available balances, source links and control/risk indicators. Ownership arrows distinct from cash flow. | Матрица — проекция search, не таблица заранее перечисленных схем. Показывать область поиска, evaluated/excluded/equivalent/pruned/unresolved/pending, best known vs certified, причины и proof; раскрывать владельцев → субъекты → счета/иконки → LONG/SHORT, площадки/продукты → условия/код/документы → денежные потоки и остатки P/F/TOTAL/LEFT по лицам и группе. Пагинация UI не ограничивает solver.",
           "status": "planned-not-executed",
           "profile": "11",
           "domainIds": [
@@ -18866,7 +18983,7 @@
         },
         "11.2.11": {
           "testId": "PLAN-11.2.11",
-          "test_and_expected": "Select scenario and follow every result to exact action, document, account, route, order and cost; no ambiguous or broken target.",
+          "test_and_expected": "Select scenario and follow every result to exact action, document, account, route, order and cost; no ambiguous or broken target. | Граф и конкретная последовательность создания/перехода/обслуживания/закрытия, регистрации, документов и налоговых форм, участников, счетов, маршрутов, суммы по шагу, цена, срок, остаток и риски. Условия и зависимости из того же evaluator; не другая модель. При incomplete вывод только условный. Без исполнения финансовых операций.",
           "status": "planned-not-executed",
           "profile": "11",
           "domainIds": [
@@ -18920,7 +19037,7 @@
         },
         "11.2.12": {
           "testId": "PLAN-11.2.12",
-          "test_and_expected": "Execute at least 500 substantive unique scenario cases across forms/regions/conditions, negative/boundary; independent expected results.",
+          "test_and_expected": "Execute at least 500 substantive unique scenario cases across forms/regions/conditions, negative/boundary; independent expected results. | Минимум 500 содержательных уникальных сценариев и полное покрытие каталога/правил/осей с disposition; малые задачи перебрать независимым простым exhaustive oracle и сверить canonical set/значения/optimum; adversarial cases на топологии, симметрии, пороги, unknown, тайм-аут, неверное отсечение, разные цели, расходы, группы, цикл, потери/двойной счёт. Большие fixture: bounds/gap, повторяемость при parallel/resume, ограниченная память/диск. Сравнить независимые официально обоснованные денежные эталоны и три поверхности.",
           "status": "planned-not-executed",
           "profile": "11",
           "domainIds": [
@@ -18974,7 +19091,7 @@
         },
         "11.3.1": {
           "testId": "PLAN-11.3.1",
-          "test_and_expected": "P1/P2/P3 plus additional eligible owners and joint accounts; compare economic vs voting rights, income vs balance, exact totals.",
+          "test_and_expected": "P1/P2/P3 plus additional eligible owners and joint accounts; compare economic vs voting rights, income vs balance, exact totals. | Раздельные идентичности, роли, доли капитала/голосов/распределения и совместные счета; корректность суммы долей, права различимых классов и дат; не считать одинаковыми разные факты.",
           "status": "planned-not-executed",
           "profile": "11",
           "domainIds": [
@@ -19006,7 +19123,7 @@
         },
         "11.3.2": {
           "testId": "PLAN-11.3.2",
-          "test_and_expected": "Enumerate legally supported transitions among individual, sole, partners, corps, HoldCo/TradeCo/InvestCo, trusts and beneficiaries.",
+          "test_and_expected": "Enumerate legally supported transitions among individual, sole, partners, corps, HoldCo/TradeCo/InvestCo, trusts and beneficiaries. | Каждая комбинация генерируется из типизированных узлов/рёбер; составить таблицу разрешённых отношений и денежных переходов, source/rule/predicate, обе стороны, время, ограничения, условия неприменимости. Не жестко ограничивать шаблонами TradeCo/HoldCo/InvestCo/trust.",
           "status": "planned-not-executed",
           "profile": "11",
           "domainIds": [
@@ -19038,7 +19155,7 @@
         },
         "11.3.3": {
           "testId": "PLAN-11.3.3",
-          "test_and_expected": "Test separate legal form, taxpayer, registration code, owner and recipient identities; alias does not generate a new subject.",
+          "test_and_expected": "Test separate legal form, taxpayer, registration code, owner and recipient identities; alias does not generate a new subject. | У каждого узла точный stable ID и CRA-код либо sourced absence; документ и применимость по году, роли и юрисдикции; не дублировать tax base.",
           "status": "planned-not-executed",
           "profile": "11",
           "domainIds": [
@@ -19070,7 +19187,7 @@
         },
         "11.3.4": {
           "testId": "PLAN-11.3.4",
-          "test_and_expected": "Same inputs with personal, business, capital and mixed objectives; verify selected objective and optimum, no forced amount.",
+          "test_and_expected": "Same inputs with personal, business, capital and mixed objectives; verify selected objective and optimum, no forced amount. | Чистый личный cash, retained капитал, смешанная цель, рост капитала с временным горизонтом и будущими обязательствами. Не использовать единую сумму без указания доступности; проверить конфликт целей.",
           "status": "planned-not-executed",
           "profile": "11",
           "domainIds": [
@@ -19102,7 +19219,7 @@
         },
         "11.3.5": {
           "testId": "PLAN-11.3.5",
-          "test_and_expected": "For each alternative output admissible/excluded/unresolved reason and documents/cost/steps; details contain candidates, main view verified result only.",
+          "test_and_expected": "For each alternative output admissible/excluded/unresolved reason and documents/cost/steps; details contain candidates, main view verified result only. | Вернуть ключ графа, исходный snapshot, objective, constraints, proof/gap, сравнение baseline, причины exclusion/unknown, результаты по участникам и суммы каждого шага. Без доказательства — best known, не «лучший».",
           "status": "planned-not-executed",
           "profile": "11",
           "domainIds": [
@@ -19134,7 +19251,7 @@
         },
         "11.3.6": {
           "testId": "PLAN-11.3.6",
-          "test_and_expected": "Compare matrix with historical Legal Structure, decision chain, money flow and links; preserve accepted V6 design and old functionality.",
+          "test_and_expected": "Compare matrix with historical Legal Structure, decision chain, money flow and links; preserve accepted V6 design and old functionality. | Перенести все исторические группировки, иконки и маршруты в существующий интерфейс V6, одинаковые ID/входы/результаты во всех трёх поверхностях; интеграционные тесты с реальным runtime.",
           "status": "planned-not-executed",
           "profile": "11",
           "domainIds": [
@@ -20808,7 +20925,7 @@
         },
         "14.1.8": {
           "testId": "PLAN-14.1.8",
-          "test_and_expected": "Enumerate source-to-rule-to-fact-to-tax-to-ledger-to-UI and every applicable U/C; evidence gate rejects missing source/test/result. Actual U/C evidence and source-rule-fact-result chain, including delivered release, not a prerequisite for the design-only trace gate. Final evidence after delivered three-surface parity, not just release publication.",
+          "test_and_expected": "Enumerate source-to-rule-to-fact-to-tax-to-ledger-to-UI and every applicable U/C; evidence gate rejects missing source/test/result. Actual U/C evidence and source-rule-fact-result chain, including delivered release, not a prerequisite for the design-only trace gate. Final evidence after delivered three-surface parity, not just release publication. | После доставки сверить coverage source→rule→fact→tax→ledger→UI, все U/C и audit obligations; полная история и независимый смысловой аудит карты — отдельные обязательные evidence, не подменять тестами приложения.",
           "status": "planned-not-executed",
           "profile": "14",
           "domainIds": [
@@ -21077,7 +21194,7 @@
         },
         "15.1.7": {
           "testId": "PLAN-15.1.7",
-          "test_and_expected": "Regenerate map after known canonical change, --check and remote/readback; no competing queue or fabricated task status.",
+          "test_and_expected": "Regenerate map after known canonical change, --check and remote/readback; no competing queue or fabricated task status. | Из одного JSON автоматически генерировать MD/HTML-проекцию, проверять decimal numbering, leaf/edge coverage, U/C, audit, статусы, исходники и ссылки; syntax/schema, regression, readback immutable SHA, atomic release/rollback, не публиковать ошибочный snapshot. Постоянное обслуживание при каждой правке.",
           "status": "planned-not-executed",
           "profile": "15-map",
           "domainIds": [],
@@ -21087,7 +21204,7 @@
         },
         "15.2.1": {
           "testId": "PLAN-15.2.1",
-          "test_and_expected": "Compare displayed current immutable GitHub SHA, checked/fetched times and error with actual source; stale last-known-good remains marked.",
+          "test_and_expected": "Compare displayed current immutable GitHub SHA, checked/fetched times and error with actual source; stale last-known-good remains marked. | Проверять upstream commit, SHA, схему и время; если feed недоступен, сохранять последний валидный snapshot с видимым stale/error, не показывать ложное обновление; несколько consumers должны иметь одинаковый commit.",
           "status": "planned-not-executed",
           "profile": "15-map",
           "domainIds": [],
@@ -21097,7 +21214,7 @@
         },
         "15.2.2": {
           "testId": "PLAN-15.2.2",
-          "test_and_expected": "Verify loopback-only read access, minute refresh, one memory snapshot; changed/unchanged/failure, 403/405 and no console creation.",
+          "test_and_expected": "Verify loopback-only read access, minute refresh, one memory snapshot; changed/unchanged/failure, 403/405 and no console creation. | Loopback 8997, без записи учетных/приватных данных; timeout/backoff, one in-flight fetch, bounded cache/log retention, atomic replace, не накапливать копии. Непрерывное обновление открытой страницы, restart/recovery, проверка port ownership, health и несогласованного snapshot.",
           "status": "planned-not-executed",
           "profile": "15-map",
           "domainIds": [],
@@ -21107,7 +21224,7 @@
         },
         "15.2.3": {
           "testId": "PLAN-15.2.3",
-          "test_and_expected": "Verify real Windows logon/reboot, restart policy and existing port conflict safely; distinguish pre-login from user-logon capability.",
+          "test_and_expected": "Verify real Windows logon/reboot, restart policy and existing port conflict safely; distinguish pre-login from user-logon capability. | Проверить автозапуск после входа, контролируемый stop/start, реальную перезагрузку только с согласованием, сетевой сбой, отказ upstream, занятый порт, восстановление и rollback; не утверждать pre-login, пока не проверено.",
           "status": "planned-not-executed",
           "profile": "15-map",
           "domainIds": [],
@@ -21117,7 +21234,7 @@
         },
         "15.2.4": {
           "testId": "PLAN-15.2.4",
-          "test_and_expected": "Check warm colors, 16 roots, expand/collapse, 350 form options, source menus and retained tree during real failure; no visual regressions.",
+          "test_and_expected": "Check warm colors, 16 roots, expand/collapse, 350 form options, source menus and retained tree during real failure; no visual regressions. | Проверить desktop/narrow/zoom, поиск, раскрытие всех листьев и зависимостей, иконки, статусы, ветки 11, U/C и открытые history/audit, доступность и last good snapshot при ошибке. Сверить MD и живую страницу.",
           "status": "planned-not-executed",
           "profile": "15-map",
           "domainIds": [],
@@ -21466,13 +21583,13 @@
       "map_readiness": {
         "status": "not-accepted",
         "remaining": [
-          "Complete historical transcript/attachment reconciliation; earliest chat now reached displayed beginning/end, partial expanded records and other attachments still open.",
-          "Independent semantic graph/owner/source review; second self-review refined phase boundaries and dependencies.",
-          "Actual implementation evidence is separate from map-design acceptance; no application writes before map acceptance or separate explicit scope approval."
+          "1.1.4 / 1.3.1 — полная сверка исторических чатов, семи нераскрытых записей и всех вложений с U/C и листьями; ноль необъяснённых пропусков.",
+          "1.1.5 / 1.3.2 — независимая смысловая проверка каждого листа и всех связей/владельцев/источников по pinned snapshot, findings и повторный независимый review; собственная проверка не заменяет её.",
+          "15.1.7 / 15.2 — фактическая доставка обновлённой карты, readback и обслуживание; реализация приложения отдельна. До полной приёмки карты допускаются read-only исследования; изменения приложения только по принятой карте или отдельному явному разрешению."
         ],
         "structural_scope": "181 leaves with planned tests and complete known U/C anchors; topology, inventory and reference validation.",
         "verified_now": [
-          "Known inventory: 181 leaves, 97 U, 260 C, individual test plans and reverse anchors",
+          "Known inventory: 181 leaves, 98 U, 260 C, individual test plans and reverse anchors",
           "Two graph algorithms validated acyclicity and closure; original statuses preserved",
           "GitHub 6effd38, generated view exact check, live port 8997 DOM 16 roots and 181 leaves; published candidate delivery verified",
           "Independent audit attachment: all 25 normalized findings anchored in existing leaf plans and all 34 exact links accounted for; historical SHA/count fault no longer reproduces in local full suite.",
@@ -21493,14 +21610,14 @@
           "status": "locally-validated-planning-baseline",
           "checks": {
             "leaf_plans": 181,
-            "known_requirements": 97,
+            "known_requirements": 98,
             "historical_criteria": 260,
             "audit_obligations": 25,
             "audit_links": 34,
             "dag_edges": 504,
             "cycles": 0
           },
-          "limits": "Known-scope planning only; legal and runtime implementation evidence is gathered during each action. Full historical corpus and independent semantic review remain unaccepted. Do not treat ready candidates as authorization."
+          "limits": "Known-scope planning only. 98 U / 260 C, 181 leaves and 504 candidate dependencies. Explicit implementation and acceptance tasks cover the optimizer search, historical gaps and map maintenance. Full historical corpus and independent semantic review remain unaccepted."
         }
       },
       "independent_audit": {
@@ -21613,13 +21730,14 @@
         },
         "remaining": [
           "Full chronological user/assistant messages and attachments for all relevant chats not established; earliest chat now reached visible beginning/end, but seven long user records still show expand markers and other corpus/attachments remain.",
-          "Historical external collaboration attachments are not opened under current tool restriction; complete fresh semantic audit of all repository code or every archived URI not certified."
+          "Historical external collaboration attachments are not opened under current tool restriction; complete fresh semantic audit of all repository code or every archived URI not certified.",
+          "1.1.4 / 1.3.1: inventory all missing chat records and attachments, expand seven early long records to EOF, reconcile every recovered requirement and record remaining access errors."
         ],
         "privacy": "Original private links, file identifiers and transcripts stay in local documentation; only normalized project requirements here."
       },
       "semantic_review": {
         "status": "self-reviewed-refined-independent-review-pending",
-        "scope": "Second engineering pass against current leaf titles, dependencies, 96 U/260 C and recovered historical requirements; explicit acceptance phase boundaries and selected missing edges. Not an independent external review.",
+        "scope": "Second engineering pass against current leaf titles, dependencies, 96 U/260 C and recovered historical requirements; explicit acceptance phase boundaries and selected missing edges. Not an independent external review. U098: all optimizer and map maintenance task contracts expanded; independent review remains mandatory and open.",
         "edge_additions": {
           "4.2.4": [
             "4.1.5"
