@@ -1446,45 +1446,51 @@
             "children": [
               {
                 "number": "1.1.1",
-                "title": "Единая карта GitHub A01–A16, 88 требований, 260 критериев",
+                "title": "Единая карта GitHub A01–A16, полный реестр известных U/C",
                 "status": "verified",
-                "evidence_or_acceptance": "e366beb, 40/40 тестов карты; не полнота истории.",
-                "priority": true
+                "evidence_or_acceptance": "e366beb, 40/40 тестов карты; не полнота истории. Числа в историческом commit относятся к его snapshot; актуальные счётчики вычисляются из реестра.",
+                "priority": true,
+                "work_scope": "map_support"
               },
               {
                 "number": "1.1.2",
                 "title": "Иерархия, статистика, приоритеты, U089/U090 и карта замечаний",
                 "status": "verified",
-                "evidence_or_acceptance": "Иерархия 129 листьев, 90 U/260 C, вычисляемая статистика, SVG-линия приоритета и карта замечаний; генерация и --check, тесты структуры. Приёмка только опубликованной карты, не её задач.",
-                "priority": true
+                "evidence_or_acceptance": "Исторический snapshot: 129 листьев, 90 U/260 C на 292efe7; текущие количества вычисляются из реестра. Генерация и --check; приёмка только представления карты.",
+                "priority": true,
+                "work_scope": "map_support"
               },
               {
                 "number": "1.1.3",
                 "title": "Читать замечания и инструкции один раз при новом чате, помнить дельты",
                 "status": "partial",
                 "evidence_or_acceptance": "Правило существует; fresh-chat E2E не доказан.",
-                "priority": true
+                "priority": true,
+                "work_scope": "project_governance"
               },
               {
                 "number": "1.1.4",
                 "title": "Восстановить все чаты и вложения 12.11–17.12, 32 исторических этапа",
                 "status": "partial",
                 "evidence_or_acceptance": "Доступные выдержки, 4 файла из поиска; 12–27 ноября и часть дат/вложений недоступны; Next Chart 0.",
-                "priority": true
+                "priority": true,
+                "work_scope": "project_governance"
               },
               {
                 "number": "1.1.5",
                 "title": "Каждый U/C связать с конкретным листом, тестом, доказательством",
                 "status": "partial",
-                "evidence_or_acceptance": "Групповые A/TX/T связи есть, индивидуальная приёмка нет.",
-                "priority": true
+                "evidence_or_acceptance": "Групповые A/TX/T связи есть, индивидуальная приёмка нет. Аудит 17.12: групповая A/T трассировка есть; полный leaf/test/evidence mapping отсутствует и остаётся открытым. U096 распространяется на все действия.",
+                "priority": true,
+                "work_scope": "project_governance"
               },
               {
                 "number": "1.1.6",
                 "title": "Восстановление после обрыва, проверка SHA/commit, один следующий шаг",
                 "status": "partial",
                 "evidence_or_acceptance": "Локальные checkpoint/rollback есть; continuity E2E не доказан.",
-                "priority": true
+                "priority": true,
+                "work_scope": "project_governance"
               }
             ]
           },
@@ -1498,28 +1504,32 @@
                 "title": "HTML напрямую получает канонический GitHub JSON, не локальную копию",
                 "status": "verified",
                 "evidence_or_acceptance": "GitHub Pages deployment 50033556246 success; HTTP 200; browser loaded canonical raw GitHub JSON and rendered all 16 stages /145 leaves. Commit 022207e.",
-                "priority": true
+                "priority": true,
+                "work_scope": "map_support"
               },
               {
                 "number": "1.2.2",
                 "title": "Раскрываемое дерево, линии, статусы, приоритеты, переход к матрице, поиск и детали",
                 "status": "verified",
                 "evidence_or_acceptance": "Browser DOM 2026-12-17: 16 roots, 145 leaves, matrix 11.2 has 12 leaves, catalogue menus opened in 11 and 12, planned targets present; unit checks 45/45. Scope tree and menus; full visual audit of historical Workspace separate.",
-                "priority": true
+                "priority": true,
+                "work_scope": "map_support"
               },
               {
                 "number": "1.2.3",
                 "title": "После каждого действия записывать доказательный статус и текущую точку; проверять и публиковать, readback",
                 "status": "partial",
                 "evidence_or_acceptance": "Checkpoint writer подготовлен; все будущие рабочие циклы должны его соблюдать.",
-                "priority": true
+                "priority": true,
+                "work_scope": "map_support"
               },
               {
                 "number": "1.2.4",
                 "title": "Автоматическое обновление открытой страницы и честный статус последней связи, сохранить дерево при сбое",
                 "status": "verified",
                 "evidence_or_acceptance": "17.12.2026: actual open browser at 127.0.0.1:8997 changed 73d68cf→0e4f1d7, 13→17 accepted leaves; navCount=1, six map requests, 16 roots preserved after actual controlled service restart. 06:16:36 health matches GitHub main and SHA. Automatic local polling proved; public Pages immutable read separately verified.",
-                "priority": true
+                "priority": true,
+                "work_scope": "map_support"
               }
             ]
           },
@@ -1533,21 +1543,24 @@
                 "title": "Восстановить все исходные чаты и вложения 12.11–17.12, сопоставить каждое требование и исключить повторы",
                 "status": "partial",
                 "evidence_or_acceptance": "Два поиска в памяти проектов: восстановлены фрагменты 25/29/30 ноября и 2–14 декабря, 92 ранее нормализованных U и 260 C; полные исходные стенограммы и 12–24 ноября не подтверждены. Не считать этот scope закрытым.",
-                "priority": true
+                "priority": true,
+                "work_scope": "project_governance"
               },
               {
                 "number": "1.3.2",
                 "title": "Привязать действительные документы, приложения, код, версии и доказательства к пунктам; читать карту замечаний один раз в новом чате",
                 "status": "partial",
                 "evidence_or_acceptance": "22 verified document paths, 48 local code/data references, 71 public code links, application port8971 and QA8993; DOM verified planner→Счета и переводы and comparison270/structure287/catalogue. Full historical attachment and per-requirement trace open.",
-                "priority": true
+                "priority": true,
+                "work_scope": "project_governance"
               },
               {
                 "number": "1.3.3",
                 "title": "Проверять историю, исходники и runtime перед изменением; по завершении шага фиксировать статус, evidence, тесты, SHA, rollback и следующий шаг",
                 "status": "partial",
                 "evidence_or_acceptance": "Существующая карта и checkpoint writer; дисциплина всех будущих агентов и восстановление после обрыва требуют E2E.",
-                "priority": true
+                "priority": true,
+                "work_scope": "project_governance"
               }
             ]
           }
@@ -1579,42 +1592,48 @@
                 "title": "Инвентарь существующих опубликованных каталогов",
                 "status": "verified",
                 "evidence_or_acceptance": "e366beb: 51 JSON, 28 manifest sources, 350 форм, 632 кода; не доказательство полного закона.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "2.1.2",
                 "title": "Сверить 54 исторических источника, 117 ссылок, все новые источники, лицензии, допуск, даты",
                 "status": "partial",
                 "evidence_or_acceptance": "Реестры есть; полная историческая и юридическая проверка открыта.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "2.1.3",
                 "title": "Федеральные, 13 региональных, муниципальные и отраслевые нормы, CRA и открытые API",
                 "status": "partial",
                 "evidence_or_acceptance": "Справочники есть; полный правовой охват не принят.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "2.1.4",
                 "title": "Устранить HTTP403/504 только разрешёнными официальными альтернативами",
                 "status": "open",
                 "evidence_or_acceptance": "Upstream run 49992021717 failure; ранее NU payroll, QC Schedule K и law index.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "2.1.5",
                 "title": "Семантическая проверка изменений закона, effective dates, контроль качества",
                 "status": "partial",
                 "evidence_or_acceptance": "182 источника в upstream; law observation 50023900099 failure.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "2.1.6",
                 "title": "Обновлять ставки, банки, брокеров, биржи, страхование и все регуляторные источники",
                 "status": "partial",
                 "evidence_or_acceptance": "OSFI/AMF и часть регистров исторически доступны; все поставщики не приняты.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               }
             ]
           },
@@ -1628,56 +1647,64 @@
                 "title": "Инвентаризировать все репозитории, файлы и БД: объём, rows, рост, Git objects/LFS, artifacts, caches, logs, backups",
                 "status": "open",
                 "evidence_or_acceptance": "Нужны реальные baseline и измеримый бюджет.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "2.2.2",
                 "title": "Для каждого writer определить ключ, atomic overwrite/upsert, дедупликацию и удаление устаревших публичных записей",
                 "status": "open",
                 "evidence_or_acceptance": "Проверить writer→consumer; пользовательские данные не удалять.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "2.2.3",
                 "title": "Staging→schema/hash/row validation→replace→readback; last-known-good без ложной даты",
                 "status": "partial",
                 "evidence_or_acceptance": "Pinned transport и retain-last-good существуют частично.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "2.2.4",
                 "title": "Не создавать большой payload/commit при unchanged content; observation metadata отдельно",
                 "status": "open",
                 "evidence_or_acceptance": "Проверить повторные identical runs, diffs и disk/Git growth.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "2.2.5",
                 "title": "Лимиты и retention staging, снимков, БД, логов, artifacts, caches, releases, LFS, backups",
                 "status": "open",
                 "evidence_or_acceptance": "Определить по baseline и rollback; без платных услуг.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "2.2.6",
                 "title": "Безопасная архитектура ограниченного роста Git history, pack/gc/compaction",
                 "status": "open",
                 "evidence_or_acceptance": "Overwrite не стирает старые blobs; no force-push без отдельного разрешения.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "2.2.7",
                 "title": "Хранить нужные правовые effective editions и минимальные доказательства; ограниченный rollback",
                 "status": "open",
                 "evidence_or_acceptance": "Не уничтожать необходимую историю и данные.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "2.2.8",
                 "title": "Endurance: changed/unchanged/error/restart/recovery, размер и отсутствие дублей",
                 "status": "open",
                 "evidence_or_acceptance": "Измерить size/rows/commit growth и автоматическую актуальность всех потребителей.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               }
             ]
           },
@@ -1691,21 +1718,24 @@
                 "title": "Разделить реальные API, официальные HTML/XML/JSON, PDF с текстом и сканированные таблицы; статические и исторические данные маркировать",
                 "status": "partial",
                 "evidence_or_acceptance": "Действующие CRA adapters и законод. источники присутствуют; полная классификация и обновление каждого поля не приняты.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "2.3.2",
                 "title": "Обработка PDF: извлечение текста/таблиц напрямую, OCR локально только для сканов; валидация чисел, периодов, единиц и редакций",
                 "status": "open",
                 "evidence_or_acceptance": "Историческое требование 11.12; проверить наличие бесплатного локального OCR, не считать установленным или необходимым для всех документов.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "2.3.3",
                 "title": "Для каждой нормы source→document→effective period→predicate→formula→form/region→case→UI; независимый crosscheck не заменяет закон",
                 "status": "partial",
                 "evidence_or_acceptance": "Реестры, 257 исторических locators, 8 cross-entity источников и 182 исторических upstream sources; семантическая приёмка открыта.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               }
             ]
           }
@@ -1740,35 +1770,40 @@
                 "title": "Год, даты начала/конца периода и события в едином контракте",
                 "status": "partial",
                 "evidence_or_acceptance": "2026/2027 и target/capital существуют; все периоды нет.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "3.1.2",
                 "title": "Федеральные и все 13 региональных ставки, credits, surtaxes, premiums, limits по годам",
                 "status": "partial",
                 "evidence_or_acceptance": "Progressive и personal/corporate references; полный итог нет.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "3.1.3",
                 "title": "Изменения внутри года, prorating, fiscal-year, retroactive rules",
                 "status": "partial",
                 "evidence_or_acceptance": "ON2026 corporate mid-year QA; прочие открыты.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "3.1.4",
                 "title": "Автообновление будущих лет, carryforward и лимитов CRA без старых значений",
                 "status": "open",
                 "evidence_or_acceptance": "Источник→версия→формула→runtime E2E.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "3.1.5",
                 "title": "Границы года, effective date, неполные периоды, отсутствие источника",
                 "status": "partial",
                 "evidence_or_acceptance": "Частичные boundary tests.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               }
             ]
           }
@@ -1804,35 +1839,50 @@
                 "title": "350 уникальных ID, 132 кандидата и 218 справочных",
                 "status": "verified",
                 "evidence_or_acceptance": "e366beb generated/forms.json: 350/350; наличие не налог.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "4.1.2",
                 "title": "632 ключа, 661 запись, 48 T3, 584 identity context",
                 "status": "verified",
                 "evidence_or_acceptance": "d368ef3; проверен инвентарь, не применимость.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "4.1.3",
                 "title": "350/350 во всех трёх разделах при загрузке, ошибке, восстановлении",
                 "status": "partial",
                 "evidence_or_acceptance": "QA V366.25: 238/238 contracts, unified refresh on success/failure and retained 350 identity-only in session. Browser startup/recovery E2E and durable cold-start inventory not yet accepted.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application",
+                "dependsOn": [
+                  "15.1.3"
+                ],
+                "requirementIds": [
+                  "U088"
+                ],
+                "dependency_review": "design-reviewed-runtime-gates-open",
+                "acceptance": "Сравнение, оптимизация и финансовый каталог: одинаковые 350 уникальных ID на одном immutable snapshot при initial/recovery.",
+                "test_plan": "Сверить точные ID, а не только totals; cold start и отказ источника/восстановление; сохранить сессию пользователя.",
+                "rollback_plan": "Только matching QA preimages; не публиковать production до приёмки."
               },
               {
                 "number": "4.1.4",
                 "title": "Новые формы, aliases, версии, регионы, без дублей субъекта",
                 "status": "partial",
                 "evidence_or_acceptance": "Crosswalk и resolver есть; unknown predicates open.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "4.1.5",
                 "title": "46 unlinked forms, 153 unassigned codes, 304 связанные формы и 52+52 исторические сочетания",
                 "status": "partial",
                 "evidence_or_acceptance": "Identity review QA; юридическая проверка не принята.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               }
             ]
           },
@@ -1846,35 +1896,40 @@
                 "title": "Для 350 ID определить фактического налогоплательщика и связанного субъекта",
                 "status": "partial",
                 "evidence_or_acceptance": "QA 22 conditional-route, 8 dependent, 102 facts/rules required, 218 references.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "4.2.2",
                 "title": "169 registry, 27 reporting, 22 law references — доказать режим каждой",
                 "status": "open",
                 "evidence_or_acceptance": "Не считать автоматически освобождёнными.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "4.2.3",
                 "title": "Доказать отсутствие конкретного налога, расчётный ноль или linked liability",
                 "status": "open",
                 "evidence_or_acceptance": "Неизвестное не ноль, закон и факты обязательны.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "4.2.4",
                 "title": "Сверить substantive CRA/T3/ELF/NUANS predicates, не выводить из названия",
                 "status": "partial",
                 "evidence_or_acceptance": "48 T3 predicates QA; остальные открыты.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "4.2.5",
                 "title": "Все ID×регион×год×mode, исключения и новые ID",
                 "status": "partial",
                 "evidence_or_acceptance": "18 200 dispositions не денежные тесты.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               }
             ]
           }
@@ -1911,35 +1966,40 @@
                 "title": "7 RC4018 типов и 47 вложенных условий отображаются и выбираются",
                 "status": "verified",
                 "evidence_or_acceptance": "A05 subgate: 7/7, 47/47 UI, только выбор.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "5.1.2",
                 "title": "Factual/deemed/non-resident/newcomer/emigrant, treaty, интервалы и связи",
                 "status": "partial",
                 "evidence_or_acceptance": "Residence route QA; все сочетания не приняты.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "5.1.3",
                 "title": "ITA 114/115/116/216/217, T1243/T1244/T1161, departure tax, withholding",
                 "status": "open",
                 "evidence_or_acceptance": "Нужны нормы, события и денежная приёмка.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "5.1.4",
                 "title": "Раздельные owner/corporation timelines, CCPC/control/PE при смене резидентства",
                 "status": "partial",
                 "evidence_or_acceptance": "U085 cross-entity contract; итог не принят.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "5.1.5",
                 "title": "Все потомки влияют на базу/налог/результат, EFILE не равно праву",
                 "status": "open",
                 "evidence_or_acceptance": "Checkbox не денежное доказательство.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               }
             ]
           }
@@ -1978,35 +2038,40 @@
                 "title": "Общий выбор NAICS/NOC, 13 ролей, 14 видов дохода и потомков",
                 "status": "partial",
                 "evidence_or_acceptance": "QA snapshot; не все налоговые правила.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "6.1.2",
                 "title": "Все виды деятельности, employment/self-employed/contractor, PSB, owner/control",
                 "status": "partial",
                 "evidence_or_acceptance": "QA 1/8 activity, частичные role/income routes.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "6.1.3",
                 "title": "Salary, active/passive, capital, dividend, interest, rent, trust/partner и прочие источники",
                 "status": "partial",
                 "evidence_or_acceptance": "Narrow QA only.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "6.1.4",
                 "title": "Правила занятости/отрасли и специальные обязанности по фактам",
                 "status": "open",
                 "evidence_or_acceptance": "Не автоматически из NAICS/NOC.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "6.1.5",
                 "title": "AUTO/manual и изменение каждого применимого условия",
                 "status": "partial",
                 "evidence_or_acceptance": "Выбор проверен частично; substantive execution открыт.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               }
             ]
           }
@@ -2044,42 +2109,48 @@
                 "title": "Явные годовые gross/expense ИП в едином ядре, отдельно от цели",
                 "status": "verified",
                 "evidence_or_acceptance": "QA r23 235/235; узкий ON2026, не production.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "7.1.2",
                 "title": "Явные corporate facts, CCPC/AAII/capital в том же ядре",
                 "status": "verified",
                 "evidence_or_acceptance": "QA r24 236/236, одинаковые три панели после восстановления; ON2026 active-only.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "7.1.3",
                 "title": "Annual facts для каждого субъекта/источника дохода",
                 "status": "partial",
                 "evidence_or_acceptance": "Narrow self-employed/corporate/interest; full ledger открыт.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "7.1.4",
                 "title": "Бизнес/личные расходы, CCA, credits, deductions, losses/carryforward",
                 "status": "partial",
                 "evidence_or_acceptance": "Компоненты есть в QA, применимость нет.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "7.1.5",
                 "title": "Earned/received, tax accrual/cash, CAD/USD/USDT, датированный FX",
                 "status": "partial",
                 "evidence_or_acceptance": "Историческое разделение валют есть; auto FX и annual aggregation нет.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "7.1.6",
                 "title": "Reconciliation, boundary/negative/rounding и независимая сверка",
                 "status": "open",
                 "evidence_or_acceptance": "Не принято.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               }
             ]
           }
@@ -2119,35 +2190,40 @@
                 "title": "19 регистрационных и 17 PE вариантов, потомки и регионы",
                 "status": "partial",
                 "evidence_or_acceptance": "QA выбор/классификация; не денежная применимость.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "8.1.2",
                 "title": "Провинция регистрации, каждый PE, source income, allocation",
                 "status": "partial",
                 "evidence_or_acceptance": "Narrow ON one-PE и общие ставки; multi-PE открыт.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "8.1.3",
                 "title": "Foreign branch, extra-provincial, residency, treaty и Part XIII",
                 "status": "open",
                 "evidence_or_acceptance": "Нужны нормы и cross-border tests.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "8.1.4",
                 "title": "Правовой допуск форм по регистрации и связанному субъекту",
                 "status": "open",
                 "evidence_or_acceptance": "Не по регистрационному коду.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "8.1.5",
                 "title": "Multi-province/cross-entity, periods и сверка деклараций",
                 "status": "open",
                 "evidence_or_acceptance": "Не принят.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               }
             ]
           }
@@ -2192,28 +2268,32 @@
                 "title": "Базовый налог всех форм, регионов, лет и применимых событий",
                 "status": "partial",
                 "evidence_or_acceptance": "QA 39 personal baseline cases 2027; 182 corporate general references, не final.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "9.1.2",
                 "title": "Corporate general rates FED+13 с независимыми AB/QC источниками",
                 "status": "partial",
                 "evidence_or_acceptance": "QA 14 rows; ставка не liability.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "9.1.3",
                 "title": "Personal tax, all income, regional credits, premiums, surtaxes, AMT",
                 "status": "partial",
                 "evidence_or_acceptance": "Narrow ON interest/CPP; остальные открыты.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "9.1.4",
                 "title": "Capital mode: principal не income; ACB/gain/loss/timing",
                 "status": "partial",
                 "evidence_or_acceptance": "Guard и компоненты есть; full events open.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               }
             ]
           },
@@ -2227,63 +2307,72 @@
                 "title": "Corporation CCPC/non-CCPC, SBD/AAII/capital, association, passive/refundable",
                 "status": "partial",
                 "evidence_or_acceptance": "ON2026 narrow QA active + linked passive example; регионы/годы открыты.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "9.2.2",
                 "title": "ИП, employment/DBA, CPP/EI и все виды дохода",
                 "status": "partial",
                 "evidence_or_acceptance": "ON2026 narrow ИП QA; полная модель нет.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "9.2.3",
                 "title": "GP/LP/LLP, SIFT, allocations, at-risk/basis, payouts",
                 "status": "partial",
                 "evidence_or_acceptance": "QA GP/LP examples; другие виды и источники открыты.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "9.2.4",
                 "title": "Trust/estate, GRE/QDT, T3 ordinary/special, beneficiaries, refund/exemption",
                 "status": "partial",
                 "evidence_or_acceptance": "Federal subgate dce63d6 и ON examples, special rules open.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "9.2.5",
                 "title": "Charity/NPO/public, cooperative, condo, association, nominee: exemption proof",
                 "status": "open",
                 "evidence_or_acceptance": "Нужны индивидуальные условия, не название формы.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "9.2.6",
                 "title": "Regulated finance, ULC, professional, special company, insurance/plan, registered plans",
                 "status": "open",
                 "evidence_or_acceptance": "Нужны все применимые режимы и специальные налоги.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "9.2.7",
                 "title": "Mixed/multi-entity, salary/dividend, intercompany, foreign credit, TOSI/attribution",
                 "status": "partial",
                 "evidence_or_acceptance": "Linked QA examples, полный solver не принят.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "9.2.8",
                 "title": "Итог каждой из 350 записей, FED+13, все применимые годы/условия",
                 "status": "open",
                 "evidence_or_acceptance": "Полная налоговая приёмка не доказана.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "9.2.9",
                 "title": "Независимые CRA/региональные декларации, rounding, отсутствие ложного нуля",
                 "status": "open",
                 "evidence_or_acceptance": "Требуется эталон и legal acceptance.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               }
             ]
           },
@@ -2297,14 +2386,31 @@
                 "title": "Систематизировать условия T00–T19 в раскрываемом дереве; связи с 350 формами и источниками",
                 "status": "verified",
                 "evidence_or_acceptance": "73d68cf: 11 categories, all 20 canonical T00–T19 domains, 5 detailed source groups, 350 ID selector; 48/48 map tests and actual browser DOM on local8997 and GitHub Pages. Inventory/presentation only; per-form legal applicability remains 9.3.2 open.",
-                "priority": true
+                "priority": true,
+                "work_scope": "map_support"
               },
               {
                 "number": "9.3.2",
                 "title": "Сопоставить каждую форму с применимыми категориями и конкретными правилами, не считать справочный статус освобождением",
                 "status": "open",
                 "evidence_or_acceptance": "Per-ID legal applicability matrix с доказательствами, включая nested conditions, ещё не принята.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application",
+                "dependsOn": [
+                  "4.2.1",
+                  "3.1.1",
+                  "5.1.2",
+                  "6.1.2",
+                  "8.1.2"
+                ],
+                "requirementIds": [
+                  "U088",
+                  "U095"
+                ],
+                "dependency_review": "design-reviewed-runtime-gates-open",
+                "acceptance": "Каждый form/year/region predicate: sourced applicability, non-applicability, linked taxpayer либо explicit unresolved; без inferred exemptions.",
+                "test_plan": "Источник/effective date каждого predicate; positive/negative/boundary и shared-engine integration.",
+                "rollback_plan": "Последний проверенный rule bundle; неизвестные predicates остаются unresolved."
               }
             ]
           }
@@ -2342,42 +2448,48 @@
                 "title": "Один quoteTaxScenario, общий consumer, без дублей калькуляторов",
                 "status": "partial",
                 "evidence_or_acceptance": "QA shared слой; live legacy не объединён.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "10.1.2",
                 "title": "Одинаковые inputs/outputs/LEFT трёх поверхностей и двух modes",
                 "status": "partial",
                 "evidence_or_acceptance": "Narrow QA parity; полная actual tax/LEFT не принята.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "10.1.3",
                 "title": "Личные, retained, distributed, allocated/unpaid деньги, CPP, withholding",
                 "status": "partial",
                 "evidence_or_acceptance": "Частичные settlements; full ledger открыт.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "10.1.4",
                 "title": "Разобрать расхождение сравнения и оптимизации при одинаковых базах",
                 "status": "open",
                 "evidence_or_acceptance": "Не подгонять сумму.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "10.1.5",
                 "title": "Без двойного счёта налогов, расходов, переводов, обязательств; effective rates",
                 "status": "open",
                 "evidence_or_acceptance": "Полная сверка ledger.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "10.1.6",
                 "title": "Все 90 денежных моделей, перепроверить 14/90 и остаток",
                 "status": "partial",
                 "evidence_or_acceptance": "Исторические цифры не текущий denominator приемки.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               }
             ]
           }
@@ -2414,42 +2526,48 @@
                 "title": "AUTO все допустимые альтернативы, manual, взаимоисключающие факты",
                 "status": "partial",
                 "evidence_or_acceptance": "UI частично; solver не принят.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "11.1.2",
                 "title": "Матрица individual/sole/corporations/partnerships/trusts/family/multi-entity/cross-border",
                 "status": "partial",
                 "evidence_or_acceptance": "Частичные settlements, полный search отсутствует.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "11.1.3",
                 "title": "Personal cash flow, business retained capital, mixed minimum personal goal",
                 "status": "partial",
                 "evidence_or_acceptance": "Ограниченные модели; оптимум не доказан.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "11.1.4",
                 "title": "Участники, ownership/control, allocations/distributions, защита активов, риски",
                 "status": "open",
                 "evidence_or_acceptance": "Нужен multi-entity solver и eligibility.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "11.1.5",
                 "title": "Все сочетания, доказанный pruning, не выбирать неизвестного победителя",
                 "status": "open",
                 "evidence_or_acceptance": "Полный алгоритм не принят.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "11.1.6",
                 "title": "Максимальный законный чистый остаток и sensitivity по одинаковым inputs",
                 "status": "open",
-                "evidence_or_acceptance": "Конечный optimum открыт.",
-                "priority": true
+                "evidence_or_acceptance": "Конечный optimum открыт. Tax-only исследование разрешено независимо; окончательная денежная приёмка требует A12 и повторной оптимизации через общий ledger, включая налоговые эффекты расходов.",
+                "priority": true,
+                "work_scope": "application"
               }
             ]
           },
@@ -2463,84 +2581,96 @@
                 "title": "Формализовать входы матрицы: ID формы, P1/P2/P3, бенефициары, налоговые годы, доходы и капитал",
                 "status": "partial",
                 "evidence_or_acceptance": "Общие фильтры QA существуют; полный input contract и factual eligibility не приняты.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "11.2.2",
                 "title": "Граф субъектов и владения: доли/голоса/контроль, association, родство, трасты, partnership, OpCo/HoldCo, нерезиденты",
                 "status": "partial",
                 "evidence_or_acceptance": "Исторический graph UI и узкие linked settlements; все допустимые ребра и ограничения открыты.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "11.2.3",
                 "title": "Матрица юридической допустимости каждой формы × региона × резидентства × деятельности × роли × PE × источника дохода",
                 "status": "open",
                 "evidence_or_acceptance": "Проверенные нормы, исключения и причины; ни одно неизвестное сочетание не считать допустимым.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "11.2.4",
                 "title": "Сценарии распределения: личный минимум, retained business, смешанная цель, salary/dividend, trust/partner, межсубъектные переводы",
                 "status": "partial",
                 "evidence_or_acceptance": "Narrow QA settlements; общий распределительный решатель не принят.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "11.2.5",
                 "title": "Единый налоговый и cash ledger всех субъектов: налоги, credits, contributions, liabilities, фактические/начисленные выплаты",
                 "status": "open",
                 "evidence_or_acceptance": "A09/A10 полное покрытие, не удваивать доход или удержания.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "11.2.6",
                 "title": "Условия счетов, регистрация, FX, капитал и financing, доступность продукта, тарифы и расходы после налогового gate",
                 "status": "open",
-                "evidence_or_acceptance": "Связать с A12; не активировать торговлю.",
-                "priority": true
+                "evidence_or_acceptance": "Связать с A12; не активировать торговлю. Tax-only исследование разрешено независимо; окончательная денежная приёмка требует A12 и повторной оптимизации через общий ledger, включая налоговые эффекты расходов.",
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "11.2.7",
                 "title": "Защита активов, личная ответственность, ограничения контроля, законные исключения, contract/sector risks",
                 "status": "open",
                 "evidence_or_acceptance": "Правила и evidence по каждой допустимой структуре, не обещать абсолютную защиту.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "11.2.8",
                 "title": "Алгоритм построения и перебора всех допустимых комбинаций, pruning proof, отсутствие дублей и циклов",
                 "status": "open",
                 "evidence_or_acceptance": "Протокол покрытия, canonical key и exhaustive small-case comparison.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "11.2.9",
                 "title": "Сопоставимые сценарии: общие исходные данные, objective/constraints, cash-flow reconciliation, sensitivity и tie-break",
                 "status": "open",
-                "evidence_or_acceptance": "Доказать оптимальность относительно полного допустимого пространства, не выбирать неизвестный результат.",
-                "priority": true
+                "evidence_or_acceptance": "Доказать оптимальность относительно полного допустимого пространства, не выбирать неизвестный результат. Tax-only исследование разрешено независимо; окончательная денежная приёмка требует A12 и повторной оптимизации через общий ledger, включая налоговые эффекты расходов.",
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "11.2.10",
                 "title": "Визуальная матрица: группы и связи, условия/статусы, раскрываемые сценарии, суммы P/F/TOTAL/LEFT, объяснение выбора",
                 "status": "partial",
                 "evidence_or_acceptance": "Исторический matrix UI есть, полный денежный результат и связность не приняты.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "11.2.11",
                 "title": "Выход матрицы → конкретная карта действий, документы, счета, получатели/маршрут, порядок и цены",
                 "status": "open",
                 "evidence_or_acceptance": "Сверить фактическое применение с A12/A16, без второй модели.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "11.2.12",
                 "title": "Независимая приёмка матрицы: все формы/регионы/условия, negative/edge cases, минимум 500 содержательных сценариев",
                 "status": "open",
-                "evidence_or_acceptance": "Acceptance dataset, полнота и воспроизводимые проверки, отдельный gate.",
-                "priority": true
+                "evidence_or_acceptance": "Acceptance dataset, полнота и воспроизводимые проверки, отдельный gate. Tax-only исследование разрешено независимо; окончательная денежная приёмка требует A12 и повторной оптимизации через общий ledger, включая налоговые эффекты расходов.",
+                "priority": true,
+                "work_scope": "application"
               }
             ]
           },
@@ -2554,42 +2684,48 @@
                 "title": "Раздельно моделировать P1/P2/P3, совместных владельцев, доли голосов и экономические права; не смешивать баланс счёта и долю дохода",
                 "status": "partial",
                 "evidence_or_acceptance": "Исторически выбор участников и joint accounts существуют; полный multi-subject расчёт не доказан.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "11.3.2",
                 "title": "Составить допустимые переходы между физлицом, ИП, партнёрами, корпорациями, HoldCo/TradeCo/InvestCo, трастом и бенефициарами",
                 "status": "open",
                 "evidence_or_acceptance": "Для каждого перехода нужен правовой предикат, характер выплаты/перевода, налоги у обеих сторон и отсутствие двойного счёта.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "11.3.3",
                 "title": "Отделить юридическую форму, фактического налогоплательщика, регистрационный код, владельца и получателя; исключения только по закону",
                 "status": "open",
                 "evidence_or_acceptance": "A04/A05/A08/A09, матрица по всей Канаде; никаких автоматических освобождений справочных ID.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "11.3.4",
                 "title": "Обеспечить цель по чистому личному доходу, чистой прибыли бизнеса, росту капитала или сочетанию; оптимальный результат без подгонки",
                 "status": "partial",
                 "evidence_or_acceptance": "UI режимы есть; полный solver, ограничения и доказательство optimum открыты.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "11.3.5",
                 "title": "Выводить лучший допустимый вариант и точные причины исключения/неопределённости альтернатив, документы, расходы и шаги; кандидаты только в деталях",
                 "status": "open",
                 "evidence_or_acceptance": "Не заставлять пользователя выбирать из неподтверждённых вариантов, не объявлять optimum при недостающих данных.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "11.3.6",
                 "title": "Сверить матрицу с историческими Legal Structure, цепочкой решений, движением денег и графом взаимосвязей; сохранить принятый дизайн",
                 "status": "partial",
                 "evidence_or_acceptance": "Fable model/UI и архивные формы существуют; полное сопоставление каждого узла и фактического результата не принято.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               }
             ]
           }
@@ -2626,70 +2762,80 @@
                 "title": "FED+13, municipal/sector, все 350 форм: полный официальный inventory",
                 "status": "open",
                 "evidence_or_acceptance": "U088 записан, exhaustive audit не выполнен.",
-                "priority": false
+                "priority": false,
+                "work_scope": "application"
               },
               {
                 "number": "12.1.2",
                 "title": "GST/HST/PST/RST/QST, customs/excise/environmental, ITC/ITR, zero-rated/exempt",
                 "status": "open",
                 "evidence_or_acceptance": "Триггеры, thresholds, сбор/возмещение/расход.",
-                "priority": false
+                "priority": false,
+                "work_scope": "application"
               },
               {
                 "number": "12.1.3",
                 "title": "CPP/QPP/EI/QPIP/EHT/payroll, health/training/labour funds, employer/employee",
                 "status": "partial",
                 "evidence_or_acceptance": "Narrow CPP QA; весь контур открыт.",
-                "priority": false
+                "priority": false,
+                "work_scope": "application"
               },
               {
                 "number": "12.1.4",
                 "title": "WSIB/WCB во всех регионах: отрасли, работники, contractors, exemptions",
                 "status": "open",
                 "evidence_or_acceptance": "Обязательность и тарифы из официальных органов.",
-                "priority": false
+                "priority": false,
+                "work_scope": "application"
               },
               {
                 "number": "12.1.5",
                 "title": "Обязательное/договорное/добровольное страхование, benefits, bonds, pension",
                 "status": "open",
                 "evidence_or_acceptance": "Отдельно tax treatment.",
-                "priority": false
+                "priority": false,
+                "work_scope": "application"
               },
               {
                 "number": "12.1.6",
                 "title": "Property/land transfer/registration/vacancy, municipal, resource royalties, environment",
                 "status": "open",
                 "evidence_or_acceptance": "Все применимые нормы и ставки.",
-                "priority": false
+                "priority": false,
+                "work_scope": "application"
               },
               {
                 "number": "12.1.7",
                 "title": "Annual return/renewal, extra-provincial, names, licences, permits, audit/compliance",
                 "status": "open",
                 "evidence_or_acceptance": "Полный перечень и applicability.",
-                "priority": false
+                "priority": false,
+                "work_scope": "application"
               },
               {
                 "number": "12.1.8",
                 "title": "Accounting/legal, аренда, FX, инфраструктура, financing, deposits, penalties",
                 "status": "open",
                 "evidence_or_acceptance": "Recurring/one-off/capital/recoverable, налоговые эффекты.",
-                "priority": false
+                "priority": false,
+                "work_scope": "application"
               },
               {
                 "number": "12.1.9",
                 "title": "Typed obligations catalogue: payer, law, trigger, formula, limits, exemptions, dates, source, deductibility",
                 "status": "open",
                 "evidence_or_acceptance": "Единая категория и подкатегории.",
-                "priority": false
+                "priority": false,
+                "work_scope": "application"
               },
               {
                 "number": "12.1.10",
                 "title": "E2E всех платежей, законные исключения и отсутствие двойного счёта",
                 "status": "open",
                 "evidence_or_acceptance": "Не принято.",
-                "priority": false
+                "priority": false,
+                "work_scope": "application"
               }
             ]
           },
@@ -2703,49 +2849,56 @@
                 "title": "12 категорий funding, owner/currency/date/frequency/terms/repayment/evidence",
                 "status": "partial",
                 "evidence_or_acceptance": "V37.11 исторически найдены; multi-channel не принят.",
-                "priority": false
+                "priority": false,
+                "work_scope": "application"
               },
               {
                 "number": "12.2.2",
                 "title": "TFSA/RRSP/FHSA/RESP/RDSP/RPP/PRPP/RRIF и планы; room≠balance, P1/P2/P3",
                 "status": "partial",
                 "evidence_or_acceptance": "Часть account models и лимитов есть; full eligibility нет.",
-                "priority": false
+                "priority": false,
+                "work_scope": "application"
               },
               {
                 "number": "12.2.3",
                 "title": "Банки, брокеры, биржи, сервисы, счета/валюты и законный допуск",
                 "status": "partial",
                 "evidence_or_acceptance": "Исторические 314 площадок/555 профилей; current audit открыт.",
-                "priority": false
+                "priority": false,
+                "work_scope": "application"
               },
               {
                 "number": "12.2.4",
                 "title": "Комиссии каждого счета: funding, FX, trading, transfer, borrow, custody, maintenance, regulatory",
                 "status": "partial",
                 "evidence_or_acceptance": "Исторически 48×555=26 640 полей; 0/555 полных на прежнем срезе.",
-                "priority": false
+                "priority": false,
+                "work_scope": "application"
               },
               {
                 "number": "12.2.5",
                 "title": "Все тарифы и регуляторы автоматически без накопления",
                 "status": "partial",
                 "evidence_or_acceptance": "Часть feeds; CDIC/CIRO/CSA/CCUA и прочие исторические пробелы.",
-                "priority": false
+                "priority": false,
+                "work_scope": "application"
               },
               {
                 "number": "12.2.6",
                 "title": "Сравнить законные цепочки счетов, финансирования, переводов, рисков и полных затрат",
                 "status": "open",
                 "evidence_or_acceptance": "После tax gate.",
-                "priority": false
+                "priority": false,
+                "work_scope": "application"
               },
               {
                 "number": "12.2.7",
                 "title": "Маршрут от источника капитала через структуру/счёт до распределения денег",
                 "status": "open",
                 "evidence_or_acceptance": "Не принят.",
-                "priority": false
+                "priority": false,
+                "work_scope": "application"
               }
             ]
           },
@@ -2759,63 +2912,72 @@
                 "title": "Сопоставить все исторические объёмы площадок/моделей и текущий каталог, не смешивать 264/314, 736/555 и фактические профили",
                 "status": "partial",
                 "evidence_or_acceptance": "25–29 ноября: 264 площадки, 59→67 моделей и 472→536 записей; live UI сейчас 0/736 подтверждённых маршрутов. Текущий полный coverage требует сверки.",
-                "priority": false
+                "priority": false,
+                "work_scope": "application"
               },
               {
                 "number": "12.3.2",
                 "title": "Единые Expenses/тарифы напротив каждого конкретного счёта и площадки: account, валюта, market, side, order, buy/sell, holding, subscription, spread, margin/borrow, custody и полный итог",
                 "status": "open",
                 "evidence_or_acceptance": "Историческое требование 25.11: не разносить расходы в дублирующие таблицы; проверка по каждой записи и каждой комиссии.",
-                "priority": false
+                "priority": false,
+                "work_scope": "application"
               },
               {
                 "number": "12.3.3",
                 "title": "Разделить free/paid, API/STATIC/HISTORY/unknown, документы и тарифные планы; бесплатные допустимые API подключать, платные не активировать",
                 "status": "partial",
                 "evidence_or_acceptance": "Исторически 117/126 организаций с источниками, 254 неизвестных API-cost; ни эти цифры, ни 67 моделей не являются текущей полной приёмкой.",
-                "priority": false
+                "priority": false,
+                "work_scope": "application"
               },
               {
                 "number": "12.3.4",
                 "title": "Банки: Chequing/Savings/Loan/Credit Card, кошельки, брокеры, биржи, финансовые сервисы; исходный список и группировка сохранены",
                 "status": "partial",
                 "evidence_or_acceptance": "06.12 исторический UI 313 площадок, 422 профиля, 735 префиксов; не доказательство полной актуальности.",
-                "priority": false
+                "priority": false,
+                "work_scope": "application"
               },
               {
                 "number": "12.3.5",
                 "title": "Отдельная валюта каждого физического счёта, joint ownership, маскированный ID, баланс, валюта актива и налоговая CAD; не смешивать курсы",
                 "status": "partial",
                 "evidence_or_acceptance": "Исторически отдельная валютная модель; автоматический BoC/официальный FX и сверка остатков не приняты.",
-                "priority": false
+                "priority": false,
+                "work_scope": "application"
               },
               {
                 "number": "12.3.6",
                 "title": "Календарь бесплатных переводов и превышений, RTR/EFT/Wire, сроки, settlement и доступность; реальный договор и даты",
                 "status": "partial",
                 "evidence_or_acceptance": "Live banking: условный календарь 24 переводов/6 бесплатных, отдельный пример C$216, не фактический расход.",
-                "priority": false
+                "priority": false,
+                "work_scope": "application"
               },
               {
                 "number": "12.3.7",
                 "title": "Справочный, рыночный и исполнимый FX; маршрут валютной конвертации и комиссии, смешанный личный/деловой долг и погашение",
                 "status": "partial",
                 "evidence_or_acceptance": "Live banking содержит отдельные демонстрационные модели; расчёт реальных маршрутов и налоговая применимость открыты.",
-                "priority": false
+                "priority": false,
+                "work_scope": "application"
               },
               {
                 "number": "12.3.8",
                 "title": "Тарифы S017/S018 и мосты интегрировать как данные общего движка; никаких заявок, персональных токенов или broker stage без разрешения",
                 "status": "open",
                 "evidence_or_acceptance": "Только read-only публичные источники и вычисление разрешённых сценариев после налогового gate.",
-                "priority": false
+                "priority": false,
+                "work_scope": "application"
               },
               {
                 "number": "12.3.9",
                 "title": "Финальный проверочный прогон с заданными параметрами: одна цель, все применимые расходы, ежегодный итог, конкретные счета/маршрут",
                 "status": "open",
                 "evidence_or_acceptance": "Историческое требование 29.11 и 03/06.12; отсутствие полного тарифа или источника блокирует winner.",
-                "priority": false
+                "priority": false,
+                "work_scope": "application"
               }
             ]
           }
@@ -2851,35 +3013,40 @@
                 "title": "Один state фильтров, три общие поверхности",
                 "status": "partial",
                 "evidence_or_acceptance": "QA shared selection; production parity нет.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "13.1.2",
                 "title": "350 форм, регион/CRA код, вложенность, AUTO/manual, indeterminate",
                 "status": "partial",
                 "evidence_or_acceptance": "QA восстановлены 350; startup 242.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "13.1.3",
                 "title": "Дерево дополнительных условий платежей, страхования, исключений, налогового эффекта",
                 "status": "open",
                 "evidence_or_acceptance": "U088 taxonomy; implement after tax gate.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "13.1.4",
                 "title": "Базовый/условный P/F/TOTAL/LEFT, причины ND, cash/CPP/costs отдельно",
                 "status": "partial",
                 "evidence_or_acceptance": "Live display fix и QA layers; полная actual tax нет.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "13.1.5",
                 "title": "Коды, иконки, документы, группировка счетов по банкам/брокерам/биржам",
                 "status": "partial",
                 "evidence_or_acceptance": "Исторические проверки; актуальный полный UI audit нет.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               }
             ]
           },
@@ -2893,35 +3060,40 @@
                 "title": "5 блоков, единый ввод, AUTO, annual model, без дублей",
                 "status": "partial",
                 "evidence_or_acceptance": "Блоки существуют; полный результат нет.",
-                "priority": false
+                "priority": false,
+                "work_scope": "application"
               },
               {
                 "number": "13.2.2",
                 "title": "Action=steps, results=consequences, dependency=rules/sources; click prefixes, 32-step links",
                 "status": "partial",
                 "evidence_or_acceptance": "Историческая навигация; полная приемка нет.",
-                "priority": false
+                "priority": false,
+                "work_scope": "application"
               },
               {
                 "number": "13.2.3",
                 "title": "Все графики V6/ECharts 42/44 исторических режимов, 40+40 шкал, ссылки значений",
                 "status": "partial",
                 "evidence_or_acceptance": "Часть режимов ждёт данных; повторный визуальный аудит.",
-                "priority": false
+                "priority": false,
+                "work_scope": "application"
               },
               {
                 "number": "13.2.4",
                 "title": "Компактность, симметрия, CSS tokens, sticky TAX, tooltip, scroll/focus/overflow",
                 "status": "partial",
                 "evidence_or_acceptance": "Исторические исправления; final visual acceptance нет.",
-                "priority": false
+                "priority": false,
+                "work_scope": "application"
               },
               {
                 "number": "13.2.5",
                 "title": "Все меню, профили, widths, screenshots, accessibility, сохранение состояния",
                 "status": "open",
                 "evidence_or_acceptance": "Актуальный DOM/E2E.",
-                "priority": false
+                "priority": false,
+                "work_scope": "application"
               }
             ]
           },
@@ -2935,63 +3107,72 @@
                 "title": "Decision Workspace → Планировщик → Калькулятор и карта действий → Счета и переводы; три поверхности из общего state",
                 "status": "partial",
                 "evidence_or_acceptance": "17.12 реальный DOM port8971: пять cards scenario/trade/fund/bank/annual; comparison270, structure287, catalogue; полная parity и QA startup открыты.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "13.3.2",
                 "title": "Финансовый каталог: сохранить третий список, все названия форм и юрисдикции, CRA-коды, группировку и исходные позиции",
                 "status": "partial",
                 "evidence_or_acceptance": "14.12 исторически V361.9 350 позиций/1178 счетов; текущий полный runtime и налоговый результат не приняты.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "13.3.3",
                 "title": "Префиксы кликабельны слева до question/info/warning, P1/P2/P3 и сочетания, семантические иконки и общие CSS variables",
                 "status": "partial",
                 "evidence_or_acceptance": "03–06.12 исторические тесты; проверить каждую ссылку и все 5 карточек collapsed/expanded.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "13.3.4",
                 "title": "Фиксировать заголовки, суммы и TAX header; независимые вертикальные прокрутки, раскрытие вниз; без пустого пространства",
                 "status": "partial",
                 "evidence_or_acceptance": "03–12.12 исторические решения; актуальный visual E2E и ширины не приняты.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "13.3.5",
                 "title": "Provincial/Federal/TOTAL/LEFT: согласованные цвета и читаемые мягкие тона, отличать неизвестное от нуля; цифры не отрывать от колонок",
                 "status": "partial",
                 "evidence_or_acceptance": "Историческое замечание 12.12; не применять новую тему карты к приложению без отдельной проверки.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "13.3.6",
                 "title": "ECharts: проверить выбранные типы tree/graph и комбинированные графики, шкалы, 40+40, 44 режима и все links; не менять принятый layout",
                 "status": "partial",
                 "evidence_or_acceptance": "Исторические 44/44 режимов, 16 ожидали данные; проверить фактический граф, не считать старые тесты текущей приёмкой.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "13.3.7",
                 "title": "Результаты шагов показывают конкретное решение, а карта зависимостей — условия/источники; один параметр имеет один источник ввода",
                 "status": "partial",
                 "evidence_or_acceptance": "Пользователь 03–06.12; исторический UI есть, доказанный итог отсутствует.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "13.3.8",
                 "title": "Сохранить исторический единый HTML Legal Structure, цепочку решений, движение денег и V3→V4 в архивном owner; не создавать конкурирующий runtime",
                 "status": "partial",
                 "evidence_or_acceptance": "30.11 исторически 1373 узла/798 источников/1627 переходов; сверить fable и архив, не переносить вслепую в текущий S019.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "13.3.9",
                 "title": "После каждого UI изменения реальный скриншот/DOM, проверка ширины, переполнения, семантики, кликов и отсутствия регрессий",
                 "status": "open",
                 "evidence_or_acceptance": "Отдельная browser acceptance, включая все карты и списки; исторические тесты не заменяют текущий снимок.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               }
             ]
           }
@@ -3009,7 +3190,8 @@
           "A09",
           "A10",
           "A11",
-          "A13"
+          "A13",
+          "A12"
         ],
         "nextStep": "Verify the full source→rule→fact→tax component→money result trace for both tax layers, Target Income/Capital and all three surfaces across all applicable forms and 13 regions. U088: verify every form and region, all obligation types, conditional exemptions, cost vs tax vs pass-through, no missing IDs or false zero. U090: numbered hierarchy, computed statuses and remarks once per new chat.",
         "acceptance": "Per-condition and per-requirement independent evidence; every current form/employment/income classification and jurisdiction accounted as evaluated/not applicable/unresolved; baseline P/F/TOTAL and final tax/LEFT parity; no omitted ID.",
@@ -3028,56 +3210,64 @@
                 "title": "QA narrow annual individual/corporate 236/236 UI contract tests",
                 "status": "verified",
                 "evidence_or_acceptance": "r24; не production acceptance.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "14.1.2",
                 "title": "Проверки опубликованной карты 40/40 на e366beb",
                 "status": "verified",
                 "evidence_or_acceptance": "Только карта.",
-                "priority": true
+                "priority": true,
+                "work_scope": "map_support"
               },
               {
                 "number": "14.1.3",
                 "title": "Каждый rule/form/region/year/mode/child condition и денежный outcome",
                 "status": "open",
                 "evidence_or_acceptance": "18 200 dispositions не денежные tests.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "14.1.4",
                 "title": "Минимум 500 содержательных уникальных сценариев, ожидаемые результаты и источники",
                 "status": "partial",
                 "evidence_or_acceptance": "727 core/236 UI QA ранее; 500 money cases не доказаны.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "14.1.5",
                 "title": "Независимые CRA/региональные reference return examples, negative cases",
                 "status": "open",
                 "evidence_or_acceptance": "Полный эталон отсутствует.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "14.1.6",
                 "title": "90 money models, 350 forms, matrix, AUTO, three surfaces, FX и costs",
                 "status": "open",
-                "evidence_or_acceptance": "Полная приёмка нет.",
-                "priority": true
+                "evidence_or_acceptance": "Полная приёмка нет. Tax-only исследование разрешено независимо; окончательная денежная приёмка требует A12 и повторной оптимизации через общий ledger, включая налоговые эффекты расходов.",
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "14.1.7",
                 "title": "Visual/browser, error/recovery, stale/mismatch, performance, regression, rollback",
                 "status": "partial",
                 "evidence_or_acceptance": "r24 narrow recovery; startup дефект открыт.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "14.1.8",
                 "title": "Coverage source→rule→fact→tax→ledger→UI; индивидуальная приёмка U/C",
                 "status": "open",
-                "evidence_or_acceptance": "Все 90 U и 260 C требуют доказательств.",
-                "priority": true
+                "evidence_or_acceptance": "Все известные U и 260 C требуют доказательств.",
+                "priority": true,
+                "work_scope": "application"
               }
             ]
           }
@@ -3085,7 +3275,7 @@
       },
       {
         "id": "A15",
-        "scope": "GitHub to runtime",
+        "scope": "Application release delivery; map maintenance explicitly separate",
         "status": "partial",
         "tax_tasks": [
           "TX15",
@@ -3095,16 +3285,16 @@
         "dependsOn": [
           "A02"
         ],
-        "nextStep": "Contract/export/dependency parity verified; remaining source freshness and consumer import U088: verify automated source-to-runtime update and last verified snapshot retention without timestamp renewal. U089: bounded storage, overwrite/upsert, source-to-runtime E2E and Git history growth audit.",
+        "nextStep": "Contract/export/dependency parity verified; remaining source freshness and consumer import U088: verify automated source-to-runtime update and last verified snapshot retention without timestamp renewal. U089: bounded storage, overwrite/upsert, source-to-runtime E2E and Git history growth audit. Различать application delivery и map_support; обновление карты не доказывает актуальность приложения.",
         "acceptance": "Same-version GitHub/runtime readback and rollback.",
         "gate": "Dependencies constrain final acceptance, not safe independent partial research.",
         "number": "15",
-        "title_ru": "GitHub → runtime и автоматические обновления",
+        "title_ru": "Доставка приложения из GitHub — сквозной контроль",
         "priority": true,
         "children": [
           {
             "number": "15.1",
-            "title": "Доставка и замена проверенных данных",
+            "title": "Каталоги и движок → приложение (15.1.7 — обслуживание карты)",
             "priority": true,
             "children": [
               {
@@ -3112,55 +3302,74 @@
                 "title": "Pinned commit, хеши, проверенный контракт сборки",
                 "status": "verified",
                 "evidence_or_acceptance": "2f546ee A15: 8/8 exports, 4/4 hashes, ограниченный subgate.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "15.1.2",
                 "title": "Автоматический transport официального каталога и bundle",
                 "status": "partial",
                 "evidence_or_acceptance": "Python importer/QA; все источники и production parity нет.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "15.1.3",
                 "title": "Bootstrap без fallback 242: verified identity inventory независимо от tax freshness",
                 "status": "open",
                 "evidence_or_acceptance": "QA V366.25: refresh all consumers and fail closed monetary output, tests 238/238. Cold restart offline and actual 350 startup E2E open.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application",
+                "dependsOn": [
+                  "4.1.1",
+                  "15.1.1"
+                ],
+                "requirementIds": [
+                  "U088",
+                  "U089"
+                ],
+                "dependency_review": "design-reviewed-runtime-gates-open",
+                "acceptance": "Cold-start online/offline/recovery: все три поверхности сохраняют те же 350 ID; отсутствие налоговых данных не превращается в денежный результат.",
+                "test_plan": "Существующие QA contracts и реальный browser cold start, source error, recovery, version/hash/readback.",
+                "rollback_plan": "Существующие QA preimages; сверить matching postimages до записи."
               },
               {
                 "number": "15.1.4",
                 "title": "Фактические workflow runs и source→consumer без ручного вмешательства",
                 "status": "partial",
                 "evidence_or_acceptance": "Upstream 49992021717 failure, observation 50023900099 failure; Pages success отдельно.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "15.1.5",
                 "title": "Новая ставка, unchanged payload, failed feed, rollback, bounded storage",
                 "status": "open",
                 "evidence_or_acceptance": "A02 U089.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "15.1.6",
                 "title": "Версионированный validated release, не продвигать QA и private facts",
                 "status": "partial",
                 "evidence_or_acceptance": "Pinned import/production_eligible=false; полный rollout нет.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "15.1.7",
                 "title": "Автоматическая генерация карты и проверка readback",
                 "status": "partial",
                 "evidence_or_acceptance": "Требуется новая публикация и --check.",
-                "priority": true
+                "priority": true,
+                "work_scope": "map_support"
               }
             ]
           },
           {
             "number": "15.2",
-            "title": "Порт наблюдения и надёжная синхронизация GitHub",
+            "title": "Обслуживание самой карты и порта — отдельный scope",
             "priority": true,
             "children": [
               {
@@ -3168,28 +3377,32 @@
                 "title": "Показывать текущий commit GitHub, время проверки и последнее достоверное состояние; получать immutable commit payload",
                 "status": "verified",
                 "evidence_or_acceptance": "Actual local HTTP health pinned 73d68cf, matching SHA256, public browser requested GitHub HEAD then immutable commit map and registry. Both display commit and last check; no raw-main CDN lag for immutable data.",
-                "priority": true
+                "priority": true,
+                "work_scope": "map_support"
               },
               {
                 "number": "15.2.2",
                 "title": "Loopback 127.0.0.1:8997, только чтение, обновление GitHub раз в минуту, один in-memory снимок, без накопления",
                 "status": "verified",
                 "evidence_or_acceptance": "Windows task Running; HTTP health 200, actual bind127.0.0.1:8997, 60s, 3/3 Python relay tests (single snapshot replacement, retain on failure, read-only routing). Controlled stop/start new PID and fresh GitHub readback.",
-                "priority": true
+                "priority": true,
+                "work_scope": "map_support"
               },
               {
                 "number": "15.2.3",
                 "title": "Windows autostart после перезагрузки/входа пользователя, restart policy и проверка существующего порта",
                 "status": "partial",
                 "evidence_or_acceptance": "Registered Incomesbook-ActionMap-Relay, current-user logon trigger, Limited, RestartCount3/PT1M, no execution timeout; stop/start E2E PID changed and health fresh. First principal check failed on name representation and rolled back; corrected SID comparison. Full physical reboot and pre-login operation not tested; public GitHub Pages independent of PC.",
-                "priority": true
+                "priority": true,
+                "work_scope": "map_support"
               },
               {
                 "number": "15.2.4",
                 "title": "Проверить тёплый интерфейс, разные фоны основных веток, раскрытие, источники сверху, сохранение статусов при сбое",
                 "status": "verified",
                 "evidence_or_acceptance": "Browser DOM local/public: 16 root backgrounds distinct, text rgb(215,198,172), 181 leaves, 350-form selector, catalogue titles/purpose and 277 source links; actual temporary service stop displayed failed connection and preserved 16 roots; UI proof only.",
-                "priority": true
+                "priority": true,
+                "work_scope": "map_support"
               }
             ]
           }
@@ -3228,42 +3441,48 @@
                 "title": "Все 16 gates и индивидуальные U/C закрыты evidence",
                 "status": "open",
                 "evidence_or_acceptance": "0/16 принято, объём реализации не измерен.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "16.1.2",
                 "title": "Все 350 форм, налоги/доказанные исключения/linked taxpayer, все 13 регионов",
                 "status": "open",
                 "evidence_or_acceptance": "Tax coverage открыт.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "16.1.3",
                 "title": "Полная автоматизация, bounded storage и recovery реального runtime",
                 "status": "open",
                 "evidence_or_acceptance": "A02/A15 открыты.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "16.1.4",
                 "title": "Законный денежный optimum, матрица, все затраты, счета, маршрут/документы",
                 "status": "open",
                 "evidence_or_acceptance": "A10–A12 открыты.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "16.1.5",
                 "title": "Три поверхности, сохранение V6, финальный интерфейс",
                 "status": "open",
                 "evidence_or_acceptance": "A13/A14 открыты.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               },
               {
                 "number": "16.1.6",
                 "title": "Торговый/broker stage отдельно, только после разрешения",
                 "status": "deferred",
                 "evidence_or_acceptance": "Вне текущей приёмки, не активировать торговлю.",
-                "priority": true
+                "priority": true,
+                "work_scope": "application"
               }
             ]
           }
@@ -3313,7 +3532,7 @@
     "requirement_trace": {
       "schema": "project-requirement-trace/v1",
       "history_complete": false,
-      "user_requirements_count": 95,
+      "user_requirements_count": 96,
       "historical_criteria_count": 260,
       "status": "mapped-not-accepted",
       "user_groups": [
@@ -3675,6 +3894,30 @@
             "A13",
             "A14",
             "A15"
+          ],
+          "status": "mapped-not-accepted"
+        },
+        {
+          "requirements": [
+            "U096"
+          ],
+          "actions": [
+            "A01",
+            "A02",
+            "A03",
+            "A04",
+            "A05",
+            "A06",
+            "A07",
+            "A08",
+            "A09",
+            "A10",
+            "A11",
+            "A12",
+            "A13",
+            "A14",
+            "A15",
+            "A16"
           ],
           "status": "mapped-not-accepted"
         }
@@ -4547,6 +4790,18 @@
           "id": "U095",
           "requirement": "В каждой ветке указывать точное назначение каталога (CRA-коды, правовые формы, ставки, условия, дополнительные платежи и т.д.), а не только количество или имя файла. Отдельное раскрываемое дерево категорий условий налогообложения, связанное с каноническими T00–T19, 350 ID и пунктами карты: без выдумывания конкретной применимости. Использовать понятное вертикальное дерево, сравнить ECharts tree-basic/radial; отдельно показать межсубъектные зависимости. Статус и продолжение фиксировать доказательно.",
           "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U096",
+          "requirement": "Сквозные правила обязательны любому агенту при каждом действии: актуальная память проекта/замечания/MAP, snapshot и зависимости; лучший доказанно подходящий бесплатный инструмент и безопасная установка при необходимости; GitHub-first изменения публичного кода с постоянной оптимизацией и проверенной доставкой в приложение; единые семантические переменные дизайна и реальная визуальная приёмка. Разделять доставку проекта и обслуживание карты/порта. Сохранять Account Hub как SSOT идентичностей/счетов. Не добавлять платные API/trial/subscription, не публиковать private facts. Развивает U010/U061/U081/U090/U093, не заменяет их.",
+          "status": "mapped-not-accepted",
+          "extends": [
+            "U010",
+            "U061",
+            "U081",
+            "U090",
+            "U093"
+          ]
         }
       ],
       "criterion_details": [
@@ -6159,7 +6414,7 @@
         "step": "A04/A13/A15 stable 350 IDs; A09 taxes all forms/FED+13; A02/A15 source refresh and bounded automation in parallel. After tax acceptance A12 obligations/costs.",
         "state": "open"
       },
-      "maintenance": "Read objective first every continuation. Reuse canonical ID/path; reconcile duplicates by source/authority, edition and purpose, not title alone. Preserve versions, aliases and evidence. Review old A8 by scope; A08 registration/PE remains partial; post-tax fee/account route remains deferred. Maintain one queue. This file is the single numbered action map with 88 requirement texts and 260 historical criteria; dependency/source/tool registries are linked canonical evidence, not separate queues. No private transcripts, local paths, secrets or user financial inputs. U089/U090: numbered master_actions.children, generated view, automation without accumulation and remarks once per new chat.",
+      "maintenance": "Read objective first every continuation. Reuse canonical ID/path; reconcile duplicates by source/authority, edition and purpose, not title alone. Preserve versions, aliases and evidence. Review old A8 by scope; A08 registration/PE remains partial; post-tax fee/account route remains deferred. Maintain one queue. This file is the single numbered action map with all currently registered requirement texts and 260 historical criteria; dependency/source/tool registries are linked canonical evidence, not separate queues. No private transcripts, local paths, secrets or user financial inputs. U089/U090: numbered master_actions.children, generated view, automation without accumulation and remarks once per new chat.",
       "title": "Карта действий",
       "acceptance_snapshot": {
         "accepted_actions": 0,
@@ -7408,8 +7663,8 @@
             "title": "Карта замечаний — читать целиком один раз в новом чате",
             "section": "1",
             "policy": "read-on-new-chat",
-            "sha256": "be1a79c02be23c273373c17353f224ffdf366f18f8f061ae51cfeebbff7a5dbc",
-            "bytes": 142492
+            "sha256": "3ade161d8e6044b5cb77425e732db1925707e293f2791d1a102b8ac66677265b",
+            "bytes": 147584
           },
           {
             "root": "S019",
@@ -11050,9 +11305,93 @@
         "4.1.3",
         "15.1.3"
       ],
-      "note": "Карта расширена, условия T00–T19, каталоги с назначением, приложение и ссылки; порт8997 и публичная страница проверены. Следующий обязательный шаг: QA 350 форм при cold start и восстановлении во всех трёх поверхностях, затем юридические условия каждой формы (9.3.2), налоги A09 и автоматизация A02. Не повторять публикацию карты и уже проверенные тесты без изменений. Автоматическое получение нового коммита открытой страницей подтверждено.",
-      "updated_at": "2026-12-17T11:17:50.700934+00:00",
+      "note": "Продолжение d054f58: независимый аудит выявил смешение проекта/карты в A15, отсутствие сквозной шапки и неполные зависимости листьев. U096 и обязательный контракт добавлены; A14 включает расходы A12; Account Hub SSOT сохранён. Следующий шаг прежний: 15.1.3→4.1.3 cold-start/recovery 350 ID, затем 9.3.2 и A09; A02 параллельно. Полнота истории и индивидуальные U/C/leaf доказательства открыты. 50/50 проверок карты пройдено до этой контрольной точки; последующие проверки и фактическую доставку фиксировать в MAP. Таймаут GitHub relay наблюдался; восстановление пока не принято.",
+      "updated_at": "2026-12-17T11:39:23.527Z",
       "last_changed": "1.2.4"
+    },
+    "agent_execution_contract": {
+      "schema": "agent-execution-contract/v1",
+      "title": "ОБЯЗАТЕЛЬНО КАЖДОМУ АГЕНТУ — НА ВСЁМ ПРОТЯЖЕНИИ РАБОТЫ",
+      "applies_to": "Любое действие любого этапа; постоянные обязанности, не одноразовый пункт.",
+      "requirementIds": [
+        "U010",
+        "U061",
+        "U081",
+        "U090",
+        "U093",
+        "U096"
+      ],
+      "rules": [
+        "В новом чате прочитать обязательные инструкции и всю книгу замечаний; восстановить актуальную память проекта, MAP, GitHub commit и runtime. Недоступную историю отметить, не заменять предположениями. Далее читать изменившиеся дельты.",
+        "Перед действием определить owner/source of truth, входы, зависимости и downstream; сначала prerequisites. Крупный DAG не доказывает зависимости листьев. Непроверенные листовые зависимости сначала исследовать; независимые read-only ветки выполнять параллельно, один writer на область.",
+        "Выбирать самый подходящий доказанно работающий инструмент по возможностям и задаче: поиск/индекс, официальный API, DOM, анализ кода, DAG/топологическая проверка, тесты и визуальная проверка. Нужный отсутствующий инструмент установить безопасно из официального источника после проверки лицензии, совместимости и прав; затем реальный E2E. Бесплатно; без новых paid API, trial или подписки.",
+        "Публичный код/данные: существующий GitHub SSOT → минимальная обратимая правка → syntax/schema и содержательные тесты → обычный commit/push/readback → контролируемая доставка в QA/runtime → E2E. Локальные приватные факты, секреты и стенограммы не публиковать. Не перезаписывать чужие незакоммиченные изменения.",
+        "На каждом шаге оценивать дублирование, зависимости, размер и производительность; оптимизировать по доказанному эффекту с сохранением контрактов и функций. Новые актуальные снимки заменяют старые; Git history, backups и юридические редакции имеют отдельный бюджет/retention.",
+        "Единый V6 стиль: семантические CSS-переменные цветов, шрифтов, размеров, spacing и компонентов; логичная иерархия и компоновка. Использовать подходящие дизайн/QA инструменты и сравнивать варианты там, где выбор влияет на решение. Проверять реальные desktop/narrow/zoom, клавиатуру, overflow, loading/empty/error и суммы. Наличие токенов не доказывает качество дизайна.",
+        "Account Hub (g02_account_hub.sqlite) — единый источник идентичностей и счетов группы. Перед работой со счетами прочитать его актуальный MAP, проверить API/contract и получить smart projection; не создавать отдельные account lists и не менять чужой runtime.",
+        "Перед записью проверенный backup/SHA/rollback; после — readback, targeted/integration/runtime/visual проверки по риску. Связать requirement→leaf→source/rule→test→evidence→result, обновить существующий MAP и current_work; честно разделять scope и неподтверждённое.",
+        "Налоги и обязательства неизвестной применимости не равны нулю. Tax-only матрица предварительная; конечный денежный optimum требует расходов/FX/финансирования и повторного общего расчёта. Не закрывать U/C/G или stage gate по одному тесту.",
+        "Не менять ChatGPT/Chat Continuum/permissions/browser recovery в рамках этой карты. Торговля/broker execution вне разрешения; данные пользователя не удалять; не делать force-push."
+      ],
+      "scope_explanation": "15.1.1–15.1.6 — доставка каталогов и движка в «Счета и переводы». 15.1.7 и 15.2 — обслуживание самой карты/порта. Сквозные обязанности действуют сейчас и на каждом шаге, без ожидания этапа 15.",
+      "method_sources": [
+        "https://networkx.org/documentation/stable/reference/algorithms/dag.html",
+        "https://www.designtokens.org/tr/2025.10/format/"
+      ],
+      "coverage": "Все 96 известных U и 260 C сохранены; полнота исторического архива и индивидуальные доказательства остаются открытыми."
+    },
+    "execution_dependency_review": {
+      "schema": "leaf-dependency-review/v1",
+      "status": "partial-not-complete",
+      "reviewed_at": "2026-12-17",
+      "stage_graph": "acyclic; A14 includes A12 for cost-inclusive acceptance",
+      "leaf_graph_scope": "Разобраны зависимости трёх ближайших налоговых/транспортных листьев. Остальные листовые зависимости и индивидуальные U/C доказательства не приняты.",
+      "execution_policy": "Проектная зависимость не означает пройденный runtime gate. Независимое исследование разрешено; перед зависимой записью проверить точный prerequisite snapshot и его приёмку.",
+      "next_leaf_dependencies": [
+        {
+          "number": "15.1.3",
+          "dependsOn": [
+            "4.1.1",
+            "15.1.1"
+          ],
+          "requirementIds": [
+            "U088",
+            "U089"
+          ],
+          "acceptance": "Cold-start online/offline/recovery: все три поверхности сохраняют те же 350 ID; отсутствие налоговых данных не превращается в денежный результат.",
+          "test_plan": "Существующие QA contracts и реальный browser cold start, source error, recovery, version/hash/readback.",
+          "rollback": "Существующие QA preimages; сверить matching postimages до записи."
+        },
+        {
+          "number": "4.1.3",
+          "dependsOn": [
+            "15.1.3"
+          ],
+          "requirementIds": [
+            "U088"
+          ],
+          "acceptance": "Сравнение, оптимизация и финансовый каталог: одинаковые 350 уникальных ID на одном immutable snapshot при initial/recovery.",
+          "test_plan": "Сверить точные ID, а не только totals; cold start и отказ источника/восстановление; сохранить сессию пользователя.",
+          "rollback": "Только matching QA preimages; не публиковать production до приёмки."
+        },
+        {
+          "number": "9.3.2",
+          "dependsOn": [
+            "4.2.1",
+            "3.1.1",
+            "5.1.2",
+            "6.1.2",
+            "8.1.2"
+          ],
+          "requirementIds": [
+            "U088",
+            "U095"
+          ],
+          "acceptance": "Каждый form/year/region predicate: sourced applicability, non-applicability, linked taxpayer либо explicit unresolved; без inferred exemptions.",
+          "test_plan": "Источник/effective date каждого predicate; positive/negative/boundary и shared-engine integration.",
+          "rollback": "Последний проверенный rule bundle; неизвестные predicates остаются unresolved."
+        }
+      ]
     }
   }
 }
