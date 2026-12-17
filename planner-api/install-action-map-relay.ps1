@@ -10,12 +10,12 @@ $py=(Get-Command pythonw.exe -ErrorAction Stop).Source
 $gh=(Get-Command gh.exe -ErrorAction Stop).Source
 if(Get-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue){throw 'Task already exists; inspect before changing.'}
 if(Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue){throw 'Port already in use.'}
-if(Test-Path -LiteralPath $RuntimeRoot){throw 'Runtime directory already exists; inspect before changing.'}
+$exists=Test-Path -LiteralPath $RuntimeRoot
 $files=@('action-map.html','planner-api/action-map-live.js','planner-api/action-map-relay.py')
 New-Item -ItemType Directory -Path (Join-Path $RuntimeRoot 'planner-api') -Force|Out-Null
 foreach($relative in $files){
  $src=Join-Path $source $relative; $dst=Join-Path $RuntimeRoot $relative
- Copy-Item -LiteralPath $src -Destination $dst
+ if($exists){if(!(Test-Path -LiteralPath $dst -PathType Leaf)){throw 'Existing runtime is incomplete'}}else{Copy-Item -LiteralPath $src -Destination $dst}
  if((Get-FileHash -LiteralPath $src).Hash -ne (Get-FileHash -LiteralPath $dst).Hash){throw 'Copy verification failed'}
 }
 $script=Join-Path $RuntimeRoot 'planner-api/action-map-relay.py'
@@ -30,7 +30,10 @@ try {
  $registered=$true
  Start-ScheduledTask -TaskName $taskName
  $task=Get-ScheduledTask -TaskName $taskName
- if($task.Principal.UserId -ne $user -and $task.Principal.UserId -ne [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value){throw 'Unexpected task principal'}
+ $expectedSid=[System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+ $actual=$task.Principal.UserId
+ if($actual -match '^S-1-'){ $actualSid=$actual }else{ $actualSid=([System.Security.Principal.NTAccount]::new($actual)).Translate([System.Security.Principal.SecurityIdentifier]).Value }
+ if($actualSid -ne $expectedSid){throw 'Unexpected task principal SID'}
  Write-Output "Registered $taskName; verify HTTP /api/health and scheduled-task restart."
 } catch {
  if($registered){Stop-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue;Unregister-ScheduledTask -TaskName $taskName -Confirm:$false}
