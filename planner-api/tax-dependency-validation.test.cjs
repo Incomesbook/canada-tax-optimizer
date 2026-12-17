@@ -27,7 +27,7 @@ test('synthetic complete coverage is not production tax approval',()=>assert.equ
 const coordination=()=>({b:require('./tax-research-backlog.json'),m:m(),s:require('./project-source-registry.json'),t:require('./project-tool-registry.json'),manifest:require('../catalogues/manifest.json')});
 const checkCoord=x=>validateCoordination(x.b,x.m,x.s,x.t,x.manifest,path.resolve(__dirname,'..'));
 test('canonical action map routes all retained requirements and source tools without claiming acceptance',()=>{
- const x=checkCoord(coordination());assert.equal(x.actions,16);assert.equal(x.requirements,96);assert.equal(x.criteria,260);assert.equal(x.interfaces,21);assert.equal(x.locators,257);assert.equal(x.catalogues,51);assert.equal(x.historyComplete,false);assert.equal(x.implementationComplete,false);
+ const x=checkCoord(coordination());assert.equal(x.actions,16);assert.equal(x.requirements,97);assert.equal(x.criteria,260);assert.equal(x.interfaces,21);assert.equal(x.locators,257);assert.equal(x.catalogues,51);assert.equal(x.historyComplete,false);assert.equal(x.implementationComplete,false);
 });
 for(const [name,patch] of [
  ['missing user requirement',x=>x.b.project_coordination.requirement_trace.user_groups[0].requirements.pop()],
@@ -60,7 +60,7 @@ test('cross-entity scenario stays open and references existing actions, requirem
 test('single named action map contains all requirements and criteria',()=>{
  const c=coordination().b.project_coordination,t=c.requirement_trace;
  assert.equal(c.title,'Карта действий');assert.equal(c.canonical_map.owner,'planner-api/tax-research-backlog.json');
- for(const [details,groups,key,count] of [[t.requirement_details,t.user_groups,'requirements',96],[t.criterion_details,t.criteria_groups,'criteria',260]]){
+ for(const [details,groups,key,count] of [[t.requirement_details,t.user_groups,'requirements',97],[t.criterion_details,t.criteria_groups,'criteria',260]]){
   assert.equal(details.length,count);assert.deepEqual(details.map(x=>x.id).sort(),groups.flatMap(g=>g[key]).sort());
   assert.ok(details.every(x=>x.status==='mapped-not-accepted'&&typeof (x.requirement||x.criterion)==='string'&&(x.requirement||x.criterion).length>0));
  }
@@ -106,7 +106,7 @@ test('live map reads canonical GitHub data and matches the generated rollup',()=
  assert.equal(live.SOURCE,'https://raw.githubusercontent.com/Incomesbook/canada-tax-optimizer/main/planner-api/tax-research-backlog.json');
  assert.equal(live.INTERVAL,60000);for(const k of ['verified','partial','open','deferred','total','state'])assert.equal(x.stats[k],z[k]);
  assert.ok(x.ids.has('11.2.12'));assert.equal(x.ids.get('11.2').children.length,12);
- assert.equal(x.c.requirement_trace.user_requirements_count,96);
+ assert.equal(x.c.requirement_trace.user_requirements_count,97);
  assert.throws(()=>live.validate({...b,project_coordination:{...x.c,current_work:{active:['999']}}}));
 });
 test('checkpoint writer validates exact leaves, evidence and gates',()=>{
@@ -152,7 +152,7 @@ test('condition form index and exact dependency details match the source invento
 test('cross-cutting agent contract binds every stage and separates map infrastructure',()=>{
  const c=coordination().b.project_coordination,contract=c.agent_execution_contract;
  assert.equal(contract.schema,'agent-execution-contract/v1');
- assert.ok(contract.requirementIds.includes('U096'));assert.equal(contract.rules.length,10);
+ assert.ok(contract.requirementIds.includes('U096'));assert.equal(contract.rules.length,11);
  assert.ok(contract.rules.some(x=>x.includes('Account Hub')));assert.ok(contract.rules.some(x=>x.includes('CSS')));
  const leaves=c.master_actions.flatMap(a=>a.children.flatMap(g=>g.children));
  assert.equal(leaves.length,181);assert.ok(leaves.every(x=>['application','map_support','project_governance'].includes(x.work_scope)));
@@ -260,4 +260,13 @@ test('history and independent review cannot be declared complete without evidenc
  assert.throws(()=>live.validate(b),/history completion evidence/);
  c.requirement_trace.history_complete=false;c.requirement_trace.leaf_trace_policy.history_complete=false;r.candidate_graph.status='semantic-reviewed';
  assert.throws(()=>live.validate(b),/independent semantic review evidence/);
+});
+
+test('one visible decimal numbering and source-backed legal form grouping',()=>{
+ const b=coordination().b,live=require('./action-map-live.js'),v=live.validate(b),p=b.project_coordination.action_map_presentation,g=p.legal_form_grouping,md=require('./render-action-map.cjs').render();
+ assert.equal(live.displayNumber('A01/A09/A16; TX01; CRA:T3'),'1/9/16; TX01; CRA:T3');
+ assert.ok(!/^### \d+\. .* \(A\d{2}\)$/m.test(md));assert.ok(!/\| \d+ \/ A\d{2} \|/.test(md));
+ assert.ok(md.includes(g.title));assert.equal(g.icons.length,10);assert.equal(g.surfaces.length,3);
+ assert.ok(v.plan.byLeaf.get('13.1.5').U.includes('U097'));
+ const x=structuredClone(b);x.project_coordination.action_map_presentation.legal_form_grouping.icons[0].target='999';assert.throws(()=>live.validate(x),/Grouping target/);
 });

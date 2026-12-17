@@ -52,7 +52,7 @@ function render(){
  '**'+all.verified+' / '+all.total+' ('+all.pct+'%)** проверенных применимых подзадач; 🟡 '+all.partial+' в процессе; 🔴 '+all.open+' открыто; ⚪ '+all.deferred+' вне текущего разрешения. **Общая приёмка этапов: '+accepted+'/'+actions.length+'.** Это доля закрытых листьев одинакового веса, не процент реализованного кода и не доказательство полного денежного результата.','',
  'Статус справа: 🟢 выполнено в указанном scope; 🟡 частично; 🔴 не выполнено или не доказано; ⚪ не разрешено. Родитель: 100% зелёных применимых листьев — 🟢; более 50%, но менее 100% — 🟡; 50% и менее — 🔴. Ровно половина — красный. ⚪ исключается из знаменателя. Цветная линия '+prio.trim()+' — приоритет, не доказательство готовности.','',
  '### Все основные пункты','');
- table(['№ / ID','Пункт','Принято','Gate','Статус'],actions.map(a=>[a.number+' / '+a.id,title(a),count(a),a.status==='verified'?'Принят':'Не принят',parentStatus(a)]));
+ table(['№','Пункт','Принято','Gate','Статус'],actions.map(a=>[a.number,title(a),count(a),a.status==='verified'?'Принят':'Не принят',parentStatus(a)]));
  const leaves=actions.flatMap(a=>a.children.flatMap(g=>g.children));
  table(['Область','Принято','Значение'],[['application','Приложение: налоги, движок, UI и доставка'],['map_support','Сама карта, представление и порт'],['project_governance','История и доказательства']].map(([scope,label])=>{const s=stats({children:leaves.filter(l=>l.work_scope===scope)});return[label,s.verified+'/'+s.total+' ('+s.pct+'%)','Уникальные листья; не процент реализации'];}));
  push('**Раздел 15:** '+c.agent_execution_contract.scope_explanation,'','**Зависимости листьев:** '+c.execution_dependency_review.leaf_graph_scope,'');
@@ -73,9 +73,10 @@ function render(){
  const nav=p.agent_navigation;
  if(nav){push('## Навигация нового агента: приложение, источники и документы','',nav.application.navigation,'', '[Decision Workspace]('+nav.application.live_url+') · [QA]('+nav.application.qa_url+') · [Локальная карта]('+nav.application.monitor_url+') · [GitHub Pages]('+nav.application.public_monitor+')','','**Порядок:**');for(const w of nav.order)push('- '+w.phase+' · '+w.title+' — '+w.actions.join(', ')+': '+w.why);push('','**Юридическая цепочка:**',...nav.rule_chain.map(x=>'- '+x),'','**Источники:**',...Object.entries(nav.source_map).map(([k,v])=>'- ['+k+']('+v+')'),'','**Документы и локальные расположения:**');for(const x of nav.documents)push('- '+x.title+' — '+x.root+'/'+x.path+' (раздел '+x.section+', SHA '+x.sha256+')');push('','**Корни локальных файлов:**',...Object.entries(nav.roots).map(([k,v])=>'- '+k+': '+v),'','**Код GitHub:**',...nav.github_code.map(x=>'- ['+x.path+']('+x.url+') — '+x.section),'','**Локальный код:**',...nav.local_code.map(x=>'- '+x.root+'/'+x.path+' — '+x.section+' · '+x.role),'',nav.history_coverage,'');}
  const cond=p.tax_condition_tree;if(cond){push('## '+cond.title,'',cond.form_rule,'','[Канонические зависимости]('+cond.source+') · [Правовые формы]('+cond.form_catalogue+')','');for(const x of cond.branches){push('### '+x.title+' · '+x.target,'',...x.conditions.map(v=>'- '+v),'','Домены: '+x.domains.map(n=>n.id+' ← '+(n.depends_on.join(', ')||'—')).join('; '),'');}}
+ const grouping=p.legal_form_grouping;if(grouping){push('## '+grouping.title,'',p.numbering_contract.policy,'',grouping.source.live_observation,'');for(const x of grouping.surfaces)push('- '+x.label+' → '+x.target);push('');const walk=(x,depth=0)=>{push('  '.repeat(depth)+'- **'+esc(x.label)+'** → '+x.target+(x.detail?' — '+esc(x.detail):''));for(const child of x.children||[])walk(child,depth+1)};walk(grouping.tree);push('','### Иконки карточки правовой формы','');table(['Иконка','Значение','Пункт'],grouping.icons.map(x=>[esc(x.label),esc(x.meaning),x.target]));walk(grouping.ownership);push('',grouping.acceptance,'');}
  push('## Подробные пункты и подпункты','');
  for(const a of actions){
-  push('### '+a.number+'. '+a.title_ru+' ('+a.id+')','',a.priority?'![ПРИОРИТЕТ](planner-api/priority-line.svg)':'','',
+  push('### '+a.number+'. '+a.title_ru,'',a.priority?'![ПРИОРИТЕТ](planner-api/priority-line.svg)':'','',
   '**Зависимости:** '+(a.dependsOn.join(', ')||'нет')+'; **налоговые задачи:** '+a.tax_tasks.join(', ')+'.','',
   '**Приёмка этапа:** '+a.acceptance,'','**Следующее действие:** '+a.nextStep,'');
   const rows=[[a.number,'**'+title(a)+'**','Принято '+count(a)+'; gate '+(a.status==='verified'?'принят':'не принят'),parentStatus(a)]];
@@ -112,7 +113,7 @@ function render(){
  table(['ID','Критерий','Этапы / домены','Конечные подпункты (план)','Статус приёмки'],t.criterion_details.map(r=>{const g=group(t.criteria_groups,'criteria',r.id);return[r.id,esc((r.title?r.title+' — ':'')+r.criterion),g.actions.join(', ')+' / '+g.domains.join(', '),r.planned_leaf_ids?.join(', ')||'—',acceptedStatus(r)];}));
  push('</details>','','## Порядок обновления карты','',p.update_protocol,'',
  'Источник истины: [tax-research-backlog.json](planner-api/tax-research-backlog.json). Генератор: [render-action-map.cjs](planner-api/render-action-map.cjs). Никаких бесконечных копий актуальных данных. Git history и необходимая юридическая история — отдельные ограничения хранения.','');
- return L.join('\n').trimEnd()+'\n';
+ return require('./action-map-live.js').displayNumber(L.join('\n')).trimEnd()+'\n';
 }
 if(require.main===module){const md=render();if(process.argv.includes('--check'))assert.equal(fs.readFileSync(outPath,'utf8'),md,'generated action map is stale');else fs.writeFileSync(outPath,md,'utf8');console.log('action map',process.argv.includes('--check')?'checked':'generated');}
 module.exports={render,stats,validateHierarchy,acceptedStatus};

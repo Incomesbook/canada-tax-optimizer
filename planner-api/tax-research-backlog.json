@@ -3532,7 +3532,7 @@
     "requirement_trace": {
       "schema": "project-requirement-trace/v1",
       "history_complete": false,
-      "user_requirements_count": 96,
+      "user_requirements_count": 97,
       "historical_criteria_count": 260,
       "status": "mapped-not-accepted",
       "user_groups": [
@@ -3918,6 +3918,21 @@
             "A14",
             "A15",
             "A16"
+          ],
+          "status": "mapped-not-accepted"
+        },
+        {
+          "title": "Единая нумерация и вложенность",
+          "requirements": [
+            "U097"
+          ],
+          "actions": [
+            "A01",
+            "A04",
+            "A11",
+            "A12",
+            "A13",
+            "A14"
           ],
           "status": "mapped-not-accepted"
         }
@@ -5522,6 +5537,28 @@
           ],
           "leaf_trace_status": "candidate-not-accepted",
           "verification_contract": "Evidence per target leaf: exact source/rule and snapshot, actual test ID and result, runtime where applicable; no acceptance from mapping alone."
+        },
+        {
+          "id": "U097",
+          "title": "Единая нумерация и структура правовых форм",
+          "requirement": "Единственная видимая нумерация карты: number 1–16, 4.1, 4.1.3 и далее. Во всех новых ответах, MAP и представлениях исключить альтернативные номера разделов. Сохранить машинные ссылки и исторические идентификаторы. В карте показать фактические вложенные группировки правовой формы: карточка, 10 иконок (счета, брокеры, биржи, банки, деятельность, регистрация/коды, документы/налоговые формы, риски/допуск, сведения, API), отдельные налоговые суммы; обе группировки счетов и LONG/SHORT, категории, площадки, продукт, валюта, тарифы/источники, условия, а также граф владения, участники, счета каждого субъекта и матрица. Не смешивать навигационную группировку с налоговой применимостью и фактическим допуском. Проверить все три поверхности и все ID.",
+          "status": "mapped-not-accepted",
+          "planned_leaf_ids": [
+            "1.1.3",
+            "1.1.5",
+            "1.2.2",
+            "4.1.3",
+            "11.2.2",
+            "11.2.10",
+            "12.2.3",
+            "12.3.2",
+            "13.1.5",
+            "13.3.2",
+            "14.1.6"
+          ],
+          "leaf_trace_status": "candidate-not-accepted",
+          "verification_contract": "Map presentation and actual runtime evidence separately; complete parity and icon semantics require E2E.",
+          "scope_disposition": "current"
         }
       ],
       "criterion_details": [
@@ -8770,16 +8807,17 @@
           "U081",
           "U090",
           "U093",
-          "U096"
+          "U096",
+          "U097"
         ],
         "deferred_policy": "Trading authorization criteria remain separate; planning and execution evidence are not interchangeable. No authorization by mapping.",
         "history_complete": false,
         "source": "Existing 96 U and 260 C text; proposed individual links do not establish historical completeness or implementation.",
         "book_snapshot": {
-          "sha256": "dfc8a66ae169c7593ab054fb16d212c90157b27803a282d6abfdad569ea82a48",
-          "bytes": 153663,
-          "lines": 1820,
-          "U": 96,
+          "sha256": "7a90a33f41f0de1eaba4890b95f7db9f4e7e8927c08e068fb93712b66f80a284",
+          "bytes": 155595,
+          "lines": 1829,
+          "U": 97,
           "C": 260,
           "scope": "ID inventory and criterion-text parity; history and full semantic reading not certified"
         }
@@ -10081,8 +10119,8 @@
             "title": "Карта замечаний — читать целиком один раз в новом чате",
             "section": "1",
             "policy": "read-on-new-chat",
-            "sha256": "dfc8a66ae169c7593ab054fb16d212c90157b27803a282d6abfdad569ea82a48",
-            "bytes": 153663
+            "sha256": "7a90a33f41f0de1eaba4890b95f7db9f4e7e8927c08e068fb93712b66f80a284",
+            "bytes": 155595
           },
           {
             "root": "S019",
@@ -10090,8 +10128,8 @@
             "title": "Основной локальный MAP: evidence, SHA, rollback и история",
             "section": "1",
             "policy": "latest checkpoint + relevant sections",
-            "sha256": "0478460a3f11815bdbdfea5845ccdb1cf388ebe6487291fa2a6cc3f301f33028",
-            "bytes": 5127013
+            "sha256": "d541ea11ced680f6376d671dba3b133554b4e1243b396d5893d46040f653419e",
+            "bytes": 5148523
           },
           {
             "root": "S019",
@@ -10153,8 +10191,8 @@
             "title": "MAP источников и тарифов S018",
             "section": "12",
             "policy": "reference",
-            "sha256": "6366ebaa19a8cd80350552a052f0ba295d5c5d34f5bd77184e3b4ff176f37665",
-            "bytes": 1822239
+            "sha256": "8291640658f6b284e7198feae43c6acb2e93c6b0f10de49510d40d5a07ff116d",
+            "bytes": 1824778
           },
           {
             "root": "S018",
@@ -13715,17 +13753,336 @@
             ]
           }
         ]
+      },
+      "numbering_contract": {
+        "schema": "display-number/v1",
+        "policy": "Во всех пользовательских представлениях, новых записях MAP и ответах использовать только поле number: 1…16, 4.1, 4.1.3. Служебные legacy ID хранятся только для совместимости машинных ссылок и не являются вторым номером. Не менять коды CRA, TX/T/U/C/AUD, ID форм, источников и исторических объектов. Префикс узла предметной карты приложения — отдельный локатор объекта, не номер плана работ.",
+        "status": "required"
+      },
+      "legal_form_grouping": {
+        "schema": "legal-form-grouping/v1",
+        "title": "Правовые формы: счета, направления, иконки и владение",
+        "status": "source-and-sample-dom-verified-not-full-acceptance",
+        "source": {
+          "path": "Decision_Workspace_Operations_20261201.js",
+          "sha256": "feed78022300300ea51df63ee0a281bb0dbbb5b9b91941a3d553c310d1fa4b17",
+          "symbols": [
+            "bankLegalTree169",
+            "bankTypeTree164",
+            "bankCatalogueRender163",
+            "accountDirectionTree177",
+            "legalCardSlots3647",
+            "accountRowHead358",
+            "legalCardDocSections3653",
+            "accountShow358",
+            "ownershipMatrix291",
+            "ownershipRankedRefresh324",
+            "accountNodes358"
+          ],
+          "live_observation": "2026-12-17 port 8971; initial financial catalogue 242 forms, first form lf_individual_natural_person, account mode and icon headers verified. Full 350-ID parity is open at 4.1.3/15.1.3."
+        },
+        "surfaces": [
+          {
+            "label": "Финансовый каталог",
+            "selector": "[data-calc-output155=catalogue]",
+            "target": "13.3.2"
+          },
+          {
+            "label": "Сравнение правовых форм",
+            "selector": "[data-calc-output155=comparison270]",
+            "target": "13.1.1"
+          },
+          {
+            "label": "Оптимизация владения",
+            "selector": "[data-calc-output155=structure287]",
+            "target": "11.2.10"
+          }
+        ],
+        "tree": {
+          "label": "Правовая форма / стабильный ID",
+          "target": "4.1.1",
+          "children": [
+            {
+              "label": "Карточка формы: название, регион, официальные коды",
+              "target": "13.1.5",
+              "children": [
+                {
+                  "label": "Налоговые условия, документы, отчётность",
+                  "target": "9.3.2",
+                  "detail": "Иконки раскрывают сведения или фильтруют счета; не каждая иконка является налоговым условием. Связать фактические условия с юридической применимостью."
+                }
+              ]
+            },
+            {
+              "label": "Группировка «По счетам»",
+              "target": "13.3.2",
+              "children": [
+                {
+                  "label": "Тип счёта и валюта",
+                  "target": "12.2.3",
+                  "children": [
+                    {
+                      "label": "Категория организации",
+                      "target": "12.3.4",
+                      "children": [
+                        {
+                          "label": "Конкретная организация / площадка",
+                          "target": "12.3.1",
+                          "children": [
+                            {
+                              "label": "Профиль продукта / счёта и валюта",
+                              "target": "12.3.5",
+                              "children": [
+                                {
+                                  "label": "Тарифы, расходы, условия и источник",
+                                  "target": "12.3.2",
+                                  "detail": "Уникальный ключ профиля; конкретный рынок, сторона, ордер, комиссия, срок, валютный курс; неизвестное не ноль."
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "detail": "Брокеры / биржи / банки и финансовые сервисы."
+                    }
+                  ],
+                  "detail": "Cash/Chequing, Margin, TFSA/RRSP/FHSA и иные типы; CAD/USD/другие валюты; навигационное объединение Cash/Chequing/Fiat wallet не объединяет правовой тип или баланс."
+                }
+              ]
+            },
+            {
+              "label": "Группировка «По LONG / SHORT»",
+              "target": "13.3.2",
+              "children": [
+                {
+                  "label": "Направление и механизм торговли",
+                  "target": "12.2.3",
+                  "children": [
+                    {
+                      "label": "LONG",
+                      "target": "12.3.2",
+                      "children": [
+                        {
+                          "label": "Тип счёта и валюта",
+                          "target": "12.2.3",
+                          "children": [
+                            {
+                              "label": "Категория организации",
+                              "target": "12.3.4",
+                              "children": [
+                                {
+                                  "label": "Конкретная организация / площадка",
+                                  "target": "12.3.1",
+                                  "children": [
+                                    {
+                                      "label": "Профиль продукта / счёта и валюта",
+                                      "target": "12.3.5",
+                                      "children": [
+                                        {
+                                          "label": "Тарифы, расходы, условия и источник",
+                                          "target": "12.3.2",
+                                          "detail": "Уникальный ключ профиля; конкретный рынок, сторона, ордер, комиссия, срок, валютный курс; неизвестное не ноль."
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ],
+                              "detail": "Брокеры / биржи / банки и финансовые сервисы."
+                            }
+                          ],
+                          "detail": "Cash/Chequing, Margin, TFSA/RRSP/FHSA и иные типы; CAD/USD/другие валюты; навигационное объединение Cash/Chequing/Fiat wallet не объединяет правовой тип или баланс."
+                        }
+                      ]
+                    },
+                    {
+                      "label": "SHORT",
+                      "target": "12.3.2",
+                      "children": [
+                        {
+                          "label": "Тип счёта и валюта",
+                          "target": "12.2.3",
+                          "children": [
+                            {
+                              "label": "Категория организации",
+                              "target": "12.3.4",
+                              "children": [
+                                {
+                                  "label": "Конкретная организация / площадка",
+                                  "target": "12.3.1",
+                                  "children": [
+                                    {
+                                      "label": "Профиль продукта / счёта и валюта",
+                                      "target": "12.3.5",
+                                      "children": [
+                                        {
+                                          "label": "Тарифы, расходы, условия и источник",
+                                          "target": "12.3.2",
+                                          "detail": "Уникальный ключ профиля; конкретный рынок, сторона, ордер, комиссия, срок, валютный курс; неизвестное не ноль."
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ],
+                              "detail": "Брокеры / биржи / банки и финансовые сервисы."
+                            }
+                          ],
+                          "detail": "Cash/Chequing, Margin, TFSA/RRSP/FHSA и иные типы; CAD/USD/другие валюты; навигационное объединение Cash/Chequing/Fiat wallet не объединяет правовой тип или баланс."
+                        }
+                      ]
+                    },
+                    {
+                      "label": "Опционы",
+                      "target": "12.2.3",
+                      "detail": "Отдельный механизм; не считать продажу имеющегося актива открытием SHORT."
+                    },
+                    {
+                      "label": "Банковские счета",
+                      "target": "12.3.4",
+                      "detail": "Нет торгового направления."
+                    },
+                    {
+                      "label": "Кошельки / хранение / сервисы",
+                      "target": "12.3.4",
+                      "detail": "Нет автоматического вывода торгового допуска."
+                    },
+                    {
+                      "label": "Тип не указан / региональные ограничения / справочные записи",
+                      "target": "4.2.2",
+                      "detail": "Кандидаты и ограничения отдельно; не считать открытыми счетами."
+                    }
+                  ],
+                  "detail": "Отдельные проекции одних и тех же записей. Проверенный допуск/кандидат/ограничение/исключение различаются; без двойного денежного счёта."
+                }
+              ]
+            },
+            {
+              "label": "Provincial / Federal / Total / LEFT",
+              "target": "13.1.4",
+              "detail": "Справочная шкала отдельно от полной суммы; Н/Д не ноль."
+            }
+          ]
+        },
+        "icons": [
+          {
+            "label": "Счета",
+            "glyph": "tree",
+            "target": "12.2.3",
+            "meaning": "Раскрытие записей счетов-кандидатов; не число открытых счетов."
+          },
+          {
+            "label": "Брокеры",
+            "glyph": "broker",
+            "target": "12.3.1",
+            "meaning": "Фильтр категории организаций, счётчик уникальных организаций-кандидатов."
+          },
+          {
+            "label": "Биржи",
+            "glyph": "exchange",
+            "target": "12.3.1",
+            "meaning": "Фильтр категории бирж, не торговый допуск."
+          },
+          {
+            "label": "Банки и финансовые сервисы",
+            "glyph": "bank",
+            "target": "12.3.4",
+            "meaning": "Фильтр банковских и финансовых продуктов."
+          },
+          {
+            "label": "Деятельность",
+            "glyph": "briefcase",
+            "target": "6.1.2",
+            "meaning": "Деятельность/роль/доход; классификация сама не доказывает применимость."
+          },
+          {
+            "label": "Реестр и правила регистрации",
+            "glyph": "database",
+            "target": "4.1.2",
+            "meaning": "CRA, NUANS, ELF, REQ; официальные коды и ссылки, не налоговые декларации."
+          },
+          {
+            "label": "Документы, налоговые формы и отчётность",
+            "glyph": "document",
+            "target": "4.2.4",
+            "meaning": "Регистрационные документы, налоговые формы, отчётность, CRA-коды при наличии; применимость и даты отдельно."
+          },
+          {
+            "label": "Допуск, риски и защита",
+            "glyph": "shield",
+            "target": "11.2.7",
+            "meaning": "Юридическая и договорная допустимость, регион и защита активов."
+          },
+          {
+            "label": "Информация о правовой форме",
+            "glyph": "info",
+            "target": "13.1.5",
+            "meaning": "Факты, условия, назначение формы и источники."
+          },
+          {
+            "label": "API / происхождение данных",
+            "glyph": "plug",
+            "target": "2.3.3",
+            "meaning": "API, источник справочной шкалы, дата и доказательство; не подтверждает весь расчёт."
+          }
+        ],
+        "ownership": {
+          "label": "Оптимизация владения — сценарий / граф субъектов",
+          "target": "11.2.2",
+          "children": [
+            {
+              "label": "Владелец / участники / бенефициары",
+              "target": "11.3.1",
+              "children": [
+                {
+                  "label": "Юридические субъекты: прямое владение, партнёрство, траст, HoldCo, OpCo",
+                  "target": "11.3.2",
+                  "children": [
+                    {
+                      "label": "Роли, доли, контроль, резидентство, регистрация, PE",
+                      "target": "11.2.3",
+                      "detail": "Раздельные факты и налогоплательщики."
+                    },
+                    {
+                      "label": "Счета каждого участника / субъекта",
+                      "target": "11.2.6",
+                      "detail": "Те же ID форм и проекции счета; не дублировать физические балансы."
+                    },
+                    {
+                      "label": "Денежные потоки, налоги, выплаты и остатки",
+                      "target": "11.2.5",
+                      "detail": "Владение и поток денег имеют отдельные направления; личный, retained, group и mixed результаты раздельно."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Матрица измерений и допустимых комбинаций",
+              "target": "11.2.8",
+              "detail": "Строки/столбцы — проекция всех измерений, не число доказанных структур; AUTO не ограничивается видимой страницей."
+            },
+            {
+              "label": "Выбор законного максимального чистого остатка и маршрут",
+              "target": "11.2.11",
+              "detail": "Сравнимые входы, все расходы, юридические ограничения и объяснение исключений. Неизвестное не победитель."
+            }
+          ]
+        },
+        "acceptance": "4.1.3, 13.1.5, 13.3.2, 11.2.10, 14.1.6: все ID на трёх поверхностях, обе группировки и все десять иконок; проверка родителя/потомка, реальных источников и документов, соответствия налоговых условий, сохранения количества уникальных продуктов и балансов; отдельная проверка матрицы и денежных потоков. Ничего не считать принятым по одной схеме."
       }
     },
     "current_work": {
       "state": "checkpoint",
       "active": [
         "1.1.5",
+        "1.2.2",
         "1.3.2",
-        "1.3.3"
+        "13.1.5",
+        "13.3.2"
       ],
-      "note": "Map first: historical recovery and semantic dependency refinement; independent review and missing history remain open. Application implementation not started.",
-      "updated_at": "2026-12-17T13:57:53.047535+00:00",
+      "note": "Единая видимая нумерация и структура карточки правовой формы; текущий live каталог 242, полные 350 и независимая приёмка карты остаются открытыми.",
+      "updated_at": "2026-12-17T14:40:20.974042+00:00",
       "last_changed": "1.1.5"
     },
     "agent_execution_contract": {
@@ -13738,7 +14095,8 @@
         "U081",
         "U090",
         "U093",
-        "U096"
+        "U096",
+        "U097"
       ],
       "rules": [
         "В новом чате прочитать обязательные инструкции и всю книгу замечаний; восстановить актуальную память проекта, MAP, GitHub commit и runtime. Недоступную историю отметить, не заменять предположениями. Далее читать изменившиеся дельты. Before each subtask check the relevant U/C and current deltas; at acceptance reconcile every affected remark against evidence. A startup read alone is not sufficient.",
@@ -13750,7 +14108,8 @@
         "Account Hub (g02_account_hub.sqlite) — единый источник идентичностей и счетов группы. Перед работой со счетами прочитать его актуальный MAP, проверить API/contract и получить smart projection; не создавать отдельные account lists и не менять чужой runtime.",
         "Перед записью проверенный backup/SHA/rollback; после — readback, targeted/integration/runtime/visual проверки по риску. Связать requirement→leaf→source/rule→test→evidence→result, обновить существующий MAP и current_work; честно разделять scope и неподтверждённое.",
         "Налоги и обязательства неизвестной применимости не равны нулю. Tax-only матрица предварительная; конечный денежный optimum требует расходов/FX/финансирования и повторного общего расчёта. Не закрывать U/C/G или stage gate по одному тесту.",
-        "Не менять ChatGPT/Chat Continuum/permissions/browser recovery в рамках этой карты. Торговля/broker execution вне разрешения; данные пользователя не удалять; не делать force-push."
+        "Не менять ChatGPT/Chat Continuum/permissions/browser recovery в рамках этой карты. Торговля/broker execution вне разрешения; данные пользователя не удалять; не делать force-push.",
+        "Во всех пользовательских представлениях, новых записях MAP и ответах использовать только поле number: 1…16, 4.1, 4.1.3. Служебные legacy ID хранятся только для совместимости машинных ссылок и не являются вторым номером. Не менять коды CRA, TX/T/U/C/AUD, ID форм, источников и исторических объектов. Префикс узла предметной карты приложения — отдельный локатор объекта, не номер плана работ."
       ],
       "scope_explanation": "15.1.1–15.1.6 — доставка каталогов и движка в «Счета и переводы». 15.1.7 и 15.2 — обслуживание самой карты/порта. Сквозные обязанности действуют сейчас и на каждом шаге, без ожидания этапа 15.",
       "method_sources": [
@@ -18026,7 +18385,7 @@
         },
         "11.2.2": {
           "testId": "PLAN-11.2.2",
-          "test_and_expected": "Exercise ownership graph for shares, votes, control, association, family, trust/partnership, OpCo/HoldCo and nonresident; no illegal cycles. Test entity/owner/control/beneficial ownership, custody versus ownership, asset/liability/reserve, and incorporation/closure costs; no inferred entity benefit.",
+          "test_and_expected": "Exercise ownership graph for shares, votes, control, association, family, trust/partnership, OpCo/HoldCo and nonresident; no illegal cycles. Test entity/owner/control/beneficial ownership, custody versus ownership, asset/liability/reserve, and incorporation/closure costs; no inferred entity benefit. Preserve TradeCo/HoldCo/InvestCo and family-trust alternatives; explicit owner/account/role/control edges and cash flow separate from ownership.",
           "status": "planned-not-executed",
           "profile": "11",
           "domainIds": [
@@ -19060,7 +19419,7 @@
         },
         "12.2.1": {
           "testId": "PLAN-12.2.1",
-          "test_and_expected": "Enumerate 12 funding categories with owner/currency/date/terms/repayment; invalid date, unknown terms and duplicate funding rejected.",
+          "test_and_expected": "Enumerate 12 funding categories with owner/currency/date/terms/repayment; invalid date, unknown terms and duplicate funding rejected. Historical loan cases: demand/open-ended term, documented interest and timing, principal vs interest repayment, owner/borrower and separate personal/corporate tax consequences; no assumed deductibility.",
           "status": "planned-not-executed",
           "profile": "12",
           "domainIds": [
@@ -21073,7 +21432,8 @@
           "GitHub 6effd38, generated view exact check, live port 8997 DOM 16 roots and 181 leaves; published candidate delivery verified",
           "Independent audit attachment: all 25 normalized findings anchored in existing leaf plans and all 34 exact links accounted for; historical SHA/count fault no longer reproduces in local full suite.",
           "Strict new-leaf acceptance writer requires all ancestors, applicable audit closure and structured evidence; synthetic negative/positive tests passed locally.",
-          "Historical archive: 507 entries / 459 distinct Git blobs verified; new early project requirements incorporated into existing plans, scope kept deferred where required."
+          "Historical archive: 507 entries / 459 distinct Git blobs verified; new early project requirements incorporated into existing plans, scope kept deferred where required.",
+          "Actual 8971 source and sample DOM grouping/ten icons recorded; map projection is not full application acceptance."
         ],
         "semantic_review_scope": "Single engineering review of all leaf titles and explicit predecessor lists; refined cross-entity, applicability, source and cost dependencies. Independent review and exact legal applicability remain open.",
         "execution_rule": "Map design first; application implementation only after map acceptance or separate explicit approval of bounded scope. Read-only research independent. A01-A08 preparatory fact/source/identity/predicate gates precede A09 monetary implementation; later integration checks are not prerequisites of their producers.",
@@ -21087,7 +21447,7 @@
           "status": "locally-validated-planning-baseline",
           "checks": {
             "leaf_plans": 181,
-            "known_requirements": 96,
+            "known_requirements": 97,
             "historical_criteria": 260,
             "audit_obligations": 25,
             "audit_links": 34,
@@ -21193,7 +21553,8 @@
         "new_evidence": [
           "Early 19 November master document: all 235 lines reviewed; financial planning and deferred execution scope separated.",
           "Three early conversations opened in authorized UI; 18 user and 11 assistant visible message records collected; two reached both displayed ends, earliest chat still indicated older messages. Full long messages and attachments not all semantically reviewed.",
-          "December 16 handoff header reviewed; 99,970-line document, 10 appendices inventoried; exact archived Git tree and blob verification independently rerun."
+          "December 16 handoff header reviewed; 99,970-line document, 10 appendices inventoried; exact archived Git tree and blob verification independently rerun.",
+          "Additional recovered November 14 and 23 requirement excerpts: explicit ownership/money-flow graph including TradeCo/HoldCo/InvestCo/trust and shareholder-loan terms; compact capital inputs, single frame and automatic selection. Not complete original chats."
         ],
         "archive_verification": {
           "file_entries": 507,
