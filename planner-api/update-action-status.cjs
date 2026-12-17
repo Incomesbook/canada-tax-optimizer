@@ -17,7 +17,7 @@ function apply(b,{number,status,note,active=[],state='checkpoint',evidence,audit
   assert(u.status==='accepted'&&u.acceptance_evidence&&['source','snapshot','testId','expected','observed','review','rollback'].every(f=>typeof u.acceptance_evidence[f]==='string'&&u.acceptance_evidence[f].trim()),'audit acceptance evidence');
   assert(a.record.prerequisite_audit_ids.every(id=>plan.auditById.get(id).record.status==='accepted'),'audit predecessors not accepted');
  }
- const pending=(plan?.auditByLeaf.get(number)||[]).filter(id=>plan.auditById.get(id).record.status!=='accepted'&&!auditUpdates.some(u=>u.id===id));
+ const pending=(plan?.auditPending(number)||[]).filter(id=>!auditUpdates.some(u=>u.id===id));
  assert(status!=='verified'||pending.length===0,'open audit obligations: '+pending.join(', '));
  if(status==='verified'&&leaf.status!=='verified'){
   assert(leaf.status!=='deferred','separate authorization required');

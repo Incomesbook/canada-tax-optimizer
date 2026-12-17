@@ -221,3 +221,12 @@ test('new leaf acceptance requires ancestor closure and structured actual eviden
  assert.equal(require('./action-map-live.js').validate(b).ids.get('6.1.1').status,'verified');
  assert.throws(()=>apply(fresh(),{...req,number:'16.1.6'}),/separate authorization/);
 });
+
+test('informational audit relations do not impose unrelated acceptance blockers',()=>{
+ const p=require('./action-map-live.js').validate(coordination().b).plan;
+ assert.ok(p.auditByLeaf.get('15.1.3').includes('AUD-04'));
+ assert.deepEqual(p.auditPending('15.1.3').slice().sort(),['AUD-18','AUD-19']);
+ assert.ok(p.auditPending('15.1.2').includes('AUD-04'));
+ const b=structuredClone(coordination().b);b.project_coordination.execution_dependency_review.leaf_plan['15.1.2'].audit_obligations[0].gating_leaf_ids.push('16.1.6');
+ assert.throws(()=>require('./action-map-live.js').validate(b),/audit gate scope/);
+});

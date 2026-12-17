@@ -15156,7 +15156,10 @@
                 3
               ],
               "prerequisite_audit_ids": [],
-              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning.",
+              "gating_leaf_ids": [
+                "2.1.5"
+              ]
             },
             {
               "id": "AUD-13",
@@ -15172,7 +15175,12 @@
                 23
               ],
               "prerequisite_audit_ids": [],
-              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning.",
+              "gating_leaf_ids": [
+                "2.1.5",
+                "2.3.3",
+                "4.2.4"
+              ]
             },
             {
               "id": "AUD-20",
@@ -15189,7 +15197,10 @@
                 30
               ],
               "prerequisite_audit_ids": [],
-              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning.",
+              "gating_leaf_ids": [
+                "2.1.5"
+              ]
             }
           ]
         },
@@ -15236,7 +15247,11 @@
                 18
               ],
               "prerequisite_audit_ids": [],
-              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning.",
+              "gating_leaf_ids": [
+                "2.1.6",
+                "3.1.2"
+              ]
             }
           ]
         },
@@ -15297,7 +15312,10 @@
               ],
               "prerequisite_audit_ids": [],
               "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning.",
-              "evidence": "tax_refresh.py at audited and current feed revisions identical; lines 123-125 use tempfile and os.replace. Atomic source-code behavior only, not full failure E2E."
+              "evidence": "tax_refresh.py at audited and current feed revisions identical; lines 123-125 use tempfile and os.replace. Atomic source-code behavior only, not full failure E2E.",
+              "gating_leaf_ids": [
+                "2.2.2"
+              ]
             }
           ]
         },
@@ -15337,7 +15355,12 @@
                 9
               ],
               "prerequisite_audit_ids": [],
-              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning.",
+              "gating_leaf_ids": [
+                "2.2.3",
+                "15.1.2",
+                "15.1.5"
+              ]
             }
           ]
         },
@@ -15400,7 +15423,10 @@
                 13
               ],
               "prerequisite_audit_ids": [],
-              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning.",
+              "gating_leaf_ids": [
+                "2.2.5"
+              ]
             }
           ]
         },
@@ -15445,7 +15471,10 @@
                 "AUD-05",
                 "AUD-06"
               ],
-              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning.",
+              "gating_leaf_ids": [
+                "2.2.6"
+              ]
             }
           ]
         },
@@ -15527,7 +15556,10 @@
                 26
               ],
               "prerequisite_audit_ids": [],
-              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning.",
+              "gating_leaf_ids": [
+                "2.3.1"
+              ]
             },
             {
               "id": "AUD-15",
@@ -15545,7 +15577,10 @@
                 27
               ],
               "prerequisite_audit_ids": [],
-              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning.",
+              "gating_leaf_ids": [
+                "2.3.1"
+              ]
             }
           ]
         },
@@ -15585,7 +15620,10 @@
                 34
               ],
               "prerequisite_audit_ids": [],
-              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning.",
+              "gating_leaf_ids": [
+                "2.3.2"
+              ]
             }
           ]
         },
@@ -15625,7 +15663,11 @@
                 25
               ],
               "prerequisite_audit_ids": [],
-              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning.",
+              "gating_leaf_ids": [
+                "2.3.3",
+                "4.2.4"
+              ]
             }
           ]
         },
@@ -15727,7 +15769,11 @@
                 21
               ],
               "prerequisite_audit_ids": [],
-              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning.",
+              "gating_leaf_ids": [
+                "3.1.3",
+                "9.1.2"
+              ]
             }
           ]
         },
@@ -15775,7 +15821,10 @@
                 20
               ],
               "prerequisite_audit_ids": [],
-              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning.",
+              "gating_leaf_ids": [
+                "3.1.4"
+              ]
             },
             {
               "id": "AUD-21",
@@ -15793,7 +15842,10 @@
                 32
               ],
               "prerequisite_audit_ids": [],
-              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning.",
+              "gating_leaf_ids": [
+                "3.1.4"
+              ]
             }
           ]
         },
@@ -15909,7 +15961,11 @@
                 28
               ],
               "prerequisite_audit_ids": [],
-              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning.",
+              "gating_leaf_ids": [
+                "4.1.3",
+                "15.1.3"
+              ]
             }
           ]
         },
@@ -15951,7 +16007,10 @@
                 22
               ],
               "prerequisite_audit_ids": [],
-              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning.",
+              "gating_leaf_ids": [
+                "4.1.4"
+              ]
             }
           ]
         },
@@ -15992,7 +16051,11 @@
                 27
               ],
               "prerequisite_audit_ids": [],
-              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning.",
+              "gating_leaf_ids": [
+                "4.1.5",
+                "2.3.3"
+              ]
             }
           ]
         },
@@ -16131,7 +16194,10 @@
                 26
               ],
               "prerequisite_audit_ids": [],
-              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning.",
+              "gating_leaf_ids": [
+                "4.2.4"
+              ]
             }
           ]
         },
@@ -17473,7 +17539,10 @@
                 "AUD-18",
                 "AUD-19"
               ],
-              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning.",
+              "gating_leaf_ids": [
+                "10.1.2"
+              ]
             }
           ]
         },
@@ -17552,7 +17621,10 @@
               "prerequisite_audit_ids": [
                 "AUD-23"
               ],
-              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning.",
+              "gating_leaf_ids": [
+                "10.1.4"
+              ]
             }
           ]
         },
@@ -20003,7 +20075,10 @@
               ],
               "prerequisite_audit_ids": [],
               "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning.",
-              "evidence": "Current local Node run: 270 passed, 1 skipped, 0 failed on 2b5f2a3 with local readiness edits; lowercase evidence hashes verified. Published workflow not re-run."
+              "evidence": "Current local Node run: 270 passed, 1 skipped, 0 failed on 2b5f2a3 with local readiness edits; lowercase evidence hashes verified. Published workflow not re-run.",
+              "gating_leaf_ids": [
+                "14.1.2"
+              ]
             }
           ]
         },
@@ -20347,7 +20422,10 @@
                 3
               ],
               "prerequisite_audit_ids": [],
-              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning.",
+              "gating_leaf_ids": [
+                "14.1.8"
+              ]
             }
           ]
         },
@@ -20416,7 +20494,10 @@
               "prerequisite_audit_ids": [
                 "AUD-03"
               ],
-              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning.",
+              "gating_leaf_ids": [
+                "15.1.2"
+              ]
             }
           ]
         },
@@ -20459,7 +20540,12 @@
               "prerequisite_audit_ids": [
                 "AUD-18"
               ],
-              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning.",
+              "gating_leaf_ids": [
+                "15.1.3",
+                "15.1.5",
+                "14.1.7"
+              ]
             }
           ]
         },
@@ -21005,7 +21091,7 @@
           "https://github.com/Incomesbook/canada-open-registry-feed/blob/6814bd3f108b123de45c6f9d258c696ee0ac447f/tax_details/qc_ramq_bulletin/0.json"
         ],
         "coverage": "34 linked locations retrieved by pinned Git objects/GitHub API and official Pages documentation; relevant ranges and current blob parity checked. Agent findings are not independently reproduced runtime defects unless explicitly stated. Full repository/history audit remains open.",
-        "policy": "Subtasks belong to existing leaf plan, not a second queue. Open audit obligations block acceptance of their owning leaf. Verified-narrow records preserve existing proof only; never promote a leaf automatically. Confirm precise source and owner before implementation. Preserve automation and all sources; no new paid service, private publication or history rewrite. Related leaves must check affected obligations before accepting their own scope; independent read-only research may proceed. Do not create a dependency on completion of the owner leaf when the audit subtask itself can be completed earlier. Audit prerequisites are final acceptance relations only; unrelated changes may be investigated independently. Audit closure requires actual test/evidence, never a plan or status label alone.",
+        "policy": "Subtasks belong to existing leaf plan, not a second queue. Open audit obligations block acceptance of their owning leaf. Verified-narrow records preserve existing proof only; never promote a leaf automatically. Confirm precise source and owner before implementation. Preserve automation and all sources; no new paid service, private publication or history rewrite. Related leaves must check affected obligations before accepting their own scope; independent read-only research may proceed. Do not create a dependency on completion of the owner leaf when the audit subtask itself can be completed earlier. Audit prerequisites are final acceptance relations only; unrelated changes may be investigated independently. Audit closure requires actual test/evidence, never a plan or status label alone. Explicit gating_leaf_ids distinguish mandatory acceptance conditions from informational related_leaf_ids. In particular AUD-04 optimization does not gate the identity bootstrap; AUD-18 and AUD-19 do. Audit work may be closed on its owner without promoting the owner leaf.",
         "count": 25,
         "status": "all-reported-findings-mapped-not-implementation-accepted",
         "source_state": {
