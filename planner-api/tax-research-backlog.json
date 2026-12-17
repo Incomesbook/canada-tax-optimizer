@@ -1480,7 +1480,7 @@
                 "number": "1.1.5",
                 "title": "Каждый U/C связать с конкретным листом, тестом, доказательством",
                 "status": "partial",
-                "evidence_or_acceptance": "Групповые A/TX/T связи есть, индивидуальная приёмка нет. Аудит 17.12: групповая A/T трассировка есть; полный leaf/test/evidence mapping отсутствует и остаётся открытым. U096 распространяется на все действия.",
+                "evidence_or_acceptance": "Групповые A/TX/T связи есть, индивидуальная приёмка нет. Аудит 17.12: групповая A/T трассировка есть; полный leaf/test/evidence mapping отсутствует и остаётся открытым. U096 распространяется на все действия. Update 17.12: 6effd38 establishes 181 planned leaf/test links and all known 96 U/260 C reverse links; actual individual acceptance and missing history remain open.",
                 "priority": true,
                 "work_scope": "project_governance"
               },
@@ -1550,7 +1550,7 @@
                 "number": "1.3.2",
                 "title": "Привязать действительные документы, приложения, код, версии и доказательства к пунктам; читать карту замечаний один раз в новом чате",
                 "status": "partial",
-                "evidence_or_acceptance": "22 verified document paths, 48 local code/data references, 71 public code links, application port8971 and QA8993; DOM verified planner→Счета и переводы and comparison270/structure287/catalogue. Full historical attachment and per-requirement trace open.",
+                "evidence_or_acceptance": "22 verified document paths, 48 local code/data references, 71 public code links, application port8971 and QA8993; DOM verified planner→Счета и переводы and comparison270/structure287/catalogue. Full historical attachment and per-requirement trace open. Update 17.12: 6effd38 links every leaf to an execution profile, planned test and domain/source candidates. Exact legal source/owner requires review before each write.",
                 "priority": true,
                 "work_scope": "project_governance"
               },
@@ -13717,8 +13717,8 @@
         "1.1.5",
         "1.3.2"
       ],
-      "note": "Map engineering: full candidate leaf DAG, individual known U/C anchors and leaf test plans; semantic review and delivery validation remain open. Application checkpoint retained: 15.1.3 then 4.1.3, 9.3.2; A02 independent research.",
-      "updated_at": "2026-12-17T12:52:32.157388+00:00",
+      "note": "Known-scope map structurally complete, published and browser-verified. Independent semantic and historical closure remain open. Next map review 1.1.5/1.3.2; application checkpoint retained 15.1.3 -> 4.1.3, 9.3.2; A02 independent research.",
+      "updated_at": "2026-12-17T13:03:51.184361+00:00",
       "last_changed": "1.1.5"
     },
     "agent_execution_contract": {
@@ -14072,7 +14072,8 @@
           "9.1.1": [
             "3.1.2",
             "4.2.1",
-            "7.1.3"
+            "7.1.3",
+            "4.2.4"
           ],
           "9.1.2": [
             "3.1.2",
@@ -14125,7 +14126,9 @@
             "9.2.2",
             "9.2.3",
             "9.2.4",
-            "8.1.3"
+            "8.1.3",
+            "9.2.5",
+            "9.2.6"
           ],
           "9.2.8": [
             "9.1.4",
@@ -14156,7 +14159,9 @@
             "6.1.2",
             "8.1.2",
             "9.3.1",
-            "4.2.4"
+            "4.2.4",
+            "2.1.5",
+            "2.3.2"
           ],
           "10.1.1": [
             "7.1.3",
@@ -14249,7 +14254,8 @@
           "11.2.8": [
             "11.2.3",
             "11.2.5",
-            "11.2.7"
+            "11.2.7",
+            "11.3.2"
           ],
           "11.2.9": [
             "11.2.8",
@@ -14361,7 +14367,8 @@
             "12.2.2",
             "12.2.4",
             "12.1.10",
-            "11.2.8"
+            "11.2.8",
+            "12.2.5"
           ],
           "12.2.7": [
             "12.2.6",
@@ -14404,7 +14411,8 @@
             "12.1.10",
             "12.2.7",
             "12.3.8",
-            "10.1.6"
+            "10.1.6",
+            "11.2.9"
           ],
           "13.1.1": [
             "4.1.1"
@@ -14601,7 +14609,7 @@
         },
         "stage_policy": "Coarse A-stage dependencies describe final gates; the leaf DAG describes acceptance prerequisites. Do not require all leaves of a prior stage before independent research or a narrower proven subgate. Tax-only gate precedes cost implementation; provisional ownership enumeration may precede costs. Final leaf accepts preceding applicable gates and its own integrated result; it never depends on itself. No order execution.",
         "leaf_count": 181,
-        "edge_count": 432
+        "edge_count": 440
       },
       "execution_profiles": {
         "1": {
@@ -20426,12 +20434,18 @@
       "map_readiness": {
         "status": "not-accepted",
         "remaining": [
-          "Independent semantic review of every dependency and leaf source/owner, test and acceptance plan",
+          "Independent semantic review of candidate dependency and source/owner choices; no unreviewed writer",
           "Historical chat and attachment reconciliation including inaccessible sources",
-          "Exact source/rule and runtime evidence after implementation",
-          "Generated view and remote/live parity checks"
+          "Exact source/rule, actual tests and runtime evidence required when implementing each leaf"
         ],
-        "structural_scope": "181 leaves with planned tests and complete known U/C anchors; topology, inventory and reference validation."
+        "structural_scope": "181 leaves with planned tests and complete known U/C anchors; topology, inventory and reference validation.",
+        "verified_now": [
+          "Known inventory: 181 leaves, 96 U, 260 C, individual test plans and reverse anchors",
+          "Two graph algorithms validated acyclicity and closure; original statuses preserved",
+          "GitHub 6effd38, generated view exact check, live port 8997 DOM 16 roots and 181 leaves; published candidate delivery verified"
+        ],
+        "semantic_review_scope": "Single engineering review of all leaf titles and explicit predecessor lists; refined cross-entity, applicability, source and cost dependencies. Independent review and exact legal applicability remain open.",
+        "execution_rule": "Known-scope plan is structurally complete and usable for selecting read-only research. Before each write, resolve exact source and owner, confirm candidate dependencies and reviewed preimage. Missing historical scope is not proof of completeness; do not mark whole map accepted."
       }
     }
   }
