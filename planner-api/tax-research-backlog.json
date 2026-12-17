@@ -1517,8 +1517,8 @@
               {
                 "number": "1.2.4",
                 "title": "Автоматическое обновление открытой страницы и честный статус последней связи, сохранить дерево при сбое",
-                "status": "partial",
-                "evidence_or_acceptance": "Pinned GitHub polling configured 60s; local browser retained tree through service restart, public loaded immutable HEAD. Automatic display of a subsequent commit in already-open page still to be confirmed.",
+                "status": "verified",
+                "evidence_or_acceptance": "17.12.2026: actual open browser at 127.0.0.1:8997 changed 73d68cf→0e4f1d7, 13→17 accepted leaves; navCount=1, six map requests, 16 roots preserved after actual controlled service restart. 06:16:36 health matches GitHub main and SHA. Automatic local polling proved; public Pages immutable read separately verified.",
                 "priority": true
               }
             ]
@@ -11050,9 +11050,9 @@
         "4.1.3",
         "15.1.3"
       ],
-      "note": "Карта расширена, условия T00–T19, каталоги с назначением, приложение и ссылки; порт8997 и публичная страница проверены. Следующий обязательный шаг: QA 350 форм при cold start и восстановлении во всех трёх поверхностях, затем юридические условия каждой формы (9.3.2), налоги A09 и автоматизация A02. Не повторять публикацию карты и уже проверенные тесты без изменений.",
-      "updated_at": "2026-12-17T11:15:34.823504+00:00",
-      "last_changed": "15.2.4"
+      "note": "Карта расширена, условия T00–T19, каталоги с назначением, приложение и ссылки; порт8997 и публичная страница проверены. Следующий обязательный шаг: QA 350 форм при cold start и восстановлении во всех трёх поверхностях, затем юридические условия каждой формы (9.3.2), налоги A09 и автоматизация A02. Не повторять публикацию карты и уже проверенные тесты без изменений. Автоматическое получение нового коммита открытой страницей подтверждено.",
+      "updated_at": "2026-12-17T11:17:50.700934+00:00",
+      "last_changed": "1.2.4"
     }
   }
 }
