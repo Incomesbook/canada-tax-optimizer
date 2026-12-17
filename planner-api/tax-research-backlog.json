@@ -8812,7 +8812,7 @@
         ],
         "deferred_policy": "Trading authorization criteria remain separate; planning and execution evidence are not interchangeable. No authorization by mapping.",
         "history_complete": false,
-        "source": "Existing 96 U and 260 C text; proposed individual links do not establish historical completeness or implementation.",
+        "source": "Existing 97 U and 260 C text; proposed individual links do not establish historical completeness or implementation.",
         "book_snapshot": {
           "sha256": "a423fba00fd1865ab3740e19b4d72e00d307d8f9d54035943a5899737ad78c43",
           "bytes": 160245,
@@ -14142,7 +14142,7 @@
         "https://networkx.org/documentation/stable/reference/algorithms/dag.html",
         "https://www.designtokens.org/tr/2025.10/format/"
       ],
-      "coverage": "Все 96 известных U и 260 C сохранены; полнота исторического архива и индивидуальные доказательства остаются открытыми."
+      "coverage": "Все 97 известных U и 260 C сохранены; полнота исторического архива и индивидуальные доказательства остаются открытыми."
     },
     "execution_dependency_review": {
       "schema": "leaf-dependency-review/v1",
@@ -21472,7 +21472,7 @@
         ],
         "structural_scope": "181 leaves with planned tests and complete known U/C anchors; topology, inventory and reference validation.",
         "verified_now": [
-          "Known inventory: 181 leaves, 96 U, 260 C, individual test plans and reverse anchors",
+          "Known inventory: 181 leaves, 97 U, 260 C, individual test plans and reverse anchors",
           "Two graph algorithms validated acyclicity and closure; original statuses preserved",
           "GitHub 6effd38, generated view exact check, live port 8997 DOM 16 roots and 181 leaves; published candidate delivery verified",
           "Independent audit attachment: all 25 normalized findings anchored in existing leaf plans and all 34 exact links accounted for; historical SHA/count fault no longer reproduces in local full suite.",
