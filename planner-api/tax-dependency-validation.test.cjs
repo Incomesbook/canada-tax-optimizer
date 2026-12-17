@@ -230,3 +230,34 @@ test('informational audit relations do not impose unrelated acceptance blockers'
  const b=structuredClone(coordination().b);b.project_coordination.execution_dependency_review.leaf_plan['15.1.2'].audit_obligations[0].gating_leaf_ids.push('16.1.6');
  assert.throws(()=>require('./action-map-live.js').validate(b),/audit gate scope/);
 });
+
+test('revised map preserves old evidence but blocks narrow or audit-open predecessors',()=>{
+ const v=require('./action-map-live.js').validate(coordination().b),p=v.plan;
+ assert.equal(v.ids.get('7.1.1').status,'verified');assert.ok(!p.effectiveVerified.includes('7.1.1'));
+ assert.equal(v.ids.get('14.1.2').status,'verified');assert.ok(p.auditPending('14.1.2').length);assert.ok(!p.effectiveVerified.includes('14.1.2'));
+ assert.ok(p.blockers.get('16.1.1').includes('14.1.2'));
+ assert.equal(p.effectiveVerified.length,15);
+});
+test('phase barriers and historical additions remain distinct from implementation',()=>{
+ const b=coordination().b,r=b.project_coordination.execution_dependency_review,p=require('./action-map-live.js').validate(b).plan;
+ assert.equal(p.graph.edge_count,485);assert.equal(Math.max(...p.levels.values())+1,32);
+ for(const [k,ds] of Object.entries(r.semantic_review.edge_additions))for(const d of ds)assert.ok(p.graph.edges[k].includes(d));
+ for(const k of ['9.1.1','9.1.2','9.1.3','9.1.4']){const seen=new Set(),todo=[...p.graph.edges[k]];while(todo.length){const d=todo.pop();if(seen.has(d))continue;seen.add(d);todo.push(...p.graph.edges[d]);}assert.ok(r.phase_acceptance_contract.pre_A09_required.every(d=>seen.has(d)));}
+ assert.equal(r.history_reconciliation.archive_verification.unique_blobs,459);
+ assert.equal(r.map_readiness.status,'not-accepted');
+ const copy=structuredClone(b);copy.project_coordination.execution_dependency_review.phase_acceptance_contract.pre_A09_required.push('9.2.1');
+ assert.throws(()=>require('./action-map-live.js').validate(copy),/phase gate waits for A09/);
+});
+test('deferred execution cannot be unlocked through an intermediate status',()=>{
+ const {apply}=require('./update-action-status.cjs'),b=structuredClone(coordination().b),req={number:'16.1.6',note:'fixture',evidence:'fixture'};
+ for(const status of ['partial','open','verified'])assert.throws(()=>apply(b,{...req,status}),/separate authorization/);
+ const leaf=b.project_coordination.master_actions.flatMap(a=>a.children.flatMap(g=>g.children)).find(x=>x.number==='16.1.6');leaf.status='partial';
+ assert.throws(()=>require('./action-map-live.js').validate(b),/separate authorization/);
+});
+test('history and independent review cannot be declared complete without evidence',()=>{
+ const live=require('./action-map-live.js'),b=structuredClone(coordination().b),c=b.project_coordination,r=c.execution_dependency_review;
+ c.requirement_trace.history_complete=true;c.requirement_trace.leaf_trace_policy.history_complete=true;
+ assert.throws(()=>live.validate(b),/history completion evidence/);
+ c.requirement_trace.history_complete=false;c.requirement_trace.leaf_trace_policy.history_complete=false;r.candidate_graph.status='semantic-reviewed';
+ assert.throws(()=>live.validate(b),/independent semantic review evidence/);
+});

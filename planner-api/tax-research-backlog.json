@@ -3525,7 +3525,7 @@
     },
     "historical_coverage": {
       "status": "partial",
-      "known": "Existing MAP and notes cover portions of November 18 through December 16; complete history and source list not established.",
+      "known": "Earlier November material recovered in part; early master and three chat views reconciled; full chronological corpus still not established.",
       "privacy": "Private conversation IDs, taxpayer data and local paths stay outside public repository."
     },
     "release_policy": "Single writer, pinned source/commit, reversible non-force publication, candidate validation, remote readback and separate runtime checks. Novel legal semantics require reviewed evidence.",
@@ -5748,7 +5748,8 @@
           "status": "mapped-not-accepted",
           "planned_leaf_ids": [
             "10.1.3",
-            "11.2.5"
+            "11.2.5",
+            "12.3.9"
           ],
           "leaf_trace_status": "candidate-not-accepted",
           "verification_contract": "Evidence per target leaf: exact source/rule and snapshot, actual test ID and result, runtime where applicable; no acceptance from mapping alone.",
@@ -5761,7 +5762,8 @@
           "status": "mapped-not-accepted",
           "planned_leaf_ids": [
             "12.1.7",
-            "12.1.8"
+            "12.1.8",
+            "12.3.9"
           ],
           "leaf_trace_status": "candidate-not-accepted",
           "verification_contract": "Evidence per target leaf: exact source/rule and snapshot, actual test ID and result, runtime where applicable; no acceptance from mapping alone.",
@@ -5964,7 +5966,8 @@
           "status": "mapped-not-accepted",
           "planned_leaf_ids": [
             "12.1.7",
-            "12.1.8"
+            "12.1.8",
+            "12.3.9"
           ],
           "leaf_trace_status": "candidate-not-accepted",
           "verification_contract": "Evidence per target leaf: exact source/rule and snapshot, actual test ID and result, runtime where applicable; no acceptance from mapping alone.",
@@ -6049,7 +6052,8 @@
           "criterion": "Частичные исполнения и модификации рассчитываются по реальным тарифам",
           "status": "mapped-not-accepted",
           "planned_leaf_ids": [
-            "12.3.2"
+            "12.3.2",
+            "12.3.8"
           ],
           "leaf_trace_status": "candidate-not-accepted",
           "verification_contract": "Evidence per target leaf: exact source/rule and snapshot, actual test ID and result, runtime where applicable; no acceptance from mapping alone.",
@@ -7476,7 +7480,8 @@
           "criterion": "Окупаемость юридической структуры рассчитана",
           "status": "mapped-not-accepted",
           "planned_leaf_ids": [
-            "12.3.9"
+            "12.3.9",
+            "11.2.7"
           ],
           "leaf_trace_status": "candidate-not-accepted",
           "verification_contract": "Evidence per target leaf: exact source/rule and snapshot, actual test ID and result, runtime where applicable; no acceptance from mapping alone.",
@@ -8220,7 +8225,8 @@
           "status": "mapped-not-accepted",
           "planned_leaf_ids": [
             "12.2.6",
-            "12.1.8"
+            "12.1.8",
+            "12.3.9"
           ],
           "leaf_trace_status": "candidate-not-accepted",
           "verification_contract": "Evidence per target leaf: exact source/rule and snapshot, actual test ID and result, runtime where applicable; no acceptance from mapping alone.",
@@ -8770,9 +8776,9 @@
         "history_complete": false,
         "source": "Existing 96 U and 260 C text; proposed individual links do not establish historical completeness or implementation.",
         "book_snapshot": {
-          "sha256": "b14c70cc4fdbac103186b078a9041f9c061b047df559c6a9c0fc40bd82daacdf",
-          "bytes": 149424,
-          "lines": 1805,
+          "sha256": "dfc8a66ae169c7593ab054fb16d212c90157b27803a282d6abfdad569ea82a48",
+          "bytes": 153663,
+          "lines": 1820,
           "U": 96,
           "C": 260,
           "scope": "ID inventory and criterion-text parity; history and full semantic reading not certified"
@@ -9208,7 +9214,7 @@
       "history_scope": {
         "requested": "2026-11-12—2026-12-17",
         "status": "partial",
-        "evidence": "Доступные выдержки из памяти проектов 25/29/30 ноября, 2–14 декабря; ранее восстановленные 54 источника/117 ссылок, 94 U и 260 C. Прочитаны байты до EOF четырёх локальных документов; это не доказательство полного смыслового чтения всех чатов. MCP Next Chart: 3 сентябрьских памяти, 0 handoff; полные чаты 12–24 ноября и часть других дат/вложений недоступны. Не закрывать history gate. Дополнительный поиск: 17 выдержек 02–16.12 и один файл от 16.12 с условиями RC4018; не полный архив. Исторические решения о 48 расходных полях, лимитах/балансах и графиках сохранены как задачи."
+        "evidence": "Доступные выдержки из памяти проектов 25/29/30 ноября, 2–14 декабря; ранее восстановленные 54 источника/117 ссылок, 94 U и 260 C. Прочитаны байты до EOF четырёх локальных документов; это не доказательство полного смыслового чтения всех чатов. MCP Next Chart: 3 сентябрьских памяти, 0 handoff; полные чаты 12–24 ноября и часть других дат/вложений недоступны. Не закрывать history gate. Дополнительный поиск: 17 выдержек 02–16.12 и один файл от 16.12 с условиями RC4018; не полный архив. Исторические решения о 48 расходных полях, лимитах/балансах и графиках сохранены как задачи. Дополнительно: полностью прочитан ранний мастер-документ от 19.11 (235 строк), открыты три ранних чата (29 видимых записей), проверены 507 записей / 459 Git-объектов архива. Полнота истории не доказана."
       },
       "statistics": {
         "unit": "unique executable leaf, equal weight; deferred excluded",
@@ -10075,8 +10081,8 @@
             "title": "Карта замечаний — читать целиком один раз в новом чате",
             "section": "1",
             "policy": "read-on-new-chat",
-            "sha256": "b14c70cc4fdbac103186b078a9041f9c061b047df559c6a9c0fc40bd82daacdf",
-            "bytes": 149424
+            "sha256": "dfc8a66ae169c7593ab054fb16d212c90157b27803a282d6abfdad569ea82a48",
+            "bytes": 153663
           },
           {
             "root": "S019",
@@ -13716,11 +13722,10 @@
       "active": [
         "1.1.5",
         "1.3.2",
-        "2.1.5",
-        "15.1.3"
+        "1.3.3"
       ],
-      "note": "Independent audit incorporated into existing leaf plans; 25 findings, 34 exact links; A02 upstream 158 events, 3 unavailable sources. Map structural plan known scope; application next 15.1.3 -> 4.1.3, then 9.3.2; A02 read-only parallel. Pending semantic/history closure.",
-      "updated_at": "2026-12-17T13:14:22.285168+00:00",
+      "note": "Map first: historical recovery and semantic dependency refinement; independent review and missing history remain open. Application implementation not started.",
+      "updated_at": "2026-12-17T13:57:53.047535+00:00",
       "last_changed": "1.1.5"
     },
     "agent_execution_contract": {
@@ -13967,7 +13972,8 @@
           ],
           "4.2.4": [
             "4.2.1",
-            "2.1.3"
+            "2.1.3",
+            "4.1.5"
           ],
           "4.2.5": [
             "4.1.4",
@@ -14069,27 +14075,64 @@
           ],
           "8.1.5": [
             "8.1.3",
-            "8.1.4"
+            "8.1.4",
+            "9.2.7"
           ],
           "9.1.1": [
             "3.1.2",
             "4.2.1",
             "7.1.3",
-            "4.2.4"
+            "4.2.4",
+            "1.1.5",
+            "3.1.3",
+            "4.1.3",
+            "5.1.4",
+            "6.1.4",
+            "7.1.6",
+            "8.1.3",
+            "8.1.4"
           ],
           "9.1.2": [
             "3.1.2",
             "7.1.2",
-            "8.1.2"
+            "8.1.2",
+            "1.1.5",
+            "3.1.3",
+            "4.1.3",
+            "4.2.4",
+            "5.1.4",
+            "6.1.4",
+            "7.1.6",
+            "8.1.3",
+            "8.1.4"
           ],
           "9.1.3": [
             "3.1.2",
             "7.1.3",
-            "5.1.2"
+            "5.1.2",
+            "1.1.5",
+            "3.1.3",
+            "4.1.3",
+            "4.2.4",
+            "5.1.4",
+            "6.1.4",
+            "7.1.6",
+            "8.1.3",
+            "8.1.4"
           ],
           "9.1.4": [
             "7.1.5",
-            "7.1.4"
+            "7.1.4",
+            "1.1.5",
+            "3.1.2",
+            "3.1.3",
+            "4.1.3",
+            "4.2.4",
+            "5.1.4",
+            "6.1.4",
+            "7.1.6",
+            "8.1.3",
+            "8.1.4"
           ],
           "9.2.1": [
             "9.1.2",
@@ -14163,7 +14206,9 @@
             "9.3.1",
             "4.2.4",
             "2.1.5",
-            "2.3.2"
+            "2.3.2",
+            "3.1.2",
+            "3.1.3"
           ],
           "10.1.1": [
             "7.1.3",
@@ -14303,7 +14348,8 @@
           ],
           "12.1.1": [
             "9.2.9",
-            "2.1.3"
+            "2.1.3",
+            "10.1.6"
           ],
           "12.1.2": [
             "12.1.1"
@@ -14506,7 +14552,8 @@
             "10.1.6"
           ],
           "14.1.4": [
-            "14.1.3"
+            "14.1.3",
+            "11.2.12"
           ],
           "14.1.5": [
             "14.1.3"
@@ -14526,7 +14573,8 @@
             "14.1.5",
             "14.1.6",
             "14.1.7",
-            "1.1.5"
+            "1.1.5",
+            "15.1.6"
           ],
           "15.1.1": [],
           "15.1.2": [
@@ -14548,7 +14596,9 @@
           ],
           "15.1.6": [
             "15.1.5",
-            "14.1.7"
+            "14.1.7",
+            "14.1.4",
+            "14.1.5"
           ],
           "15.1.7": [
             "1.2.3",
@@ -14611,7 +14661,7 @@
         },
         "stage_policy": "Coarse A-stage dependencies describe final gates; the leaf DAG describes acceptance prerequisites. Do not require all leaves of a prior stage before independent research or a narrower proven subgate. Tax-only gate precedes cost implementation; provisional ownership enumeration may precede costs. Final leaf accepts preceding applicable gates and its own integrated result; it never depends on itself. No order execution.",
         "leaf_count": 181,
-        "edge_count": 440
+        "edge_count": 485
       },
       "execution_profiles": {
         "1": {
@@ -14923,7 +14973,7 @@
         },
         "1.1.5": {
           "testId": "PLAN-1.1.5",
-          "test_and_expected": "Enumerate U/C and leaf IDs; check both directions, source/rule/test targets and evidence; deliberately remove a link and require a failed gate.",
+          "test_and_expected": "Enumerate U/C and leaf IDs; check both directions, source/rule/test targets and evidence; deliberately remove a link and require a failed gate. Map acceptance: known U/C to specific leaf, planned test, evidence target and reverse anchor; actual test execution and final proof belong to 14.1.8 and 16.1.1. History completeness remains a distinct condition.",
           "status": "planned-not-executed",
           "profile": "1",
           "domainIds": [],
@@ -14993,7 +15043,7 @@
         },
         "1.3.2": {
           "testId": "PLAN-1.3.2",
-          "test_and_expected": "Resolve each source/code/document locator and hash; verify selected leaf shows relevant U/C and real path; planned target remains labeled.",
+          "test_and_expected": "Resolve each source/code/document locator and hash; verify selected leaf shows relevant U/C and real path; planned target remains labeled. Map acceptance verifies source/document/code locators and scope; legal applicability and actual runtime proof are later leaf acceptance, not map-design prerequisites.",
           "status": "planned-not-executed",
           "profile": "1",
           "domainIds": [],
@@ -16016,7 +16066,7 @@
         },
         "4.1.5": {
           "testId": "PLAN-4.1.5",
-          "test_and_expected": "Reconcile historical unresolved form/code links and 52+52 combinations; evidence for each mapping or explicit unresolved, no fabricated code.",
+          "test_and_expected": "Reconcile historical unresolved form/code links and 52+52 combinations; evidence for each mapping or explicit unresolved, no fabricated code. Reconcile historical QA ELF lifecycle fix against current deployment: 135 unassigned active candidates (118 NUANS,14 ELF,3 REQ-QC), 18 inactive references, 46 unlinked forms and 304 linked applicability; preserve 48 T3. Counts are historical baseline, recompute current.",
           "status": "planned-not-executed",
           "profile": "4",
           "domainIds": [
@@ -16151,7 +16201,7 @@
         },
         "4.2.4": {
           "testId": "PLAN-4.2.4",
-          "test_and_expected": "Compare substantive CRA/T3/ELF/NUANS rule predicates with names and EFILE constraints; reject label-only eligibility.",
+          "test_and_expected": "Compare substantive CRA/T3/ELF/NUANS rule predicates with names and EFILE constraints; reject label-only eligibility. Test substantive eligibility with EFILE restrictions separately; never infer tax applicability solely from legal-form name, classification or registration.",
           "status": "planned-not-executed",
           "profile": "4",
           "domainIds": [
@@ -16369,7 +16419,7 @@
         },
         "5.1.5": {
           "testId": "PLAN-5.1.5",
-          "test_and_expected": "Toggle each applicable descendant, verify actual source-backed rule and tax delta or documented non-effect across consumers; no checkbox-only pass.",
+          "test_and_expected": "Toggle each applicable descendant, verify actual source-backed rule and tax delta or documented non-effect across consumers; no checkbox-only pass. Before A09 establish source-backed input/predicate/descendant contract; final monetary parity acceptance follows A09 component calculation. Do not require final money before implementing its producer.",
           "status": "planned-not-executed",
           "profile": "5",
           "domainIds": [
@@ -16527,7 +16577,7 @@
         },
         "6.1.5": {
           "testId": "PLAN-6.1.5",
-          "test_and_expected": "Switch AUTO/manual and every applicable child; legal constraints remain; verify same resolved monetary delta or explained non-effect in all panels.",
+          "test_and_expected": "Switch AUTO/manual and every applicable child; legal constraints remain; verify same resolved monetary delta or explained non-effect in all panels. Before A09 establish AUTO/manual fact/predicate/descendant contract; final monetary parity acceptance follows A09 component calculation.",
           "status": "planned-not-executed",
           "profile": "6",
           "domainIds": [
@@ -16858,7 +16908,7 @@
         },
         "8.1.5": {
           "testId": "PLAN-8.1.5",
-          "test_and_expected": "Multi-province and multi-entity dated case; reconcile allocation, return amounts, source-income ownership and no duplicate income.",
+          "test_and_expected": "Multi-province and multi-entity dated case; reconcile allocation, return amounts, source-income ownership and no duplicate income. Before A09 establish geographic/source-income allocation facts and predicates; final return/monetary reconciliation follows the tax producer. Never declare a tax outcome from allocation alone.",
           "status": "planned-not-executed",
           "profile": "8",
           "domainIds": [
@@ -17005,7 +17055,7 @@
         },
         "9.1.4": {
           "testId": "PLAN-9.1.4",
-          "test_and_expected": "Capital-mode principal remains principal; only realized taxable events, ACB, losses and timing produce calculated tax; no artificial base.",
+          "test_and_expected": "Capital-mode principal remains principal; only realized taxable events, ACB, losses and timing produce calculated tax; no artificial base. Distinguish capital/inventory, realized/unrealized, FX CAD FMV and same-owner transfers; assess law by fact/date; never infer taxable event merely from movement.",
           "status": "planned-not-executed",
           "profile": "9",
           "domainIds": [
@@ -17036,7 +17086,7 @@
         },
         "9.2.1": {
           "testId": "PLAN-9.2.1",
-          "test_and_expected": "CCPC and non-CCPC, SBD/AAII/capital, association, passive/refundable tax; test threshold and control changes, independent returns.",
+          "test_and_expected": "CCPC and non-CCPC, SBD/AAII/capital, association, passive/refundable tax; test threshold and control changes, independent returns. Separate active/passive, CCPC eligibility, GRIP/CDA/RDTOH/Part IV, SBD grind and shareholder loan facts; no flat assumed corporation benefit.",
           "status": "planned-not-executed",
           "profile": "9",
           "domainIds": [
@@ -17207,7 +17257,7 @@
         },
         "9.2.6": {
           "testId": "PLAN-9.2.6",
-          "test_and_expected": "Regulated finance/ULC/professional/special and registered plans; validate typed eligibility, limits, contributions, withdrawals and tax.",
+          "test_and_expected": "Regulated finance/ULC/professional/special and registered plans; validate typed eligibility, limits, contributions, withdrawals and tax. TFSA/RRSP qualified investment, business activity and withdrawal rules must be proven, not presumed exempt; actual account permissions separate.",
           "status": "planned-not-executed",
           "profile": "9",
           "domainIds": [
@@ -17245,7 +17295,7 @@
         },
         "9.2.7": {
           "testId": "PLAN-9.2.7",
-          "test_and_expected": "Multiple entities with salary/dividend, intercompany transfers, foreign credit and TOSI/attribution; reconcile ownership and tax ledger.",
+          "test_and_expected": "Multiple entities with salary/dividend, intercompany transfers, foreign credit and TOSI/attribution; reconcile ownership and tax ledger. Model trust/HoldCo/OpCo, owner remuneration, dividend/loan and TOSI/GAAR conditions; avoid double tax/income, include future tax obligations.",
           "status": "planned-not-executed",
           "profile": "9",
           "domainIds": [
@@ -17577,7 +17627,7 @@
         },
         "10.1.4": {
           "testId": "PLAN-10.1.4",
-          "test_and_expected": "Reproduce both historical 78540.28 and about 91000 only if identical source inputs recoverable; isolate differences, no forced match.",
+          "test_and_expected": "Reproduce both historical 78540.28 and about 91000 only if identical source inputs recoverable; isolate differences, no forced match. First isolate comparable tax-only facts, year and assumptions; final after-cost comparison belongs to 12.3.9 and 16.1.4. Unrecoverable historic inputs stay unresolved.",
           "status": "planned-not-executed",
           "profile": "10",
           "domainIds": [
@@ -17976,7 +18026,7 @@
         },
         "11.2.2": {
           "testId": "PLAN-11.2.2",
-          "test_and_expected": "Exercise ownership graph for shares, votes, control, association, family, trust/partnership, OpCo/HoldCo and nonresident; no illegal cycles.",
+          "test_and_expected": "Exercise ownership graph for shares, votes, control, association, family, trust/partnership, OpCo/HoldCo and nonresident; no illegal cycles. Test entity/owner/control/beneficial ownership, custody versus ownership, asset/liability/reserve, and incorporation/closure costs; no inferred entity benefit.",
           "status": "planned-not-executed",
           "profile": "11",
           "domainIds": [
@@ -18196,7 +18246,7 @@
         },
         "11.2.7": {
           "testId": "PLAN-11.2.7",
-          "test_and_expected": "Verify asset protection, liability, control and legal exceptions by jurisdiction and contract/sector facts; unresolved risks explicit.",
+          "test_and_expected": "Verify asset protection, liability, control and legal exceptions by jurisdiction and contract/sector facts; unresolved risks explicit. Test actual cash timing, transfer/loan/withdrawal constraints, tax deferral versus permanent savings and transition/closure sensitivity.",
           "status": "planned-not-executed",
           "profile": "11",
           "domainIds": [
@@ -18712,7 +18762,7 @@
         },
         "12.1.1": {
           "testId": "PLAN-12.1.1",
-          "test_and_expected": "After tax gate, inventory official FED+13 and applicable municipal/sector obligations per 350 form ID; every entry has authority/status.",
+          "test_and_expected": "After tax gate, inventory official FED+13 and applicable municipal/sector obligations per 350 form ID; every entry has authority/status. Official obligations and fee source inventory may be researched read-only in parallel; full cost-layer acceptance follows the completed A10 tax baseline.",
           "status": "planned-not-executed",
           "profile": "12",
           "domainIds": [
@@ -18870,7 +18920,7 @@
         },
         "12.1.7": {
           "testId": "PLAN-12.1.7",
-          "test_and_expected": "Verify registration/renewal/name/licence/permit/audit obligations and lawful exceptions by form, jurisdiction and period.",
+          "test_and_expected": "Verify registration/renewal/name/licence/permit/audit obligations and lawful exceptions by form, jurisdiction and period. Include registration, annual filings, incorporation, dissolution/transition and other applicable provincial/municipal charges.",
           "status": "planned-not-executed",
           "profile": "12",
           "domainIds": [
@@ -19065,7 +19115,7 @@
         },
         "12.2.3": {
           "testId": "PLAN-12.2.3",
-          "test_and_expected": "Verify actual public bank/broker/exchange/service account terms, currencies and lawful eligibility; distinguish candidate vs opened account.",
+          "test_and_expected": "Verify actual public bank/broker/exchange/service account terms, currencies and lawful eligibility; distinguish candidate vs opened account. Preserve account/venue/product eligibility by actual region, product, margin, funding and account terms; no geographic restriction bypass.",
           "status": "planned-not-executed",
           "profile": "12",
           "domainIds": [
@@ -19164,7 +19214,7 @@
         },
         "12.2.6": {
           "testId": "PLAN-12.2.6",
-          "test_and_expected": "Compare lawful account/funding/transfer paths and risks with identical gross/tax/expense inputs; reject unavailable product and unfunded route.",
+          "test_and_expected": "Compare lawful account/funding/transfer paths and risks with identical gross/tax/expense inputs; reject unavailable product and unfunded route. Separate own custody, venue custody, vault/collateral, approvals, reserves and frozen/withdrawal risks; preserve provenance of financial commitments.",
           "status": "planned-not-executed",
           "profile": "12",
           "domainIds": [
@@ -19261,7 +19311,7 @@
         },
         "12.3.2": {
           "testId": "PLAN-12.3.2",
-          "test_and_expected": "Check per-account fee matrix by currency, market, side, order, holding, subscription, spread, borrow and custody; aggregate exact full cost.",
+          "test_and_expected": "Check per-account fee matrix by currency, market, side, order, holding, subscription, spread, borrow and custody; aggregate exact full cost. Historical benchmark: 10 cases x 6 positions x 18 routes; 0/1/3/6 fills and 24/48/72h. Model each position using observed/qualified inputs only: fixed/minimum, spread/slippage, gas/approval/revoke/cancel, bridge/transfer/token charges, nominal vs collateral, borrow/funding and FX. No new orders.",
           "status": "planned-not-executed",
           "profile": "12",
           "domainIds": [
@@ -19447,7 +19497,7 @@
         },
         "12.3.8": {
           "testId": "PLAN-12.3.8",
-          "test_and_expected": "Read existing S017/S018 tariff/bridge data and simulate planning only; compare imported keys, fees and expected output; no orders.",
+          "test_and_expected": "Read existing S017/S018 tariff/bridge data and simulate planning only; compare imported keys, fees and expected output; no orders. Distinguish cancellation/no fill, partial fill, repeat, actual fill quantity and touch versus fill; preserve historical execution assumptions as planning inputs. Trading implementation remains 16.1.6 deferred.",
           "status": "planned-not-executed",
           "profile": "12",
           "domainIds": [
@@ -19478,7 +19528,7 @@
         },
         "12.3.9": {
           "testId": "PLAN-12.3.9",
-          "test_and_expected": "End-to-end cost-inclusive annual scenario from one goal and exact accounts/route; all applicable payments, FX, finance and tax effects reconciled.",
+          "test_and_expected": "End-to-end cost-inclusive annual scenario from one goal and exact accounts/route; all applicable payments, FX, finance and tax effects reconciled. Compare cash-flow after tax and full costs, future years, deferral, transition/closure, funding, actual versus assumed prices; missing evidence cannot select winner.",
           "status": "planned-not-executed",
           "profile": "12",
           "domainIds": [
@@ -19617,7 +19667,7 @@
         },
         "13.1.4": {
           "testId": "PLAN-13.1.4",
-          "test_and_expected": "Same scenario shows baseline and condition-aware P/F/TOTAL/LEFT, explicit ND reasons, separate CPP/cash/costs, no false zero.",
+          "test_and_expected": "Same scenario shows baseline and condition-aware P/F/TOTAL/LEFT, explicit ND reasons, separate CPP/cash/costs, no false zero. Tax result can be verified before A12; full cost/after-cost rows remain explicitly unresolved until their producers accepted.",
           "status": "planned-not-executed",
           "profile": "13",
           "domainIds": [
@@ -19689,7 +19739,7 @@
         },
         "13.2.1": {
           "testId": "PLAN-13.2.1",
-          "test_and_expected": "Preserve five blocks and one goal input; annual model and AUTO respond consistently without new duplicated calculator.",
+          "test_and_expected": "Preserve five blocks and one goal input; annual model and AUTO respond consistently without new duplicated calculator. Preserve historical compact top five blocks, especially 1-3, one Money/debts/loans frame; retain all existing fields/calculations and V6 visual conventions.",
           "status": "planned-not-executed",
           "profile": "13",
           "domainIds": [
@@ -19777,7 +19827,7 @@
         },
         "13.2.5": {
           "testId": "PLAN-13.2.5",
-          "test_and_expected": "Real browser exercise all menus, filters, profiles and failure states at multiple widths; preserve focus, state, accessibility and screenshot evidence.",
+          "test_and_expected": "Real browser exercise all menus, filters, profiles and failure states at multiple widths; preserve focus, state, accessibility and screenshot evidence. Verify edit panel, scenario selection, checkboxes, save/cancel/return and clear behavior; clear must preserve market settings where specified; no lost fields.",
           "status": "planned-not-executed",
           "profile": "13",
           "domainIds": [
@@ -20138,7 +20188,7 @@
         },
         "14.1.4": {
           "testId": "PLAN-14.1.4",
-          "test_and_expected": "Run 500+ substantive unique scenarios with distinct inputs, expected and source; deduplicate equivalent repetitions, quantify coverage.",
+          "test_and_expected": "Run 500+ substantive unique scenarios with distinct inputs, expected and source; deduplicate equivalent repetitions, quantify coverage. Reuse one canonical deduplicated 500+ case suite including 11.2.12; separate distinct expected results and coverage from mere repetitions.",
           "status": "planned-not-executed",
           "profile": "14",
           "domainIds": [
@@ -20300,7 +20350,7 @@
         },
         "14.1.7": {
           "testId": "PLAN-14.1.7",
-          "test_and_expected": "QA browser/visual, source failure/recovery/stale/mismatch, measured performance and rollback; record exact runtime build, not just unit tests.",
+          "test_and_expected": "QA browser/visual, source failure/recovery/stale/mismatch, measured performance and rollback; record exact runtime build, not just unit tests. Pre-release QA acceptance on exact candidate build; post-release three-surface verification belongs to 16.1.5.",
           "status": "planned-not-executed",
           "profile": "14",
           "domainIds": [
@@ -20354,7 +20404,7 @@
         },
         "14.1.8": {
           "testId": "PLAN-14.1.8",
-          "test_and_expected": "Enumerate source-to-rule-to-fact-to-tax-to-ledger-to-UI and every applicable U/C; evidence gate rejects missing source/test/result.",
+          "test_and_expected": "Enumerate source-to-rule-to-fact-to-tax-to-ledger-to-UI and every applicable U/C; evidence gate rejects missing source/test/result. Actual U/C evidence and source-rule-fact-result chain, including delivered release, not a prerequisite for the design-only trace gate.",
           "status": "planned-not-executed",
           "profile": "14",
           "domainIds": [
@@ -20599,7 +20649,7 @@
         },
         "15.1.6": {
           "testId": "PLAN-15.1.6",
-          "test_and_expected": "After QA gates, publish only validated versioned public bundle; verify remote commit, runtime SRI/hash, and no private data.",
+          "test_and_expected": "After QA gates, publish only validated versioned public bundle; verify remote commit, runtime SRI/hash, and no private data. Final release requires independent reference cases and scenario suite, without delaying separately qualified component delivery.",
           "status": "planned-not-executed",
           "profile": "15",
           "domainIds": [
@@ -20673,7 +20723,7 @@
         },
         "16.1.1": {
           "testId": "PLAN-16.1.1",
-          "test_and_expected": "Verify all prior applicable gate evidence and final integrated result; no self-dependency, no deferred trading counted as complete.",
+          "test_and_expected": "Verify all prior applicable gate evidence and final integrated result; no self-dependency, no deferred trading counted as complete. Final closure follows the preceding 15 stages and its own separate subchecks; no self-dependency or deferred execution counted.",
           "status": "planned-not-executed",
           "profile": "16",
           "domainIds": [
@@ -20943,7 +20993,7 @@
         },
         "16.1.6": {
           "testId": "PLAN-16.1.6",
-          "test_and_expected": "No trading or broker execution; preserve separate authorization criteria and require explicit future approval before any implementation.",
+          "test_and_expected": "No trading or broker execution; preserve separate authorization criteria and require explicit future approval before any implementation. Historical execution-only requirements preserved: 150 unique assets, real product and regional eligibility, offline cold-wallet lifecycle, six original strategy levels and order/TP semantics. No trading, signing, broker implementation or strategy changes without separate explicit authorization; financial planning inputs stay A11/A12.",
           "status": "planned-not-executed",
           "profile": "16",
           "domainIds": [],
@@ -21012,9 +21062,9 @@
       "map_readiness": {
         "status": "not-accepted",
         "remaining": [
-          "Full historical chat/attachment reconciliation (previously inaccessible corpus).",
-          "Independent semantic review of candidate graph/precise legal source and owner choices; independent code audit is not a graph review.",
-          "Before accepting any leaf close its applicable audit obligations and actual tests; do not confuse map planning with application implementation."
+          "Complete historical transcript/attachment reconciliation (partial recovery recorded).",
+          "Independent semantic graph/owner/source review; second self-review refined phase boundaries and dependencies.",
+          "Actual implementation evidence is separate from map-design acceptance; no application writes before map acceptance or separate explicit scope approval."
         ],
         "structural_scope": "181 leaves with planned tests and complete known U/C anchors; topology, inventory and reference validation.",
         "verified_now": [
@@ -21022,10 +21072,11 @@
           "Two graph algorithms validated acyclicity and closure; original statuses preserved",
           "GitHub 6effd38, generated view exact check, live port 8997 DOM 16 roots and 181 leaves; published candidate delivery verified",
           "Independent audit attachment: all 25 normalized findings anchored in existing leaf plans and all 34 exact links accounted for; historical SHA/count fault no longer reproduces in local full suite.",
-          "Strict new-leaf acceptance writer requires all ancestors, applicable audit closure and structured evidence; synthetic negative/positive tests passed locally."
+          "Strict new-leaf acceptance writer requires all ancestors, applicable audit closure and structured evidence; synthetic negative/positive tests passed locally.",
+          "Historical archive: 507 entries / 459 distinct Git blobs verified; new early project requirements incorporated into existing plans, scope kept deferred where required."
         ],
         "semantic_review_scope": "Single engineering review of all leaf titles and explicit predecessor lists; refined cross-entity, applicability, source and cost dependencies. Independent review and exact legal applicability remain open.",
-        "execution_rule": "Known-scope plan is structurally complete and usable for selecting read-only research. Before each write, resolve exact source and owner, confirm candidate dependencies and reviewed preimage. Missing historical scope is not proof of completeness; do not mark whole map accepted.",
+        "execution_rule": "Map design first; application implementation only after map acceptance or separate explicit approval of bounded scope. Read-only research independent. A01-A08 preparatory fact/source/identity/predicate gates precede A09 monetary implementation; later integration checks are not prerequisites of their producers.",
         "audit_attachment_coverage": {
           "findings": 25,
           "links": 34,
@@ -21040,7 +21091,7 @@
             "historical_criteria": 260,
             "audit_obligations": 25,
             "audit_links": 34,
-            "dag_edges": 440,
+            "dag_edges": 485,
             "cycles": 0
           },
           "limits": "Known-scope planning only; legal and runtime implementation evidence is gathered during each action. Full historical corpus and independent semantic review remain unaccepted. Do not treat ready candidates as authorization."
@@ -21107,6 +21158,165 @@
           ],
           "legal_interpretation_complete": false,
           "production_eligible": false
+        }
+      },
+      "phase_acceptance_contract": {
+        "policy": "Map design first; application implementation only after map acceptance or separate explicit approval of bounded scope. Read-only research independent. A01-A08 preparatory fact/source/identity/predicate gates precede A09 monetary implementation; later integration checks are not prerequisites of their producers. The four A09 monetary roots carry explicit transitive prerequisite closure; 8.1.5 final allocation reconciliation follows 9.2.7.",
+        "pre_A09_required": [
+          "1.1.5",
+          "1.3.2",
+          "4.1.3",
+          "4.2.4",
+          "5.1.3",
+          "5.1.4",
+          "6.1.3",
+          "6.1.4",
+          "8.1.3",
+          "8.1.4",
+          "3.1.2",
+          "3.1.3",
+          "7.1.6"
+        ],
+        "late_integration": [
+          "4.2.5",
+          "5.1.5",
+          "6.1.5",
+          "8.1.5"
+        ],
+        "post_tax_cost_gate": "12.1.1 final acceptance after 10.1.6; earlier cost-source discovery is read-only.",
+        "post_release": "16.1.5 follows 15.1.6; 14.1.8 reconciles delivered evidence.",
+        "deferred": "16.1.6 cannot be promoted under current scope."
+      },
+      "history_reconciliation": {
+        "status": "partial-recovered-not-complete",
+        "period": "2026-11-12 through 2026-12-17",
+        "new_evidence": [
+          "Early 19 November master document: all 235 lines reviewed; financial planning and deferred execution scope separated.",
+          "Three early conversations opened in authorized UI; 18 user and 11 assistant visible message records collected; two reached both displayed ends, earliest chat still indicated older messages. Full long messages and attachments not all semantically reviewed.",
+          "December 16 handoff header reviewed; 99,970-line document, 10 appendices inventoried; exact archived Git tree and blob verification independently rerun."
+        ],
+        "archive_verification": {
+          "file_entries": 507,
+          "unique_blobs": 459,
+          "json_parsed": 369,
+          "python_ast_parsed": 37,
+          "mismatches": 0,
+          "archive_sha256": "02006f911d6b2cd2e44bb163bfeebad6ec63ccf66ef04bca0e9e6ac0d0767c48"
+        },
+        "remaining": [
+          "Full chronological user/assistant messages and attachments for all relevant chats not established; missing earliest pages and other corpus.",
+          "No complete fresh semantic audit of all repository code or every archived URI."
+        ],
+        "privacy": "Original private links, file identifiers and transcripts stay in local documentation; only normalized project requirements here."
+      },
+      "semantic_review": {
+        "status": "self-reviewed-refined-independent-review-pending",
+        "scope": "Second engineering pass against current leaf titles, dependencies, 96 U/260 C and recovered historical requirements; explicit acceptance phase boundaries and selected missing edges. Not an independent external review.",
+        "edge_additions": {
+          "4.2.4": [
+            "4.1.5"
+          ],
+          "9.3.2": [
+            "3.1.2",
+            "3.1.3"
+          ],
+          "12.1.1": [
+            "10.1.6"
+          ],
+          "14.1.4": [
+            "11.2.12"
+          ],
+          "15.1.6": [
+            "14.1.4",
+            "14.1.5"
+          ],
+          "14.1.8": [
+            "15.1.6"
+          ]
+        },
+        "leaf_notes": [
+          "1.1.5",
+          "1.3.2",
+          "10.1.4",
+          "11.2.2",
+          "11.2.7",
+          "12.1.1",
+          "12.1.7",
+          "12.2.3",
+          "12.2.6",
+          "12.3.2",
+          "12.3.8",
+          "12.3.9",
+          "13.1.4",
+          "13.2.1",
+          "13.2.5",
+          "14.1.4",
+          "14.1.7",
+          "14.1.8",
+          "15.1.6",
+          "16.1.1",
+          "16.1.6",
+          "4.1.5",
+          "4.2.4",
+          "5.1.5",
+          "6.1.5",
+          "8.1.5",
+          "9.1.4",
+          "9.2.1",
+          "9.2.6",
+          "9.2.7"
+        ],
+        "reviewed_base_commit": "4be61822507e0789e4bfb4c8fcf280d3215a0445",
+        "edge_count": 485,
+        "waves": 32,
+        "phase_edge_additions": {
+          "9.1.1": [
+            "1.1.5",
+            "3.1.3",
+            "4.1.3",
+            "5.1.4",
+            "6.1.4",
+            "7.1.6",
+            "8.1.3",
+            "8.1.4"
+          ],
+          "9.1.2": [
+            "1.1.5",
+            "3.1.3",
+            "4.1.3",
+            "4.2.4",
+            "5.1.4",
+            "6.1.4",
+            "7.1.6",
+            "8.1.3",
+            "8.1.4"
+          ],
+          "9.1.3": [
+            "1.1.5",
+            "3.1.3",
+            "4.1.3",
+            "4.2.4",
+            "5.1.4",
+            "6.1.4",
+            "7.1.6",
+            "8.1.3",
+            "8.1.4"
+          ],
+          "9.1.4": [
+            "1.1.5",
+            "3.1.2",
+            "3.1.3",
+            "4.1.3",
+            "4.2.4",
+            "5.1.4",
+            "6.1.4",
+            "7.1.6",
+            "8.1.3",
+            "8.1.4"
+          ],
+          "8.1.5": [
+            "9.2.7"
+          ]
         }
       }
     }

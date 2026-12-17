@@ -61,7 +61,10 @@ function render(){
   const r=c.execution_dependency_review;
   push('## Инженерная приёмка карты (отдельно от реализации приложения)','',
    '**Проект карты, не окончательная приёмка.** '+plan.order.length+' конечных подпунктов, '+plan.graph.edge_count+' связей, '+(Math.max(...plan.levels.values())+1)+' топологических волн; '+t.requirement_details.length+' U и '+t.criterion_details.length+' C с прямыми плановыми привязками. Нулевая цикличность проверяется тестом; смысловая полнота и история остаются открыты.','',
+   'Строго подтверждено с учётом предшественников и аудита: '+plan.effectiveVerified.length+'/'+(plan.order.length-1)+'. Ранее записанные узкие доказательства сохранены.','',
    plan.graph.stage_policy,'',...r.map_readiness.remaining.map(x=>'- '+esc(x)),'',
+   ...(r.phase_acceptance_contract?['### Границы фаз','',r.phase_acceptance_contract.policy,'','До денежного расчёта A09: '+r.phase_acceptance_contract.pre_A09_required.join(', '),'','Поздняя интеграция: '+r.phase_acceptance_contract.late_integration.join(', '),'',r.phase_acceptance_contract.post_tax_cost_gate,'',r.phase_acceptance_contract.post_release,'']:[]),
+   ...(r.history_reconciliation?['### Восстановление истории','',...r.history_reconciliation.new_evidence.map(x=>'- '+esc(x)),'',...r.history_reconciliation.remaining.map(x=>'- '+esc(x)),'']:[]),
    '<details>','<summary>13 обязательных полей исполнения и кандидаты инструментов</summary>','');
   table(['Поле','Каноническое определение'],Object.entries(r.leaf_contract.resolve).map(([k,v])=>[esc(k),esc(v)]));
   table(['Возможность','Кандидаты'],Object.entries(r.capability_candidates).map(([k,v])=>[esc(k),esc(Array.isArray(v)?v.join(', '):v)]));push('</details>','');
