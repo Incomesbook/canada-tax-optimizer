@@ -83,7 +83,17 @@ function validatePlan(c,ids){
  return {graph:g,plans,profiles,byLeaf,order,levels,blockers,ready,peers,audit,auditById,auditByLeaf,auditPending,acceptanceReady,effectiveVerified};
 }
 function validate(b){const c=b?.project_coordination,a=c?.master_actions;if(!Array.isArray(a)||!a.length||!b.MAIN_OBJECTIVE)throw Error('Неверный контракт карты');const ids=new Map();function scan(n,parent){if(!n.number||ids.has(n.number)||parent&&!n.number.startsWith(parent+'.'))throw Error('Неверный номер '+n.number);ids.set(n.number,n);if(n.children){if(!n.children.length)throw Error('Пустая группа');n.children.forEach(x=>scan(x,n.number))}else if(!Object.hasOwn(names,n.status)||!n.evidence_or_acceptance)throw Error('Неполный лист '+n.number)}a.forEach(x=>scan(x,''));validateGrouping(c,ids);for(const n of c.current_work?.active||[])if(!ids.has(n))throw Error('Неизвестный активный пункт '+n);return {c,a,ids,stats:roll({children:a}),plan:validatePlan(c,ids)};}
-if(typeof module!=='undefined'&&module.exports){module.exports={roll,validate,validatePlan,displayNumber,SOURCE,INTERVAL};return;}
+
+function dependencyProjection(plan,focus=''){
+ const all=plan.order,reverse=new Map(all.map(k=>[k,[]]));
+ for(const k of all)for(const d of plan.graph.edges[k])reverse.get(d).push(k);
+ if(focus&&!reverse.has(focus))throw Error('unknown graph focus');
+ const visit=(start,adj)=>{const seen=new Set(),todo=[start];while(todo.length){const k=todo.pop();if(seen.has(k))continue;seen.add(k);todo.push(...adj(k));}return seen};
+ const shown=focus?new Set([...visit(focus,k=>plan.graph.edges[k]),...visit(focus,k=>reverse.get(k))]):new Set(all);
+ const nodes=all.filter(k=>shown.has(k)),edges=nodes.flatMap(k=>plan.graph.edges[k].filter(d=>shown.has(d)).map(d=>[d,k]));
+ return {nodes,edges,reverse};
+}
+if(typeof module!=='undefined'&&module.exports){module.exports={roll,validate,validatePlan,displayNumber,dependencyProjection,SOURCE,INTERVAL};return;}
 const $=id=>document.getElementById(id),el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=displayNumber(text);if(cls)n.className=cls;return n};
 let data=null,view=null,selected=null,opened=new Set(),busy=false,lastText='',lastSuccess=null,lastCommit='',registry=null;const local=location.hostname==='127.0.0.1'&&location.port==='8997';const disclosures=new Set();
 function sync(msg,cls){$('sync').textContent=msg;$('sync').className='sync '+cls}
@@ -126,6 +136,33 @@ function renderAgentNav(){
  d.append(renderBranch(grouping.tree,'form-tree'));const ico=disclosure('form-icons','10 иконок карточки и их смысл','condition-branch');for(const x of grouping.icons){const row=el('div',undefined,'nav-row');row.append(targetButton(x.target,x.label+' · '+x.target),el('p',x.meaning,'muted'));ico.append(row)}d.append(ico,renderBranch(grouping.ownership,'ownership-tree'),el('p',grouping.acceptance,'note'));grid.append(d);}
  out.append(grid)
 }
+
+let dependencyFocus='';
+function openDependencyTree(focus=''){
+ dependencyFocus=focus;const panel=$('dependency-tree');panel.hidden=false;renderDependencyTree();panel.scrollIntoView({block:'start'});
+}
+function renderDependencyTree(){
+ const panel=$('dependency-tree');if(!view?.plan||panel.hidden)return;
+ const p=view.plan,projection=dependencyProjection(p,dependencyFocus),out=$('dependency-content');
+ out.replaceChildren();
+ const control=el('div',undefined,'toolbar'),selectGraph=el('select');selectGraph.setAttribute('aria-label','Узел дерева зависимостей');
+ const all=el('option','Все пункты');all.value='';selectGraph.append(all);
+ for(const k of p.order){const o=el('option',k+' · '+label(view.ids.get(k)));o.value=k;selectGraph.append(o)}selectGraph.value=dependencyFocus;selectGraph.onchange=()=>{dependencyFocus=selectGraph.value;renderDependencyTree()};
+ control.append(selectGraph,el('span',projection.nodes.length+' узлов · '+projection.edges.length+' связей · '+(Math.max(...p.levels.values())+1)+' волн всего','muted'));out.append(control,el('p','Стрелка направлена от обязательного предшественника к зависимому пункту. Это граф приёмки, не доказательство исполнения; отложенная торговля не разблокируется. Нажмите номер узла, чтобы увидеть его цепочку.','muted'));
+ const grouped=new Map();for(const k of projection.nodes){const level=p.levels.get(k);if(!grouped.has(level))grouped.set(level,[]);grouped.get(level).push(k)}
+ const levels=[...grouped.keys()].sort((a,b)=>a-b),coords=new Map(),ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),make=(tag,attrs)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));return n};
+ const w=levels.length*180+30,h=Math.max(1,...[...grouped.values()].map(x=>x.length))*49+56;
+ svg.setAttribute('width',w);svg.setAttribute('height',h);svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.setAttribute('aria-label','Направленный граф зависимостей');
+ const defs=make('defs',{}),marker=make('marker',{id:'dag-arrow',markerWidth:7,markerHeight:7,refX:6,refY:3,orient:'auto',markerUnits:'strokeWidth'});marker.append(make('path',{d:'M0 0 L6 3 L0 6Z',fill:'#a99c86'}));defs.append(marker);svg.append(defs);
+ levels.forEach((l,i)=>{const x=15+i*180;const heading=make('text',{x:x+5,y:19,fill:'#d7c6ac','font-size':12});heading.textContent='Волна '+l;svg.append(heading);grouped.get(l).forEach((k,j)=>coords.set(k,{x,y:32+j*49}))});
+ for(const [from,to] of projection.edges){const a=coords.get(from),b=coords.get(to),x=a.x+116,y=a.y+16,xx=b.x-3,yy=b.y+16,m=(x+xx)/2;svg.append(make('path',{d:'M'+x+' '+y+' C'+m+' '+y+' '+m+' '+yy+' '+xx+' '+yy,fill:'none',stroke:'#a99c86','stroke-opacity':dependencyFocus?0.75:0.35,'stroke-width':1.2,'marker-end':'url(#dag-arrow)','data-edge':from+'>'+to}))}
+ for(const k of projection.nodes){const a=coords.get(k),n=view.ids.get(k),g=make('g',{'data-dag-node':k,role:'button',tabindex:0,'aria-label':k+' '+label(n),cursor:'pointer'});const fill={verified:'#344a36',partial:'#51442d',open:'#50332d',deferred:'#383838'}[n.status];g.append(make('rect',{x:a.x,y:a.y,width:116,height:32,rx:5,fill,stroke:k===dependencyFocus?'#f0cf87':'#80715e','stroke-width':k===dependencyFocus?2:1}));const txt=make('text',{x:a.x+8,y:a.y+20,fill:'#e6d6bd','font-size':13});txt.textContent=k;const title=make('title',{});title.textContent=k+' · '+label(n);g.append(txt,title);const act=()=>{dependencyFocus=k;renderDependencyTree()};g.addEventListener('click',act);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}});svg.append(g)}
+ const scroll=el('div',undefined,'dependency-scroll');scroll.append(svg);out.append(scroll);
+ const rows=el('div',undefined,'dependency-rows');
+ for(const k of projection.nodes){const n=view.ids.get(k),d=disclosure('dag-row-'+k,k+' · '+label(n),'condition-branch');if(k===dependencyFocus)d.open=true;const pred=el('div',undefined,'dag-links'),succ=el('div',undefined,'dag-links');pred.append(el('strong','Зависит от: '));for(const id of p.graph.edges[k])pred.append(targetButton(id,id+' · '+label(view.ids.get(id))));if(!p.graph.edges[k].length)pred.append(el('span','нет'));succ.append(el('strong','От него зависят: '));for(const id of projection.reverse.get(k))succ.append(targetButton(id,id+' · '+label(view.ids.get(id))));if(!projection.reverse.get(k).length)succ.append(el('span','нет'));d.append(pred,succ,targetButton(k,'Открыть пункт '+k));rows.append(d)}
+ out.append(rows);
+}
+
 function planDetail(n){
  const p=view.plan;if(!p||n.children)return null;const d=disclosure('leaf-plan-'+n.number,'План исполнения · '+n.number,'catalogues'),profile=p.profiles[p.plans[n.number].profile],trace=p.byLeaf.get(n.number),test=p.plans[n.number],deps=p.graph.edges[n.number];
  d.append(el('p','Проектная схема: кандидат, не доказательство исполнения.','note'));
@@ -140,7 +177,7 @@ function planDetail(n){
  const obligations=p.auditByLeaf.get(n.number)||[];if(obligations.length){const section=el('div',undefined,'catalogues');section.append(el('h3','Обязательства независимого аудита · '+obligations.length));for(const id of obligations){const {owner,record:a}=p.auditById.get(id),entry=disclosure('audit-'+n.number+'-'+id,id+' · '+a.status);entry.append(el('p',a.gating_leaf_ids.includes(n.number)?'Обязательное условие приёмки этого пункта':'Связанная задача; не блокирует приёмку этого пункта','muted'),el('p',a.finding),el('p','Приёмка '+a.testId+': '+a.acceptance_test),el('p','Предшественники аудита: '+(a.prerequisite_audit_ids.join(', ')||'—'),'muted'),targetButton(owner,'Владелец '+owner));for(const i of a.link_ids){const row=el('p');row.append(link('Источник '+i,p.audit.links[i-1]));entry.append(row)};if(a.evidence)entry.append(el('p',a.evidence,'muted'));section.append(entry)}d.append(section)}
  return d;
 }
-function renderDetail(){const n=view?.ids.get(selected),out=$('detail');out.replaceChildren();if(!n){out.append(el('p','Выберите пункт.','muted'));return}const r=roll(n);out.append(el('h2',n.number+' · '+label(n)),el('p','● '+names[nodeStatus(n)],colors[nodeStatus(n)]));if(n.children)out.append(el('p',r.verified+'/'+r.total+' принято · '+r.pct.toFixed(1)+'%','muted'));if(n.priority)out.append(el('p','Приоритет','priority'));const dl=el('dl');for(const [k,v] of [['Доказательство / критерий',n.evidence_or_acceptance||n.evidence],['Следующий шаг',n.nextStep],['Приёмка этапа',n.acceptance],['Зависимости',n.dependsOn?.join(', ')],['Налоговые задачи',n.tax_tasks?.join(', ')]]){if(v){dl.append(el('dt',k),el('dd',v));}}out.append(dl);const plan=planDetail(n);if(plan)out.append(plan);const w=view.c.current_work;if(w?.active?.includes(n.number)&&w.note)out.append(el('p',w.note,'note'));const cats=catalogueMenu(n.number);if(cats)out.append(cats);const refs=navRefs(n.number);if(refs)out.append(refs)}
+function renderDetail(){const n=view?.ids.get(selected),out=$('detail');out.replaceChildren();if(!n){out.append(el('p','Выберите пункт.','muted'));return}const r=roll(n);out.append(el('h2',n.number+' · '+label(n)),el('p','● '+names[nodeStatus(n)],colors[nodeStatus(n)]));if(n.children)out.append(el('p',r.verified+'/'+r.total+' принято · '+r.pct.toFixed(1)+'%','muted'));if(n.priority)out.append(el('p','Приоритет','priority'));const dl=el('dl');for(const [k,v] of [['Доказательство / критерий',n.evidence_or_acceptance||n.evidence],['Следующий шаг',n.nextStep],['Приёмка этапа',n.acceptance],['Зависимости',n.dependsOn?.join(', ')],['Налоговые задачи',n.tax_tasks?.join(', ')]]){if(v){dl.append(el('dt',k),el('dd',v));}}out.append(dl);if(n.number==='1.2.2'){const btn=el('button','Открыть полное дерево зависимостей · '+view.plan.order.length+' / '+view.plan.graph.edge_count);btn.onclick=()=>openDependencyTree();out.append(btn)}const plan=planDetail(n);if(plan)out.append(plan);const w=view.c.current_work;if(w?.active?.includes(n.number)&&w.note)out.append(el('p',w.note,'note'));const cats=catalogueMenu(n.number);if(cats)out.append(cats);const refs=navRefs(n.number);if(refs)out.append(refs)}
 function select(n){selected=n;openPath(n);renderTree();renderDetail()}
 function renderTree(){if(!view)return;const tree=$('tree');const scroll=window.scrollY;tree.replaceChildren();const query=!!$('search').value.trim()||$('filter').value!=='all';
  function build(n,force=false){if(!force&&!matches(n))return null;const group=Array.isArray(n.children),r=roll(n),state=nodeStatus(n);const row=el(group?'summary':'button',undefined,'node'+(selected===n.number?' selected':'')+(activeBranch(n.number)?' active':''));if(!group)row.type='button';row.append(el('span',group?'▸':'·','arrow'),el('span',n.number,'num'));const l=el('span',label(n),'label');if(n.priority)l.classList.add('priority');row.append(l,el('span','● '+names[state]+(group?' '+r.verified+'/'+r.total:''),'status '+colors[state]));row.dataset.number=n.number;
@@ -155,7 +192,7 @@ function render(b){const v=validate(b),first=!view;data=b;view=v;const c=v.c,w=c
  const active=w?.active||[];for(const n of active){const x=v.ids.get(n),btn=el('button',n+' · '+label(x));btn.onclick=()=>{ $('search').value='';$('filter').value='all';select(n);document.querySelector('[data-number="'+n+'"]')?.scrollIntoView({block:'center'})};cur.append(btn,document.createTextNode(' '))}
  cur.append(el('p',w?.note||c.canonical_map?.next_action?.step||'Нет записанного текущего действия.'));cur.append(el('p','Показывает опубликованные контрольные точки, не скрытые действия чата.','muted'));if(v.plan)cur.append(el('p','Проект карты: '+v.plan.order.length+' листьев / '+v.plan.graph.edge_count+' связей; '+c.requirement_trace.user_requirements_count+' U и '+c.requirement_trace.historical_criteria_count+' C имеют плановые привязки. Строго подтверждённые с учётом предшественников и аудита: '+v.plan.effectiveVerified.length+'/'+(v.plan.order.length-1)+'. '+(c.execution_dependency_review.map_readiness.status==='accepted'?'Карта принята по записанному доказательству.':'Карта не принята: смысловая проверка и полнота истории открыты. Реализация приложения до приёмки не начинается.'),'note'));
  if(v.plan){const q=el('div');q.append(el('p','Кандидаты с подтверждёнными предшественниками (не разрешение на запись): '+v.plan.ready.length,'muted'));q.append(el('p','Из них без открытых обязательств аудита: '+v.plan.acceptanceReady.length+'; фактические тесты всё равно обязательны.','muted'));for(const k of v.plan.ready)q.append(targetButton(k,k),document.createTextNode(' '));cur.append(q)}
- if(first){selected=active[0]||v.a[0].number;openPath(selected)}if(!v.ids.has(selected))selected=v.a[0].number;renderAgentNav();renderTree();renderDetail();}
+ if(first){selected=active[0]||v.a[0].number;openPath(selected)}if(!v.ids.has(selected))selected=v.a[0].number;renderAgentNav();renderTree();renderDetail();renderDependencyTree();}
  async function get(url){const r=await fetch(url,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('HTTP '+r.status);return r}
  async function refresh(){if(busy)return;busy=true;try{
  let sha,raw,sourceRegistry,checked,stale=false;
@@ -166,6 +203,7 @@ function render(b){const v=validate(b),first=!view;data=b;view=v;const c=v.c,w=c
  lastSuccess=new Date();$('revision').textContent='GitHub · '+sha.slice(0,12)+' · '+(view?.c.current_work?.updated_at?'контрольная точка '+new Date(view.c.current_work.updated_at).toLocaleString('ru-RU'):'');
  sync((stale?'● Последний проверенный снимок':'● GitHub')+' · '+(checked?new Date(checked):lastSuccess).toLocaleTimeString('ru-RU')+' · 60 с'+(stale?' · источник недоступен':''),stale?'yellow':'green');
  }catch(e){sync('● Нет подтверждённой связи · '+(lastSuccess?'последняя проверка '+lastSuccess.toLocaleTimeString('ru-RU'):'данные не получены')+' · '+e.message,'yellow');if(!view)$('tree').textContent='Не удалось загрузить карту. Повтор через минуту.'}finally{busy=false}}
+ $('dependency-button').onclick=()=>openDependencyTree();$('dependency-close').onclick=()=>{$('dependency-tree').hidden=true};if(location.hash==='#dependency-tree')$('dependency-tree').hidden=false;
  $('search').oninput=renderTree;$('filter').onchange=renderTree;$('matrix').onclick=()=>{$('search').value='';$('filter').value='all';select('11');document.querySelector('[data-number="11"]')?.scrollIntoView({block:'center'})};$('conditions').onclick=()=>{const tree=$('tax-conditions');if(tree){tree.open=true;tree.scrollIntoView({block:'start'})}};$('expand').onclick=()=>{if(view)for(const [id,n] of view.ids)if(n.children)opened.add(id);renderTree()};$('collapse').onclick=()=>{opened.clear();renderTree()};$('refresh').onclick=refresh;
  refresh();setInterval(refresh,INTERVAL);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 })(globalThis);

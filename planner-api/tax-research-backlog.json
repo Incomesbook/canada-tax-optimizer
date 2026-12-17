@@ -1509,9 +1509,9 @@
               },
               {
                 "number": "1.2.2",
-                "title": "Раскрываемое дерево, линии, статусы, приоритеты, переход к матрице, поиск и детали",
+                "title": "Раскрываемое дерево действий и полный интерактивный граф зависимостей",
                 "status": "verified",
-                "evidence_or_acceptance": "Browser DOM 2026-12-17: 16 roots, 145 leaves, matrix 11.2 has 12 leaves, catalogue menus opened in 11 and 12, planned targets present; unit checks 45/45. Scope tree and menus; full visual audit of historical Workspace separate.",
+                "evidence_or_acceptance": "Browser DOM 2026-12-17: 16 roots, 145 leaves, matrix 11.2 has 12 leaves, catalogue menus opened in 11 and 12, planned targets present; unit checks 45/45. Scope tree and menus; full visual audit of historical Workspace separate. | Отдельное дерево 1.2.2: все 181 узел и 504 направленные связи из канонического DAG, 33 волны; прямые предшественники и потомки, фильтр цепочки, переходы, ссылка http://127.0.0.1:8997/#dependency-tree. Смысловой аудит графа отдельно.",
                 "priority": true,
                 "work_scope": "map_support"
               },
@@ -14217,6 +14217,7 @@
     "current_work": {
       "state": "checkpoint",
       "active": [
+        "1.2.2",
         "1.1.4",
         "1.1.5",
         "1.3.1",
@@ -14224,9 +14225,9 @@
         "11.2.8",
         "15.1.7"
       ],
-      "note": "U098: детализированы полный генератор структур, алгоритм, доказательство оптимальности, история/независимый аудит и обслуживание карты. Реализация и окончательная приёмка открыты.",
-      "updated_at": "2026-12-17T17:51:41.389Z",
-      "last_changed": "11.2.8"
+      "note": "1.2.2: отдельное интерактивное дерево всех зависимостей из канонического DAG; плановые связи не доказательство исполнения. U098: детализированы полный генератор структур, алгоритм, доказательство оптимальности, история/независимый аудит и обслуживание карты. Реализация и окончательная приёмка открыты.",
+      "updated_at": "2026-12-17T17:58:01.374Z",
+      "last_changed": "1.2.2"
     },
     "agent_execution_contract": {
       "schema": "agent-execution-contract/v1",
@@ -15524,7 +15525,7 @@
         },
         "1.2.2": {
           "testId": "PLAN-1.2.2",
-          "test_and_expected": "Open 16 branches, search, expand/collapse, priority and catalogue navigation; compare every leaf and matrix link to the source.",
+          "test_and_expected": "Open 16 branches, search, expand/collapse, priority and catalogue navigation; compare every leaf and matrix link to the source. | Открыть полное дерево из 1.2.2 и панели; проверить точное совпадение множества узлов/направленных связей с DAG, выбор любого узла, прямые зависимости и потомки, переход к пункту, сохранение ограничений и единых номеров.",
           "status": "planned-not-executed",
           "profile": "1",
           "domainIds": [],

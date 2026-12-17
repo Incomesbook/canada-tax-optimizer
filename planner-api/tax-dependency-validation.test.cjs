@@ -293,3 +293,12 @@ test('U098 ownership solver and unresolved map acceptance are traceable without 
  assert.equal(v.ids.get('11.2.8').status,'open');
  assert.ok(require('./render-action-map.cjs').render().includes('Сертификат покрытия и результата'));
 });
+
+test('1.2.2 complete dependency projection accounts for all nodes and edges',()=>{
+ const live=require('./action-map-live.js'),v=live.validate(coordination().b),p=v.plan,all=live.dependencyProjection(p);
+ assert.equal(all.nodes.length,181);assert.equal(all.edges.length,504);
+ assert.deepEqual(all.edges.map(([d,k])=>d+'>'+k).sort(),Object.entries(p.graph.edges).flatMap(([k,ds])=>ds.map(d=>d+'>'+k)).sort());
+ for(const k of p.order){const x=live.dependencyProjection(p,k);assert.ok(x.nodes.includes(k));assert.ok(p.graph.edges[k].every(d=>x.nodes.includes(d)));assert.ok(all.reverse.get(k).every(d=>x.nodes.includes(d)));assert.ok(x.edges.every(([a,b])=>p.graph.edges[b].includes(a)))}
+ assert.throws(()=>live.dependencyProjection(p,'999'));assert.equal(all.reverse.get('16.1.6').length,0);
+ assert.ok(require('./render-action-map.cjs').render().includes('http://127.0.0.1:8997/#dependency-tree'));
+});
