@@ -68,3 +68,12 @@ test('single named action map contains all requirements and criteria',()=>{
  for(const phrase of ['350','WSIB/WCB','GST/HST','AB BC MB NB NL NS NT NU ON PE QC SK YT','mandatory/conditional/voluntary','deductible/non-deductible/capital/recoverable/pass-through'])assert.ok(u.includes(phrase),phrase);
  assert.equal(c.canonical_map.acceptance_snapshot.accepted_actions,0);assert.equal(c.canonical_map.acceptance_snapshot.tax_completion_proven,false);
 });
+
+test('main objective is first and final outcome criteria are explicit',()=>{
+ const b=coordination().b;assert.equal(Object.keys(b)[0],'MAIN_OBJECTIVE');
+ assert.equal(b.MAIN_OBJECTIVE,b.project_coordination.objective);
+ assert.match(b.MAIN_OBJECTIVE,/МАКСИМАЛЬНОГО ЧИСТОГО ДЕНЕЖНОГО ОСТАТКА/);
+ const g=b['КОНЕЧНЫЙ РЕЗУЛЬТАТ — КРИТЕРИИ ЗАВЕРШЕНИЯ'];assert.equal(g.length,8);
+ assert.deepEqual(g.map(x=>x.id),Array.from({length:8},(_,i)=>'G0'+(i+1)));
+ assert.ok(g.every(x=>x.status==='required-not-accepted'));
+});
