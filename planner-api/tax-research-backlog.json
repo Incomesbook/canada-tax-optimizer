@@ -1478,7 +1478,7 @@
                 "number": "1.1.3",
                 "title": "Читать замечания и инструкции один раз при новом чате, помнить дельты",
                 "status": "partial",
-                "evidence_or_acceptance": "Правило существует; fresh-chat E2E не доказан. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): update-action-status.cjs; action-map-relay.py. Есть guarded checkpoint и локальный rollback; автоматическое восстановление fresh-chat/полный E2E всех действий не доказаны.",
+                "evidence_or_acceptance": "Правило существует; fresh-chat E2E не доказан. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): update-action-status.cjs; action-map-relay.py. Есть guarded checkpoint и локальный rollback; автоматическое восстановление fresh-chat/полный E2E всех действий не доказаны. | Расширенная GitHub-сверка 17.12: Сохранённый inventory и история фиксируются immutable SHA. При новом чате сначала проверять remote refs, читать только новые объекты и изменённые логические зависимости, не повторять прошлый полный аудит.",
                 "priority": true,
                 "work_scope": "project_governance",
                 "github_audit": {
@@ -1493,7 +1493,7 @@
                 "number": "1.1.4",
                 "title": "Восстановить всю релевантную историю и вложения, включая 7 неполных записей",
                 "status": "partial",
-                "evidence_or_acceptance": "Доступные выдержки, 4 файла из поиска; 12–27 ноября и часть дат/вложений недоступны; Next Chart 0. | Обязательное действие и критерий: Составить локальный инвентарь всех чатов/вложений за период 12.11–17.12 и поздних уточнений, включая семь длинных записей раннего чата. Раскрыть до EOF, сверить число сообщений ролей, attachments, SHA и даты; каждую запись нормализовать или связать с существующим U. Недоступные объекты перечислить с причиной и доступным маршрутом восстановления. Не подменять полноту видимыми концами диалога. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): инвентарь аккаунта и исторические архивы (локальные приватные ссылки). Найдены исторические материалы и прототипы; архив GitHub не заменяет семь неполных сообщений и все вложения.",
+                "evidence_or_acceptance": "Доступные выдержки, 4 файла из поиска; 12–27 ноября и часть дат/вложений недоступны; Next Chart 0. | Обязательное действие и критерий: Составить локальный инвентарь всех чатов/вложений за период 12.11–17.12 и поздних уточнений, включая семь длинных записей раннего чата. Раскрыть до EOF, сверить число сообщений ролей, attachments, SHA и даты; каждую запись нормализовать или связать с существующим U. Недоступные объекты перечислить с причиной и доступным маршрутом восстановления. Не подменять полноту видимыми концами диалога. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): инвентарь аккаунта и исторические архивы (локальные приватные ссылки). Найдены исторические материалы и прототипы; архив GitHub не заменяет семь неполных сообщений и все вложения. | Расширенная GitHub-сверка 17.12: Хеш-инвентарь GitHub и исторические архивации не доказывают полноту ChatGPT-истории и всех вложений; отдельно восстановить семь неполных записей. Архив raw: 187/187 уникальных записей; период 23, кандидаты 19.",
                 "priority": true,
                 "work_scope": "project_governance",
                 "github_audit": {
@@ -1508,7 +1508,7 @@
                 "number": "1.1.5",
                 "title": "Полная трассировка U/C и независимая смысловая проверка DAG",
                 "status": "partial",
-                "evidence_or_acceptance": "Групповые A/TX/T связи есть, индивидуальная приёмка нет. Аудит 17.12: групповая A/T трассировка есть; полный leaf/test/evidence mapping отсутствует и остаётся открытым. U096 распространяется на все действия. Update 17.12: 6effd38 establishes 181 planned leaf/test links and all known 96 U/260 C reverse links; actual individual acceptance and missing history remain open. | Обязательное действие и критерий: Для каждого U/C leaf→вход→источник→owner→ожидаемый тест→evidence; независимый проверяющий должен сверить все конечные листья и все направленные зависимости с точным snapshot, причины, направление, обязательность или отсутствие связи, потенциальные missing edges и фазу. Отдельно задокументировать findings, unresolved и повторную независимую проверку исправлений. Собственный повторный обзор, топология и 25 прежних audit findings не являются независимой приёмкой всего графа. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): tax-dependency-validation.cjs; render-action-map.cjs; canonical JSON. 181 leaf и 504 связи в каноническом графе, тесты структуры; независимая смысловая проверка каждого ребра и legal owner не проведена.",
+                "evidence_or_acceptance": "Групповые A/TX/T связи есть, индивидуальная приёмка нет. Аудит 17.12: групповая A/T трассировка есть; полный leaf/test/evidence mapping отсутствует и остаётся открытым. U096 распространяется на все действия. Update 17.12: 6effd38 establishes 181 planned leaf/test links and all known 96 U/260 C reverse links; actual individual acceptance and missing history remain open. | Обязательное действие и критерий: Для каждого U/C leaf→вход→источник→owner→ожидаемый тест→evidence; независимый проверяющий должен сверить все конечные листья и все направленные зависимости с точным snapshot, причины, направление, обязательность или отсутствие связи, потенциальные missing edges и фазу. Отдельно задокументировать findings, unresolved и повторную независимую проверку исправлений. Собственный повторный обзор, топология и 25 прежних audit findings не являются независимой приёмкой всего графа. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): tax-dependency-validation.cjs; render-action-map.cjs; canonical JSON. 181 leaf и 504 связи в каноническом графе, тесты структуры; независимая смысловая проверка каждого ребра и legal owner не проведена. | Расширенная GitHub-сверка 17.12: Проведён повторный смысловой обзор всех 181 leaf и 504 исходных ребер; найдены четыре недостающих prerequisites (теперь 508, 33 волны), подтверждена достижимость всех 180 разрешённых листьев из финального gate. Это review исполнителя, не независимая приёмка.",
                 "priority": true,
                 "work_scope": "project_governance",
                 "github_audit": {
@@ -1560,7 +1560,7 @@
                 "number": "1.2.2",
                 "title": "Раскрываемое дерево действий и полный интерактивный граф зависимостей",
                 "status": "verified",
-                "evidence_or_acceptance": "Browser DOM 2026-12-17: 16 roots, 145 leaves, matrix 11.2 has 12 leaves, catalogue menus opened in 11 and 12, planned targets present; unit checks 45/45. Scope tree and menus; full visual audit of historical Workspace separate. | Отдельное дерево 1.2.2: все 181 узел и 504 направленные связи из канонического DAG, 33 волны; прямые предшественники и потомки, фильтр цепочки, переходы, ссылка http://127.0.0.1:8997/#dependency-tree. Смысловой аудит графа отдельно. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): render-action-map.cjs; action-map-live.js; action-map-relay.py; Pages run 50121233559. Код представления, проверки DAG и relay существует; Pages успешно опубликован на a6d82ed. Прежние доказательства отдельных runtime-проверок сохранены; новый production restart не проводился.",
+                "evidence_or_acceptance": "Browser DOM 2026-12-17: 16 roots, 145 leaves, matrix 11.2 has 12 leaves, catalogue menus opened in 11 and 12, planned targets present; unit checks 45/45. Scope tree and menus; full visual audit of historical Workspace separate. | Отдельное дерево 1.2.2: все 181 узел и 504 направленные связи из канонического DAG, 33 волны; прямые предшественники и потомки, фильтр цепочки, переходы, ссылка http://127.0.0.1:8997/#dependency-tree. Смысловой аудит графа отдельно. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): render-action-map.cjs; action-map-live.js; action-map-relay.py; Pages run 50121233559. Код представления, проверки DAG и relay существует; Pages успешно опубликован на a6d82ed. Прежние доказательства отдельных runtime-проверок сохранены; новый production restart не проводился. | Расширенная GitHub-сверка 17.12: Актуальный graph contract: 181 leaf, 508 направленных зависимостей, 33 волны; прежние 504 относятся к snapshot ae5be71.",
                 "priority": true,
                 "work_scope": "map_support",
                 "github_audit": {
@@ -1627,7 +1627,7 @@
                 "number": "1.3.2",
                 "title": "Сверить владельцев, источники и зависимости — независимая приёмка карты",
                 "status": "partial",
-                "evidence_or_acceptance": "22 verified document paths, 48 local code/data references, 71 public code links, application port8971 and QA8993; DOM verified planner→Счета и переводы and comparison270/structure287/catalogue. Full historical attachment and per-requirement trace open. Update 17.12: 6effd38 links every leaf to an execution profile, planned test and domain/source candidates. Exact legal source/owner requires review before each write. | Обязательное действие и критерий: Для каждого листа и ребра подтвердить реальный owner/source, prerequisites, downstream, тест и rollback; independent reviewer не автор карты, проверяет pinned snapshot всех 181 листьев/504 связей и 98 U/260 C. Если граф меняется, повторить impacted closure и итоговую проверку; не объявлять accepted без независимого evidence. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): tax-dependency-validation.cjs; render-action-map.cjs; canonical JSON. 181 leaf и 504 связи в каноническом графе, тесты структуры; независимая смысловая проверка каждого ребра и legal owner не проведена.",
+                "evidence_or_acceptance": "22 verified document paths, 48 local code/data references, 71 public code links, application port8971 and QA8993; DOM verified planner→Счета и переводы and comparison270/structure287/catalogue. Full historical attachment and per-requirement trace open. Update 17.12: 6effd38 links every leaf to an execution profile, planned test and domain/source candidates. Exact legal source/owner requires review before each write. | Обязательное действие и критерий: Для каждого листа и ребра подтвердить реальный owner/source, prerequisites, downstream, тест и rollback; independent reviewer не автор карты, проверяет pinned snapshot всех 181 листьев/504 связей и 98 U/260 C. Если граф меняется, повторить impacted closure и итоговую проверку; не объявлять accepted без независимого evidence. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): tax-dependency-validation.cjs; render-action-map.cjs; canonical JSON. 181 leaf и 504 связи в каноническом графе, тесты структуры; независимая смысловая проверка каждого ребра и legal owner не проведена. | Расширенная GitHub-сверка 17.12: 22/22 локальных документных пути существуют; 3 snapshot SHA изменились вследствие обновления MAP. Не считать mutable path hash неизменным.",
                 "priority": true,
                 "work_scope": "project_governance",
                 "github_audit": {
@@ -1682,7 +1682,7 @@
                 "number": "2.1.1",
                 "title": "Инвентарь существующих опубликованных каталогов",
                 "status": "verified",
-                "evidence_or_acceptance": "e366beb: 51 JSON, 28 manifest sources, 350 форм, 632 кода; не доказательство полного закона. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): build-api.cjs; generated/index.json; каталог артефактов. Есть машиночитаемый manifest, 30 артефактов и 298 страниц деталей; проверка опубликованных каталогов не доказывает свежесть.",
+                "evidence_or_acceptance": "e366beb: 51 JSON, 28 manifest sources, 350 форм, 632 кода; не доказательство полного закона. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): build-api.cjs; generated/index.json; каталог артефактов. Есть машиночитаемый manifest, 30 артефактов и 298 страниц деталей; проверка опубликованных каталогов не доказывает свежесть. | Расширенная GitHub-сверка 17.12: Все 356 машиночитаемых data files двух налоговых репозиториев разобраны; 379 локальных manifest references совпали по размеру/SHA; 9 изменённых upstream файлов и 302 связи delta проверены без mismatch.",
                 "priority": true,
                 "work_scope": "application",
                 "github_audit": {
@@ -1697,7 +1697,7 @@
                 "number": "2.1.2",
                 "title": "Сверить 54 исторических источника, 117 ссылок, все новые источники, лицензии, допуск, даты",
                 "status": "partial",
-                "evidence_or_acceptance": "Реестры есть; полная историческая и юридическая проверка открыта. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): tax_open_sources.py; tax_source_audit.py; refresh_catalogues.py; cra_document_sources.py. Часть официальных источников и нормативных каталогов реализована; полный coverage всех исторических источников, местных и отраслевых норм не доказан.",
+                "evidence_or_acceptance": "Реестры есть; полная историческая и юридическая проверка открыта. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): tax_open_sources.py; tax_source_audit.py; refresh_catalogues.py; cra_document_sources.py. Часть официальных источников и нормативных каталогов реализована; полный coverage всех исторических источников, местных и отраслевых норм не доказан. | Расширенная GitHub-сверка 17.12: Источники, registry, historical artifacts и actual legal authority разделять; наличие записи в каталоге не равно допуску расчёта.",
                 "priority": true,
                 "work_scope": "application",
                 "github_audit": {
@@ -1779,7 +1779,7 @@
                 "number": "2.2.1",
                 "title": "Инвентаризировать все репозитории, файлы и БД: объём, rows, рост, Git objects/LFS, artifacts, caches, logs, backups",
                 "status": "partial",
-                "evidence_or_acceptance": "Нужны реальные baseline и измеримый бюджет. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): account inventory в локальном checkpoint. Инвентарь GitHub 40 repo, 43 branches, 4 tags, 27013 tree records, 15147 уникальных blob SHA. Локальные БД, LFS payload, historical objects, artifacts/cache/retention и динамика роста не приняты. Инвентарь GitHub не означает измеренный размер полного git object store, LFS, Actions artifacts и локальных DB; именно эти measurements остаются в пункте. Проверено 15147/15147 Git blobs; 46/46 tip trees.",
+                "evidence_or_acceptance": "Нужны реальные baseline и измеримый бюджет. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): account inventory в локальном checkpoint. Инвентарь GitHub 40 repo, 43 branches, 4 tags, 27013 tree records, 15147 уникальных blob SHA. Локальные БД, LFS payload, historical objects, artifacts/cache/retention и динамика роста не приняты. Инвентарь GitHub не означает измеренный размер полного git object store, LFS, Actions artifacts и локальных DB; именно эти measurements остаются в пункте. Проверено 15147/15147 Git blobs; 46/46 tip trees. | Расширенная GitHub-сверка 17.12: 40/40 полных зеркал, Git fsck и refs; 13924 достижимых commit записей по репозиториям; независимая побайтовая индексация 38/40, два больших memory-репозитория ещё сканируются, не считать это полной смысловой приёмкой. Метаданные 40/40 аккаунта: 7 workflows, 710 runs, 22 artifacts, 4 releases, 1 issue, 1 pull; 66731642 B artifacts, 0 B caches, 237937 B release assets. Проверено 30/30 доступных payload artifacts/release assets; ошибки 0. 22 Pages packages: 2654 source files exact SHA matches, 0 changed, 42 generated assets (CSS and HTML). Локальные DB/log/cache рост отдельно.",
                 "priority": true,
                 "work_scope": "application",
                 "github_audit": {
@@ -1839,7 +1839,7 @@
                 "number": "2.2.5",
                 "title": "Лимиты и retention staging, снимков, БД, логов, artifacts, caches, releases, LFS, backups",
                 "status": "open",
-                "evidence_or_acceptance": "Определить по baseline и rollback; без платных услуг. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): refresh.yml; tax_change_ledger.py; инвентарь аккаунта. Последние снимки/ledger существуют; bounded history/LFS/retention, доказанный rollback и endurance отсутствуют. Git tip inventory не измеряет накопление истории.",
+                "evidence_or_acceptance": "Определить по baseline и rollback; без платных услуг. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): refresh.yml; tax_change_ledger.py; инвентарь аккаунта. Последние снимки/ledger существуют; bounded history/LFS/retention, доказанный rollback и endurance отсутствуют. Git tip inventory не измеряет накопление истории. | Расширенная GitHub-сверка 17.12: Actions хранит 22 артефакта суммарно 66 731 642 B; текущая инвентаризация cache 0 B. Наличие ограниченной выборки не доказывает retention, лимиты и bounded growth.",
                 "priority": true,
                 "work_scope": "application",
                 "github_audit": {
@@ -1854,7 +1854,7 @@
                 "number": "2.2.6",
                 "title": "Безопасная архитектура ограниченного роста Git history, pack/gc/compaction",
                 "status": "open",
-                "evidence_or_acceptance": "Overwrite не стирает старые blobs; no force-push без отдельного разрешения. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): refresh.yml; tax_change_ledger.py; инвентарь аккаунта. Последние снимки/ledger существуют; bounded history/LFS/retention, доказанный rollback и endurance отсутствуют. Git tip inventory не измеряет накопление истории.",
+                "evidence_or_acceptance": "Overwrite не стирает старые blobs; no force-push без отдельного разрешения. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): refresh.yml; tax_change_ledger.py; инвентарь аккаунта. Последние снимки/ledger существуют; bounded history/LFS/retention, доказанный rollback и endurance отсутствуют. Git tip inventory не измеряет накопление истории. | Расширенная GitHub-сверка 17.12: 40/40 полных зеркал, Git fsck и refs; 13924 достижимых commit записей по репозиториям; независимая побайтовая индексация 38/40, два больших memory-репозитория ещё сканируются, не считать это полной смысловой приёмкой. Полная readable history не означает bounded growth и не даёт разрешения переписывать Git history.",
                 "priority": true,
                 "work_scope": "application",
                 "github_audit": {
@@ -2024,7 +2024,7 @@
                 "number": "3.1.4",
                 "title": "Автообновление будущих лет, carryforward и лимитов CRA без старых значений",
                 "status": "partial",
-                "evidence_or_acceptance": "Источник→версия→формула→runtime E2E. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): registered_limits_refresh.py; tax_refresh.py. Есть загрузка ограниченного набора годов и registered limits. Future-year/carryforward coverage и successful production update не доказаны.",
+                "evidence_or_acceptance": "Источник→версия→формула→runtime E2E. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): registered_limits_refresh.py; tax_refresh.py. Есть загрузка ограниченного набора годов и registered limits. Future-year/carryforward coverage и successful production update не доказаны. | Расширенная GitHub-сверка 17.12: Текущая upstream версия e1411ea ещё production_eligible=false; consumer pin 30e3cbb. Auto refresh не гарантирует применение будущих лет.",
                 "priority": true,
                 "work_scope": "application",
                 "github_audit": {
@@ -2113,7 +2113,7 @@
                 "number": "4.1.3",
                 "title": "350/350 во всех трёх разделах при загрузке, ошибке, восстановлении",
                 "status": "partial",
-                "evidence_or_acceptance": "QA V366.25: 238/238 contracts, unified refresh on success/failure and retained 350 identity-only in session. Browser startup/recovery E2E and durable cold-start inventory not yet accepted. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): public-catalogue.cjs; catalogue-client.js; account-grouping.cjs. Опубликован каталог и группирование; загрузка и идентичность всех 350 ID во всех трёх реальных поверхностях при сбое не доказаны.",
+                "evidence_or_acceptance": "QA V366.25: 238/238 contracts, unified refresh on success/failure and retained 350 identity-only in session. Browser startup/recovery E2E and durable cold-start inventory not yet accepted. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): public-catalogue.cjs; catalogue-client.js; account-grouping.cjs. Опубликован каталог и группирование; загрузка и идентичность всех 350 ID во всех трёх реальных поверхностях при сбое не доказаны. | Расширенная GitHub-сверка 17.12: Published financial catalogue содержит 350 forms, 132 selectable, 29 formsWithProducts, 1086 uniqueProducts, 1178 accountOccurrences, 1072 organizationBranches, 1346 directionOccurrences; eligibility unconfirmed. | Расширенная GitHub-сверка 17.12: Четыре опубликованных представления: 350/350 одинаковых уникальных form ID; 632 уникальных ключа кодов, 661 запись; identity, aliases и 1254 direction links совпадают, 0 структурных аномалий.",
                 "priority": true,
                 "work_scope": "application",
                 "dependsOn": [
@@ -2538,7 +2538,7 @@
                 "number": "7.1.4",
                 "title": "Бизнес/личные расходы, CCA, credits, deductions, losses/carryforward",
                 "status": "partial",
-                "evidence_or_acceptance": "Компоненты есть в QA, применимость нет. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): statutory-calculation.cjs; corporate-reference.cjs; personal-reference.cjs; tax_annual_context.py. Существуют annual facts/reference helpers и narrow tests; полный ledger расходов, CCA, carryforward, cash/accrual, FX и reconciliation не принят.",
+                "evidence_or_acceptance": "Компоненты есть в QA, применимость нет. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): statutory-calculation.cjs; corporate-reference.cjs; personal-reference.cjs; tax_annual_context.py. Существуют annual facts/reference helpers и narrow tests; полный ledger расходов, CCA, carryforward, cash/accrual, FX и reconciliation не принят. | Расширенная GitHub-сверка 17.12: Архивное уточнение: Вычет процентов по займу только при подтвержденной цели использования, фактах и применимой норме; не считать любой заём налоговым вычетом.",
                 "priority": true,
                 "work_scope": "application",
                 "github_audit": {
@@ -3307,7 +3307,7 @@
                 "number": "11.2.6",
                 "title": "Расширение каждой структуры всеми допустимыми счетами, продуктами и маршрутами",
                 "status": "open",
-                "evidence_or_acceptance": "Связать с A12; не активировать торговлю. Tax-only исследование разрешено независимо; окончательная денежная приёмка требует A12 и повторной оптимизации через общий ledger, включая налоговые эффекты расходов. | Обязательное действие и критерий: Для каждого владельца использовать Account Hub и полную группировку счетов / LONG–SHORT, банки, брокеры, биржи, продукт, валюта, ограничения, капитал, проценты, тарифы, расходы до/во время/после перехода. Применимость по субъекту и дате; сравнение не запускает торговлю. После налоговой приёмки получить полные расходы 12 и пересчитать весь search, а не проверить лишь tax-only лидера. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): canonical JSON; account-grouping.cjs; statutory-calculation.cjs; исторические схемы (локальное evidence). В карте есть требования, справочная группировка и narrow calculation. Исполняемый полный генератор типизированных графов, перебор/доказуемое отсечение, lawful predicate matrix, общий ledger, objective и сертификат оптимума не доказаны. Нельзя принимать одну схему за матрицу. account-grouping.cjs строит candidate groups, не доказывает eligibility каждого продукта, счёта или legal route.",
+                "evidence_or_acceptance": "Связать с A12; не активировать торговлю. Tax-only исследование разрешено независимо; окончательная денежная приёмка требует A12 и повторной оптимизации через общий ledger, включая налоговые эффекты расходов. | Обязательное действие и критерий: Для каждого владельца использовать Account Hub и полную группировку счетов / LONG–SHORT, банки, брокеры, биржи, продукт, валюта, ограничения, капитал, проценты, тарифы, расходы до/во время/после перехода. Применимость по субъекту и дате; сравнение не запускает торговлю. После налоговой приёмки получить полные расходы 12 и пересчитать весь search, а не проверить лишь tax-only лидера. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): canonical JSON; account-grouping.cjs; statutory-calculation.cjs; исторические схемы (локальное evidence). В карте есть требования, справочная группировка и narrow calculation. Исполняемый полный генератор типизированных графов, перебор/доказуемое отсечение, lawful predicate matrix, общий ledger, objective и сертификат оптимума не доказаны. Нельзя принимать одну схему за матрицу. account-grouping.cjs строит candidate groups, не доказывает eligibility каждого продукта, счёта или legal route. | Расширенная GitHub-сверка 17.12: Финансовая проекция staged-snapshot-not-live-provider-refresh и eligibility unconfirmed: 29/350 форм с продуктами; 1086 уникальных product IDs. Это не полнота законных маршрутов. | Расширенная GitHub-сверка 17.12: 581 из 1086 продуктов не имеют sourceUrls; все 1086 имеют eligibility unconfirmed.",
                 "priority": true,
                 "work_scope": "application",
                 "github_audit": {
@@ -3337,7 +3337,7 @@
                 "number": "11.2.8",
                 "title": "Движок генерации и полного поиска всех допустимых схем бизнеса",
                 "status": "open",
-                "evidence_or_acceptance": "Протокол покрытия, canonical key и exhaustive small-case comparison. | Обязательное действие и критерий: Алгоритм: 1) immutable input/rules snapshot и конечная область; 2) перечислить типизированные графы по числу узлов, уровням, ролям, долям/контролю и топологии; 3) расширять допустимыми юрисдикциями, регистрацией, деятельностью, потоками, счетами, валютой, финансированием, распределением/временем; 4) частичные предикаты с доказанным reject; 5) каноническая маркировка графа с сохранением фиксированных лиц, различимых прав и фактов; 6) exhaustive enumeration для малых задач, constraint solver/branch-and-bound или иной доказуемо эквивалентный метод для больших; 7) границы objective должны быть допустимыми с учётом нелинейных налогов, дискретных порогов и FX; эвристика только порядок перебора; 8) единый evaluator, checkpoint frontier и сертификат покрытия/оптимальности. Не обрезать миллион/миллиард вариантов тайным лимитом. Unknown, paused, incomplete и infeasible различны. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): canonical JSON; account-grouping.cjs; statutory-calculation.cjs; исторические схемы (локальное evidence). В карте есть требования, справочная группировка и narrow calculation. Исполняемый полный генератор типизированных графов, перебор/доказуемое отсечение, lawful predicate matrix, общий ledger, objective и сертификат оптимума не доказаны. Нельзя принимать одну схему за матрицу. Не найден полный исполняемый enumerate/search engine с exhaustive/branch-and-bound, canonical dedup и доказуемыми bounds; карта требует его создания, не фиксированный набор схем.",
+                "evidence_or_acceptance": "Протокол покрытия, canonical key и exhaustive small-case comparison. | Обязательное действие и критерий: Алгоритм: 1) immutable input/rules snapshot и конечная область; 2) перечислить типизированные графы по числу узлов, уровням, ролям, долям/контролю и топологии; 3) расширять допустимыми юрисдикциями, регистрацией, деятельностью, потоками, счетами, валютой, финансированием, распределением/временем; 4) частичные предикаты с доказанным reject; 5) каноническая маркировка графа с сохранением фиксированных лиц, различимых прав и фактов; 6) exhaustive enumeration для малых задач, constraint solver/branch-and-bound или иной доказуемо эквивалентный метод для больших; 7) границы objective должны быть допустимыми с учётом нелинейных налогов, дискретных порогов и FX; эвристика только порядок перебора; 8) единый evaluator, checkpoint frontier и сертификат покрытия/оптимальности. Не обрезать миллион/миллиард вариантов тайным лимитом. Unknown, paused, incomplete и infeasible различны. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): canonical JSON; account-grouping.cjs; statutory-calculation.cjs; исторические схемы (локальное evidence). В карте есть требования, справочная группировка и narrow calculation. Исполняемый полный генератор типизированных графов, перебор/доказуемое отсечение, lawful predicate matrix, общий ledger, objective и сертификат оптимума не доказаны. Нельзя принимать одну схему за матрицу. Не найден полный исполняемый enumerate/search engine с exhaustive/branch-and-bound, canonical dedup и доказуемыми bounds; карта требует его создания, не фиксированный набор схем. | Расширенная GitHub-сверка 17.12: Генератор обязан разделять граф схем владения и расширение законными счетами; не отсекать кандидат только потому, что catalogue неполон.",
                 "priority": true,
                 "work_scope": "application",
                 "github_audit": {
@@ -3352,7 +3352,7 @@
                 "number": "11.2.9",
                 "title": "Оптимизация objective, сертификат результата и sensitivity",
                 "status": "open",
-                "evidence_or_acceptance": "Доказать оптимальность относительно полного допустимого пространства, не выбирать неизвестный результат. Tax-only исследование разрешено независимо; окончательная денежная приёмка требует A12 и повторной оптимизации через общий ledger, включая налоговые эффекты расходов. | Обязательное действие и критерий: Одни и те же факты и исходные деньги для всех вариантов; многокритериальные режимы явно заданного приоритета/Pareto, детерминированный tie-break, допустимые риски, cash minimum, затраты на переход/обслуживание/ликвидацию. Сравнить с baseline и альтернативами, показать gap и границы, влияние изменения ставок/дохода/затрат/структуры. Проверить повторный полный поиск с 12; если неизвестная ветвь может победить, итог не сертифицирован. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): canonical JSON; account-grouping.cjs; statutory-calculation.cjs; исторические схемы (локальное evidence). В карте есть требования, справочная группировка и narrow calculation. Исполняемый полный генератор типизированных графов, перебор/доказуемое отсечение, lawful predicate matrix, общий ledger, objective и сертификат оптимума не доказаны. Нельзя принимать одну схему за матрицу. Нет воспроизводимого ranking objective, optimality certificate, tie-break, sensitivity и uncertainty bounds.",
+                "evidence_or_acceptance": "Доказать оптимальность относительно полного допустимого пространства, не выбирать неизвестный результат. Tax-only исследование разрешено независимо; окончательная денежная приёмка требует A12 и повторной оптимизации через общий ledger, включая налоговые эффекты расходов. | Обязательное действие и критерий: Одни и те же факты и исходные деньги для всех вариантов; многокритериальные режимы явно заданного приоритета/Pareto, детерминированный tie-break, допустимые риски, cash minimum, затраты на переход/обслуживание/ликвидацию. Сравнить с baseline и альтернативами, показать gap и границы, влияние изменения ставок/дохода/затрат/структуры. Проверить повторный полный поиск с 12; если неизвестная ветвь может победить, итог не сертифицирован. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): canonical JSON; account-grouping.cjs; statutory-calculation.cjs; исторические схемы (локальное evidence). В карте есть требования, справочная группировка и narrow calculation. Исполняемый полный генератор типизированных графов, перебор/доказуемое отсечение, lawful predicate matrix, общий ledger, objective и сертификат оптимума не доказаны. Нельзя принимать одну схему за матрицу. Нет воспроизводимого ranking objective, optimality certificate, tie-break, sensitivity и uncertainty bounds. | Уточнение зависимости 17.12: Сертификат оптимума зависит от единственного контракта цели 11.1.3 и расчёта альтернативных целей на общем ledger 11.3.4; без них кандидаты несопоставимы.",
                 "priority": true,
                 "work_scope": "application",
                 "github_audit": {
@@ -3382,7 +3382,7 @@
                 "number": "11.2.11",
                 "title": "Выход лучшей структуры в единую исполнимую карту действий",
                 "status": "open",
-                "evidence_or_acceptance": "Сверить фактическое применение с A12/A16, без второй модели. | Обязательное действие и критерий: Граф и конкретная последовательность создания/перехода/обслуживания/закрытия, регистрации, документов и налоговых форм, участников, счетов, маршрутов, суммы по шагу, цена, срок, остаток и риски. Условия и зависимости из того же evaluator; не другая модель. При incomplete вывод только условный. Без исполнения финансовых операций. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): canonical JSON; account-grouping.cjs; statutory-calculation.cjs; исторические схемы (локальное evidence). В карте есть требования, справочная группировка и narrow calculation. Исполняемый полный генератор типизированных графов, перебор/доказуемое отсечение, lawful predicate matrix, общий ledger, objective и сертификат оптимума не доказаны. Нельзя принимать одну схему за матрицу. Не доказан export победителя в ordered executable action map с документами, счетами, допусками и проверками.",
+                "evidence_or_acceptance": "Сверить фактическое применение с A12/A16, без второй модели. | Обязательное действие и критерий: Граф и конкретная последовательность создания/перехода/обслуживания/закрытия, регистрации, документов и налоговых форм, участников, счетов, маршрутов, суммы по шагу, цена, срок, остаток и риски. Условия и зависимости из того же evaluator; не другая модель. При incomplete вывод только условный. Без исполнения финансовых операций. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): canonical JSON; account-grouping.cjs; statutory-calculation.cjs; исторические схемы (локальное evidence). В карте есть требования, справочная группировка и narrow calculation. Исполняемый полный генератор типизированных графов, перебор/доказуемое отсечение, lawful predicate matrix, общий ledger, objective и сертификат оптимума не доказаны. Нельзя принимать одну схему за матрицу. Не доказан export победителя в ordered executable action map с документами, счетами, допусками и проверками. | Уточнение зависимости 17.12: Исполнимый маршрут должен идентифицировать отдельные legal subject, owner, payer и recipient, поэтому зависит от 11.3.3.",
                 "priority": true,
                 "work_scope": "application",
                 "github_audit": {
@@ -3695,7 +3695,7 @@
                 "number": "12.2.1",
                 "title": "12 категорий funding, owner/currency/date/frequency/terms/repayment/evidence",
                 "status": "partial",
-                "evidence_or_acceptance": "V37.11 исторически найдены; multi-channel не принят. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): registered_limits_refresh.py; account-grouping.cjs; generated/index.json. Есть лимиты и группировка продуктов; eligibility, фактический room/balance, funding/repayment и все маршруты не приняты.",
+                "evidence_or_acceptance": "V37.11 исторически найдены; multi-channel не принят. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): registered_limits_refresh.py; account-grouping.cjs; generated/index.json. Есть лимиты и группировка продуктов; eligibility, фактический room/balance, funding/repayment и все маршруты не приняты. | Расширенная GitHub-сверка 17.12: Архивное уточнение: Сравнивать реальные допустимые источники кредита/капитала по полной стоимости, ставке, комиссии, сроку, collateral, repayment, налоговому режиму; не подключать кредитный продукт без подтверждения.",
                 "priority": false,
                 "work_scope": "application",
                 "github_audit": {
@@ -3725,7 +3725,7 @@
                 "number": "12.2.3",
                 "title": "Банки, брокеры, биржи, сервисы, счета/валюты и законный допуск",
                 "status": "partial",
-                "evidence_or_acceptance": "Исторические 314 площадок/555 профилей; current audit открыт. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): account-grouping.cjs; refresh_catalogues.py; build-api.cjs; каталог банковских ставок. Candidate grouping по счету/long/short реализована; реальные продукты, договоры, исполнимый FX, fees, balances, routes, интеграция S017/S018, годовой итог не подтверждены.",
+                "evidence_or_acceptance": "Исторические 314 площадок/555 профилей; current audit открыт. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): account-grouping.cjs; refresh_catalogues.py; build-api.cjs; каталог банковских ставок. Candidate grouping по счету/long/short реализована; реальные продукты, договоры, исполнимый FX, fees, balances, routes, интеграция S017/S018, годовой итог не подтверждены. | Расширенная GitHub-сверка 17.12: 581 продукт без источника; 505 имеют ссылки, но правовая достаточность ещё не доказана.",
                 "priority": false,
                 "work_scope": "application",
                 "github_audit": {
@@ -3740,7 +3740,7 @@
                 "number": "12.2.4",
                 "title": "Комиссии каждого счета: funding, FX, trading, transfer, borrow, custody, maintenance, regulatory",
                 "status": "partial",
-                "evidence_or_acceptance": "Исторически 48×555=26 640 полей; 0/555 полных на прежнем срезе. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): account-grouping.cjs; refresh_catalogues.py; build-api.cjs; каталог банковских ставок. Candidate grouping по счету/long/short реализована; реальные продукты, договоры, исполнимый FX, fees, balances, routes, интеграция S017/S018, годовой итог не подтверждены.",
+                "evidence_or_acceptance": "Исторически 48×555=26 640 полей; 0/555 полных на прежнем срезе. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): account-grouping.cjs; refresh_catalogues.py; build-api.cjs; каталог банковских ставок. Candidate grouping по счету/long/short реализована; реальные продукты, договоры, исполнимый FX, fees, balances, routes, интеграция S017/S018, годовой итог не подтверждены. | Расширенная GitHub-сверка 17.12: Архивное уточнение: Цель — брокерские и прочие затраты на конкретную операцию и счёт, а не загрузка реальных котировок валютных пар ради котировок. Учитывать тарифы, spread как стоимость, subscription, рыночный order/holding и частоту сделок. | Расширенная GitHub-сверка 17.12: 1086/1086 eligibility unconfirmed; 74 providers.",
                 "priority": false,
                 "work_scope": "application",
                 "github_audit": {
@@ -3755,7 +3755,7 @@
                 "number": "12.2.5",
                 "title": "Все тарифы и регуляторы автоматически без накопления",
                 "status": "partial",
-                "evidence_or_acceptance": "Часть feeds; CDIC/CIRO/CSA/CCUA и прочие исторические пробелы. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): refresh_catalogues.py; refresh.py; refresh-catalogues.yml; tax-law-observation.yml. Автоматизация существует; последние upstream и optimizer runs failed. Не доказаны полные тарифы, брокеры, биржи и отсутствие накопления.",
+                "evidence_or_acceptance": "Часть feeds; CDIC/CIRO/CSA/CCUA и прочие исторические пробелы. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): refresh_catalogues.py; refresh.py; refresh-catalogues.yml; tax-law-observation.yml. Автоматизация существует; последние upstream и optimizer runs failed. Не доказаны полные тарифы, брокеры, биржи и отсутствие накопления. | Расширенная GitHub-сверка 17.12: Published financial catalogue имеет staged-snapshot-not-live-provider-refresh; наличие banking-rate-sources не доказывает живой сбор всех условий. | Расширенная GitHub-сверка 17.12: Архивное уточнение: Частота обновления тарифа определяется источником и изменчивостью; проверять раз в подходящий интервал/по уведомлению, не делать частую бессмысленную запись неизменённого payload.",
                 "priority": false,
                 "work_scope": "application",
                 "github_audit": {
@@ -3807,7 +3807,7 @@
                 "number": "12.3.1",
                 "title": "Сопоставить все исторические объёмы площадок/моделей и текущий каталог, не смешивать 264/314, 736/555 и фактические профили",
                 "status": "partial",
-                "evidence_or_acceptance": "25–29 ноября: 264 площадки, 59→67 моделей и 472→536 записей; live UI сейчас 0/736 подтверждённых маршрутов. Текущий полный coverage требует сверки. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): account-grouping.cjs; refresh_catalogues.py; build-api.cjs; каталог банковских ставок. Candidate grouping по счету/long/short реализована; реальные продукты, договоры, исполнимый FX, fees, balances, routes, интеграция S017/S018, годовой итог не подтверждены.",
+                "evidence_or_acceptance": "25–29 ноября: 264 площадки, 59→67 моделей и 472→536 записей; live UI сейчас 0/736 подтверждённых маршрутов. Текущий полный coverage требует сверки. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): account-grouping.cjs; refresh_catalogues.py; build-api.cjs; каталог банковских ставок. Candidate grouping по счету/long/short реализована; реальные продукты, договоры, исполнимый FX, fees, balances, routes, интеграция S017/S018, годовой итог не подтверждены. | Расширенная GitHub-сверка 17.12: Архивное уточнение: Отдельно сверить исторический остаток 13 площадок без полной расчетной модели и 66 полей IBKR; эти числа относятся к архивной версии, не текущему факту.",
                 "priority": false,
                 "work_scope": "application",
                 "github_audit": {
@@ -3837,7 +3837,7 @@
                 "number": "12.3.3",
                 "title": "Разделить free/paid, API/STATIC/HISTORY/unknown, документы и тарифные планы; бесплатные допустимые API подключать, платные не активировать",
                 "status": "partial",
-                "evidence_or_acceptance": "Исторически 117/126 организаций с источниками, 254 неизвестных API-cost; ни эти цифры, ни 67 моделей не являются текущей полной приёмкой. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): account-grouping.cjs; refresh_catalogues.py; build-api.cjs; каталог банковских ставок. Candidate grouping по счету/long/short реализована; реальные продукты, договоры, исполнимый FX, fees, balances, routes, интеграция S017/S018, годовой итог не подтверждены.",
+                "evidence_or_acceptance": "Исторически 117/126 организаций с источниками, 254 неизвестных API-cost; ни эти цифры, ни 67 моделей не являются текущей полной приёмкой. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): account-grouping.cjs; refresh_catalogues.py; build-api.cjs; каталог банковских ставок. Candidate grouping по счету/long/short реализована; реальные продукты, договоры, исполнимый FX, fees, balances, routes, интеграция S017/S018, годовой итог не подтверждены. | Расширенная GitHub-сверка 17.12: 1178 account occurrences, 1346 direction occurrences, 1254 discrete links; статическая проекция без аномалий.",
                 "priority": false,
                 "work_scope": "application",
                 "github_audit": {
@@ -3912,7 +3912,7 @@
                 "number": "12.3.8",
                 "title": "Тарифы S017/S018 и мосты интегрировать как данные общего движка; никаких заявок, персональных токенов или broker stage без разрешения",
                 "status": "open",
-                "evidence_or_acceptance": "Только read-only публичные источники и вычисление разрешённых сценариев после налогового gate. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): account-grouping.cjs; refresh_catalogues.py; build-api.cjs; каталог банковских ставок. Candidate grouping по счету/long/short реализована; реальные продукты, договоры, исполнимый FX, fees, balances, routes, интеграция S017/S018, годовой итог не подтверждены.",
+                "evidence_or_acceptance": "Только read-only публичные источники и вычисление разрешённых сценариев после налогового gate. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): account-grouping.cjs; refresh_catalogues.py; build-api.cjs; каталог банковских ставок. Candidate grouping по счету/long/short реализована; реальные продукты, договоры, исполнимый FX, fees, balances, routes, интеграция S017/S018, годовой итог не подтверждены. | Расширенная GitHub-сверка 17.12: Архивное уточнение: 66 полей IBKR — исторический заблокированный broker scope; не активировать интеграцию/авторизацию или сделки. Только разрешённые публичные тарифные данные и сверка.",
                 "priority": false,
                 "work_scope": "application",
                 "github_audit": {
@@ -4053,7 +4053,7 @@
                 "number": "13.2.1",
                 "title": "5 блоков, единый ввод, AUTO, annual model, без дублей",
                 "status": "partial",
-                "evidence_or_acceptance": "Блоки существуют; полный результат нет. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): catalogue-client.js; catalogue.html; action-map-live.js; исторические HTML. Есть отдельные публичные UI и старые прототипы; они не доказывают сохранение layout/иконок/V6 и общий state трёх реальных поверхностей. Необходимо DOM/screenshot и проверка всех режимов текущего Workspace.",
+                "evidence_or_acceptance": "Блоки существуют; полный результат нет. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): catalogue-client.js; catalogue.html; action-map-live.js; исторические HTML. Есть отдельные публичные UI и старые прототипы; они не доказывают сохранение layout/иконок/V6 и общий state трёх реальных поверхностей. Необходимо DOM/screenshot и проверка всех режимов текущего Workspace. | Расширенная GitHub-сверка 17.12: Архивное уточнение: Разделить параметры однократной настройки и периодически меняющиеся, результат всегда виден сверху; калькулятор — ввод фактов, результаты не имеют дублированного ручного ввода.",
                 "priority": false,
                 "work_scope": "application",
                 "github_audit": {
@@ -4068,7 +4068,7 @@
                 "number": "13.2.2",
                 "title": "Action=steps, results=consequences, dependency=rules/sources; click prefixes, 32-step links",
                 "status": "partial",
-                "evidence_or_acceptance": "Историческая навигация; полная приемка нет. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): catalogue-client.js; catalogue.html; action-map-live.js; исторические HTML. Есть отдельные публичные UI и старые прототипы; они не доказывают сохранение layout/иконок/V6 и общий state трёх реальных поверхностей. Необходимо DOM/screenshot и проверка всех режимов текущего Workspace.",
+                "evidence_or_acceptance": "Историческая навигация; полная приемка нет. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): catalogue-client.js; catalogue.html; action-map-live.js; исторические HTML. Есть отдельные публичные UI и старые прототипы; они не доказывают сохранение layout/иконок/V6 и общий state трёх реальных поверхностей. Необходимо DOM/screenshot и проверка всех режимов текущего Workspace. | Расширенная GitHub-сверка 17.12: Архивное уточнение: Сверить исторические семь и девять уровней архитектуры, номера route/dependency/result; каждый префикс уникален по смыслу, один canonical target, нет разные значения под одним номером.",
                 "priority": false,
                 "work_scope": "application",
                 "github_audit": {
@@ -4083,7 +4083,7 @@
                 "number": "13.2.3",
                 "title": "Все графики V6/ECharts 42/44 исторических режимов, 40+40 шкал, ссылки значений",
                 "status": "partial",
-                "evidence_or_acceptance": "Часть режимов ждёт данных; повторный визуальный аудит. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): catalogue-client.js; catalogue.html; action-map-live.js; исторические HTML. Есть отдельные публичные UI и старые прототипы; они не доказывают сохранение layout/иконок/V6 и общий state трёх реальных поверхностей. Необходимо DOM/screenshot и проверка всех режимов текущего Workspace.",
+                "evidence_or_acceptance": "Часть режимов ждёт данных; повторный визуальный аудит. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): catalogue-client.js; catalogue.html; action-map-live.js; исторические HTML. Есть отдельные публичные UI и старые прототипы; они не доказывают сохранение layout/иконок/V6 и общий state трёх реальных поверхностей. Необходимо DOM/screenshot и проверка всех режимов текущего Workspace. | Расширенная GitHub-сверка 17.12: Архивное уточнение: Два ряда по фактическим этапам и потенциальным улучшениям содержат разные проверенные значения; не подставлять fake/demo. Hover раскрывает значения, цвет по общим tokens.",
                 "priority": false,
                 "work_scope": "application",
                 "github_audit": {
@@ -4150,7 +4150,7 @@
                 "number": "13.3.2",
                 "title": "Финансовый каталог: сохранить третий список, все названия форм и юрисдикции, CRA-коды, группировку и исходные позиции",
                 "status": "partial",
-                "evidence_or_acceptance": "14.12 исторически V361.9 350 позиций/1178 счетов; текущий полный runtime и налоговый результат не приняты. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): public-catalogue.cjs; catalogue-client.js; account-grouping.cjs. Опубликован каталог и группирование; загрузка и идентичность всех 350 ID во всех трёх реальных поверхностях при сбое не доказаны.",
+                "evidence_or_acceptance": "14.12 исторически V361.9 350 позиций/1178 счетов; текущий полный runtime и налоговый результат не приняты. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): public-catalogue.cjs; catalogue-client.js; account-grouping.cjs. Опубликован каталог и группирование; загрузка и идентичность всех 350 ID во всех трёх реальных поверхностях при сбое не доказаны. | Расширенная GitHub-сверка 17.12: Совпадение 350 form ID и статических проекций не доказывает единый live engine и одинаковый расчёт.",
                 "priority": true,
                 "work_scope": "application",
                 "github_audit": {
@@ -4180,7 +4180,7 @@
                 "number": "13.3.4",
                 "title": "Фиксировать заголовки, суммы и TAX header; независимые вертикальные прокрутки, раскрытие вниз; без пустого пространства",
                 "status": "partial",
-                "evidence_or_acceptance": "03–12.12 исторические решения; актуальный visual E2E и ширины не приняты. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): catalogue-client.js; catalogue.html; action-map-live.js; исторические HTML. Есть отдельные публичные UI и старые прототипы; они не доказывают сохранение layout/иконок/V6 и общий state трёх реальных поверхностей. Необходимо DOM/screenshot и проверка всех режимов текущего Workspace.",
+                "evidence_or_acceptance": "03–12.12 исторические решения; актуальный visual E2E и ширины не приняты. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): catalogue-client.js; catalogue.html; action-map-live.js; исторические HTML. Есть отдельные публичные UI и старые прототипы; они не доказывают сохранение layout/иконок/V6 и общий state трёх реальных поверхностей. Необходимо DOM/screenshot и проверка всех режимов текущего Workspace. | Расширенная GitHub-сверка 17.12: Архивное уточнение: Сохранять утверждённые пять блоков одинаковой нижней границы, sticky верх/результат, details с независимым scroll, без перекрытия/выталкивания остального контента.",
                 "priority": true,
                 "work_scope": "application",
                 "github_audit": {
@@ -4195,7 +4195,7 @@
                 "number": "13.3.5",
                 "title": "Provincial/Federal/TOTAL/LEFT: согласованные цвета и читаемые мягкие тона, отличать неизвестное от нуля; цифры не отрывать от колонок",
                 "status": "partial",
-                "evidence_or_acceptance": "Историческое замечание 12.12; не применять новую тему карты к приложению без отдельной проверки. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): catalogue-client.js; catalogue.html; action-map-live.js; исторические HTML. Есть отдельные публичные UI и старые прототипы; они не доказывают сохранение layout/иконок/V6 и общий state трёх реальных поверхностей. Необходимо DOM/screenshot и проверка всех режимов текущего Workspace.",
+                "evidence_or_acceptance": "Историческое замечание 12.12; не применять новую тему карты к приложению без отдельной проверки. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): catalogue-client.js; catalogue.html; action-map-live.js; исторические HTML. Есть отдельные публичные UI и старые прототипы; они не доказывают сохранение layout/иконок/V6 и общий state трёх реальных поверхностей. Необходимо DOM/screenshot и проверка всех режимов текущего Workspace. | Расширенная GitHub-сверка 17.12: Архивное уточнение: Отображать только доказанные суммы и валюты; не создавать вымышленные EUR/demo balance, не скрывать неизвестные данные под 0. CAD/USD/USDT и символы однозначны, даже если label компактный.",
                 "priority": true,
                 "work_scope": "application",
                 "github_audit": {
@@ -4210,7 +4210,7 @@
                 "number": "13.3.6",
                 "title": "ECharts: проверить выбранные типы tree/graph и комбинированные графики, шкалы, 40+40, 44 режима и все links; не менять принятый layout",
                 "status": "partial",
-                "evidence_or_acceptance": "Исторические 44/44 режимов, 16 ожидали данные; проверить фактический граф, не считать старые тесты текущей приёмкой. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): catalogue-client.js; catalogue.html; action-map-live.js; исторические HTML. Есть отдельные публичные UI и старые прототипы; они не доказывают сохранение layout/иконок/V6 и общий state трёх реальных поверхностей. Необходимо DOM/screenshot и проверка всех режимов текущего Workspace.",
+                "evidence_or_acceptance": "Исторические 44/44 режимов, 16 ожидали данные; проверить фактический граф, не считать старые тесты текущей приёмкой. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): catalogue-client.js; catalogue.html; action-map-live.js; исторические HTML. Есть отдельные публичные UI и старые прототипы; они не доказывают сохранение layout/иконок/V6 и общий state трёх реальных поверхностей. Необходимо DOM/screenshot и проверка всех режимов текущего Workspace. | Расширенная GitHub-сверка 17.12: Архивное уточнение: Проверить pan/drag поверхности и ветвей, автоматические расстояния и отсутствие коллизий, подходящие ECharts basic/radial/Sankey/комбинированные графики, nested charts только когда повышают информативность. Сохранять approved layout.",
                 "priority": true,
                 "work_scope": "application",
                 "github_audit": {
@@ -4225,7 +4225,7 @@
                 "number": "13.3.7",
                 "title": "Результаты шагов показывают конкретное решение, а карта зависимостей — условия/источники; один параметр имеет один источник ввода",
                 "status": "partial",
-                "evidence_or_acceptance": "Пользователь 03–06.12; исторический UI есть, доказанный итог отсутствует. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): catalogue-client.js; catalogue.html; action-map-live.js; исторические HTML. Есть отдельные публичные UI и старые прототипы; они не доказывают сохранение layout/иконок/V6 и общий state трёх реальных поверхностей. Необходимо DOM/screenshot и проверка всех режимов текущего Workspace.",
+                "evidence_or_acceptance": "Пользователь 03–06.12; исторический UI есть, доказанный итог отсутствует. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): catalogue-client.js; catalogue.html; action-map-live.js; исторические HTML. Есть отдельные публичные UI и старые прототипы; они не доказывают сохранение layout/иконок/V6 и общий state трёх реальных поверхностей. Необходимо DOM/screenshot и проверка всех режимов текущего Workspace. | Расширенная GitHub-сверка 17.12: Архивное уточнение: На результатах блоков и глав — действие «Улучшить»: новый запрос общего solver на подтвержденных facts/constraints, сравнительный результат, без ручного дублирования; явный выбор пользователя перед заменой фактов.",
                 "priority": true,
                 "work_scope": "application",
                 "github_audit": {
@@ -4240,7 +4240,7 @@
                 "number": "13.3.8",
                 "title": "Сохранить исторический единый HTML Legal Structure, цепочку решений, движение денег и V3→V4 в архивном owner; не создавать конкурирующий runtime",
                 "status": "partial",
-                "evidence_or_acceptance": "30.11 исторически 1373 узла/798 источников/1627 переходов; сверить fable и архив, не переносить вслепую в текущий S019. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): catalogue-client.js; catalogue.html; action-map-live.js; исторические HTML. Есть отдельные публичные UI и старые прототипы; они не доказывают сохранение layout/иконок/V6 и общий state трёх реальных поверхностей. Необходимо DOM/screenshot и проверка всех режимов текущего Workspace.",
+                "evidence_or_acceptance": "30.11 исторически 1373 узла/798 источников/1627 переходов; сверить fable и архив, не переносить вслепую в текущий S019. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): catalogue-client.js; catalogue.html; action-map-live.js; исторические HTML. Есть отдельные публичные UI и старые прототипы; они не доказывают сохранение layout/иконок/V6 и общий state трёх реальных поверхностей. Необходимо DOM/screenshot и проверка всех режимов текущего Workspace. | Расширенная GitHub-сверка 17.12: Архивное уточнение: Сверить архивные 25 задач code optimization (19/25 — исторический checkpoint), один фактический owner/код вместо iframe/reference, короткие семантические имена, единые variables, не уничтожать архив V20.5/V6.",
                 "priority": true,
                 "work_scope": "application",
                 "github_audit": {
@@ -4255,7 +4255,7 @@
                 "number": "13.3.9",
                 "title": "После каждого UI изменения реальный скриншот/DOM, проверка ширины, переполнения, семантики, кликов и отсутствия регрессий",
                 "status": "open",
-                "evidence_or_acceptance": "Отдельная browser acceptance, включая все карты и списки; исторические тесты не заменяют текущий снимок. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): catalogue-client.js; catalogue.html; action-map-live.js; исторические HTML. Есть отдельные публичные UI и старые прототипы; они не доказывают сохранение layout/иконок/V6 и общий state трёх реальных поверхностей. Необходимо DOM/screenshot и проверка всех режимов текущего Workspace.",
+                "evidence_or_acceptance": "Отдельная browser acceptance, включая все карты и списки; исторические тесты не заменяют текущий снимок. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): catalogue-client.js; catalogue.html; action-map-live.js; исторические HTML. Есть отдельные публичные UI и старые прототипы; они не доказывают сохранение layout/иконок/V6 и общий state трёх реальных поверхностей. Необходимо DOM/screenshot и проверка всех режимов текущего Workspace. | Расширенная GitHub-сверка 17.12: Архивное уточнение: Не менее 1000 различных содержательных layout cases (width/height, expanded/collapsed, scroll, focus, zoom, groups, labels, chart modes), автоматизированные проверки geometry/no collision/overflow и реальные репрезентативные screenshot/DOM; не смешивать с 500 tax scenarios.",
                 "priority": true,
                 "work_scope": "application",
                 "github_audit": {
@@ -4449,7 +4449,7 @@
                 "number": "15.1.1",
                 "title": "Pinned commit, хеши, проверенный контракт сборки",
                 "status": "verified",
-                "evidence_or_acceptance": "2f546ee A15: 8/8 exports, 4/4 hashes, ограниченный subgate. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): build-api.cjs; generated/index.json; upstream refresh.yml; refresh-catalogues.yml. Pinned hashes и publication contract есть; upstream run 50051806216 failed, optimizer refresh 50019054487 failed, observation 50023900099 failed. Validated partial != production, real consumer/rollback и bootstrap E2E не приняты.",
+                "evidence_or_acceptance": "2f546ee A15: 8/8 exports, 4/4 hashes, ограниченный subgate. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): build-api.cjs; generated/index.json; upstream refresh.yml; refresh-catalogues.yml. Pinned hashes и publication contract есть; upstream run 50051806216 failed, optimizer refresh 50019054487 failed, observation 50023900099 failed. Validated partial != production, real consumer/rollback и bootstrap E2E не приняты. | Расширенная GitHub-сверка 17.12: Pinned consumer 30e3cbb52d759fe8255781e1e5bed5cd55212eb3 и latest upstream e1411ea91835c1b1bd380747597599a72ebe19b9 различаются; pinned references совпадают. Последние 9 изменений upstream и 302 delta references проверены; no mismatch.",
                 "priority": true,
                 "work_scope": "application",
                 "github_audit": {
@@ -4464,7 +4464,7 @@
                 "number": "15.1.2",
                 "title": "Автоматический transport официального каталога и bundle",
                 "status": "partial",
-                "evidence_or_acceptance": "Python importer/QA; все источники и production parity нет. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): build-api.cjs; generated/index.json; upstream refresh.yml; refresh-catalogues.yml. Pinned hashes и publication contract есть; upstream run 50051806216 failed, optimizer refresh 50019054487 failed, observation 50023900099 failed. Validated partial != production, real consumer/rollback и bootstrap E2E не приняты.",
+                "evidence_or_acceptance": "Python importer/QA; все источники и production parity нет. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): build-api.cjs; generated/index.json; upstream refresh.yml; refresh-catalogues.yml. Pinned hashes и publication contract есть; upstream run 50051806216 failed, optimizer refresh 50019054487 failed, observation 50023900099 failed. Validated partial != production, real consumer/rollback и bootstrap E2E не приняты. | Расширенная GitHub-сверка 17.12: Consumer tax pin 30e3cbb остаётся старее latest e1411ea; обе цепочки явно decision_ready=false. Это честный fail-closed, не работающий production transport.",
                 "priority": true,
                 "work_scope": "application",
                 "github_audit": {
@@ -4506,7 +4506,7 @@
                 "number": "15.1.4",
                 "title": "Фактические workflow runs и source→consumer без ручного вмешательства",
                 "status": "partial",
-                "evidence_or_acceptance": "Upstream 49992021717 failure, observation 50023900099 failure; Pages success отдельно. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): build-api.cjs; generated/index.json; upstream refresh.yml; refresh-catalogues.yml. Pinned hashes и publication contract есть; upstream run 50051806216 failed, optimizer refresh 50019054487 failed, observation 50023900099 failed. Validated partial != production, real consumer/rollback и bootstrap E2E не приняты.",
+                "evidence_or_acceptance": "Upstream 49992021717 failure, observation 50023900099 failure; Pages success отдельно. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): build-api.cjs; generated/index.json; upstream refresh.yml; refresh-catalogues.yml. Pinned hashes и publication contract есть; upstream run 50051806216 failed, optimizer refresh 50019054487 failed, observation 50023900099 failed. Validated partial != production, real consumer/rollback и bootstrap E2E не приняты. | Уточнение зависимости 17.12: Приёмка фактической доставки обязательных источников не может быть зелёной до устранения недоступности либо допустимой официальной альтернативы 2.1.4. | Расширенная GitHub-сверка 17.12: Account metadata показывает реальные workflow runs; Pages публикация не равна tax refresh. Прежние required source 403 остаются в pipeline; latest tax_result production_eligible=false.",
                 "priority": true,
                 "work_scope": "application",
                 "github_audit": {
@@ -4521,7 +4521,7 @@
                 "number": "15.1.5",
                 "title": "Новая ставка, unchanged payload, failed feed, rollback, bounded storage",
                 "status": "open",
-                "evidence_or_acceptance": "A02 U089. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): build-api.cjs; generated/index.json; upstream refresh.yml; refresh-catalogues.yml. Pinned hashes и publication contract есть; upstream run 50051806216 failed, optimizer refresh 50019054487 failed, observation 50023900099 failed. Validated partial != production, real consumer/rollback и bootstrap E2E не приняты. Last known good должен выжить при ошибке источника, unchanged content, неверной схеме и consumer mismatch; нужно production E2E, а не только отдельный rename.",
+                "evidence_or_acceptance": "A02 U089. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): build-api.cjs; generated/index.json; upstream refresh.yml; refresh-catalogues.yml. Pinned hashes и publication contract есть; upstream run 50051806216 failed, optimizer refresh 50019054487 failed, observation 50023900099 failed. Validated partial != production, real consumer/rollback и bootstrap E2E не приняты. Last known good должен выжить при ошибке источника, unchanged content, неверной схеме и consumer mismatch; нужно production E2E, а не только отдельный rename. | Расширенная GitHub-сверка 17.12: Проверять pin lag, source unavailable, stale/unchanged content and rollback separately. Проверено 30/30 доступных payload artifacts/release assets; ошибки 0.",
                 "priority": true,
                 "work_scope": "application",
                 "github_audit": {
@@ -4551,7 +4551,7 @@
                 "number": "15.1.7",
                 "title": "Автоматическая генерация, валидация, публикация и обслуживание карты",
                 "status": "partial",
-                "evidence_or_acceptance": "Требуется новая публикация и --check. | Обязательное действие и критерий: Из одного JSON автоматически генерировать MD/HTML-проекцию, проверять decimal numbering, leaf/edge coverage, U/C, audit, статусы, исходники и ссылки; syntax/schema, regression, readback immutable SHA, atomic release/rollback, не публиковать ошибочный snapshot. Постоянное обслуживание при каждой правке. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): render-action-map.cjs; action-map-live.js; action-map-relay.py; Pages run 50121233559. Код представления, проверки DAG и relay существует; Pages успешно опубликован на a6d82ed. Прежние доказательства отдельных runtime-проверок сохранены; новый production restart не проводился.",
+                "evidence_or_acceptance": "Требуется новая публикация и --check. | Обязательное действие и критерий: Из одного JSON автоматически генерировать MD/HTML-проекцию, проверять decimal numbering, leaf/edge coverage, U/C, audit, статусы, исходники и ссылки; syntax/schema, regression, readback immutable SHA, atomic release/rollback, не публиковать ошибочный snapshot. Постоянное обслуживание при каждой правке. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): render-action-map.cjs; action-map-live.js; action-map-relay.py; Pages run 50121233559. Код представления, проверки DAG и relay существует; Pages успешно опубликован на a6d82ed. Прежние доказательства отдельных runtime-проверок сохранены; новый production restart не проводился. | Расширенная GitHub-сверка 17.12: Карта изменена как единственный канонический source, не отдельная очередь. Проверки graph/render/test сохраняют исторические snapshots.",
                 "priority": true,
                 "work_scope": "map_support",
                 "github_audit": {
@@ -4695,7 +4695,7 @@
                 "number": "16.1.3",
                 "title": "Полная автоматизация, bounded storage и recovery реального runtime",
                 "status": "open",
-                "evidence_or_acceptance": "A02/A15 открыты. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): canonical map; тесты; workflow runs. Итоговые gates остаются открыты: ограниченные тесты и данные не доказывают full legal calculation, automation, matrix optimum или UI.",
+                "evidence_or_acceptance": "A02/A15 открыты. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): canonical map; тесты; workflow runs. Итоговые gates остаются открыты: ограниченные тесты и данные не доказывают full legal calculation, automation, matrix optimum или UI. | Расширенная GitHub-сверка 17.12: GitHub history, catalog bytes, Actions metadata и артефакты — доказательства контроля, не production gate.",
                 "priority": true,
                 "work_scope": "application",
                 "github_audit": {
@@ -4799,7 +4799,7 @@
     "requirement_trace": {
       "schema": "project-requirement-trace/v1",
       "history_complete": false,
-      "user_requirements_count": 98,
+      "user_requirements_count": 102,
       "historical_criteria_count": 260,
       "status": "mapped-not-accepted",
       "user_groups": [
@@ -5213,6 +5213,56 @@
             "A11",
             "A14",
             "A15"
+          ],
+          "status": "mapped-not-accepted"
+        },
+        {
+          "title": "Полный аудит всего GitHub до реализации и проверка дельт",
+          "requirements": [
+            "U099"
+          ],
+          "actions": [
+            "A01",
+            "A02",
+            "A14",
+            "A15"
+          ],
+          "status": "mapped-not-accepted"
+        },
+        {
+          "title": "Проверяемая компоновка и интерактивная карта без коллизий",
+          "requirements": [
+            "U100"
+          ],
+          "actions": [
+            "A13",
+            "A14"
+          ],
+          "status": "mapped-not-accepted"
+        },
+        {
+          "title": "Полнота тарифов, финансирования и исторических пробелов",
+          "requirements": [
+            "U101"
+          ],
+          "actions": [
+            "A02",
+            "A07",
+            "A12",
+            "A16"
+          ],
+          "status": "mapped-not-accepted"
+        },
+        {
+          "title": "Результаты шагов и действие улучшения без повторного ввода",
+          "requirements": [
+            "U102"
+          ],
+          "actions": [
+            "A10",
+            "A11",
+            "A12",
+            "A13"
           ],
           "status": "mapped-not-accepted"
         }
@@ -6883,6 +6933,89 @@
           ],
           "leaf_trace_status": "candidate-not-accepted",
           "verification_contract": "Независимый exhaustive oracle, покрытие, доказанный gap/optimum; history and independent graph verification separate; actual map maintenance E2E.",
+          "scope_disposition": "current"
+        },
+        {
+          "id": "U099",
+          "title": "Полный аудит всего GitHub до реализации и проверка дельт",
+          "requirement": "До реализации сверить весь доступный аккаунт GitHub, все репозитории, ветки, теги, полную достижимую историю, Git-объекты, каталоги, workflows, artifacts, releases и consumer links; сохранять проверенные SHA и точные доказательства, затем последовательно сверять каждый пункт и подпункт карты и вносить новые/недостающие условия, не дублируя известные и не перечитывая неизменённые объекты. Не выдавать наличие кода или хэш-проверку за смысловую и runtime-приёмку.",
+          "planned_leaf_ids": [
+            "1.1.3",
+            "1.1.5",
+            "1.3.2",
+            "2.1.1",
+            "2.2.1",
+            "2.2.5",
+            "2.2.6",
+            "15.1.1",
+            "14.1.8"
+          ],
+          "status": "mapped-not-accepted",
+          "leaf_trace_status": "candidate-not-accepted",
+          "verification_contract": "Exact source/snapshot, actual test and runtime evidence per linked leaf; mapping does not imply acceptance.",
+          "scope_disposition": "current"
+        },
+        {
+          "id": "U100",
+          "title": "Проверяемая компоновка и интерактивная карта без коллизий",
+          "requirement": "Восстановленное требование архива 02.12: минимум 1000 содержательных проверок правильности расположения элементов интерфейса, отдельно от 500 расчётных сценариев; целостный V6, результат всегда видим сверху, раздельные одноразовые и повторяемые вводы, move/pan карты, ветви автоматически не перекрывают названия, детали и независимые scroll/viewport, ровные пять блоков без фиктивного заполнения. Исторические семь/девять уровней и 25 задач оптимизации сверить с единым current owner, не оставлять дубли; не включать запрещённый trading stage.",
+          "planned_leaf_ids": [
+            "13.2.1",
+            "13.2.2",
+            "13.2.3",
+            "13.2.4",
+            "13.2.5",
+            "13.3.4",
+            "13.3.6",
+            "13.3.8",
+            "13.3.9",
+            "14.1.7"
+          ],
+          "status": "mapped-not-accepted",
+          "leaf_trace_status": "candidate-not-accepted",
+          "verification_contract": "Exact source/snapshot, actual test and runtime evidence per linked leaf; mapping does not imply acceptance.",
+          "scope_disposition": "current"
+        },
+        {
+          "id": "U101",
+          "title": "Полнота тарифов, финансирования и исторических пробелов",
+          "requirement": "Восстановленное требование 29–30.11: исторический остаток 13 площадок без полной модели и 66 полей IBKR сверить с актуальным каталогом и разграничить выполненное/отсутствующее; 66 IBKR полей не подключать без отдельного разрешения broker stage. Проверять именно реальные затраты по каждому счёту/площадке/направлению/рынку, а не реальные котировки пар; собственный официальный API/источник каждой площадки, адаптивная частота по изменению тарифов, no paid/API keys без допуска. По капиталу сравнивать допустимые источники, полную стоимость кредитов, конкретные условия, ограничения и доказанную вычитаемость процентов; не считать любой заём вычетом.",
+          "planned_leaf_ids": [
+            "2.1.6",
+            "2.2.4",
+            "7.1.4",
+            "12.2.1",
+            "12.2.4",
+            "12.2.5",
+            "12.2.6",
+            "12.3.1",
+            "12.3.2",
+            "12.3.8",
+            "16.1.6"
+          ],
+          "status": "mapped-not-accepted",
+          "leaf_trace_status": "candidate-not-accepted",
+          "verification_contract": "Exact source/snapshot, actual test and runtime evidence per linked leaf; mapping does not imply acceptance.",
+          "scope_disposition": "current"
+        },
+        {
+          "id": "U102",
+          "title": "Результаты шагов и действие улучшения без повторного ввода",
+          "requirement": "Восстановленное требование 03.12: в результатах каждого блока показывать конкретный уже выбранный исход (включая конкретный источник капитала, счета, итог, условия и документы), не повторять выбор и не подставлять вручную фиктивные данные. Действие «Улучшить» по результату/главе рассчитывает лучшие допустимые альтернативы общим движком и сообщает причину/разницу, не изменяет факты без явного выбора. Уникальный префикс соответствует одному смыслу/узлу, два независимых ряда фактических и улучшенных этапов, валюты и баланс только из подтверждённых данных.",
+          "planned_leaf_ids": [
+            "10.1.2",
+            "11.2.9",
+            "11.3.5",
+            "12.2.7",
+            "13.2.2",
+            "13.2.3",
+            "13.3.3",
+            "13.3.5",
+            "13.3.7"
+          ],
+          "status": "mapped-not-accepted",
+          "leaf_trace_status": "candidate-not-accepted",
+          "verification_contract": "Exact source/snapshot, actual test and runtime evidence per linked leaf; mapping does not imply acceptance.",
           "scope_disposition": "current"
         }
       ],
@@ -10137,7 +10270,7 @@
         ],
         "deferred_policy": "Trading authorization criteria remain separate; planning and execution evidence are not interchangeable. No authorization by mapping.",
         "history_complete": false,
-        "source": "Existing 98 U and 260 C text; proposed individual links do not establish historical completeness or implementation.",
+        "source": "Existing 102 U and 260 C text; individually mapped, not accepted; archival details reviewed as evidence candidates.",
         "book_snapshot": {
           "sha256": "a423fba00fd1865ab3740e19b4d72e00d307d8f9d54035943a5899737ad78c43",
           "bytes": 160245,
@@ -15486,8 +15619,8 @@
       "active": [
         "1.1.3"
       ],
-      "note": "Карта — рабочий базовый план всех известных требований. Начать с 1.1.3 (актуальные инструкции и книга замечаний, проверка свежего чата), затем 1.1.4 и дальнейшие доступные пункты по вычисляемому маршруту; независимые разрешённые ветки не блокировать. История и независимая приёмка открыты. GitHub: 40 repositories inventory; 181/181 leaves crosswalk; 15147/15147 blob verification. Production updates failed; history and independent acceptance open.",
-      "updated_at": "2026-12-17T18:23:14.097Z",
+      "note": "Карта — рабочий базовый план всех известных требований. Начать с 1.1.3 (актуальные инструкции и книга замечаний, проверка свежего чата), затем 1.1.4 и дальнейшие доступные пункты по вычисляемому маршруту; независимые разрешённые ветки не блокировать. История и независимая приёмка открыты. GitHub: 40 repositories inventory; 181/181 leaves crosswalk; 15147/15147 blob verification. Production updates failed; history and independent acceptance open. Расширенная проверка истории, каталога, workflow/artifact metadata; 4 зависимости уточнены, 508 edges. 40/40 полных зеркал, Git fsck и refs; 13924 достижимых commit записей по репозиториям; независимая побайтовая индексация 38/40, два больших memory-репозитория ещё сканируются, не считать это полной смысловой приёмкой. Не закрывать independent review, full chat history, external legal applicability и production gates фиктивно.",
+      "updated_at": "2026-12-17T18:57:02.426Z",
       "last_changed": "1.2.2"
     },
     "agent_execution_contract": {
@@ -16076,7 +16209,9 @@
           "11.2.9": [
             "11.2.8",
             "11.2.6",
-            "12.2.7"
+            "12.2.7",
+            "11.1.3",
+            "11.3.4"
           ],
           "11.2.10": [
             "11.2.9",
@@ -16085,7 +16220,8 @@
           ],
           "11.2.11": [
             "11.2.9",
-            "12.2.7"
+            "12.2.7",
+            "11.3.3"
           ],
           "11.2.12": [
             "11.2.10",
@@ -16370,7 +16506,8 @@
           "15.1.4": [
             "15.1.2",
             "2.1.6",
-            "15.1.3"
+            "15.1.3",
+            "2.1.4"
           ],
           "15.1.5": [
             "15.1.4",
@@ -16444,7 +16581,7 @@
         },
         "stage_policy": "Coarse A-stage dependencies describe final gates; the leaf DAG describes acceptance prerequisites. Do not require all leaves of a prior stage before independent research or a narrower proven subgate. Tax-only gate precedes cost implementation; provisional ownership enumeration may precede costs. Final leaf accepts preceding applicable gates and its own integrated result; it never depends on itself. No order execution.",
         "leaf_count": 181,
-        "edge_count": 504
+        "edge_count": 508
       },
       "execution_profiles": {
         "1": {
@@ -16736,7 +16873,7 @@
         },
         "1.1.3": {
           "testId": "PLAN-1.1.3",
-          "test_and_expected": "Fresh successor: record instruction/book hashes and reviewed current deltas; before each subtask show relevant U/C; reject missing access or stale context.",
+          "test_and_expected": "Fresh successor: record instruction/book hashes and reviewed current deltas; before each subtask show relevant U/C; reject missing access or stale context. | Повтор после обновления refs: unchanged SHA reuse, changed refs diff, ноль неучтённых объектов; не выдавать старый checkpoint за current.",
           "status": "planned-not-executed",
           "profile": "1",
           "domainIds": [],
@@ -16746,7 +16883,7 @@
         },
         "1.1.4": {
           "testId": "PLAN-1.1.4",
-          "test_and_expected": "Enumerate dated chats and attachments for the stated interval; compare against the recoverable archive; record every inaccessible item and its cause. | Составить локальный инвентарь всех чатов/вложений за период 12.11–17.12 и поздних уточнений, включая семь длинных записей раннего чата. Раскрыть до EOF, сверить число сообщений ролей, attachments, SHA и даты; каждую запись нормализовать или связать с существующим U. Недоступные объекты перечислить с причиной и доступным маршрутом восстановления. Не подменять полноту видимыми концами диалога.",
+          "test_and_expected": "Enumerate dated chats and attachments for the stated interval; compare against the recoverable archive; record every inaccessible item and its cause. | Составить локальный инвентарь всех чатов/вложений за период 12.11–17.12 и поздних уточнений, включая семь длинных записей раннего чата. Раскрыть до EOF, сверить число сообщений ролей, attachments, SHA и даты; каждую запись нормализовать или связать с существующим U. Недоступные объекты перечислить с причиной и доступным маршрутом восстановления. Не подменять полноту видимыми концами диалога. | Проверить точные commit/file refs архивов, историю сообщений и вложения отдельно.",
           "status": "planned-not-executed",
           "profile": "1",
           "domainIds": [],
@@ -16756,7 +16893,7 @@
         },
         "1.1.5": {
           "testId": "PLAN-1.1.5",
-          "test_and_expected": "Enumerate U/C and leaf IDs; check both directions, source/rule/test targets and evidence; deliberately remove a link and require a failed gate. Map acceptance: known U/C to specific leaf, planned test, evidence target and reverse anchor; actual test execution and final proof belong to 14.1.8 and 16.1.1. History completeness remains a distinct condition. | Для каждого U/C leaf→вход→источник→owner→ожидаемый тест→evidence; независимый проверяющий должен сверить все конечные листья и все направленные зависимости с точным snapshot, причины, направление, обязательность или отсутствие связи, потенциальные missing edges и фазу. Отдельно задокументировать findings, unresolved и повторную независимую проверку исправлений. Собственный повторный обзор, топология и 25 прежних audit findings не являются независимой приёмкой всего графа.",
+          "test_and_expected": "Enumerate U/C and leaf IDs; check both directions, source/rule/test targets and evidence; deliberately remove a link and require a failed gate. Map acceptance: known U/C to specific leaf, planned test, evidence target and reverse anchor; actual test execution and final proof belong to 14.1.8 and 16.1.1. History completeness remains a distinct condition. | Для каждого U/C leaf→вход→источник→owner→ожидаемый тест→evidence; независимый проверяющий должен сверить все конечные листья и все направленные зависимости с точным snapshot, причины, направление, обязательность или отсутствие связи, потенциальные missing edges и фазу. Отдельно задокументировать findings, unresolved и повторную независимую проверку исправлений. Собственный повторный обзор, топология и 25 прежних audit findings не являются независимой приёмкой всего графа. | Независимо подтвердить смысл каждого ребра и отсутствие лишних блокировок; отдельно проверить четыре новых ребра и regression DAG.",
           "status": "planned-not-executed",
           "profile": "1",
           "domainIds": [],
@@ -16786,7 +16923,7 @@
         },
         "1.2.2": {
           "testId": "PLAN-1.2.2",
-          "test_and_expected": "Open 16 branches, search, expand/collapse, priority and catalogue navigation; compare every leaf and matrix link to the source. | Открыть полное дерево из 1.2.2 и панели; проверить точное совпадение множества узлов/направленных связей с DAG, выбор любого узла, прямые зависимости и потомки, переход к пункту, сохранение ограничений и единых номеров.",
+          "test_and_expected": "Open 16 branches, search, expand/collapse, priority and catalogue navigation; compare every leaf and matrix link to the source. | Открыть полное дерево из 1.2.2 и панели; проверить точное совпадение множества узлов/направленных связей с DAG, выбор любого узла, прямые зависимости и потомки, переход к пункту, сохранение ограничений и единых номеров. | Тест exact 508 edges, 181 nodes и финальный closure 180; visual readback.",
           "status": "planned-not-executed",
           "profile": "1",
           "domainIds": [],
@@ -16826,7 +16963,7 @@
         },
         "1.3.2": {
           "testId": "PLAN-1.3.2",
-          "test_and_expected": "Resolve each source/code/document locator and hash; verify selected leaf shows relevant U/C and real path; planned target remains labeled. Map acceptance verifies source/document/code locators and scope; legal applicability and actual runtime proof are later leaf acceptance, not map-design prerequisites. | Для каждого листа и ребра подтвердить реальный owner/source, prerequisites, downstream, тест и rollback; independent reviewer не автор карты, проверяет pinned snapshot всех 181 листьев/504 связей и 98 U/260 C. Если граф меняется, повторить impacted closure и итоговую проверку; не объявлять accepted без независимого evidence.",
+          "test_and_expected": "Resolve each source/code/document locator and hash; verify selected leaf shows relevant U/C and real path; planned target remains labeled. Map acceptance verifies source/document/code locators and scope; legal applicability and actual runtime proof are later leaf acceptance, not map-design prerequisites. | Для каждого листа и ребра подтвердить реальный owner/source, prerequisites, downstream, тест и rollback; independent reviewer не автор карты, проверяет pinned snapshot всех 181 листьев/504 связей и 98 U/260 C. Если граф меняется, повторить impacted closure и итоговую проверку; не объявлять accepted без независимого evidence. | Для каждого local locator хранить проверенный snapshot SHA отдельно от текущего live hash, проверять изменения и owner перед использованием; не публиковать приватные данные.",
           "status": "planned-not-executed",
           "profile": "1",
           "domainIds": [],
@@ -16846,7 +16983,7 @@
         },
         "2.1.1": {
           "testId": "PLAN-2.1.1",
-          "test_and_expected": "Enumerate Git trees and manifest entries at pinned commits; reconcile paths and roles exactly; no count-only coverage.",
+          "test_and_expected": "Enumerate Git trees and manifest entries at pinned commits; reconcile paths and roles exactly; no count-only coverage. | Проверить весь каталог в pinned source snapshot, каждую опубликованную detail page, обязательные поля/схему, количество записей, дубли ключей, internal и cross-repo SHA/bytes; отдельный журнал missing/unlinked/unsupported.",
           "status": "planned-not-executed",
           "profile": "2",
           "domainIds": [
@@ -16872,7 +17009,7 @@
         },
         "2.1.2": {
           "testId": "PLAN-2.1.2",
-          "test_and_expected": "Match 54 numbered and 117 normalized historical URLs plus new sources; exercise 12 provider gates and report missing/blocked/paid separately.",
+          "test_and_expected": "Match 54 numbered and 117 normalized historical URLs plus new sources; exercise 12 provider gates and report missing/blocked/paid separately. | Для каждого исторического и нового источника фиксировать owner, URL, тип, license, дату, authority, form applicability и актуальность; unlinked entries остаются явными.",
           "status": "planned-not-executed",
           "profile": "2",
           "domainIds": [
@@ -17090,7 +17227,7 @@
         },
         "2.2.1": {
           "testId": "PLAN-2.2.1",
-          "test_and_expected": "Inventory repos, databases, Git objects/LFS, logs, Actions artifacts, caches and backups with sizes and object/row counts at one snapshot.",
+          "test_and_expected": "Inventory repos, databases, Git objects/LFS, logs, Actions artifacts, caches and backups with sizes and object/row counts at one snapshot. | Инвентаризировать весь аккаунт: все advertised refs (branches/tags/PR refs), достижимые commit/tree/blob/tag, история изменений и полные SHA, Git pack/object size, LFS pointers vs actual payload, Actions workflow/run/artifacts, releases/assets/issues/PR/caches; сравнить snapshots и измерить локальные DB/log/backup, учесть недоступные/expired objects. Следующие проверки — только delta от pinned snapshot.",
           "status": "planned-not-executed",
           "profile": "2",
           "domainIds": [
@@ -17220,7 +17357,7 @@
         },
         "2.2.5": {
           "testId": "PLAN-2.2.5",
-          "test_and_expected": "Measure each storage class and test defined retention/size limit; preserve necessary legal editions, data and recovery evidence.",
+          "test_and_expected": "Measure each storage class and test defined retention/size limit; preserve necessary legal editions, data and recovery evidence. | Установить owner/retention/max bytes/cleanup scope каждого автоматического writer и artifact; проверить 30-day/changed/unchanged перезапуски без удаления нужной истории.",
           "status": "planned-not-executed",
           "profile": "2",
           "domainIds": [
@@ -17265,7 +17402,7 @@
         },
         "2.2.6": {
           "testId": "PLAN-2.2.6",
-          "test_and_expected": "Measure actual Git object/pack growth over repeated replacements; test non-destructive maintenance and bounded design; no history rewrite.",
+          "test_and_expected": "Measure actual Git object/pack growth over repeated replacements; test non-destructive maintenance and bounded design; no history rewrite. | Измерять compressed pack и reachable unique blobs по ref delta, source/raw data growth, old commit preservation; не делать force push, историю не удалять.",
           "status": "planned-not-executed",
           "profile": "2",
           "domainIds": [
@@ -17612,7 +17749,7 @@
         },
         "3.1.4": {
           "testId": "PLAN-3.1.4",
-          "test_and_expected": "Simulate publication of new year/limits; automatic import and carryforward; no silent old-year fallback.",
+          "test_and_expected": "Simulate publication of new year/limits; automatic import and carryforward; no silent old-year fallback. | Test year rollover и source→validated consumer pin change; при failed source сохранять старый snapshot с явно старой датой.",
           "status": "planned-not-executed",
           "profile": "3",
           "domainIds": [
@@ -17758,7 +17895,7 @@
         },
         "4.1.3": {
           "testId": "PLAN-4.1.3",
-          "test_and_expected": "Cold start, feed error and recovery in all three panels; exact equal 350 ID sets and same snapshot, no monetary result for unavailable tax.",
+          "test_and_expected": "Cold start, feed error and recovery in all three panels; exact equal 350 ID sets and same snapshot, no monetary result for unavailable tax. | Сверять множества ID и parent-child/account/product/direction keys между тремя поверхностями, не превращать 29 связанных форм в ложный результат по остальным. | Повторить row-level сравнение данных и отдельно проверить live UI всех трёх модулей.",
           "status": "planned-not-executed",
           "profile": "4",
           "domainIds": [
@@ -18475,7 +18612,7 @@
         },
         "7.1.4": {
           "testId": "PLAN-7.1.4",
-          "test_and_expected": "Compare allowable vs personal expenses, CCA, credits, deductions and loss carryforward with official reference and period ledger.",
+          "test_and_expected": "Compare allowable vs personal expenses, CCA, credits, deductions and loss carryforward with official reference and period ledger. | Вычет процентов по займу только при подтвержденной цели использования, фактах и применимой норме; не считать любой заём налоговым вычетом.",
           "status": "planned-not-executed",
           "profile": "7",
           "domainIds": [
@@ -19975,7 +20112,7 @@
         },
         "11.2.6": {
           "testId": "PLAN-11.2.6",
-          "test_and_expected": "Check accounts, registration, FX, capital/financing, product eligibility, tariffs and expenses after tax acceptance on same scenario. | Для каждого владельца использовать Account Hub и полную группировку счетов / LONG–SHORT, банки, брокеры, биржи, продукт, валюта, ограничения, капитал, проценты, тарифы, расходы до/во время/после перехода. Применимость по субъекту и дате; сравнение не запускает торговлю. После налоговой приёмки получить полные расходы 12 и пересчитать весь search, а не проверить лишь tax-only лидера.",
+          "test_and_expected": "Check accounts, registration, FX, capital/financing, product eligibility, tariffs and expenses after tax acceptance on same scenario. | Для каждого владельца использовать Account Hub и полную группировку счетов / LONG–SHORT, банки, брокеры, биржи, продукт, валюта, ограничения, капитал, проценты, тарифы, расходы до/во время/после перехода. Применимость по субъекту и дате; сравнение не запускает торговлю. После налоговой приёмки получить полные расходы 12 и пересчитать весь search, а не проверить лишь tax-only лидера. | Для каждого кандидата доказать наличие/допуск каждого account/product/route и цену; unknown не равен unavailable либо 0; показать исключение по конкретному predicate. | Не допускать продукт к доказанной оптимизации без подтверждённой доступности и законности; unknown сохранять отдельно, не скрывать кандидаты.",
           "status": "planned-not-executed",
           "profile": "11",
           "domainIds": [
@@ -20083,7 +20220,7 @@
         },
         "11.2.8": {
           "testId": "PLAN-11.2.8",
-          "test_and_expected": "Build all admissible combinations in small exhaustive fixture and large bounded fixture; prove pruning, no duplicates/cycles. Enumerate structurally eligible graph alternatives; account/venue/fee/capital-route expansion and cost acceptance follow 12.2.6. Provisional tax-only candidates cannot become final optimum. | Алгоритм: 1) immutable input/rules snapshot и конечная область; 2) перечислить типизированные графы по числу узлов, уровням, ролям, долям/контролю и топологии; 3) расширять допустимыми юрисдикциями, регистрацией, деятельностью, потоками, счетами, валютой, финансированием, распределением/временем; 4) частичные предикаты с доказанным reject; 5) каноническая маркировка графа с сохранением фиксированных лиц, различимых прав и фактов; 6) exhaustive enumeration для малых задач, constraint solver/branch-and-bound или иной доказуемо эквивалентный метод для больших; 7) границы objective должны быть допустимыми с учётом нелинейных налогов, дискретных порогов и FX; эвристика только порядок перебора; 8) единый evaluator, checkpoint frontier и сертификат покрытия/оптимальности. Не обрезать миллион/миллиард вариантов тайным лимитом. Unknown, paused, incomplete и infeasible различны.",
+          "test_and_expected": "Build all admissible combinations in small exhaustive fixture and large bounded fixture; prove pruning, no duplicates/cycles. Enumerate structurally eligible graph alternatives; account/venue/fee/capital-route expansion and cost acceptance follow 12.2.6. Provisional tax-only candidates cannot become final optimum. | Алгоритм: 1) immutable input/rules snapshot и конечная область; 2) перечислить типизированные графы по числу узлов, уровням, ролям, долям/контролю и топологии; 3) расширять допустимыми юрисдикциями, регистрацией, деятельностью, потоками, счетами, валютой, финансированием, распределением/временем; 4) частичные предикаты с доказанным reject; 5) каноническая маркировка графа с сохранением фиксированных лиц, различимых прав и фактов; 6) exhaustive enumeration для малых задач, constraint solver/branch-and-bound или иной доказуемо эквивалентный метод для больших; 7) границы objective должны быть допустимыми с учётом нелинейных налогов, дискретных порогов и FX; эвристика только порядок перебора; 8) единый evaluator, checkpoint frontier и сертификат покрытия/оптимальности. Не обрезать миллион/миллиард вариантов тайным лимитом. Unknown, paused, incomplete и infeasible различны. | Проверить immutable search inputs, full graph grammar, bounds, canonical dedup, enumeration, sound pruning, unknown branches и oracle; отдельно multi-objective ranking 11.2.9.",
           "status": "planned-not-executed",
           "profile": "11",
           "domainIds": [
@@ -20137,7 +20274,7 @@
         },
         "11.2.9": {
           "testId": "PLAN-11.2.9",
-          "test_and_expected": "Use identical objective/constraints/input snapshot; reconcile cash and sensitivity, deterministic tie-break, explicit unresolved cases. | Одни и те же факты и исходные деньги для всех вариантов; многокритериальные режимы явно заданного приоритета/Pareto, детерминированный tie-break, допустимые риски, cash minimum, затраты на переход/обслуживание/ликвидацию. Сравнить с baseline и альтернативами, показать gap и границы, влияние изменения ставок/дохода/затрат/структуры. Проверить повторный полный поиск с 12; если неизвестная ветвь может победить, итог не сертифицирован.",
+          "test_and_expected": "Use identical objective/constraints/input snapshot; reconcile cash and sensitivity, deterministic tie-break, explicit unresolved cases. | Одни и те же факты и исходные деньги для всех вариантов; многокритериальные режимы явно заданного приоритета/Pareto, детерминированный tie-break, допустимые риски, cash minimum, затраты на переход/обслуживание/ликвидацию. Сравнить с baseline и альтернативами, показать gap и границы, влияние изменения ставок/дохода/затрат/структуры. Проверить повторный полный поиск с 12; если неизвестная ветвь может победить, итог не сертифицирован. | Сертификат оптимума зависит от единственного контракта цели 11.1.3 и расчёта альтернативных целей на общем ledger 11.3.4; без них кандидаты несопоставимы.",
           "status": "planned-not-executed",
           "profile": "11",
           "domainIds": [
@@ -20245,7 +20382,7 @@
         },
         "11.2.11": {
           "testId": "PLAN-11.2.11",
-          "test_and_expected": "Select scenario and follow every result to exact action, document, account, route, order and cost; no ambiguous or broken target. | Граф и конкретная последовательность создания/перехода/обслуживания/закрытия, регистрации, документов и налоговых форм, участников, счетов, маршрутов, суммы по шагу, цена, срок, остаток и риски. Условия и зависимости из того же evaluator; не другая модель. При incomplete вывод только условный. Без исполнения финансовых операций.",
+          "test_and_expected": "Select scenario and follow every result to exact action, document, account, route, order and cost; no ambiguous or broken target. | Граф и конкретная последовательность создания/перехода/обслуживания/закрытия, регистрации, документов и налоговых форм, участников, счетов, маршрутов, суммы по шагу, цена, срок, остаток и риски. Условия и зависимости из того же evaluator; не другая модель. При incomplete вывод только условный. Без исполнения финансовых операций. | Исполнимый маршрут должен идентифицировать отдельные legal subject, owner, payer и recipient, поэтому зависит от 11.3.3.",
           "status": "planned-not-executed",
           "profile": "11",
           "domainIds": [
@@ -20843,7 +20980,7 @@
         },
         "12.2.1": {
           "testId": "PLAN-12.2.1",
-          "test_and_expected": "Enumerate 12 funding categories with owner/currency/date/terms/repayment; invalid date, unknown terms and duplicate funding rejected. Historical loan cases: demand/open-ended term, documented interest and timing, principal vs interest repayment, owner/borrower and separate personal/corporate tax consequences; no assumed deductibility.",
+          "test_and_expected": "Enumerate 12 funding categories with owner/currency/date/terms/repayment; invalid date, unknown terms and duplicate funding rejected. Historical loan cases: demand/open-ended term, documented interest and timing, principal vs interest repayment, owner/borrower and separate personal/corporate tax consequences; no assumed deductibility. | Сравнивать реальные допустимые источники кредита/капитала по полной стоимости, ставке, комиссии, сроку, collateral, repayment, налоговому режиму; не подключать кредитный продукт без подтверждения.",
           "status": "planned-not-executed",
           "profile": "12",
           "domainIds": [
@@ -20898,7 +21035,7 @@
         },
         "12.2.3": {
           "testId": "PLAN-12.2.3",
-          "test_and_expected": "Verify actual public bank/broker/exchange/service account terms, currencies and lawful eligibility; distinguish candidate vs opened account. Preserve account/venue/product eligibility by actual region, product, margin, funding and account terms; no geographic restriction bypass. Read-only product source discovery can run early, but final account/product/region/activity eligibility requires source-backed 11.2.3.",
+          "test_and_expected": "Verify actual public bank/broker/exchange/service account terms, currencies and lawful eligibility; distinguish candidate vs opened account. Preserve account/venue/product eligibility by actual region, product, margin, funding and account terms; no geographic restriction bypass. Read-only product source discovery can run early, but final account/product/region/activity eligibility requires source-backed 11.2.3. | Заполнить sourceUrls только реальными проверенными provider URLs, датой, юрисдикцией, правилами и доказательством применения; проверить все 1086 product ID.",
           "status": "planned-not-executed",
           "profile": "12",
           "domainIds": [
@@ -20931,7 +21068,7 @@
         },
         "12.2.4": {
           "testId": "PLAN-12.2.4",
-          "test_and_expected": "For each account calculate funding/FX/order/transfer/borrow/custody/maintenance/regulatory cost from exact dated tariff.",
+          "test_and_expected": "For each account calculate funding/FX/order/transfer/borrow/custody/maintenance/regulatory cost from exact dated tariff. | Цель — брокерские и прочие затраты на конкретную операцию и счёт, а не загрузка реальных котировок валютных пар ради котировок. Учитывать тарифы, spread как стоимость, subscription, рыночный order/holding и частоту сделок. | Для каждой пары form/account/product/market/direction подтвердить применимость или причину исключения, не присваивать ложный допуск.",
           "status": "planned-not-executed",
           "profile": "12",
           "domainIds": [
@@ -20964,7 +21101,7 @@
         },
         "12.2.5": {
           "testId": "PLAN-12.2.5",
-          "test_and_expected": "Changed and unchanged tariff or regulator update; prove atomic replacement, automatic dependent recalculation and no accumulation.",
+          "test_and_expected": "Changed and unchanged tariff or regulator update; prove atomic replacement, automatic dependent recalculation and no accumulation. | Per-provider coverage and source freshness, fee route/version, verified last-known-good, no paid provider activation. | Частота обновления тарифа определяется источником и изменчивостью; проверять раз в подходящий интервал/по уведомлению, не делать частую бессмысленную запись неизменённого payload.",
           "status": "planned-not-executed",
           "profile": "12",
           "domainIds": [
@@ -21063,7 +21200,7 @@
         },
         "12.3.1": {
           "testId": "PLAN-12.3.1",
-          "test_and_expected": "Reconcile historical venue/model counts 264/314, 736/555 with pinned actual provider/account profiles; do not conflate inventory versions.",
+          "test_and_expected": "Reconcile historical venue/model counts 264/314, 736/555 with pinned actual provider/account profiles; do not conflate inventory versions. | Отдельно сверить исторический остаток 13 площадок без полной расчетной модели и 66 полей IBKR; эти числа относятся к архивной версии, не текущему факту.",
           "status": "planned-not-executed",
           "profile": "12",
           "domainIds": [
@@ -21125,7 +21262,7 @@
         },
         "12.3.3": {
           "testId": "PLAN-12.3.3",
-          "test_and_expected": "Classify free/paid, API/STATIC/HISTORY/unknown and plans with documentary evidence; no paid activation or unauthorized integration.",
+          "test_and_expected": "Classify free/paid, API/STATIC/HISTORY/unknown and plans with documentary evidence; no paid activation or unauthorized integration. | Проверить product→account→direction→fee route с источником, дату, тариф, валюту и legal eligibility; E2E на всех группах.",
           "status": "planned-not-executed",
           "profile": "12",
           "domainIds": [
@@ -21280,7 +21417,7 @@
         },
         "12.3.8": {
           "testId": "PLAN-12.3.8",
-          "test_and_expected": "Read existing S017/S018 tariff/bridge data and simulate planning only; compare imported keys, fees and expected output; no orders. Distinguish cancellation/no fill, partial fill, repeat, actual fill quantity and touch versus fill; preserve historical execution assumptions as planning inputs. Trading implementation remains 16.1.6 deferred.",
+          "test_and_expected": "Read existing S017/S018 tariff/bridge data and simulate planning only; compare imported keys, fees and expected output; no orders. Distinguish cancellation/no fill, partial fill, repeat, actual fill quantity and touch versus fill; preserve historical execution assumptions as planning inputs. Trading implementation remains 16.1.6 deferred. | 66 полей IBKR — исторический заблокированный broker scope; не активировать интеграцию/авторизацию или сделки. Только разрешённые публичные тарифные данные и сверка.",
           "status": "planned-not-executed",
           "profile": "12",
           "domainIds": [
@@ -21522,7 +21659,7 @@
         },
         "13.2.1": {
           "testId": "PLAN-13.2.1",
-          "test_and_expected": "Preserve five blocks and one goal input; annual model and AUTO respond consistently without new duplicated calculator. Preserve historical compact top five blocks, especially 1-3, one Money/debts/loans frame; retain all existing fields/calculations and V6 visual conventions.",
+          "test_and_expected": "Preserve five blocks and one goal input; annual model and AUTO respond consistently without new duplicated calculator. Preserve historical compact top five blocks, especially 1-3, one Money/debts/loans frame; retain all existing fields/calculations and V6 visual conventions. | Разделить параметры однократной настройки и периодически меняющиеся, результат всегда виден сверху; калькулятор — ввод фактов, результаты не имеют дублированного ручного ввода.",
           "status": "planned-not-executed",
           "profile": "13",
           "domainIds": [
@@ -21544,7 +21681,7 @@
         },
         "13.2.2": {
           "testId": "PLAN-13.2.2",
-          "test_and_expected": "Trace every action/result/dependency prefix across 32 historical steps to exact node and source; no duplicate parameter or wrong target.",
+          "test_and_expected": "Trace every action/result/dependency prefix across 32 historical steps to exact node and source; no duplicate parameter or wrong target. | Сверить исторические семь и девять уровней архитектуры, номера route/dependency/result; каждый префикс уникален по смыслу, один canonical target, нет разные значения под одним номером.",
           "status": "planned-not-executed",
           "profile": "13",
           "domainIds": [
@@ -21566,7 +21703,7 @@
         },
         "13.2.3": {
           "testId": "PLAN-13.2.3",
-          "test_and_expected": "Inventory historical 42/44 graph modes and both 40-segment scales; test actual navigation, links and preserve approved modes.",
+          "test_and_expected": "Inventory historical 42/44 graph modes and both 40-segment scales; test actual navigation, links and preserve approved modes. | Два ряда по фактическим этапам и потенциальным улучшениям содержат разные проверенные значения; не подставлять fake/demo. Hover раскрывает значения, цвет по общим tokens.",
           "status": "planned-not-executed",
           "profile": "13",
           "domainIds": [
@@ -21654,7 +21791,7 @@
         },
         "13.3.2": {
           "testId": "PLAN-13.3.2",
-          "test_and_expected": "Compare exact third catalogue and original account/form/region/code labels/groupings against canonical IDs; no removed rows or names. Match all 350 IDs across three surfaces and both grouping modes. Warm runtime DOM 350/350/350, 1050 cards ×10 icons, no missing or extra IDs. Cold/offline recovery, functional and legal icon coverage not accepted.",
+          "test_and_expected": "Compare exact third catalogue and original account/form/region/code labels/groupings against canonical IDs; no removed rows or names. Match all 350 IDs across three surfaces and both grouping modes. Warm runtime DOM 350/350/350, 1050 cards ×10 icons, no missing or extra IDs. Cold/offline recovery, functional and legal icon coverage not accepted. | Три экрана: проверить фактический runtime lookup, одинаковые ID, иконки, вложенность, source/unknown и одинаковый расчёт на общих inputs.",
           "status": "planned-not-executed",
           "profile": "13",
           "domainIds": [
@@ -21698,7 +21835,7 @@
         },
         "13.3.4": {
           "testId": "PLAN-13.3.4",
-          "test_and_expected": "Test sticky headers/sums/TAX, independent vertical scroll and downward expansion at desktop/narrow sizes; no hidden clipping or blank gaps.",
+          "test_and_expected": "Test sticky headers/sums/TAX, independent vertical scroll and downward expansion at desktop/narrow sizes; no hidden clipping or blank gaps. | Сохранять утверждённые пять блоков одинаковой нижней границы, sticky верх/результат, details с независимым scroll, без перекрытия/выталкивания остального контента.",
           "status": "planned-not-executed",
           "profile": "13",
           "domainIds": [
@@ -21720,7 +21857,7 @@
         },
         "13.3.5": {
           "testId": "PLAN-13.3.5",
-          "test_and_expected": "Check P/F/TOTAL/LEFT palette, column alignment and unknown vs zero with long numbers and keyboard/zoom; not color-only.",
+          "test_and_expected": "Check P/F/TOTAL/LEFT palette, column alignment and unknown vs zero with long numbers and keyboard/zoom; not color-only. | Отображать только доказанные суммы и валюты; не создавать вымышленные EUR/demo balance, не скрывать неизвестные данные под 0. CAD/USD/USDT и символы однозначны, даже если label компактный.",
           "status": "planned-not-executed",
           "profile": "13",
           "domainIds": [
@@ -21742,7 +21879,7 @@
         },
         "13.3.6": {
           "testId": "PLAN-13.3.6",
-          "test_and_expected": "Compare actual ECharts tree/graph modes, links, 40+40 scales and history; preserve selected layout and no gratuitous dependencies.",
+          "test_and_expected": "Compare actual ECharts tree/graph modes, links, 40+40 scales and history; preserve selected layout and no gratuitous dependencies. | Проверить pan/drag поверхности и ветвей, автоматические расстояния и отсутствие коллизий, подходящие ECharts basic/radial/Sankey/комбинированные графики, nested charts только когда повышают информативность. Сохранять approved layout.",
           "status": "planned-not-executed",
           "profile": "13",
           "domainIds": [
@@ -21764,7 +21901,7 @@
         },
         "13.3.7": {
           "testId": "PLAN-13.3.7",
-          "test_and_expected": "Change one parameter; result presents concrete decision, dependency view presents rules/sources, one input owner and correct downstream change.",
+          "test_and_expected": "Change one parameter; result presents concrete decision, dependency view presents rules/sources, one input owner and correct downstream change. | На результатах блоков и глав — действие «Улучшить»: новый запрос общего solver на подтвержденных facts/constraints, сравнительный результат, без ручного дублирования; явный выбор пользователя перед заменой фактов.",
           "status": "planned-not-executed",
           "profile": "13",
           "domainIds": [
@@ -21786,7 +21923,7 @@
         },
         "13.3.8": {
           "testId": "PLAN-13.3.8",
-          "test_and_expected": "Inventory historical Legal Structure HTML, decision chain, money flow and V3/V4 owner; compare archive, no competing runtime.",
+          "test_and_expected": "Inventory historical Legal Structure HTML, decision chain, money flow and V3/V4 owner; compare archive, no competing runtime. | Сверить архивные 25 задач code optimization (19/25 — исторический checkpoint), один фактический owner/код вместо iframe/reference, короткие семантические имена, единые variables, не уничтожать архив V20.5/V6.",
           "status": "planned-not-executed",
           "profile": "13",
           "domainIds": [
@@ -21808,7 +21945,7 @@
         },
         "13.3.9": {
           "testId": "PLAN-13.3.9",
-          "test_and_expected": "For each affected UI leaf capture actual DOM/screenshot, widths/overflow/semantics/clicks and regression; verify matrix and retained controls.",
+          "test_and_expected": "For each affected UI leaf capture actual DOM/screenshot, widths/overflow/semantics/clicks and regression; verify matrix and retained controls. | Не менее 1000 различных содержательных layout cases (width/height, expanded/collapsed, scroll, focus, zoom, groups, labels, chart modes), автоматизированные проверки geometry/no collision/overflow и реальные репрезентативные screenshot/DOM; не смешивать с 500 tax scenarios.",
           "status": "planned-not-executed",
           "profile": "13",
           "domainIds": [
@@ -22264,7 +22401,7 @@
         },
         "15.1.1": {
           "testId": "PLAN-15.1.1",
-          "test_and_expected": "Build/import from pinned commit, verify hashes and contract; reject mismatched/generated payload and record exact assembly.",
+          "test_and_expected": "Build/import from pinned commit, verify hashes and contract; reject mismatched/generated payload and record exact assembly. | Validate cross-repo manifest per exact upstream commit, SHA256/bytes and consumer compatibility, never silently resolve a pinned reference at latest HEAD.",
           "status": "planned-not-executed",
           "profile": "15",
           "domainIds": [
@@ -22288,7 +22425,7 @@
         },
         "15.1.2": {
           "testId": "PLAN-15.1.2",
-          "test_and_expected": "Observe automatic official catalogue/bundle transport from source to QA consumer; exact IDs, versions and no manual fallback.",
+          "test_and_expected": "Observe automatic official catalogue/bundle transport from source to QA consumer; exact IDs, versions and no manual fallback. | Сохранить pinned last-known-good; latest candidate staging, source validity/full legal review, hash/schema validation, atomic publication and consumer readback; reject stale/pin mismatch.",
           "status": "planned-not-executed",
           "profile": "15",
           "domainIds": [
@@ -22384,7 +22521,7 @@
         },
         "15.1.4": {
           "testId": "PLAN-15.1.4",
-          "test_and_expected": "Inspect actual scheduled workflow runs, source changes and resulting consumer import; separate Pages success from refresh success. End-to-end delivery requires the complete identity bootstrap; partial loading cannot be silently accepted as 350.",
+          "test_and_expected": "Inspect actual scheduled workflow runs, source changes and resulting consumer import; separate Pages success from refresh success. End-to-end delivery requires the complete identity bootstrap; partial loading cannot be silently accepted as 350. | Приёмка фактической доставки обязательных источников не может быть зелёной до устранения недоступности либо допустимой официальной альтернативы 2.1.4. | Run evidence для источника, source freshness, validated pack, actual consumer readback; distinguish completed with failure, stale last-known-good и success only of Pages.",
           "status": "planned-not-executed",
           "profile": "15",
           "domainIds": [
@@ -22408,7 +22545,7 @@
         },
         "15.1.5": {
           "testId": "PLAN-15.1.5",
-          "test_and_expected": "Replay new rate, unchanged payload, failed feed and rollback; verify bounded storage, source effective date and affected consumer.",
+          "test_and_expected": "Replay new rate, unchanged payload, failed feed and rollback; verify bounded storage, source effective date and affected consumer. | Inject required source 403, schema/hash mismatch, unchanged payload, newer valid release, artifact expiry/recovery; verify consumer last-known-good survives and stale is visible.",
           "status": "planned-not-executed",
           "profile": "15",
           "domainIds": [
@@ -22456,7 +22593,7 @@
         },
         "15.1.7": {
           "testId": "PLAN-15.1.7",
-          "test_and_expected": "Regenerate map after known canonical change, --check and remote/readback; no competing queue or fabricated task status. | Из одного JSON автоматически генерировать MD/HTML-проекцию, проверять decimal numbering, leaf/edge coverage, U/C, audit, статусы, исходники и ссылки; syntax/schema, regression, readback immutable SHA, atomic release/rollback, не публиковать ошибочный snapshot. Постоянное обслуживание при каждой правке.",
+          "test_and_expected": "Regenerate map after known canonical change, --check and remote/readback; no competing queue or fabricated task status. | Из одного JSON автоматически генерировать MD/HTML-проекцию, проверять decimal numbering, leaf/edge coverage, U/C, audit, статусы, исходники и ссылки; syntax/schema, regression, readback immutable SHA, atomic release/rollback, не публиковать ошибочный snapshot. Постоянное обслуживание при каждой правке. | Readback exact commit + JSON SHA, map live reflects 508 edges; previous snapshot preserved for rollback.",
           "status": "planned-not-executed",
           "profile": "15-map",
           "domainIds": [],
@@ -22614,7 +22751,7 @@
         },
         "16.1.3": {
           "testId": "PLAN-16.1.3",
-          "test_and_expected": "Endurance in actual application runtime: automated source-to-result, changed/unchanged/failure/restart/recovery, bounded storage and freshness.",
+          "test_and_expected": "Endurance in actual application runtime: automated source-to-result, changed/unchanged/failure/restart/recovery, bounded storage and freshness. | Все mandatory sources, real workflow, bounded storage, verified consumer and recovery plus independent legal acceptance.",
           "status": "planned-not-executed",
           "profile": "16",
           "domainIds": [
@@ -22858,7 +22995,8 @@
           "Strict new-leaf acceptance writer requires all ancestors, applicable audit closure and structured evidence; synthetic negative/positive tests passed locally.",
           "Historical archive: 507 entries / 459 distinct Git blobs verified; new early project requirements incorporated into existing plans, scope kept deferred where required.",
           "Actual 8971 source and sample DOM grouping/ten icons recorded; map projection is not full application acceptance.",
-          "Warm loaded runtime: three surfaces each 350 unique form IDs, exact set equality, both group modes retained 350; cold/offline/recovery and full semantics remain open."
+          "Warm loaded runtime: three surfaces each 350 unique form IDs, exact set equality, both group modes retained 350; cold/offline/recovery and full semantics remain open.",
+          "102 U with four new requirement IDs, individually traceable to existing leaves; 260 C unchanged; 508 edges with tested closure."
         ],
         "semantic_review_scope": "Single engineering review of all leaf titles and explicit predecessor lists; refined cross-entity, applicability, source and cost dependencies. Independent review and exact legal applicability remain open.",
         "execution_rule": "Map design first; application implementation only after map acceptance or separate explicit approval of bounded scope. Read-only research independent. A01-A08 preparatory fact/source/identity/predicate gates precede A09 monetary implementation; later integration checks are not prerequisites of their producers.",
@@ -22879,7 +23017,7 @@
             "dag_edges": 504,
             "cycles": 0
           },
-          "limits": "Known-scope planning only. 98 U / 260 C, 181 leaves and 504 candidate dependencies. Explicit implementation and acceptance tasks cover the optimizer search, historical gaps and map maintenance. Full historical corpus and independent semantic review remain unaccepted. Рабочий маршрут всех применимых листьев вычисляется автоматически; формальная приёмка отдельна."
+          "limits": "Known-scope planning only. 102 U / 260 C, 181 leaves and 508 candidate dependencies. Explicit implementation and acceptance tasks cover the optimizer search, historical gaps and map maintenance. Full historical corpus and independent semantic review remain unaccepted. Рабочий маршрут всех применимых листьев вычисляется автоматически; формальная приёмка отдельна."
         }
       },
       "independent_audit": {
@@ -23055,7 +23193,7 @@
           "9.2.7"
         ],
         "reviewed_base_commit": "4be61822507e0789e4bfb4c8fcf280d3215a0445",
-        "edge_count": 504,
+        "edge_count": 508,
         "waves": 33,
         "phase_edge_additions": {
           "9.1.1": [
@@ -23153,6 +23291,18 @@
           "previous_edge_count": 485,
           "edge_count": 504,
           "waves": 33
+        },
+        "extended_github_edge_additions": {
+          "11.2.9": [
+            "11.1.3",
+            "11.3.4"
+          ],
+          "11.2.11": [
+            "11.3.3"
+          ],
+          "15.1.4": [
+            "2.1.4"
+          ]
         }
       },
       "execution_route": {
@@ -23196,6 +23346,144 @@
       },
       "leaf_coverage": "181/181 repository evidence crosswalk, no new full acceptance",
       "private_evidence": "Retained locally; private source details not published."
+    },
+    "github_repository_audit_extended": {
+      "date": "2026-12-17",
+      "base_commit": "ae5be71572060dd3206b61e5fcd6af89af3cb7d0",
+      "history": {
+        "total": 40,
+        "finished": 38,
+        "mirrored_history_count": 40,
+        "commits": 13924,
+        "objects": {
+          "commit": 13924,
+          "tree": 42826,
+          "blob": 51068
+        },
+        "errors": [],
+        "note": "All 40 mirrored, fsck before commit log; independent byte-level indexing pending in two large memory repos. Counts are per-repository, not global dedup.",
+        "sha256": "c7a6d25108a53aae540d8fa9a286f57d0095bf7a588557701c4b8c599bf821e5",
+        "pending_repositories": 2
+      },
+      "metadata": {
+        "repos": 40,
+        "finished": 40,
+        "counts": {
+          "workflows": 7,
+          "runs": 710,
+          "artifacts": 22,
+          "releases": 4,
+          "issues": 1,
+          "pulls": 1
+        },
+        "artifact_bytes": 66731642,
+        "release_asset_bytes": 237937,
+        "cache_bytes": 0,
+        "errors": 0,
+        "sha256": "c9e1ac7b3f4389b82831e2cf9895dc26ab0a4bdba71cf0e656337a493e07d464"
+      },
+      "catalogues": {
+        "files": {
+          "optimizer": 51,
+          "upstream": 305,
+          "localRefs": 78,
+          "upRefs": 301
+        },
+        "external_pin": "30e3cbb52d759fe8255781e1e5bed5cd55212eb3",
+        "upstream_latest": "e1411ea91835c1b1bd380747597599a72ebe19b9",
+        "pinned_checks": 5,
+        "pinned_mismatch": 0,
+        "upstream_delta": 9,
+        "delta_refs": 302,
+        "delta_mismatch": 0,
+        "local_docs": 22,
+        "local_docs_changed": 3,
+        "sha256": "d26e40bd9d448f713fb1302ff034be3e9e7f0fd03b691dd14f6a95593d0176d9",
+        "cross_sha256": "9db70c79f02cbab6f6da867230a0b155adb6283089b4146faca236ea919f6b22"
+      },
+      "artifact_payload": {
+        "total": 30,
+        "verified": 30,
+        "errors": 0,
+        "sha256": "1741580958496a4b21fef98f97bd0908e34af72aa3612e83f110a0cf370f7589"
+      },
+      "catalogue_semantic_parity": {
+        "formCounts": [
+          350,
+          350,
+          350,
+          350
+        ],
+        "uniqueIds": [
+          350,
+          350,
+          350,
+          350
+        ],
+        "sameIds": true,
+        "legalCodeCount": 632,
+        "uniqueCodeKeys": 632,
+        "codeRecords": 661,
+        "formProducts": 29,
+        "products": 1086,
+        "uniqueProducts": 1086,
+        "providers": 74,
+        "sourceMissing": 581,
+        "sourcePresent": 505,
+        "accountOccurrences": 1178,
+        "directionOccurrences": 1346,
+        "eligibility": {
+          "unconfirmed": 1086
+        },
+        "refOnlyProducts": 0,
+        "labelsMismatch": 0,
+        "anomalies": [],
+        "anomalyCount": 0,
+        "directionProjection": {
+          "expected": 1254,
+          "actual": 1254,
+          "errors": 0
+        },
+        "sha256": "a8080d712f8601bc86dd2cf4ed27aa169e757360fc0869896613f636becf1574"
+      },
+      "artifact_source_parity": {
+        "matched": 2654,
+        "changed": 0,
+        "generated": 42,
+        "sha256": "0c8b70bc1178b0864424f056e8aab13ba4691a0fa7b77a0f212a1b90ce643232"
+      },
+      "chat_archive": {
+        "total": 187,
+        "processed": 187,
+        "period": 23,
+        "candidates": 19,
+        "errors": 0,
+        "sha256": "d4208396d7be4b3343ba6fb4b808482a1b62aa578268a212e5496028ba3aec4d"
+      },
+      "semantic_review": {
+        "scope": "self-review of original 504 edge pairs; four missing prerequisites added; not independent acceptance",
+        "edges_added": {
+          "11.2.9": [
+            "11.1.3",
+            "11.3.4"
+          ],
+          "11.2.11": [
+            "11.3.3"
+          ],
+          "15.1.4": [
+            "2.1.4"
+          ]
+        },
+        "reasons": {
+          "11.2.9": "Сертификат оптимума зависит от единственного контракта цели 11.1.3 и расчёта альтернативных целей на общем ledger 11.3.4; без них кандидаты несопоставимы.",
+          "11.2.11": "Исполнимый маршрут должен идентифицировать отдельные legal subject, owner, payer и recipient, поэтому зависит от 11.3.3.",
+          "15.1.4": "Приёмка фактической доставки обязательных источников не может быть зелёной до устранения недоступности либо допустимой официальной альтернативы 2.1.4."
+        },
+        "leaf_count": 181,
+        "edge_count": 508,
+        "waves": 33,
+        "final_closure": 180
+      }
     }
   }
 }
