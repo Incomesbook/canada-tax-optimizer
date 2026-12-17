@@ -1,6 +1,6 @@
 {
   "schema": "tax-research-backlog/v1",
-  "as_of": "2026-12-16",
+  "as_of": "2026-12-17",
   "priority": "tax-only-first",
   "complete": false,
   "acceptance": "Every applicable rule for each canonical and newly discovered legal form, year/period and jurisdiction is mapped to reviewed law, executed, independently tested and reconciled. Unknown remains unresolved, never zero. No source-count proxy for completeness.",
@@ -1368,7 +1368,7 @@
   },
   "project_coordination": {
     "schema": "project-coordination/v1",
-    "as_of": "2026-12-16",
+    "as_of": "2026-12-17",
     "scope": "Accounts and Transfers only; tax first; no trading execution or other workspace blocks",
     "objective": "Maximize lawful personal, retained or mixed net cash for the same income/capital goal, horizon, facts and costs. One catalogue, one statutory arithmetic owner, one reconciled ledger.",
     "registries": {
@@ -1400,7 +1400,7 @@
         ],
         "evidence": "Scheduled catalogue transport verified; required NU and QC source gaps remain. Latest upstream comparison: canada-open-registry-feed main 366581c0f7bd56c9df3c5a39380eeed1f98c182c vs pinned/verified 30e3cbb52d759fe8255781e1e5bed5cd55212eb3. New snapshot 182 sources, 27 tracked sources/27,515 items, 152 pending events; 152 mechanically classified, legal_interpretation_complete=false, production_eligible=false. NT payroll now HTTP 504 (was OK in prior snapshot); NU payroll 403, QC Schedule K discovery 403, federal law index 403; law_repo is readable but not a legal interpretation. No promotion.",
         "dependsOn": [],
-        "nextStep": "Review the 152 pending legal/source events by legal effect, effective date and affected rules; resolve NT/NU/QC/law-index gaps only through permitted equivalent sources. Keep the last verified 30e3cbb snapshot pinned until legal interpretation and source gates pass.",
+        "nextStep": "Review the 152 pending legal/source events by legal effect, effective date and affected rules; resolve NT/NU/QC/law-index gaps only through permitted equivalent sources. Keep the last verified 30e3cbb snapshot pinned until legal interpretation and source gates pass. U088: inventory all federal, 13 provincial/territorial, applicable municipal/sector regulators and obligations; official legal effective dates and automated validated refresh.",
         "acceptance": "Permitted actual read, version, effective date, rule/test and unresolved status.",
         "gate": "Dependencies constrain final acceptance, not safe independent partial research."
       },
@@ -1433,7 +1433,7 @@
           "A02",
           "A03"
         ],
-        "nextStep": "Legal identities, aliases, new codes, historical missing/manual combinations",
+        "nextStep": "Legal identities, aliases, new codes, historical missing/manual combinations U088: all 350 IDs including reference categories must reach proven tax disposition or linked taxpayer calculation; no blanket exemption.",
         "acceptance": "Every ID tax subject or explicit legal disposition, no silent unknown.",
         "gate": "Dependencies constrain final acceptance, not safe independent partial research."
       },
@@ -1490,7 +1490,7 @@
           "A04",
           "A06"
         ],
-        "nextStep": "Income, deductions, losses, FX, cash/tax dates and expense treatment",
+        "nextStep": "Income, deductions, losses, FX, cash/tax dates and expense treatment U088: separate deductible, non-deductible, capital, recoverable and pass-through payments; precise annual facts.",
         "acceptance": "Applicable rules, boundary, no duplicate or capital-as-income.",
         "gate": "Dependencies constrain final acceptance, not safe independent partial research."
       },
@@ -1537,7 +1537,7 @@
           "A07",
           "A08"
         ],
-        "nextStep": "Implement and independently verify both tax layers for every applicable tax subject and all 13 regions: baseline statutory P/F/TOTAL first, then condition-aware annual final tax with every applicable rule/component. Reconcile S018 QA candidate before any promotion.",
+        "nextStep": "Implement and independently verify both tax layers for every applicable tax subject and all 13 regions: baseline statutory P/F/TOTAL first, then condition-aware annual final tax with every applicable rule/component. Reconcile S018 QA candidate before any promotion. U088: tax-first all 350, FED + all 13 jurisdictions, special and linked taxpayer regimes; no unknown zero.",
         "acceptance": "Official dated rules and annual liability by tax subject; baseline Federal/Provincial-or-Territorial/TOTAL before optional conditions; condition-aware final tax includes every applicable component, with contributions/withholding/sector taxes separately itemized. actualTaxCAD only when complete; independent boundary/parity tests; conditional QA is not production.",
         "gate": "Dependencies constrain final acceptance, not safe independent partial research."
       },
@@ -1556,7 +1556,7 @@
           "A07",
           "A09"
         ],
-        "nextStep": "One common engine and ledger for financial catalogue, comparison and ownership optimization; use identical facts for both tax layers and both existing input modes (Target Income/Capital); reconcile 78,540.28 vs ~91,000 only on identical legal/tax bases.",
+        "nextStep": "One common engine and ledger for financial catalogue, comparison and ownership optimization; use identical facts for both tax layers and both existing input modes (Target Income/Capital); reconcile 78,540.28 vs ~91,000 only on identical legal/tax bases. U088: one ledger for tax, contributions, mandatory/voluntary insurance, pass-through and recoverable tax, annual/one-off costs without double count.",
         "acceptance": "Same inputs/version yield identical results on all three surfaces. Preserve baseline P/F/TOTAL, final condition-aware tax and LEFT; separate personal, retained-corporate, partner/beneficiary and group cash; dates, FX and balances; Capital principal is never treated as income.",
         "gate": "Dependencies constrain final acceptance, not safe independent partial research."
       },
@@ -1592,8 +1592,8 @@
           "A10",
           "A11"
         ],
-        "nextStep": "Post-tax account/cost/financing, S018/S017 cost engines",
-        "acceptance": "Specific account/provider, lawful availability, full costs/risk; no trading.",
+        "nextStep": "Post-tax account/cost/financing, S018/S017 cost engines U088: after tax-first acceptance, exhaustive mandatory/conditional/voluntary payments, workers compensation, GST/HST/PST/QST, payroll, insurance, property, licensing, regulatory, operational costs; all Canada; source inventory and law-based triggers, thresholds, exemptions, recoverability, deductibility, deadlines and tests.",
+        "acceptance": "Specific account/provider, lawful availability, full costs/risk; no trading. U088: source-by-source closure across FED and all 13 regions and applicable local/sector rules; every obligation has applicability, amount or justified non-applicability, cash/tax treatment and independent tests.",
         "gate": "Dependencies constrain final acceptance, not safe independent partial research."
       },
       {
@@ -1609,7 +1609,7 @@
         "dependsOn": [
           "A04"
         ],
-        "nextStep": "Shared filter/card/three-surface layout, result/action/dependency prefix route",
+        "nextStep": "Shared filter/card/three-surface layout, result/action/dependency prefix route U088: 350 unique visible IDs in all 3 surfaces, including loading/error/recovery, separately count calculation candidates; add unified condition tree.",
         "acceptance": "Actual DOM, screenshots, all descendants, no duplicate state or lost features.",
         "gate": "Dependencies constrain final acceptance, not safe independent partial research."
       },
@@ -1627,7 +1627,7 @@
           "A11",
           "A13"
         ],
-        "nextStep": "Verify the full source→rule→fact→tax component→money result trace for both tax layers, Target Income/Capital and all three surfaces across all applicable forms and 13 regions.",
+        "nextStep": "Verify the full source→rule→fact→tax component→money result trace for both tax layers, Target Income/Capital and all three surfaces across all applicable forms and 13 regions. U088: verify every form and region, all obligation types, conditional exemptions, cost vs tax vs pass-through, no missing IDs or false zero.",
         "acceptance": "Per-condition and per-requirement independent evidence; every current form/employment/income classification and jurisdiction accounted as evaluated/not applicable/unresolved; baseline P/F/TOTAL and final tax/LEFT parity; no omitted ID.",
         "gate": "Dependencies constrain final acceptance, not safe independent partial research."
       },
@@ -1643,7 +1643,7 @@
         "dependsOn": [
           "A02"
         ],
-        "nextStep": "Contract/export/dependency parity verified; remaining source freshness and consumer import",
+        "nextStep": "Contract/export/dependency parity verified; remaining source freshness and consumer import U088: verify automated source-to-runtime update and last verified snapshot retention without timestamp renewal.",
         "acceptance": "Same-version GitHub/runtime readback and rollback.",
         "gate": "Dependencies constrain final acceptance, not safe independent partial research."
       },
@@ -1663,7 +1663,7 @@
           "A14",
           "A15"
         ],
-        "nextStep": "Final Accounts and Transfers acceptance only after both tax layers, all applicable forms/regions, AUTO and three-surface parity are evidenced; costs remain post-tax and other UI blocks remain out of scope.",
+        "nextStep": "Final Accounts and Transfers acceptance only after both tax layers, all applicable forms/regions, AUTO and three-surface parity are evidenced; costs remain post-tax and other UI blocks remain out of scope. U088: acceptance requires all 350 tax dispositions and exhaustive applicable payment/cost inventory, common results in all three surfaces.",
         "acceptance": "All current tax scope closed, deferred scope explicit, all three surfaces identical for same inputs, no unknown zero or unqualified winner, no unauthorized trading.",
         "gate": "Dependencies constrain final acceptance, not safe independent partial research."
       }
@@ -1711,7 +1711,7 @@
     "requirement_trace": {
       "schema": "project-requirement-trace/v1",
       "history_complete": false,
-      "user_requirements_count": 87,
+      "user_requirements_count": 88,
       "historical_criteria_count": 260,
       "status": "mapped-not-accepted",
       "user_groups": [
@@ -1939,6 +1939,24 @@
             "A09",
             "A10",
             "A11",
+            "A14",
+            "A15",
+            "A16"
+          ],
+          "status": "mapped-not-accepted"
+        },
+        {
+          "requirements": [
+            "U088"
+          ],
+          "actions": [
+            "A02",
+            "A04",
+            "A07",
+            "A09",
+            "A10",
+            "A12",
+            "A13",
             "A14",
             "A15",
             "A16"
@@ -2338,7 +2356,2011 @@
           "status": "mapped-not-accepted"
         }
       ],
-      "closure": "Each applicable ID requires specific feature/rule, acceptance case and evidence. Historical criteria can overlap. Deferred phases require authorization. Mapping is not implementation."
+      "closure": "Each applicable ID requires specific feature/rule, acceptance case and evidence. Historical criteria can overlap. Deferred phases require authorization. Mapping is not implementation.",
+      "requirement_details": [
+        {
+          "id": "U001",
+          "requirement": "Один расчётный источник для планировщика, карты действий и финансового результата; максимизировать законный чистый остаток на сопоставимых входных данных, а не подгонять ответ.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U002",
+          "requirement": "Сначала завершить налоговую часть блока «Счета и переводы»; затем остальные расходы и итоговую оптимизацию. Не открывать и не переделывать другие блоки без необходимости; не переходить к торговому/broker stage без отдельного разрешения.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U003",
+          "requirement": "Год и целевой заработок получать из «Цель и условия», показывать в зелёной области AUTO; пересчёт каждой применимой формы и юрисдикции автоматически. Сначала голый налог без расходов и списаний.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U004",
+          "requirement": "Два этапа оптимизации: максимальный чистый остаток, затем все законные расходы/вычеты на каждом уровне владения и повторное сравнение; не маскировать личные расходы под бизнес.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U005",
+          "requirement": "Сравнивать личный Cash Flow, капитал бизнеса и смешанный результат отдельно; доходы бизнеса и личные налоги после распределения не смешивать.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U006",
+          "requirement": "Расхождение 78 540,28 и около 91 000 CAD разобрать на одинаковых входных данных; не принуждать калькулятор к ожидаемой сумме.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U007",
+          "requirement": "Использовать существующие Master TODO A01–A16, TX00–TX16, граф T00–T19, не терять прежние требования. Фиксировать фактически сделанное, проверенное, остаток, зависимости и следующий шаг.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U008",
+          "requirement": "В GitHub держать карту, реестр источников, реестр инструментов. Новое замечание добавлять в отдельный постоянный список и связывать с картой; каждый новый и продолженный чат читать список полностью до любых содержательных действий.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U009",
+          "requirement": "Восстанавливать прошлые чаты, вложения, ссылки и контекст, не выдавать выборку за полный архив. Не повторять неоднозначные изменения, продолжать с первого доказанно незакрытого шага.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U010",
+          "requirement": "Независимые ветки работы запускать параллельно с подходящими MCP; не называть параллельные вызовы самостоятельными агентами. Оптимизировать GitHub-код, удалять лишь доказанно лишнее.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U011",
+          "requirement": "Единый каталог и один state фильтров для «Сравнение правовых форм» и «Оптимизация владения»; все данные из одного GitHub-контракта.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U012",
+          "requirement": "Все выпадающие фильтры кроме отрасли NAICS и профессии NOC — налоговые условия; классификации остаются контекстом, если правовое правило ссылается на них.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U013",
+          "requirement": "У каждого налогового параметра и всех его потомков до последнего уровня должны быть соответствующие чекбоксы/семантика выбора. Родительские группы управляют потомками, частичный выбор видим; галочка означает реальное участие в проверке применимости и расчёте.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U014",
+          "requirement": "AUTO выбирает все применимые параметры и законные альтернативы; взаимоисключающие факты не считать одновременно, фактическое резидентство не подменять фиктивным. Ручной выбор переводит в manual согласно существующему контракту.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U015",
+          "requirement": "Все 350 форм/категорий доступны, а не только 132; сохранить 632 ключа официальных кодов, 479 связанных и 153 несопоставленных на историческом снимке. Новые формы автоматически обнаруживать; не жёстко ограничивать количество.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U016",
+          "requirement": "Резидентство: семь типов RC4018, Line 17700, T1248, 5013-R, вложенные статусы 1/2/5 и 1–4, ITA 115/116/216/217 и соответствующие источники дохода; все условия в соответствующей ветви.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U017",
+          "requirement": "Canadian resident — провинции/территории; Factual resident — фактические связи и договор; Non-resident/Deemed resident — источники и специальные режимы; Immigrant/Emigrant — даты и периоды, ITA 114; выезд — T1243/T1244/T1161 при применимости; Deemed resident тип 6/7 — PE в Канаде/за рубежом, иностранная аренда и соответствующие условия.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U018",
+          "requirement": "Не отделять налоговые условия как необязательную справку; различать ограничения EFILE и substantive tax applicability, не исключать налоговый режим по причине бумажной подачи.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U019",
+          "requirement": "Регистрация, роль, виды доходов, PE, деятельность: проверить каждый параметр, дочерние категории и взаимосвязи. Резидентство владельца, юрисдикция регистрации и PE не являются одним и тем же.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U020",
+          "requirement": "Официальные наименования и коды рядом с каждым вариантом, включая региональные коды. Различать legal/employment/income/PE и документ/регистрационный код; не выдумывать идентификаторы.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U021",
+          "requirement": "Для каждого применимого года и всех 10 провинций/3 территорий и федерального уровня показать реальные суммы Federal/Provincial/TOTAL/LEFT; справочная ставка не равна рассчитанному обязательству.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U022",
+          "requirement": "Не заменять неизвестный налог нулём; явно показывать недостающие факты/правила, не объявлять неполный вариант лучшим. Полный учёт selected/applicable/evaluated/excluded/unresolved.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U023",
+          "requirement": "Подключить все формы, включая партнёрства, трасты, корпорации, специальные и освобождённые структуры; учитывать индивидуальные и корпоративные статусы, доходы, распределения, зарплату/дивиденды, льготы, убытки, взносы и периоды согласно источнику.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U024",
+          "requirement": "Проверить влияние каждого вложенного параметра на общий движок, оба интерфейса, матрицу и результат; галочка или наличие строки не являются доказательством денежного расчёта.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U025",
+          "requirement": "Автоматически обновлять законы, тарифы, кредиты и правила будущих лет, пересчитывать зависимые рекомендации, сохранять историю.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U026",
+          "requirement": "Бесплатно, без trial/подписок, автоматизировать всю доступную информацию; тяжёлые сбор/обработку выполнять на GitHub, приложению компактный готовый результат, избегать зависаний.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U027",
+          "requirement": "Сохранить все 54 нумерованных источника и 117 нормализованных внешних ссылок из двух обязательных налоговых чатов; наличие ссылки не означает рабочий API.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U028",
+          "requirement": "Проверять 12 provider gates: официальный API, бесплатно без trial, локальное использование, machine-readable/разрешённый HTML, лицензия/robots/terms, юрисдикции, формы, свежесть, фактический запрос, независимая сверка, допустимый fallback, тест калькулятора.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U029",
+          "requirement": "Автоматически собирать официальные коды, формы, ставки, лимиты, квоты, источники для всех регионов; обновлять дату действия и версии, не дублировать справочники.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U030",
+          "requirement": "Сохранить банковские источники в GitHub/общем калькуляторе для автоматического обновления ставок.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U031",
+          "requirement": "В приоритете официальные инструменты CRA/Canada.ca: публичные документированные API, открытые данные, XML/XSD, спецификации, reference calculators, уведомления. Изучать официальные endpoint/IP только если опубликованы и разрешены; не обходить ограничения.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U032",
+          "requirement": "Использовать CKAN, CRA XML/XSD, RC4018, T4127, PDOC, StatCan WDS/RDaaS, Bank of Canada Valet при применимости; EFILE/Auto-fill только документирование до отдельной авторизации. Сверять реально доступные интерфейсы, а не обещать интеграцию.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U033",
+          "requirement": "Категоризировать все источники: налоговые, законодательные, регистрационные, банки/продукты, брокеры/биржи, независимые проверки; сохранить ссылки пользователя и реестр инструментов.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U034",
+          "requirement": "Единый закреплённый commit при импорте, контроль версий/хэшей, effective dates, свежести, ошибок, источника и downstream зависимостей. Не активировать непроверенную семантику/ставку; не ослаблять проверки для успешного статуса.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U035",
+          "requirement": "Источники капитала прямо в калькуляторе, виды займов, сумма, процент, срок, график платежей, ручной/автоматический ввод, несколько источников с чекбоксами и отключением несовместимых условий.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U036",
+          "requirement": "Затраты считать по каждому конкретному счёту и площадке, а не агрегированно по брокеру; площадка → счёт → валюта → LONG/SHORT → комиссии, обслуживание, проценты, заём, конвертация, переводы, регуляторные сборы и другие расходы.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U037",
+          "requirement": "Проверить все площадки и брокеров этапа 6, API-данные, список подключений, сколько действительно работает; выбрать наиболее дешёвый подходящий счёт с подтверждёнными условиями.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U038",
+          "requirement": "Участники P1/P2/P3 и совместные счета, масштабируемые комбинации, изменение баланса, валюта каждого счёта, мультивалютные активы; годовой базис с выбором периода/валюты.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U039",
+          "requirement": "Калькулятор вводит желаемые условия, карта зависимостей хранит обязательные правила, карта действий выводит выбранный сценарий, документы, ведомства, цены и порядок; не дублировать расчёт и выбор.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U040",
+          "requirement": "Отдельные этапы «деньги до прибыли» и «деньги после прибыли»; не смешивать желания с правовыми ограничениями.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U041",
+          "requirement": "Сохранить 5 блоков: «Цель и условия», «Рынки и торговля», «Капитал и финансирование», «Счета и переводы», «Годовая модель». Вводить целевой доход, остальное автоматически где доказано.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U042",
+          "requirement": "Иерархия юрисдикция → правовая форма → счёт → площадка/брокер/банк; Individual, Sole Proprietorship, Partnership, Ontario Corporation OBCA, Federal Corporation, Chequing/Margin CAD/USD и другие применимые варианты. Не утверждать доступность продукта без подтверждения.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U043",
+          "requirement": "Использовать существующий GitHub-механизм отслеживания всех площадок и комиссий; не превращать FINTRAC-записи автоматически в торговые площадки.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U044",
+          "requirement": "Показывать оптимальную цепочку владения, next/previous, счета, расходы, налог, действия; все денежные модели покрыть, не ограничиваться 14/90 (исторический базис).",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U045",
+          "requirement": "Финансовый каталог: сохранить прежнюю группировку по счетам, третью форму списка, названия правовых форм с территорией/провинцией, все ранее показанные счета; расширять без пропусков.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U046",
+          "requirement": "Матрица структур: трасты, корпорации, партнёрства, многоуровневое владение, семья, защита активов, реальная допустимость, распределение доходов и полный налоговый/денежный результат.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U047",
+          "requirement": "Сначала Legal Structure/затраты, затем прибыль после комиссий для торговой системы; торговые операции не запускать.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U048",
+          "requirement": "Интегрировать мосты и их код в Legal Structure, не ограничиваться ссылкой; прежний запрос убрать вкладку 28 и свернуть верхний блок — проверять применимость к текущему этапу, не менять другие блоки сейчас.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U049",
+          "requirement": "Сохранить весь найденный функционал V3/Legal Structure, зависимые функции, progressive disclosure, источники, историю и рекомендации; компактный интерфейс без пустых блоков.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U050",
+          "requirement": "ECharts Tree/Multiple Trees, включая Bottom-to-Top; вернуть недостающие карты/навигацию/V3; свёрнутые области по умолчанию, приглушить белый/фон, CSS-переменные, не дублировать структуру.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U051",
+          "requirement": "Карта допускает перемещение поверхности во всех направлениях; возврат к прежней V20.5 должен сохраняться. Применение — в соответствующем этапе, не менять карту зависимостей сейчас.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U052",
+          "requirement": "Симметрия «Карты действий» и «Результатов шагов», выравнивание карточек, раскрытие вниз, адаптивные поля без пустот и растягивания, общие токены/иконки/префиксы, убрать дубли.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U053",
+          "requirement": "Номера/римские префиксы слева рядом с зелёными полосами, info/warning/question после префикса, клики в карту действий и dependency mode; стабильный internal ID/display prefix/route target.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U054",
+          "requirement": "Одна CSS-переменная для подсветки цифр/кнопок, никаких двойных hover; шкалы выполненных этапов и улучшений тёплыми цветами.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U055",
+          "requirement": "Sticky шапка Federal/Provincial/TOTAL под верхней шапкой, без переносов; цвет цифр как у заголовка, числовые значения понятны. Соблюдать утверждённую налоговую палитру.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U056",
+          "requirement": "Минимальные отступы, соразмерные шрифты, поиск за иконкой; семейные участники иконками; покрытие денежных моделей в tooltip, не основной контент.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U057",
+          "requirement": "Одна карточка и CSS tokens во всех списках; 10 правых иконок одинаковой геометрии, счётчик кандидатов не означает открытые счета; одинаковые SVG ссылок, штекер API со знаком источника, контурный щит.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U058",
+          "requirement": "Коды реальных значений рядом с названием, регион в скобках, система кодов в легенде/подсказке, +N раскрывается, T1/T4 и документы не универсальные legal codes; не раскрашивать иконки сверх последнего указания.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U059",
+          "requirement": "Общий TAX над Provincial/Federal/TOTAL, LEFT на две строки, без повторяющихся заголовков. Категории по счетам/LONG SHORT, sticky категория с чекбоксом/счётчиком; сохранение вложенности.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U060",
+          "requirement": "Подсказки документов и CRA/регистрации: 440 px, без рамки, прокрутка, hover/focus, читаемые; не назначать неподтверждённые формы.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U061",
+          "requirement": "Использовать подходящие дизайн/QA MCP, реальные DOM/screenshot и разные ширины, проверять все меню, группы, переключатели, checkbox/indeterminate, ссылки и отсутствие обрезки/overflow; тестовый запуск с выбранными параметрами.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U062",
+          "requirement": "Сохранять утверждённый дизайн, прежние функции и данные; не менять production вне разрешённого scope; backup/SHA/targeted/E2E/rollback; не выдавать unit tests за полную приёмку.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U063",
+          "requirement": "Уточнение пользователя: каждый чекбокс представляет одно из условий налогообложения, в AUTO все чекбоксы включены. Перед реализацией оценивать причину, механизм и влияние условия на общий расчёт. Вложенный выбор и присутствие в контракте не заменяют применимость и денежный расчёт; не считать взаимоисключающие факты одновременно. Проверка должна охватывать изменение условия, оба модуля и итоговый расчёт; незакрытые формулы явно учитывать как unresolved.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U064",
+          "requirement": "Под GitHub пользователь имеет в виду общий движок налоговых расчётов, а не только каталог или интерфейс. Каждый выбранный налоговый параметр фильтра и каждый вложенный параметр являются дополнительным условием применимости и расчёта в этом движке. Все взаимозависимости должны учитываться в общей налоговой модели; оба локальных модуля используют один проверенный контракт и результат GitHub, без независимой дублирующей налоговой логики.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U065",
+          "requirement": "AUTO по умолчанию включает все доступные параметры фильтров и их потомков. NAICS/NOC — контекст, а не самостоятельные налоговые режимы. Движок проверяет все юридически допустимые сочетания; взаимоисключающие факты не действуют одновременно, обязательный налог нельзя отключить галочкой. Для каждого выбранного условия доказать путь ID → правило/факт → применимость → налог/чистый остаток; если условие неприменимо, указать причину, если не реализовано — unresolved, не ноль. Проверять изменение результата, AUTO/manual и оба потребителя. Визуальные галочки не являются приёмкой двигателя.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U066",
+          "requirement": "Объединить относящиеся к задаче MAP в единую карту действий GitHub; локальные MAP сохраняют доказательства, а не независимую очередь. Все источники и инструменты связать с картой.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U067",
+          "requirement": "Для каждого замечания трасса требование → задача → зависимости → действие → тест → результат/доказательство. Статус и следующий шаг; читать книгу в каждом новом/продолженном чате.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U068",
+          "requirement": "Синхронизировать 32 исторических этапа: карта действий = выбор, результаты = последствия, зависимости = источники и опции. Не дублировать параметры, проверять исходную форму перед удалением.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U069",
+          "requirement": "Минимум 500 проверок сценариев, как просил пользователь; зафиксировать фактические тесты и покрытие, а не повторения одного сценария.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U070",
+          "requirement": "Результат шага: конкретный счёт, организация, стоимость, документы и действия. Уникальный кликабельный префикс ведёт из результата к конкретному шагу и узлу текущего режима зависимостей. Номера слева у зелёных полос перед подсказкой.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U071",
+          "requirement": "Таблица всех расходов каждого аккаунта каждого брокера/банка/биржи в карте зависимостей; автоматические обновления тарифов, не только IBKR/комиссия за ордер. Стоимость после налоговой приёмки.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U072",
+          "requirement": "Валюты счёта, активов и налоговой отчётности отдельно; учитывать CAD/USD и другие валюты, FX в налогах и процентах.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U073",
+          "requirement": "Финансирование: источник, владелец, валюта, дата, периодичность, условия, возврат и доказательства; сверить исторические 12 категорий. P1/P2/P3: подтверждённый доступный лимит отдельно от баланса TFSA/RRSP/FHSA.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U074",
+          "requirement": "Сохранить полный согласованный V6, графики, значения/названия как ссылки, обе шкалы по 40 сегментов, режимы и навигацию. Исторические 42/44 режима не текущий знаменатель; вне текущего налогового scope отложить.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U075",
+          "requirement": "Пять блоков и суммы остаются видимыми, внутренний scroll, фокус и позиция; сравнивать официальные ECharts basic/radial/vertical и другие варианты, максимум информации на площадь, CSS tokens и приглушённый стиль.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U076",
+          "requirement": "Сверить исторические 52 отсутствующих и 52 manual-evidence сочетания, 5 регистрационных источников, 2 неоднозначных кода. В capital mode не облагать сам капитал как доход, условный порог обозначать.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U077",
+          "requirement": "Для CRA/Legal Structure бесплатные локальные инструменты в локальной среде . Прямое чтение текстового PDF; PaddleOCR для сканов/таблиц без текстового слоя, фактический тест доступности; не покупать и не устанавливать платное.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U078",
+          "requirement": "Отдельно официальные средства CRA и Canada.ca: API, схемы, документы, расчётные справочники, уведомления, спецификации и валидаторы; привязать к фактическим адаптерам/тестам, различать публичный и защищённый доступ.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U079",
+          "requirement": "Три поверхности — финансовый каталог, сравнение, оптимизация — единый GitHub-каталог/расчёт. Сохранить третий список, название формы и территорию, группировку, не сокращать.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U080",
+          "requirement": "Восстановить незавершённую работу 4–7 декабря; не повторять проверенное; оценивать реальное продвижение. Оценка времени за два месяца требует полного журнала, не подменяет основную задачу.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U081",
+          "requirement": "Все ресурсы и инструменты: upstream-каталоги, авторитетность, разрешения, даты/версии, адаптер/тест и статус. Ссылка не рабочий API; не дублировать источники и не терять замечания.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U082",
+          "requirement": "Единая карта и реестры должны постоянно пополняться источниками, инструментами, каталогами и замечаниями без дублей; перед добавлением искать существующий канонический ID, источник, версию и назначение; новые версии и различные правовые роли сохранять, не сливать ошибочно.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U083",
+          "requirement": "Основная цель номер один — единая карта действий и пошаговое движение по ней к единому законному расчёту чистого остатка; читать цель при каждом старте, сверять старый A8 с актуальными задачами, не считать закрытым без доказательств. Сейчас приоритет связь фильтров «Счета и переводы» с общим GitHub-движком.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U084",
+          "requirement": "Инвентаризировать и связать все существующие каталоги: коды, crosswalk, условия, зависимости, формы, классификации, налоговые параметры и другие фактические артефакты; не создавать вторую копию каталога, сохранять все ID и связи, отмечать незакрытую применимость.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U085",
+          "requirement": "Приоритет — правильный налог для каждой формы и реальной ситуации: независимо хранить налогоплательщиков, владельцев, контроль, резидентство, даты и события. Обязательный контрольный сценарий: физлицо было резидентом Канады и стало нерезидентом, корпорация сохранилась. Не переносить автоматически статус владельца на корпорацию; отдельно проверять резидентство корпорации, CCPC/контроль, налоговые периоды, departure tax, источник дохода, выплаты, Part XIII/договор, PE и влияние на чистые деньги обоих субъектов.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U086",
+          "requirement": "Все фильтры и потомки пересматривать по юридической семантике: AUTO выбирает доступные варианты анализа, но факты, обязательные нормы и взаимоисключающие условия устанавливаются по ситуации и дате. Не подменять неизвестные факты галочкой. Правила связывать в общем GitHub-движке по субъекту, событию, периоду, источнику и применимости; пересчитывать зависимые налоги при изменении факта. Использовать официальные инструменты CRA для независимой проверки. Добавлять только новые необходимые пункты к существующим A/TX, не дублировать выполненное или запланированное.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U087",
+          "requirement": "Для всех применимых форм занятости и правовых форм, во всех 13 провинциях/территориях плюс федеральный уровень, явно разделить два налоговых слоя: (1) базовый statutory calculation — федеральная плюс провинциальная/территориальная ставка и пороги по выбранному налоговому году, налоговой базе и юридическому налогоплательщику; для физлица по умолчанию резидент Канады в выбранном регионе; без дополнительных индивидуальных условий, расходов, вычетов и кредитов; показывать Federal, Provincial/Territorial и TOTAL. (2) полный condition-aware calculation — тот же сценарий пересчитывается по всем применимым нормам и фактам, включая резидентство, регистрацию, роль/деятельность, тип/источник/период дохода, PE, CPP/QPP/QPIP/EI, вычеты, кредиты, убытки, специальные/секторные налоги, контроль, распределения и рекурсивные вложенные структуры; автоматически находить также условия, которые пользователь не перечислил. Базовый слой не подменяет правовую квалификацию налогового субъекта: не применять личные шкалы к корпорациям, трастам и партнёрствам; каждый из 350 текущих ID и новые формы должны быть отнесены к соответствующему налогоплательщику, pass-through, плану, освобождённой или справочной категории, без ложного нуля. Взаимоисключающие факты — отдельные сценарии; неизвестная применимость/норма не равна нулю. actualTaxCAD, финальный LEFT и победитель разрешены только после расчёта всех обязательных компонентов. Эти слои ортогональны существующим input modes: Target Income использует годовую сумму из Goal and Conditions; Capital трактует капитал как капитал, показывает первый применимый порог и не облагает principal как доход. Финансовый каталог, сравнение и Ownership Optimization используют один движок и одинаковые входы/результаты. Приёмка — матрица всех форм, employment/income-классов и 13 регионов: каждая комбинация evaluated, legally-not-applicable с причиной либо unresolved с причиной/недостающим фактом/источником.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U088",
+          "requirement": "Приоритет №1: закончить налоги ВСЕХ 350 записей без исключений; ни 218 справочных записей, ни зависимые формы не исключать из проверки. В каждом из трех разделов сохранять 350 уникальных ID при загрузке, сбое, обновлении и восстановлении; отдельно показывать число расчетных кандидатов. Для каждого ID определить действительного налогоплательщика, применимость каждого налога, базу, ставку, условия, освобождение или расчет у связанного субъекта. «Нет налога» только при доказанной неприменимости конкретного налога; 0 только по расчету; неизвестное не ноль. Покрытие: FED и все 13 AB BC MB NB NL NS NT NU ON PE QC SK YT, муниципальные/местные и отраслевые обязательства где применимы; ни одной провинции особого приоритета. После налоговой приемки — обязательные платежи и полные ежегодные затраты; налоговые эффекты расходов и возмещений предусмотреть в общем контракте заранее.\nЕдиное дерево дополнительных условий (исследовательская классификация, не доказанный исчерпывающий реестр и не автоматически начисленные суммы):\n1. Налоги на доход/прибыль/прирост капитала, удержания нерезидентов, специальные налоги трастов, корпораций, партнеров, владельцев, финансовых организаций, налоговые доплаты, минимальные налоги, отраслевые налоги.\n2. Косвенные налоги: GST/HST, PST/RST/QST, акцизы, таможенные пошлины, импортные налоги, специальные потребительские/топливные/углеродные/экологические и местные налоги; сбор с клиента, ITC/ITR, освобожденные и zero-rated поставки, возмещаемые и невозмещаемые суммы раздельно.\n3. Занятость и фонд оплаты: CPP/QPP, EI/QPIP, EHT/провинциальные payroll levies, фонды здравоохранения/обучения/трудовых стандартов, обязательные удержания и взносы работодателя; разделять собственные и транзитные платежи, статус собственника/работника/подрядчика.\n4. Workers compensation: WSIB/WCB и соответствующие органы всех 13 регионов; обязательное/добровольное покрытие, классификация отрасли, работники, независимый подрядчик, строительные и иные исключения, тариф, база, лимит, освобождение.\n5. Иное страхование и гарантии: обязательное по закону, профессии, лицензии или договору; добровольное отдельно; ответственность, транспорт, профессиональная ответственность, имущество, отраслевые фонды, bonds/security, пенсионные и benefit obligations.\n6. Имущество/сделки: property tax, land transfer, registration, vacant/underused housing и специальные местные налоги, оценка/титул, отраслевые ресурсные royalties/levies, разрешения на использование земли.\n7. Регистрация и нормативные обязательства: создание, ежегодное продление/annual return, extra-provincial registration, имена, лицензии/permits, муниципальные, профессиональные, финансовые и отраслевые регуляторы, обязательный аудит/отчетность, compliance, обязательные экологические/утилизационные сборы.\n8. Операционные расходы: бухгалтерия, юридические услуги, банки, брокеры, биржи, комиссии, FX, инфраструктура, договорные обязательства, аренда, обязательные и добровольные услуги; разовые/периодические/условные; капитальные расходы, амортизация, финансирование, возвратные депозиты и штрафы отдельно; не считать штрафы нормальным ежегодным расходом.\n9. Прочие обнаруженные законодательные обязательства: расширять дерево по фактическому инвентарю официальных источников, не ограничивать восемью группами; фиксировать законные исключения и отсутствие обязанности, не рекомендовать уклонение.\nДля каждой записи: устойчивый ID, юрисдикция/уровень, орган, закон и статья, URL, редакция/дата вступления, дата проверки/hash, плательщик/получатель, правовая форма и связанный субъект, деятельность/NAICS, местонахождение/PE, резидентство, оборот/зарплата/активы, персонал, регистрационный статус, триггер, порог, формула/ставка, минимумы/максимумы, исключения, обязательность (mandatory/conditional/voluntary/not-applicable/unresolved), налоговый режим расхода (deductible/non-deductible/capital/recoverable/pass-through/unresolved), период/срок/декларация, доказательства/тесты. Обязательность по закону отличать от договора. Не начислять неизвестное, не считать возмещаемое расходом, не удваивать удержания/взносы/перечисления; единый денежный ledger и одинаковый результат трех разделов. Частные данные не отправлять в GitHub.\nИсточники для обязательной систематической инвентаризации (начальные точки, требуют проверки конкретных норм): CRA/Canada.ca, Justice Laws (laws-lois.justice.gc.ca), Canada Gazette, федеральные регуляторы и таможня, официальные сайты финансов/доходов/законодательства всех 13 регионов, их органы workers compensation, муниципальные реестры bylaws и сборов, BizPaL (bizpal.ca), отраслевые и профессиональные регуляторы. Не считать перечень полным до документированной сверки инвентаря источников с каждой формой/юрисдикцией/обязательством, включая неприменимость. Автоматическая проверка изменений законодательства и публикация только валидированных публичных данных, сохранение предыдущего проверенного снимка без обновления его даты, тесты границ и отказа источника. Никаких платных сервисов или торговых действий. Требование пользователя 17.12.2026; статус OPEN, не результат реализации.",
+          "status": "mapped-not-accepted"
+        }
+      ],
+      "criterion_details": [
+        {
+          "id": "C001",
+          "title": "Источники",
+          "criterion": "Каждый используемый параметр имеет официальный или авторизованный источник",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C002",
+          "title": "Актуальность",
+          "criterion": "Устаревшие параметры автоматически обнаруживаются",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C003",
+          "title": "Законодательство",
+          "criterion": "Применены действующие правила и исключения",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C004",
+          "title": "Провинции",
+          "criterion": "Проверены все 13 юрисдикций",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C005",
+          "title": "Участники",
+          "criterion": "Поддерживается произвольное допустимое число участников",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C006",
+          "title": "Юридические формы",
+          "criterion": "Рассчитываются допустимые структуры и комбинации",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C007",
+          "title": "Торговые счета",
+          "criterion": "Сравниваются конкретные счета и тарифы",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C008",
+          "title": "Торговые расходы",
+          "criterion": "Учитывается полный жизненный цикл каждой позиции",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C009",
+          "title": "Содержание бизнеса",
+          "criterion": "Все применимые разовые и регулярные расходы",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C010",
+          "title": "Работодатель",
+          "criterion": "Все обязательные взносы, удержания и трудовые выплаты",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C011",
+          "title": "Косвенные налоги",
+          "criterion": "Корректные GST/HST, PST, QST и возмещения",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C012",
+          "title": "Финансирование",
+          "criterion": "Нет превышения допустимого капитала и займа",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C013",
+          "title": "Денежный баланс",
+          "criterion": "Каждая сумма относится к конкретному владельцу",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C014",
+          "title": "Ликвидность",
+          "criterion": "Учитываются фактические даты платежей и поступлений",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C015",
+          "title": "Налоги",
+          "criterion": "Проверены вычеты, исключения, льготы и переносы",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C016",
+          "title": "Распределение прибыли",
+          "criterion": "Только законное и обеспеченное средствами",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C017",
+          "title": "Оптимальность",
+          "criterion": "Результат воспроизводим и обоснован",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C018",
+          "title": "Многолетняя модель",
+          "criterion": "Учитываются будущие обязательства и налоговая отсрочка",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C019",
+          "title": "Прекращение бизнеса",
+          "criterion": "Рассчитываются расходы приостановки и закрытия",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C020",
+          "title": "Отказоустойчивость",
+          "criterion": "Сбои не создают фиктивную экономию",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C021",
+          "title": "Автоматизация",
+          "criterion": "Изменения источников доходят до итогового плана",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C022",
+          "title": "Интерфейс",
+          "criterion": "Все этапы показывают согласованные данные",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C023",
+          "title": "Сохранность",
+          "criterion": "Нет потери исходных сведений, документов и связей",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C024",
+          "title": "Независимая проверка",
+          "criterion": "Результаты сверены с официальными формулами и контрольными сценариями",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C025",
+          "title": "",
+          "criterion": "Все применимые деловые расходы классифицированы",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C026",
+          "title": "",
+          "criterion": "Личные расходы не включены необоснованно",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C027",
+          "title": "",
+          "criterion": "Все допустимые налоговые вычеты найдены",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C028",
+          "title": "",
+          "criterion": "Все применимые налоговые кредиты и возмещения проверены",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C029",
+          "title": "",
+          "criterion": "Все доступные программы поддержки рассмотрены",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C030",
+          "title": "",
+          "criterion": "Нет повторного использования несовместимых льгот",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C031",
+          "title": "",
+          "criterion": "Амортизация и налоговая стоимость имущества рассчитаны корректно",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C032",
+          "title": "",
+          "criterion": "Торговая деятельность соответствует налоговому режиму счёта",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C033",
+          "title": "",
+          "criterion": "Налоговая отсрочка отделена от окончательной экономии",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C034",
+          "title": "",
+          "criterion": "Каждый заявляемый вычет обеспечен доказательствами",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C035",
+          "title": "",
+          "criterion": "Учтены затраты создания, перехода и закрытия структуры",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C036",
+          "title": "",
+          "criterion": "Доказана максимальная законная выгода в пределах подтверждённых вариантов",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C037",
+          "title": "",
+          "criterion": "Статистика автоматически поступает из V3",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C038",
+          "title": "",
+          "criterion": "Сигналы, заявки, исполнения и циклы учитываются раздельно",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C039",
+          "title": "",
+          "criterion": "Прогноз нагрузки основан на сопоставимой истории",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C040",
+          "title": "",
+          "criterion": "Все уровни Fibo имеют индивидуальный размер и стоимость",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C041",
+          "title": "",
+          "criterion": "Все входы, выходы и TP учитываются отдельно",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C042",
+          "title": "",
+          "criterion": "Частичные исполнения и модификации рассчитываются по реальным тарифам",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C043",
+          "title": "",
+          "criterion": "LONG и SHORT независимо проверяются и совместно используют допустимый капитал",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C044",
+          "title": "",
+          "criterion": "Торговые разрешения подтверждены для конкретного счёта",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C045",
+          "title": "",
+          "criterion": "Borrow и funding соответствуют конкретным инструментам",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C046",
+          "title": "",
+          "criterion": "Тарифные ступени учитывают фактический накопленный оборот",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C047",
+          "title": "",
+          "criterion": "Торговые календари, расчётные сроки и ликвидность соблюдаются",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C048",
+          "title": "",
+          "criterion": "Маржа и максимальная одновременная загрузка капитала рассчитаны",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C049",
+          "title": "",
+          "criterion": "Безубыточность учитывает все применимые расходы",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C050",
+          "title": "",
+          "criterion": "Прогнозные комиссии сверяются с фактическими отчётами",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C051",
+          "title": "",
+          "criterion": "Обновление тарифа автоматически пересчитывает финансовый план",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C052",
+          "title": "",
+          "criterion": "Manual Options отделены от автоматических стратегий",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C053",
+          "title": "",
+          "criterion": "Проверены все законные альтернативы доступа, включая DEA",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C054",
+          "title": "",
+          "criterion": "Разрешение подтверждено для конкретного способа автоматизации",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C055",
+          "title": "",
+          "criterion": "Проверены лицензии машинного использования рыночных данных",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C056",
+          "title": "",
+          "criterion": "Неизвестные владельцы, счета и валюты отклоняются",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C057",
+          "title": "",
+          "criterion": "Нулевая активность не заменяется скрытыми предположениями",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C058",
+          "title": "",
+          "criterion": "Рассчитывается пиковая, а не только средняя нагрузка API",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C059",
+          "title": "",
+          "criterion": "Соблюдаются OER и ограничения частоты операций",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C060",
+          "title": "",
+          "criterion": "Предотвращаются недопустимые встречные сделки связанных счетов",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C061",
+          "title": "",
+          "criterion": "Контролируются новые регистрационные обязанности при росте бизнеса",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C062",
+          "title": "",
+          "criterion": "Изменение договора автоматически обновляет допустимость маршрута",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C063",
+          "title": "",
+          "criterion": "Стоимость инфраструктуры включена в общую экономику",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C064",
+          "title": "",
+          "criterion": "Оптимизируется чистый капитал, а не искусственное увеличение оборота",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C065",
+          "title": "",
+          "criterion": "Подтверждено обеспечение каждого торгового инструмента",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C066",
+          "title": "",
+          "criterion": "Учтена максимальная одновременная маржинальная нагрузка",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C067",
+          "title": "",
+          "criterion": "Капитал между рынками распределяется без превышения",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C068",
+          "title": "",
+          "criterion": "Нулевой вес рынка действительно означает ноль",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C069",
+          "title": "",
+          "criterion": "Проверены все допустимые торговые лоты и шаги цены",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C070",
+          "title": "",
+          "criterion": "Дробная торговля применяется только при подтверждённой доступности",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C071",
+          "title": "",
+          "criterion": "FOREX рассчитывается по конкретной валютной паре",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C072",
+          "title": "",
+          "criterion": "Netting и Hedging учитываются корректно",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C073",
+          "title": "",
+          "criterion": "Валютная прибыль и убытки отражаются в налоговом учёте",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C074",
+          "title": "",
+          "criterion": "Отсутствие курса не создаёт ложной экономии",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C075",
+          "title": "",
+          "criterion": "Фьючерсы и Perpetual имеют отдельные модели",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C076",
+          "title": "",
+          "criterion": "Все опционы рассчитываются по конкретному контракту",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C077",
+          "title": "",
+          "criterion": "Доказано нахождение минимального необходимого капитала в проверяемом диапазоне",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C078",
+          "title": "",
+          "criterion": "Эффективность использования капитала учитывает время",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C079",
+          "title": "",
+          "criterion": "Свободные средства не учитываются повторно",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C080",
+          "title": "",
+          "criterion": "Риски хранения имущества и применимая защита включены в сравнение",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C081",
+          "title": "",
+          "criterion": "Повторные команды не создают незапланированные заявки",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C082",
+          "title": "",
+          "criterion": "Неизвестный результат не считается окончательным отказом",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C083",
+          "title": "",
+          "criterion": "Неполный снимок счёта не разрешает повторную отправку",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C084",
+          "title": "",
+          "criterion": "Каждый ордер связан с конкретным торговым намерением",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C085",
+          "title": "",
+          "criterion": "Ручные заявки не присваиваются чужой стратегии",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C086",
+          "title": "",
+          "criterion": "Исполнение подтверждается однозначным финансовым событием",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C087",
+          "title": "",
+          "criterion": "Частичные исполнения учитываются без двойного списания",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C088",
+          "title": "",
+          "criterion": "Средства неизвестных заявок остаются зарезервированными",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C089",
+          "title": "",
+          "criterion": "Защитные действия получают своевременный приоритет",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C090",
+          "title": "",
+          "criterion": "Комплекты прерываются только на безопасных границах",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C091",
+          "title": "",
+          "criterion": "Ошибки классифицируются согласно контракту конкретного API",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C092",
+          "title": "",
+          "criterion": "Восстановление связи сопровождается полной сверкой",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C093",
+          "title": "",
+          "criterion": "Отмена заявки не считается завершённой до подтверждения",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C094",
+          "title": "",
+          "criterion": "TP соответствует фактически исполненному количеству",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C095",
+          "title": "",
+          "criterion": "Modify и Cancel/Replace различаются",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C096",
+          "title": "",
+          "criterion": "Устаревшие торговые намерения перепроверяются",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C097",
+          "title": "",
+          "criterion": "Аварийная остановка не уничтожает необходимые защитные механизмы",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C098",
+          "title": "",
+          "criterion": "Стоимость задержек и инфраструктуры включена в оценку",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C099",
+          "title": "",
+          "criterion": "Исправленные брокером сделки корректно отражаются в учёте",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C100",
+          "title": "",
+          "criterion": "Выбранный торговый маршрут доказанно поддерживает необходимые возможности стратегии",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C101",
+          "title": "",
+          "criterion": "Резерв сохраняется до однозначной сверки заявки",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C102",
+          "title": "",
+          "criterion": "Резервы восстанавливаются после перезапуска",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C103",
+          "title": "",
+          "criterion": "Неполный снимок не освобождает деньги",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C104",
+          "title": "",
+          "criterion": "Стартовая сверка не подменяется тайм-аутом",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C105",
+          "title": "",
+          "criterion": "Проблема одного счёта изолирована от остальных",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C106",
+          "title": "",
+          "criterion": "Каждая сумма имеет подтверждённую валюту",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C107",
+          "title": "",
+          "criterion": "Покупательная способность не считается выводимыми деньгами",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C108",
+          "title": "",
+          "criterion": "Маржа и обеспечение сверяются с брокером",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C109",
+          "title": "",
+          "criterion": "Идентификаторы уникальны в пределах полного торгового контекста",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C110",
+          "title": "",
+          "criterion": "Повторные записи не увеличивают финансовые показатели",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C111",
+          "title": "",
+          "criterion": "Повреждения журнала обнаруживаются и учитываются",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C112",
+          "title": "",
+          "criterion": "Результат восстановления журнала воспроизводим",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C113",
+          "title": "",
+          "criterion": "Пополнение и вывод отделены от прибыли и убытка",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C114",
+          "title": "",
+          "criterion": "Нулевой и отрицательный капитал корректно обработаны",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C115",
+          "title": "",
+          "criterion": "Торговый результат сверяется с отчётами площадок",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C116",
+          "title": "",
+          "criterion": "Налоговый режим имущества подтверждён",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C117",
+          "title": "",
+          "criterion": "Учитываются операции связанных владельцев",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C118",
+          "title": "",
+          "criterion": "Налоговые авансы рассчитаны и не учитываются дважды",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C119",
+          "title": "",
+          "criterion": "Действующая версия правил PDT определяется по счёту",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C120",
+          "title": "",
+          "criterion": "Денежный календарь не допускает необеспеченных обязательств",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C121",
+          "title": "",
+          "criterion": "Все этапы используют один налоговый контекст",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C122",
+          "title": "",
+          "criterion": "Экономия не завышается из-за потери налоговых кредитов",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C123",
+          "title": "",
+          "criterion": "Возрастные исключения CPP/QPP применяются корректно",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C124",
+          "title": "",
+          "criterion": "Поддерживается произвольное допустимое количество участников",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C125",
+          "title": "",
+          "criterion": "Ручной выбор формы не отменяет юридические условия",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C126",
+          "title": "",
+          "criterion": "Все применимые исключения TOSI проверяются",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C127",
+          "title": "",
+          "criterion": "Федеральный и провинциальный SBD рассчитаны раздельно",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C128",
+          "title": "",
+          "criterion": "Квалификация корпоративного дохода подтверждена",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C129",
+          "title": "",
+          "criterion": "Рассматривается сохранение прибыли внутри корпорации",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C130",
+          "title": "",
+          "criterion": "FHSA учитывает накопленный лимит и историю",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C131",
+          "title": "",
+          "criterion": "TFSA учитывает фактический накопленный лимит",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C132",
+          "title": "",
+          "criterion": "RRSP использует подтверждённые индивидуальные данные",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C133",
+          "title": "",
+          "criterion": "Возрастные ограничения зарегистрированных счетов соблюдаются",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C134",
+          "title": "",
+          "criterion": "CESG соответствует действительным взносам",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C135",
+          "title": "",
+          "criterion": "Программы без обязательных взносов рассматриваются отдельно",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C136",
+          "title": "",
+          "criterion": "Учитывается изменение всех доходозависимых выплат",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C137",
+          "title": "",
+          "criterion": "Оптимизируется год применения каждого налогового вычета",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C138",
+          "title": "",
+          "criterion": "Неподдерживаемые налоговые годы не подменяются скрыто",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C139",
+          "title": "",
+          "criterion": "Критерий максимальной прибыли отделён от минимального риска",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C140",
+          "title": "",
+          "criterion": "Доказана согласованность результата по всем этапам Legal Structure",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C141",
+          "title": "",
+          "criterion": "Разовые расходы включены в финансовый результат соответствующего периода",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C142",
+          "title": "",
+          "criterion": "Первый год отделён от последующих лет",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C143",
+          "title": "",
+          "criterion": "Обратная конвертация рассчитывается по фактическому маршруту",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C144",
+          "title": "",
+          "criterion": "Капитал учитывается с момента действительной доступности",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C145",
+          "title": "",
+          "criterion": "Доходность не начисляется на ещё не полученные деньги",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C146",
+          "title": "",
+          "criterion": "Проценты рассчитаны по срокам и остаткам долга",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C147",
+          "title": "",
+          "criterion": "Возврат основного долга отделён от расходов",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C148",
+          "title": "",
+          "criterion": "Условия семейных займов подтверждены",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C149",
+          "title": "",
+          "criterion": "Допустимость вычета процентов доказана",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C150",
+          "title": "",
+          "criterion": "Гранты учитываются только в соответствии с назначением",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C151",
+          "title": "",
+          "criterion": "Государственная помощь корректно отражается в налоговом учёте",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C152",
+          "title": "",
+          "criterion": "Налоговые преимущества не дублируются",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C153",
+          "title": "",
+          "criterion": "GST/HST соответствует характеру деятельности",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C154",
+          "title": "",
+          "criterion": "CCA учитывает имущество и дату использования",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C155",
+          "title": "",
+          "criterion": "Окупаемость оборудования рассчитана",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C156",
+          "title": "",
+          "criterion": "Банковские маршруты совместимы с владельцами счетов",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C157",
+          "title": "",
+          "criterion": "Альтернативная стоимость капитала учитывается",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C158",
+          "title": "",
+          "criterion": "Окупаемость юридической структуры рассчитана",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C159",
+          "title": "",
+          "criterion": "Исправления официальных данных автоматически обнаруживаются",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C160",
+          "title": "",
+          "criterion": "Многолетний чистый результат сверяется с денежным календарём",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C161",
+          "title": "",
+          "criterion": "Balance Transfer отделён от обычного Cash Advance",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C162",
+          "title": "",
+          "criterion": "Проверены условия конкретного банковского предложения",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C163",
+          "title": "",
+          "criterion": "Комиссия включена в кредитную нагрузку",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C164",
+          "title": "",
+          "criterion": "Рассчитаны минимальные платежи и окончательное погашение",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C165",
+          "title": "",
+          "criterion": "Учтено окончание льготного периода",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C166",
+          "title": "",
+          "criterion": "Проценты отделены от комиссий финансирования",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C167",
+          "title": "",
+          "criterion": "Проверяется применимость 20(1)(e)",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C168",
+          "title": "",
+          "criterion": "Проверяется применимость 20(1)(e.1)",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C169",
+          "title": "",
+          "criterion": "Учтены условия ускоренного вычета",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C170",
+          "title": "",
+          "criterion": "Сохраняется история рефинансирования",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C171",
+          "title": "",
+          "criterion": "Подтверждается происхождение и назначение займа",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C172",
+          "title": "",
+          "criterion": "Личные и деловые расходы разделены",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C173",
+          "title": "",
+          "criterion": "Определён налогоплательщик каждого расхода",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C174",
+          "title": "",
+          "criterion": "Исключено двойное списание процентов",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C175",
+          "title": "",
+          "criterion": "Учтены последствия прекращения источника дохода",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C176",
+          "title": "",
+          "criterion": "Расходы SHORT классифицированы отдельно",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C177",
+          "title": "",
+          "criterion": "Законопроекты отделены от действующих норм",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C178",
+          "title": "",
+          "criterion": "Все правила имеют версии и даты применимости",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C179",
+          "title": "",
+          "criterion": "Официальные API проходят реальные интеграционные проверки",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C180",
+          "title": "",
+          "criterion": "Финансирование сравнивается по совокупной чистой стоимости и риску",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C181",
+          "title": "",
+          "criterion": "Автоматически обнаруживаются новые кредиторы и финансовые продукты",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C182",
+          "title": "",
+          "criterion": "Публичные предложения отделены от персонально одобренных",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C183",
+          "title": "",
+          "criterion": "Проверяется разрешённое назначение финансирования",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C184",
+          "title": "",
+          "criterion": "Займы сравниваются по фактическому сроку использования",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C185",
+          "title": "",
+          "criterion": "Комиссии включаются в доступный кредитный лимит",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C186",
+          "title": "",
+          "criterion": "Все режимы используют одинаковое финансовое ядро",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C187",
+          "title": "",
+          "criterion": "Некорректные даты отвергаются",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C188",
+          "title": "",
+          "criterion": "Оптимизируется комбинация источников финансирования",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C189",
+          "title": "",
+          "criterion": "Финансирование торговли отделено от финансирования инфраструктуры",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C190",
+          "title": "",
+          "criterion": "Система поддерживает появление новых налоговых лет без ручной смены констант",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C191",
+          "title": "",
+          "criterion": "Официальные налоговые документы обнаруживаются автоматически",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C192",
+          "title": "",
+          "criterion": "Региональные данные обновляются независимо",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C193",
+          "title": "",
+          "criterion": "Сохраняются дата действия и дата получения правила",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C194",
+          "title": "",
+          "criterion": "Ретроактивные изменения запускают контролируемый перерасчёт",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C195",
+          "title": "",
+          "criterion": "История финансовых решений сохраняется",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C196",
+          "title": "",
+          "criterion": "Новые правила проверяются перед публикацией",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C197",
+          "title": "",
+          "criterion": "Сбой одного источника не повреждает всю систему",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C198",
+          "title": "",
+          "criterion": "Все зависимые рекомендации автоматически пересчитываются",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C199",
+          "title": "",
+          "criterion": "Платные источники не подключаются без согласия",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C200",
+          "title": "",
+          "criterion": "Проверен автоматический переход между налоговыми годами",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C201",
+          "title": "",
+          "criterion": "Контрольная сумма соответствует фактическому содержимому данных",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C202",
+          "title": "",
+          "criterion": "Изменение содержимого обязательно обнаруживается",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C203",
+          "title": "",
+          "criterion": "Официальная принадлежность источника проверяется",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C204",
+          "title": "",
+          "criterion": "Возраст данных соответствует категории источника",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C205",
+          "title": "",
+          "criterion": "Изменение тарифной квоты не требует переписывать калькулятор",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C206",
+          "title": "",
+          "criterion": "Бесплатные операции учитываются по соответствующему календарю",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C207",
+          "title": "",
+          "criterion": "Оптимизируется допустимая последовательность переводов",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C208",
+          "title": "",
+          "criterion": "Банковские комиссии рассчитываются совместно",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C209",
+          "title": "",
+          "criterion": "Отслеживаются новые платёжные маршруты",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C210",
+          "title": "",
+          "criterion": "Доступность денег подтверждается после перевода",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C211",
+          "title": "",
+          "criterion": "Смешанные долги имеют отдельные налоговые доли",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C212",
+          "title": "",
+          "criterion": "Погашения правильно изменяют эти доли",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C213",
+          "title": "",
+          "criterion": "Налоговый курс отделён от исполнимого курса",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C214",
+          "title": "",
+          "criterion": "Все этапы используют согласованный снимок",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C215",
+          "title": "",
+          "criterion": "Конкурирующие обновления не смешивают версии данных",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C216",
+          "title": "",
+          "criterion": "Исторический результат воспроизводится",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C217",
+          "title": "",
+          "criterion": "Устаревшие рекомендации автоматически отзываются",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C218",
+          "title": "",
+          "criterion": "Новые возможности сопоставляются со стоимостью перехода",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C219",
+          "title": "",
+          "criterion": "Отказ от кредита рассматривается как полноценная альтернатива",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C220",
+          "title": "",
+          "criterion": "Автоматические рекомендации не подменяют разрешение на реальные операции",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C221",
+          "title": "",
+          "criterion": "Сохранён существующий стиль Legal Structure",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C222",
+          "title": "",
+          "criterion": "Сохранены все пять разделов и идентификаторы этапов",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C223",
+          "title": "",
+          "criterion": "Все финансовые возможности доступны через интерфейс",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C224",
+          "title": "",
+          "criterion": "Ни одна функция не удалена ради компактности",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C225",
+          "title": "",
+          "criterion": "Отображаются только применимые поля",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C226",
+          "title": "",
+          "criterion": "Сворачивание не изменяет финансовый результат",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C227",
+          "title": "",
+          "criterion": "Неактивные значения исключаются из вычислений",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C228",
+          "title": "",
+          "criterion": "Черновики зависимых полей сохраняются",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C229",
+          "title": "",
+          "criterion": "Повторное раскрытие проверяет актуальность значений",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C230",
+          "title": "",
+          "criterion": "Ручной и автоматический выбор разделены",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C231",
+          "title": "",
+          "criterion": "Неизвестное не отображается как ноль",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C232",
+          "title": "",
+          "criterion": "Валюты и единицы всегда однозначны",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C233",
+          "title": "",
+          "criterion": "Рекомендация имеет объяснение",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C234",
+          "title": "",
+          "criterion": "Рекомендация содержит сравнение альтернатив",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C235",
+          "title": "",
+          "criterion": "Доступны официальные источники",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C236",
+          "title": "",
+          "criterion": "Видны даты и версии данных",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C237",
+          "title": "",
+          "criterion": "Зависимости доступны из каждого поля",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C238",
+          "title": "",
+          "criterion": "Ошибки связываются с конкретным полем",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C239",
+          "title": "",
+          "criterion": "Блокирующие условия не скрыты",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C240",
+          "title": "",
+          "criterion": "Есть глобальный поиск скрытых функций",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C241",
+          "title": "",
+          "criterion": "Поиск раскрывает нужную ветку",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C242",
+          "title": "",
+          "criterion": "Поддерживаются синонимы и сокращения",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C243",
+          "title": "",
+          "criterion": "Можно сравнить сценарии",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C244",
+          "title": "",
+          "criterion": "Видны изменения между сценариями",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C245",
+          "title": "",
+          "criterion": "Есть отмена и история изменений",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C246",
+          "title": "",
+          "criterion": "При перерасчёте сохраняется фокус",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C247",
+          "title": "",
+          "criterion": "Сохраняется положение прокрутки",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C248",
+          "title": "",
+          "criterion": "Поддерживается изменение масштаба",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C249",
+          "title": "",
+          "criterion": "Все элементы доступны с клавиатуры",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C250",
+          "title": "",
+          "criterion": "Цвет не является единственным носителем статуса",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C251",
+          "title": "",
+          "criterion": "Подсказки доступны без наведения мыши",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C252",
+          "title": "",
+          "criterion": "Диалоги правильно управляют фокусом",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C253",
+          "title": "",
+          "criterion": "Настройки API отделены от расчётного ядра",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C254",
+          "title": "",
+          "criterion": "Поддерживается предварительная проверка источника",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C255",
+          "title": "",
+          "criterion": "Предусмотрен rollback подключения",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C256",
+          "title": "",
+          "criterion": "Секреты не отображаются в интерфейсе",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C257",
+          "title": "",
+          "criterion": "Рекомендации отделены от реальных операций",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C258",
+          "title": "",
+          "criterion": "Подтверждена производительность больших каталогов",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C259",
+          "title": "",
+          "criterion": "Проведены сценарии восстановления после сбоев",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "C260",
+          "title": "",
+          "criterion": "Каждое накопленное требование сопоставлено с элементом интерфейса и тестом",
+          "status": "mapped-not-accepted"
+        }
+      ]
     },
     "canonical_map": {
       "owner": "planner-api/tax-research-backlog.json",
@@ -2347,7 +4369,7 @@
         {
           "id": "legal-structure",
           "file": "MAP_LEGAL_STRUCTURE.md",
-          "sha256": "E8D358552BC8EC2533E9D6312B4B1D1A287D05881FBF922D44A6B1252FA1B708",
+          "sha256": "e8d358552bc8ec2533e9d6312b4b1d1a287d05881fbf922d44a6b1252fa1b708",
           "bytes": 5022343,
           "lines": 46928,
           "status": "evidence-snapshot-not-independent-execution-plan",
@@ -2384,10 +4406,22 @@
           "A08/TX06",
           "A02/TX15"
         ],
-        "step": "A04: resolve unassigned codes/unlinked identities and T3 substantive predicates; source-role import verified. A05/A08/A09: cross-entity owner/corporation dated fact and control scenario, A06 role/activity AUTO, A07 income; no false tax or eligibility.",
+        "step": "A04/A13: ensure all 350 legal form IDs remain visible during load/failure/recovery; resolve each taxpayer or linked subject and applicable legal tax regime. A09: implement both tax layers for all 350 and all 13 regions; A02 source refresh in parallel. After tax acceptance A12 complete mandatory/conditional/voluntary obligations and annual costs nationwide (U088).",
         "state": "open"
       },
-      "maintenance": "Read objective first every continuation. Reuse canonical ID/path; reconcile duplicates by source/authority, edition and purpose, not title alone. Preserve versions, aliases and evidence. Review old A8 by scope; A08 registration/PE remains partial; post-tax fee/account route remains deferred. Maintain one queue."
+      "maintenance": "Read objective first every continuation. Reuse canonical ID/path; reconcile duplicates by source/authority, edition and purpose, not title alone. Preserve versions, aliases and evidence. Review old A8 by scope; A08 registration/PE remains partial; post-tax fee/account route remains deferred. Maintain one queue. This file is the single numbered action map with 88 requirement texts and 260 historical criteria; dependency/source/tool registries are linked canonical evidence, not separate queues. No private transcripts, local paths, secrets or user financial inputs.",
+      "title": "Карта действий",
+      "acceptance_snapshot": {
+        "accepted_actions": 0,
+        "partial_actions": 12,
+        "open_actions": 4,
+        "total_actions": 16,
+        "implementation_percent": null,
+        "qa_contract_tests": 236,
+        "tax_forms_inventory": 350,
+        "tax_completion_proven": false,
+        "note": "QA-only conditional corporate calculation and 350-record recovery verified; stable initial load and statutory coverage not accepted. U088 is a requirement, not proof."
+      }
     },
     "action_trace_contract": {
       "schema": "project-action-trace/v1",
@@ -2738,6 +4772,7 @@
         "expansion": "After the first complete vertical E2E proof, close the coverage matrix for all 350 current and newly discovered legal-form IDs, all employment/income classes and all 13 regions. One fixture is not full acceptance.",
         "noFalseZero": "Missing or unknown applicable facts/rules/taxes remain unresolved; no zero substitution, final LEFT or automatic winner."
       }
-    }
+    },
+    "title": "Карта действий"
   }
 }

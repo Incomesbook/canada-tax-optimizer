@@ -27,7 +27,7 @@ test('synthetic complete coverage is not production tax approval',()=>assert.equ
 const coordination=()=>({b:require('./tax-research-backlog.json'),m:m(),s:require('./project-source-registry.json'),t:require('./project-tool-registry.json'),manifest:require('../catalogues/manifest.json')});
 const checkCoord=x=>validateCoordination(x.b,x.m,x.s,x.t,x.manifest,path.resolve(__dirname,'..'));
 test('canonical action map routes all retained requirements and source tools without claiming acceptance',()=>{
- const x=checkCoord(coordination());assert.equal(x.actions,16);assert.equal(x.requirements,86);assert.equal(x.criteria,260);assert.equal(x.interfaces,21);assert.equal(x.locators,257);assert.equal(x.catalogues,51);assert.equal(x.historyComplete,false);assert.equal(x.implementationComplete,false);
+ const x=checkCoord(coordination());assert.equal(x.actions,16);assert.equal(x.requirements,88);assert.equal(x.criteria,260);assert.equal(x.interfaces,21);assert.equal(x.locators,257);assert.equal(x.catalogues,51);assert.equal(x.historyComplete,false);assert.equal(x.implementationComplete,false);
 });
 for(const [name,patch] of [
  ['missing user requirement',x=>x.b.project_coordination.requirement_trace.user_groups[0].requirements.pop()],
@@ -55,4 +55,16 @@ test('cross-entity scenario stays open and references existing actions, requirem
  assert.ok(q.actions.every(a=>actions.has(a)));assert.ok(q.requirements.every(a=>reqs.has(a)));
  assert.equal(new Set(sources.map(s=>s.id)).size,sources.length);assert.ok(q.sourceRefs.every(a=>sources.some(s=>s.id===a)));
  assert.ok(x.t.official_service_routes.CRA.includes(q.referenceCalculator));
+});
+
+test('single named action map contains all requirements and criteria',()=>{
+ const c=coordination().b.project_coordination,t=c.requirement_trace;
+ assert.equal(c.title,'Карта действий');assert.equal(c.canonical_map.owner,'planner-api/tax-research-backlog.json');
+ for(const [details,groups,key,count] of [[t.requirement_details,t.user_groups,'requirements',88],[t.criterion_details,t.criteria_groups,'criteria',260]]){
+  assert.equal(details.length,count);assert.deepEqual(details.map(x=>x.id).sort(),groups.flatMap(g=>g[key]).sort());
+  assert.ok(details.every(x=>x.status==='mapped-not-accepted'&&typeof (x.requirement||x.criterion)==='string'&&(x.requirement||x.criterion).length>0));
+ }
+ const u=t.requirement_details.find(x=>x.id==='U088').requirement;
+ for(const phrase of ['350','WSIB/WCB','GST/HST','AB BC MB NB NL NS NT NU ON PE QC SK YT','mandatory/conditional/voluntary','deductible/non-deductible/capital/recoverable/pass-through'])assert.ok(u.includes(phrase),phrase);
+ assert.equal(c.canonical_map.acceptance_snapshot.accepted_actions,0);assert.equal(c.canonical_map.acceptance_snapshot.tax_completion_proven,false);
 });
