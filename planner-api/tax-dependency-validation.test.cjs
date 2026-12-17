@@ -27,7 +27,7 @@ test('synthetic complete coverage is not production tax approval',()=>assert.equ
 const coordination=()=>({b:require('./tax-research-backlog.json'),m:m(),s:require('./project-source-registry.json'),t:require('./project-tool-registry.json'),manifest:require('../catalogues/manifest.json')});
 const checkCoord=x=>validateCoordination(x.b,x.m,x.s,x.t,x.manifest,path.resolve(__dirname,'..'));
 test('canonical action map routes all retained requirements and source tools without claiming acceptance',()=>{
- const x=checkCoord(coordination());assert.equal(x.actions,16);assert.equal(x.requirements,88);assert.equal(x.criteria,260);assert.equal(x.interfaces,21);assert.equal(x.locators,257);assert.equal(x.catalogues,51);assert.equal(x.historyComplete,false);assert.equal(x.implementationComplete,false);
+ const x=checkCoord(coordination());assert.equal(x.actions,16);assert.equal(x.requirements,90);assert.equal(x.criteria,260);assert.equal(x.interfaces,21);assert.equal(x.locators,257);assert.equal(x.catalogues,51);assert.equal(x.historyComplete,false);assert.equal(x.implementationComplete,false);
 });
 for(const [name,patch] of [
  ['missing user requirement',x=>x.b.project_coordination.requirement_trace.user_groups[0].requirements.pop()],
@@ -60,7 +60,7 @@ test('cross-entity scenario stays open and references existing actions, requirem
 test('single named action map contains all requirements and criteria',()=>{
  const c=coordination().b.project_coordination,t=c.requirement_trace;
  assert.equal(c.title,'Карта действий');assert.equal(c.canonical_map.owner,'planner-api/tax-research-backlog.json');
- for(const [details,groups,key,count] of [[t.requirement_details,t.user_groups,'requirements',88],[t.criterion_details,t.criteria_groups,'criteria',260]]){
+ for(const [details,groups,key,count] of [[t.requirement_details,t.user_groups,'requirements',90],[t.criterion_details,t.criteria_groups,'criteria',260]]){
   assert.equal(details.length,count);assert.deepEqual(details.map(x=>x.id).sort(),groups.flatMap(g=>g[key]).sort());
   assert.ok(details.every(x=>x.status==='mapped-not-accepted'&&typeof (x.requirement||x.criterion)==='string'&&(x.requirement||x.criterion).length>0));
  }
@@ -76,4 +76,27 @@ test('main objective is first and final outcome criteria are explicit',()=>{
  const g=b['КОНЕЧНЫЙ РЕЗУЛЬТАТ — КРИТЕРИИ ЗАВЕРШЕНИЯ'];assert.equal(g.length,8);
  assert.deepEqual(g.map(x=>x.id),Array.from({length:8},(_,i)=>'G0'+(i+1)));
  assert.ok(g.every(x=>x.status==='required-not-accepted'));
+});
+
+test('numbered action hierarchy is unique, complete and generated view is reproducible',()=>{
+ const {render,stats,validateHierarchy}=require('./render-action-map.cjs'),b=coordination().b,c=b.project_coordination;
+ const actions=c.master_actions;assert.equal(actions.length,16);assert.equal(validateHierarchy(actions),16+actions.reduce((n,a)=>n+a.children.length+a.children.reduce((m,g)=>m+g.children.length,0),0));
+ const ids=actions.flatMap(a=>a.children.flatMap(g=>g.children.map(x=>x.number)));assert.equal(new Set(ids).size,ids.length);assert.ok(ids.length>=129);
+ const x=stats({children:actions});assert.equal(x.total+x.deferred,ids.length);assert.equal(x.total,x.verified+x.partial+x.open);
+ assert.equal(fs.readFileSync(path.join(__dirname,'..','Карта действий.md'),'utf8'),render());
+ assert.ok(c.requirement_trace.requirement_details.some(x=>x.id==='U089'&&x.requirement.includes('Git')));
+ assert.ok(c.requirement_trace.requirement_details.some(x=>x.id==='U090'&&x.requirement.includes('ОДИН')||x.id==='U090'&&x.requirement.includes('один раз')));
+ assert.ok(b['ПРИОРИТЕТ — ПОЛНАЯ АВТОМАТИЗАЦИЯ'].includes('БЕЗ БЕСКОНЕЧНОГО НАКОПЛЕНИЯ'));
+});
+test('colour rollup counts verified leaves only, excludes deferred, half is red',()=>{
+ const {stats,acceptedStatus}=require('./render-action-map.cjs'),state=(...status)=>stats({children:status.map(status=>({status}))}).state;
+ assert.equal(state('verified','verified'),'verified');
+ assert.equal(state('verified','open'),'open');
+ assert.equal(state('verified','verified','partial'),'partial');
+ assert.equal(state('partial','partial'),'open');
+ assert.equal(state('verified','deferred'),'verified');
+ assert.equal(state('deferred'),'deferred');
+ assert.throws(()=>acceptedStatus({acceptance_status:'verified'}));
+ assert.match(acceptedStatus({acceptance_status:'verified',evidence:'tested'}),/Сделано/);
+ assert.match(acceptedStatus({}),/не доказано/);
 });

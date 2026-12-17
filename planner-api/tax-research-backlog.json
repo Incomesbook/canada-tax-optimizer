@@ -1,5 +1,7 @@
 {
   "MAIN_OBJECTIVE": "ОСНОВНАЯ ЦЕЛЬ — ПОЛНОСТЬЮ ЗАВЕРШИТЬ DECISION WORKSPACE: ЕДИНЫЙ АВТОМАТИЧЕСКИЙ ОПТИМИЗАТОР ЗАКОННОГО МАКСИМАЛЬНОГО ЧИСТОГО ДЕНЕЖНОГО ОСТАТКА, ОТ ВХОДНЫХ УСЛОВИЙ ДО КОНКРЕТНОГО МАРШРУТА ДЕНЕГ, СТРУКТУРЫ ВЛАДЕНИЯ И РЕЗУЛЬТАТОВ ШАГОВ",
+  "ПРИОРИТЕТ — ПОЛНАЯ АВТОМАТИЗАЦИЯ": "ПРИОРИТЕТ №1 — ПОЛНАЯ АВТОМАТИЗАЦИЯ ВСЕХ ИСТОЧНИКОВ БЕЗ БЕСКОНЕЧНОГО НАКОПЛЕНИЯ ДАННЫХ. ЗАМЕНЯТЬ УСТАРЕВШИЕ АКТУАЛЬНЫЕ СНИМКИ НОВЫМИ, НЕ ДОПИСЫВАТЬ КОПИИ.",
+  "КАРТА ЗАМЕЧАНИЙ — ОБЯЗАТЕЛЬНО": "При каждом НОВОМ чате прочитать карту замечаний полностью ОДИН РАЗ, затем помнить весь смысл и новые замечания до конца чата. Не перечитывать из-за очередной реплики, CC_CONTINUE или новой сессии того же чата.",
   "КОНЕЧНЫЙ РЕЗУЛЬТАТ — КРИТЕРИИ ЗАВЕРШЕНИЯ": [
     {
       "id": "G01",
@@ -1430,9 +1432,63 @@
         ],
         "evidence": "Historical MAP and notes recovered in part; full transcript/source inventory open.",
         "dependsOn": [],
-        "nextStep": "History, all known requirements, evidence MAP reconciliation and startup read gate",
+        "nextStep": "History, all known requirements, evidence MAP reconciliation and startup read gate U090: numbered hierarchy, computed statuses and remarks once per new chat.",
         "acceptance": "No missing known IDs; inaccessible history explicit; fresh successor read proof.",
-        "gate": "Dependencies constrain final acceptance, not safe independent partial research."
+        "gate": "Dependencies constrain final acceptance, not safe independent partial research.",
+        "number": "1",
+        "title_ru": "История, замечания и непрерывность",
+        "priority": true,
+        "children": [
+          {
+            "number": "1.1",
+            "title": "Каноническая очередь и история",
+            "priority": true,
+            "children": [
+              {
+                "number": "1.1.1",
+                "title": "Единая карта GitHub A01–A16, 88 требований, 260 критериев",
+                "status": "verified",
+                "evidence_or_acceptance": "e366beb, 40/40 тестов карты; не полнота истории.",
+                "priority": true
+              },
+              {
+                "number": "1.1.2",
+                "title": "Иерархия, статистика, приоритеты, U089/U090 и карта замечаний",
+                "status": "verified",
+                "evidence_or_acceptance": "Иерархия 129 листьев, 90 U/260 C, вычисляемая статистика, SVG-линия приоритета и карта замечаний; генерация и --check, тесты структуры. Приёмка только опубликованной карты, не её задач.",
+                "priority": true
+              },
+              {
+                "number": "1.1.3",
+                "title": "Читать замечания и инструкции один раз при новом чате, помнить дельты",
+                "status": "partial",
+                "evidence_or_acceptance": "Правило существует; fresh-chat E2E не доказан.",
+                "priority": true
+              },
+              {
+                "number": "1.1.4",
+                "title": "Восстановить все чаты и вложения 12.11–17.12, 32 исторических этапа",
+                "status": "partial",
+                "evidence_or_acceptance": "Доступные выдержки, 4 файла из поиска; 12–27 ноября и часть дат/вложений недоступны; Next Chart 0.",
+                "priority": true
+              },
+              {
+                "number": "1.1.5",
+                "title": "Каждый U/C связать с конкретным листом, тестом, доказательством",
+                "status": "partial",
+                "evidence_or_acceptance": "Групповые A/TX/T связи есть, индивидуальная приёмка нет.",
+                "priority": true
+              },
+              {
+                "number": "1.1.6",
+                "title": "Восстановление после обрыва, проверка SHA/commit, один следующий шаг",
+                "status": "partial",
+                "evidence_or_acceptance": "Локальные checkpoint/rollback есть; continuity E2E не доказан.",
+                "priority": true
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "A02",
@@ -1443,9 +1499,126 @@
         ],
         "evidence": "Scheduled catalogue transport verified; required NU and QC source gaps remain. Latest upstream comparison: canada-open-registry-feed main 366581c0f7bd56c9df3c5a39380eeed1f98c182c vs pinned/verified 30e3cbb52d759fe8255781e1e5bed5cd55212eb3. New snapshot 182 sources, 27 tracked sources/27,515 items, 152 pending events; 152 mechanically classified, legal_interpretation_complete=false, production_eligible=false. NT payroll now HTTP 504 (was OK in prior snapshot); NU payroll 403, QC Schedule K discovery 403, federal law index 403; law_repo is readable but not a legal interpretation. No promotion.",
         "dependsOn": [],
-        "nextStep": "Review the 152 pending legal/source events by legal effect, effective date and affected rules; resolve NT/NU/QC/law-index gaps only through permitted equivalent sources. Keep the last verified 30e3cbb snapshot pinned until legal interpretation and source gates pass. U088: inventory all federal, 13 provincial/territorial, applicable municipal/sector regulators and obligations; official legal effective dates and automated validated refresh.",
+        "nextStep": "Review the 152 pending legal/source events by legal effect, effective date and affected rules; resolve NT/NU/QC/law-index gaps only through permitted equivalent sources. Keep the last verified 30e3cbb snapshot pinned until legal interpretation and source gates pass. U088: inventory all federal, 13 provincial/territorial, applicable municipal/sector regulators and obligations; official legal effective dates and automated validated refresh. U089: bounded storage, overwrite/upsert, source-to-runtime E2E and Git history growth audit.",
         "acceptance": "Permitted actual read, version, effective date, rule/test and unresolved status.",
-        "gate": "Dependencies constrain final acceptance, not safe independent partial research."
+        "gate": "Dependencies constrain final acceptance, not safe independent partial research.",
+        "number": "2",
+        "title_ru": "Источники и ПОЛНАЯ АВТОМАТИЗАЦИЯ",
+        "priority": true,
+        "children": [
+          {
+            "number": "2.1",
+            "title": "Официальные источники и каталоги",
+            "priority": true,
+            "children": [
+              {
+                "number": "2.1.1",
+                "title": "Инвентарь существующих опубликованных каталогов",
+                "status": "verified",
+                "evidence_or_acceptance": "e366beb: 51 JSON, 28 manifest sources, 350 форм, 632 кода; не доказательство полного закона.",
+                "priority": true
+              },
+              {
+                "number": "2.1.2",
+                "title": "Сверить 54 исторических источника, 117 ссылок, все новые источники, лицензии, допуск, даты",
+                "status": "partial",
+                "evidence_or_acceptance": "Реестры есть; полная историческая и юридическая проверка открыта.",
+                "priority": true
+              },
+              {
+                "number": "2.1.3",
+                "title": "Федеральные, 13 региональных, муниципальные и отраслевые нормы, CRA и открытые API",
+                "status": "partial",
+                "evidence_or_acceptance": "Справочники есть; полный правовой охват не принят.",
+                "priority": true
+              },
+              {
+                "number": "2.1.4",
+                "title": "Устранить HTTP403/504 только разрешёнными официальными альтернативами",
+                "status": "open",
+                "evidence_or_acceptance": "Upstream run 49992021717 failure; ранее NU payroll, QC Schedule K и law index.",
+                "priority": true
+              },
+              {
+                "number": "2.1.5",
+                "title": "Семантическая проверка изменений закона, effective dates, контроль качества",
+                "status": "partial",
+                "evidence_or_acceptance": "182 источника в upstream; law observation 50023900099 failure.",
+                "priority": true
+              },
+              {
+                "number": "2.1.6",
+                "title": "Обновлять ставки, банки, брокеров, биржи, страхование и все регуляторные источники",
+                "status": "partial",
+                "evidence_or_acceptance": "OSFI/AMF и часть регистров исторически доступны; все поставщики не приняты.",
+                "priority": true
+              }
+            ]
+          },
+          {
+            "number": "2.2",
+            "title": "БЕЗ НАКОПЛЕНИЯ — контроль хранения",
+            "priority": true,
+            "children": [
+              {
+                "number": "2.2.1",
+                "title": "Инвентаризировать все репозитории, файлы и БД: объём, rows, рост, Git objects/LFS, artifacts, caches, logs, backups",
+                "status": "open",
+                "evidence_or_acceptance": "Нужны реальные baseline и измеримый бюджет.",
+                "priority": true
+              },
+              {
+                "number": "2.2.2",
+                "title": "Для каждого writer определить ключ, atomic overwrite/upsert, дедупликацию и удаление устаревших публичных записей",
+                "status": "open",
+                "evidence_or_acceptance": "Проверить writer→consumer; пользовательские данные не удалять.",
+                "priority": true
+              },
+              {
+                "number": "2.2.3",
+                "title": "Staging→schema/hash/row validation→replace→readback; last-known-good без ложной даты",
+                "status": "partial",
+                "evidence_or_acceptance": "Pinned transport и retain-last-good существуют частично.",
+                "priority": true
+              },
+              {
+                "number": "2.2.4",
+                "title": "Не создавать большой payload/commit при unchanged content; observation metadata отдельно",
+                "status": "open",
+                "evidence_or_acceptance": "Проверить повторные identical runs, diffs и disk/Git growth.",
+                "priority": true
+              },
+              {
+                "number": "2.2.5",
+                "title": "Лимиты и retention staging, снимков, БД, логов, artifacts, caches, releases, LFS, backups",
+                "status": "open",
+                "evidence_or_acceptance": "Определить по baseline и rollback; без платных услуг.",
+                "priority": true
+              },
+              {
+                "number": "2.2.6",
+                "title": "Безопасная архитектура ограниченного роста Git history, pack/gc/compaction",
+                "status": "open",
+                "evidence_or_acceptance": "Overwrite не стирает старые blobs; no force-push без отдельного разрешения.",
+                "priority": true
+              },
+              {
+                "number": "2.2.7",
+                "title": "Хранить нужные правовые effective editions и минимальные доказательства; ограниченный rollback",
+                "status": "open",
+                "evidence_or_acceptance": "Не уничтожать необходимую историю и данные.",
+                "priority": true
+              },
+              {
+                "number": "2.2.8",
+                "title": "Endurance: changed/unchanged/error/restart/recovery, размер и отсутствие дублей",
+                "status": "open",
+                "evidence_or_acceptance": "Измерить size/rows/commit growth и автоматическую актуальность всех потребителей.",
+                "priority": true
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "A03",
@@ -1461,7 +1634,54 @@
         ],
         "nextStep": "Tax years, amendment/application dates, thresholds and replay",
         "acceptance": "Boundary, historic and prospective tests; no unsupported carry-forward.",
-        "gate": "Dependencies constrain final acceptance, not safe independent partial research."
+        "gate": "Dependencies constrain final acceptance, not safe independent partial research.",
+        "number": "3",
+        "title_ru": "Налоговые годы, effective dates, лимиты",
+        "priority": true,
+        "children": [
+          {
+            "number": "3.1",
+            "title": "Периоды и версии",
+            "priority": true,
+            "children": [
+              {
+                "number": "3.1.1",
+                "title": "Год, даты начала/конца периода и события в едином контракте",
+                "status": "partial",
+                "evidence_or_acceptance": "2026/2027 и target/capital существуют; все периоды нет.",
+                "priority": true
+              },
+              {
+                "number": "3.1.2",
+                "title": "Федеральные и все 13 региональных ставки, credits, surtaxes, premiums, limits по годам",
+                "status": "partial",
+                "evidence_or_acceptance": "Progressive и personal/corporate references; полный итог нет.",
+                "priority": true
+              },
+              {
+                "number": "3.1.3",
+                "title": "Изменения внутри года, prorating, fiscal-year, retroactive rules",
+                "status": "partial",
+                "evidence_or_acceptance": "ON2026 corporate mid-year QA; прочие открыты.",
+                "priority": true
+              },
+              {
+                "number": "3.1.4",
+                "title": "Автообновление будущих лет, carryforward и лимитов CRA без старых значений",
+                "status": "open",
+                "evidence_or_acceptance": "Источник→версия→формула→runtime E2E.",
+                "priority": true
+              },
+              {
+                "number": "3.1.5",
+                "title": "Границы года, effective date, неполные периоды, отсутствие источника",
+                "status": "partial",
+                "evidence_or_acceptance": "Частичные boundary tests.",
+                "priority": true
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "A04",
@@ -1478,7 +1698,96 @@
         ],
         "nextStep": "Legal identities, aliases, new codes, historical missing/manual combinations U088: all 350 IDs including reference categories must reach proven tax disposition or linked taxpayer calculation; no blanket exemption.",
         "acceptance": "Every ID tax subject or explicit legal disposition, no silent unknown.",
-        "gate": "Dependencies constrain final acceptance, not safe independent partial research."
+        "gate": "Dependencies constrain final acceptance, not safe independent partial research.",
+        "number": "4",
+        "title_ru": "Все 350 правовых форм и официальные коды",
+        "priority": true,
+        "children": [
+          {
+            "number": "4.1",
+            "title": "Инвентарь и идентичность",
+            "priority": true,
+            "children": [
+              {
+                "number": "4.1.1",
+                "title": "350 уникальных ID, 132 кандидата и 218 справочных",
+                "status": "verified",
+                "evidence_or_acceptance": "e366beb generated/forms.json: 350/350; наличие не налог.",
+                "priority": true
+              },
+              {
+                "number": "4.1.2",
+                "title": "632 ключа, 661 запись, 48 T3, 584 identity context",
+                "status": "verified",
+                "evidence_or_acceptance": "d368ef3; проверен инвентарь, не применимость.",
+                "priority": true
+              },
+              {
+                "number": "4.1.3",
+                "title": "350/350 во всех трёх разделах при загрузке, ошибке, восстановлении",
+                "status": "partial",
+                "evidence_or_acceptance": "QA r24 после смены года 350; исходно 242, причина открыта.",
+                "priority": true
+              },
+              {
+                "number": "4.1.4",
+                "title": "Новые формы, aliases, версии, регионы, без дублей субъекта",
+                "status": "partial",
+                "evidence_or_acceptance": "Crosswalk и resolver есть; unknown predicates open.",
+                "priority": true
+              },
+              {
+                "number": "4.1.5",
+                "title": "46 unlinked forms, 153 unassigned codes, 304 связанные формы и 52+52 исторические сочетания",
+                "status": "partial",
+                "evidence_or_acceptance": "Identity review QA; юридическая проверка не принята.",
+                "priority": true
+              }
+            ]
+          },
+          {
+            "number": "4.2",
+            "title": "Применимость налога каждой формы",
+            "priority": true,
+            "children": [
+              {
+                "number": "4.2.1",
+                "title": "Для 350 ID определить фактического налогоплательщика и связанного субъекта",
+                "status": "partial",
+                "evidence_or_acceptance": "QA 22 conditional-route, 8 dependent, 102 facts/rules required, 218 references.",
+                "priority": true
+              },
+              {
+                "number": "4.2.2",
+                "title": "169 registry, 27 reporting, 22 law references — доказать режим каждой",
+                "status": "open",
+                "evidence_or_acceptance": "Не считать автоматически освобождёнными.",
+                "priority": true
+              },
+              {
+                "number": "4.2.3",
+                "title": "Доказать отсутствие конкретного налога, расчётный ноль или linked liability",
+                "status": "open",
+                "evidence_or_acceptance": "Неизвестное не ноль, закон и факты обязательны.",
+                "priority": true
+              },
+              {
+                "number": "4.2.4",
+                "title": "Сверить substantive CRA/T3/ELF/NUANS predicates, не выводить из названия",
+                "status": "partial",
+                "evidence_or_acceptance": "48 T3 predicates QA; остальные открыты.",
+                "priority": true
+              },
+              {
+                "number": "4.2.5",
+                "title": "Все ID×регион×год×mode, исключения и новые ID",
+                "status": "partial",
+                "evidence_or_acceptance": "18 200 dispositions не денежные тесты.",
+                "priority": true
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "A05",
@@ -1496,7 +1805,54 @@
         ],
         "nextStep": "All RC4018 types and nested facts, treaty, income nexus, periods and PE in common engine",
         "acceptance": "Every selected condition evaluated, legally excluded or unresolved with evidence; 47 UI nodes not law closure.",
-        "gate": "Dependencies constrain final acceptance, not safe independent partial research."
+        "gate": "Dependencies constrain final acceptance, not safe independent partial research.",
+        "number": "5",
+        "title_ru": "Резидентство и все вложенные условия",
+        "priority": true,
+        "children": [
+          {
+            "number": "5.1",
+            "title": "RC4018 и календарь фактов",
+            "priority": true,
+            "children": [
+              {
+                "number": "5.1.1",
+                "title": "7 RC4018 типов и 47 вложенных условий отображаются и выбираются",
+                "status": "verified",
+                "evidence_or_acceptance": "A05 subgate: 7/7, 47/47 UI, только выбор.",
+                "priority": true
+              },
+              {
+                "number": "5.1.2",
+                "title": "Factual/deemed/non-resident/newcomer/emigrant, treaty, интервалы и связи",
+                "status": "partial",
+                "evidence_or_acceptance": "Residence route QA; все сочетания не приняты.",
+                "priority": true
+              },
+              {
+                "number": "5.1.3",
+                "title": "ITA 114/115/116/216/217, T1243/T1244/T1161, departure tax, withholding",
+                "status": "open",
+                "evidence_or_acceptance": "Нужны нормы, события и денежная приёмка.",
+                "priority": true
+              },
+              {
+                "number": "5.1.4",
+                "title": "Раздельные owner/corporation timelines, CCPC/control/PE при смене резидентства",
+                "status": "partial",
+                "evidence_or_acceptance": "U085 cross-entity contract; итог не принят.",
+                "priority": true
+              },
+              {
+                "number": "5.1.5",
+                "title": "Все потомки влияют на базу/налог/результат, EFILE не равно праву",
+                "status": "open",
+                "evidence_or_acceptance": "Checkbox не денежное доказательство.",
+                "priority": true
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "A06",
@@ -1516,7 +1872,54 @@
         ],
         "nextStep": "Roles/activity, mixed employment/business, payroll",
         "acceptance": "Verified predicates, NAICS/NOC context only.",
-        "gate": "Dependencies constrain final acceptance, not safe independent partial research."
+        "gate": "Dependencies constrain final acceptance, not safe independent partial research.",
+        "number": "6",
+        "title_ru": "Роли, деятельность, занятость, NAICS/NOC",
+        "priority": true,
+        "children": [
+          {
+            "number": "6.1",
+            "title": "Фактические условия",
+            "priority": true,
+            "children": [
+              {
+                "number": "6.1.1",
+                "title": "Общий выбор NAICS/NOC, 13 ролей, 14 видов дохода и потомков",
+                "status": "partial",
+                "evidence_or_acceptance": "QA snapshot; не все налоговые правила.",
+                "priority": true
+              },
+              {
+                "number": "6.1.2",
+                "title": "Все виды деятельности, employment/self-employed/contractor, PSB, owner/control",
+                "status": "partial",
+                "evidence_or_acceptance": "QA 1/8 activity, частичные role/income routes.",
+                "priority": true
+              },
+              {
+                "number": "6.1.3",
+                "title": "Salary, active/passive, capital, dividend, interest, rent, trust/partner и прочие источники",
+                "status": "partial",
+                "evidence_or_acceptance": "Narrow QA only.",
+                "priority": true
+              },
+              {
+                "number": "6.1.4",
+                "title": "Правила занятости/отрасли и специальные обязанности по фактам",
+                "status": "open",
+                "evidence_or_acceptance": "Не автоматически из NAICS/NOC.",
+                "priority": true
+              },
+              {
+                "number": "6.1.5",
+                "title": "AUTO/manual и изменение каждого применимого условия",
+                "status": "partial",
+                "evidence_or_acceptance": "Выбор проверен частично; substantive execution открыт.",
+                "priority": true
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "A07",
@@ -1535,7 +1938,61 @@
         ],
         "nextStep": "Income, deductions, losses, FX, cash/tax dates and expense treatment U088: separate deductible, non-deductible, capital, recoverable and pass-through payments; precise annual facts.",
         "acceptance": "Applicable rules, boundary, no duplicate or capital-as-income.",
-        "gate": "Dependencies constrain final acceptance, not safe independent partial research."
+        "gate": "Dependencies constrain final acceptance, not safe independent partial research.",
+        "number": "7",
+        "title_ru": "Доходы, вычеты, расходы, убытки и FX",
+        "priority": true,
+        "children": [
+          {
+            "number": "7.1",
+            "title": "Годовой ledger",
+            "priority": true,
+            "children": [
+              {
+                "number": "7.1.1",
+                "title": "Явные годовые gross/expense ИП в едином ядре, отдельно от цели",
+                "status": "verified",
+                "evidence_or_acceptance": "QA r23 235/235; узкий ON2026, не production.",
+                "priority": true
+              },
+              {
+                "number": "7.1.2",
+                "title": "Явные corporate facts, CCPC/AAII/capital в том же ядре",
+                "status": "verified",
+                "evidence_or_acceptance": "QA r24 236/236, одинаковые три панели после восстановления; ON2026 active-only.",
+                "priority": true
+              },
+              {
+                "number": "7.1.3",
+                "title": "Annual facts для каждого субъекта/источника дохода",
+                "status": "partial",
+                "evidence_or_acceptance": "Narrow self-employed/corporate/interest; full ledger открыт.",
+                "priority": true
+              },
+              {
+                "number": "7.1.4",
+                "title": "Бизнес/личные расходы, CCA, credits, deductions, losses/carryforward",
+                "status": "partial",
+                "evidence_or_acceptance": "Компоненты есть в QA, применимость нет.",
+                "priority": true
+              },
+              {
+                "number": "7.1.5",
+                "title": "Earned/received, tax accrual/cash, CAD/USD/USDT, датированный FX",
+                "status": "partial",
+                "evidence_or_acceptance": "Историческое разделение валют есть; auto FX и annual aggregation нет.",
+                "priority": true
+              },
+              {
+                "number": "7.1.6",
+                "title": "Reconciliation, boundary/negative/rounding и независимая сверка",
+                "status": "open",
+                "evidence_or_acceptance": "Не принято.",
+                "priority": true
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "A08",
@@ -1556,7 +2013,54 @@
         ],
         "nextStep": "Registration, jurisdiction, source, multi-PE",
         "acceptance": "Independent facts and cross-region allocation proof.",
-        "gate": "Dependencies constrain final acceptance, not safe independent partial research."
+        "gate": "Dependencies constrain final acceptance, not safe independent partial research.",
+        "number": "8",
+        "title_ru": "Регистрация, PE и территориальные правила",
+        "priority": true,
+        "children": [
+          {
+            "number": "8.1",
+            "title": "Юрисдикции",
+            "priority": true,
+            "children": [
+              {
+                "number": "8.1.1",
+                "title": "19 регистрационных и 17 PE вариантов, потомки и регионы",
+                "status": "partial",
+                "evidence_or_acceptance": "QA выбор/классификация; не денежная применимость.",
+                "priority": true
+              },
+              {
+                "number": "8.1.2",
+                "title": "Провинция регистрации, каждый PE, source income, allocation",
+                "status": "partial",
+                "evidence_or_acceptance": "Narrow ON one-PE и общие ставки; multi-PE открыт.",
+                "priority": true
+              },
+              {
+                "number": "8.1.3",
+                "title": "Foreign branch, extra-provincial, residency, treaty и Part XIII",
+                "status": "open",
+                "evidence_or_acceptance": "Нужны нормы и cross-border tests.",
+                "priority": true
+              },
+              {
+                "number": "8.1.4",
+                "title": "Правовой допуск форм по регистрации и связанному субъекту",
+                "status": "open",
+                "evidence_or_acceptance": "Не по регистрационному коду.",
+                "priority": true
+              },
+              {
+                "number": "8.1.5",
+                "title": "Multi-province/cross-entity, periods и сверка деклараций",
+                "status": "open",
+                "evidence_or_acceptance": "Не принят.",
+                "priority": true
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "A09",
@@ -1582,7 +2086,117 @@
         ],
         "nextStep": "Implement and independently verify both tax layers for every applicable tax subject and all 13 regions: baseline statutory P/F/TOTAL first, then condition-aware annual final tax with every applicable rule/component. Reconcile S018 QA candidate before any promotion. U088: tax-first all 350, FED + all 13 jurisdictions, special and linked taxpayer regimes; no unknown zero.",
         "acceptance": "Official dated rules and annual liability by tax subject; baseline Federal/Provincial-or-Territorial/TOTAL before optional conditions; condition-aware final tax includes every applicable component, with contributions/withholding/sector taxes separately itemized. actualTaxCAD only when complete; independent boundary/parity tests; conditional QA is not production.",
-        "gate": "Dependencies constrain final acceptance, not safe independent partial research."
+        "gate": "Dependencies constrain final acceptance, not safe independent partial research.",
+        "number": "9",
+        "title_ru": "ВСЕ НАЛОГИ — ВСЕ 350 ФОРМ И ВСЯ КАНАДА",
+        "priority": true,
+        "children": [
+          {
+            "number": "9.1",
+            "title": "Первый слой: базовый Federal/Provincial/TOTAL",
+            "priority": true,
+            "children": [
+              {
+                "number": "9.1.1",
+                "title": "Базовый налог всех форм, регионов, лет и применимых событий",
+                "status": "partial",
+                "evidence_or_acceptance": "QA 39 personal baseline cases 2027; 182 corporate general references, не final.",
+                "priority": true
+              },
+              {
+                "number": "9.1.2",
+                "title": "Corporate general rates FED+13 с независимыми AB/QC источниками",
+                "status": "partial",
+                "evidence_or_acceptance": "QA 14 rows; ставка не liability.",
+                "priority": true
+              },
+              {
+                "number": "9.1.3",
+                "title": "Personal tax, all income, regional credits, premiums, surtaxes, AMT",
+                "status": "partial",
+                "evidence_or_acceptance": "Narrow ON interest/CPP; остальные открыты.",
+                "priority": true
+              },
+              {
+                "number": "9.1.4",
+                "title": "Capital mode: principal не income; ACB/gain/loss/timing",
+                "status": "partial",
+                "evidence_or_acceptance": "Guard и компоненты есть; full events open.",
+                "priority": true
+              }
+            ]
+          },
+          {
+            "number": "9.2",
+            "title": "Второй слой: применимые условия и сложные структуры",
+            "priority": true,
+            "children": [
+              {
+                "number": "9.2.1",
+                "title": "Corporation CCPC/non-CCPC, SBD/AAII/capital, association, passive/refundable",
+                "status": "partial",
+                "evidence_or_acceptance": "ON2026 narrow QA active + linked passive example; регионы/годы открыты.",
+                "priority": true
+              },
+              {
+                "number": "9.2.2",
+                "title": "ИП, employment/DBA, CPP/EI и все виды дохода",
+                "status": "partial",
+                "evidence_or_acceptance": "ON2026 narrow ИП QA; полная модель нет.",
+                "priority": true
+              },
+              {
+                "number": "9.2.3",
+                "title": "GP/LP/LLP, SIFT, allocations, at-risk/basis, payouts",
+                "status": "partial",
+                "evidence_or_acceptance": "QA GP/LP examples; другие виды и источники открыты.",
+                "priority": true
+              },
+              {
+                "number": "9.2.4",
+                "title": "Trust/estate, GRE/QDT, T3 ordinary/special, beneficiaries, refund/exemption",
+                "status": "partial",
+                "evidence_or_acceptance": "Federal subgate dce63d6 и ON examples, special rules open.",
+                "priority": true
+              },
+              {
+                "number": "9.2.5",
+                "title": "Charity/NPO/public, cooperative, condo, association, nominee: exemption proof",
+                "status": "open",
+                "evidence_or_acceptance": "Нужны индивидуальные условия, не название формы.",
+                "priority": true
+              },
+              {
+                "number": "9.2.6",
+                "title": "Regulated finance, ULC, professional, special company, insurance/plan, registered plans",
+                "status": "open",
+                "evidence_or_acceptance": "Нужны все применимые режимы и специальные налоги.",
+                "priority": true
+              },
+              {
+                "number": "9.2.7",
+                "title": "Mixed/multi-entity, salary/dividend, intercompany, foreign credit, TOSI/attribution",
+                "status": "partial",
+                "evidence_or_acceptance": "Linked QA examples, полный solver не принят.",
+                "priority": true
+              },
+              {
+                "number": "9.2.8",
+                "title": "Итог каждой из 350 записей, FED+13, все применимые годы/условия",
+                "status": "open",
+                "evidence_or_acceptance": "Полная налоговая приёмка не доказана.",
+                "priority": true
+              },
+              {
+                "number": "9.2.9",
+                "title": "Независимые CRA/региональные декларации, rounding, отсутствие ложного нуля",
+                "status": "open",
+                "evidence_or_acceptance": "Требуется эталон и legal acceptance.",
+                "priority": true
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "A10",
@@ -1601,7 +2215,61 @@
         ],
         "nextStep": "One common engine and ledger for financial catalogue, comparison and ownership optimization; use identical facts for both tax layers and both existing input modes (Target Income/Capital); reconcile 78,540.28 vs ~91,000 only on identical legal/tax bases. U088: one ledger for tax, contributions, mandatory/voluntary insurance, pass-through and recoverable tax, annual/one-off costs without double count.",
         "acceptance": "Same inputs/version yield identical results on all three surfaces. Preserve baseline P/F/TOTAL, final condition-aware tax and LEFT; separate personal, retained-corporate, partner/beneficiary and group cash; dates, FX and balances; Capital principal is never treated as income.",
-        "gate": "Dependencies constrain final acceptance, not safe independent partial research."
+        "gate": "Dependencies constrain final acceptance, not safe independent partial research.",
+        "number": "10",
+        "title_ru": "Единый налогово-денежный движок",
+        "priority": true,
+        "children": [
+          {
+            "number": "10.1",
+            "title": "Ledger и сверка",
+            "priority": true,
+            "children": [
+              {
+                "number": "10.1.1",
+                "title": "Один quoteTaxScenario, общий consumer, без дублей калькуляторов",
+                "status": "partial",
+                "evidence_or_acceptance": "QA shared слой; live legacy не объединён.",
+                "priority": true
+              },
+              {
+                "number": "10.1.2",
+                "title": "Одинаковые inputs/outputs/LEFT трёх поверхностей и двух modes",
+                "status": "partial",
+                "evidence_or_acceptance": "Narrow QA parity; полная actual tax/LEFT не принята.",
+                "priority": true
+              },
+              {
+                "number": "10.1.3",
+                "title": "Личные, retained, distributed, allocated/unpaid деньги, CPP, withholding",
+                "status": "partial",
+                "evidence_or_acceptance": "Частичные settlements; full ledger открыт.",
+                "priority": true
+              },
+              {
+                "number": "10.1.4",
+                "title": "Разобрать расхождение сравнения и оптимизации при одинаковых базах",
+                "status": "open",
+                "evidence_or_acceptance": "Не подгонять сумму.",
+                "priority": true
+              },
+              {
+                "number": "10.1.5",
+                "title": "Без двойного счёта налогов, расходов, переводов, обязательств; effective rates",
+                "status": "open",
+                "evidence_or_acceptance": "Полная сверка ledger.",
+                "priority": true
+              },
+              {
+                "number": "10.1.6",
+                "title": "Все 90 денежных моделей, перепроверить 14/90 и остаток",
+                "status": "partial",
+                "evidence_or_acceptance": "Исторические цифры не текущий denominator приемки.",
+                "priority": true
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "A11",
@@ -1619,7 +2287,61 @@
         ],
         "nextStep": "AUTO enumerates every legally feasible choice and descendant using the condition-aware layer; mutually exclusive facts stay in separate scenarios and all unknowns remain visible.",
         "acceptance": "Every selected ID is evaluated, legally excluded with reason, or unresolved with missing fact/source; no unknown-to-zero conversion, no incomplete winner; preserve minimum 500 actual scenario checks.",
-        "gate": "Dependencies constrain final acceptance, not safe independent partial research."
+        "gate": "Dependencies constrain final acceptance, not safe independent partial research.",
+        "number": "11",
+        "title_ru": "AUTO, матрица владения и оптимизация",
+        "priority": true,
+        "children": [
+          {
+            "number": "11.1",
+            "title": "Все законные комбинации",
+            "priority": true,
+            "children": [
+              {
+                "number": "11.1.1",
+                "title": "AUTO все допустимые альтернативы, manual, взаимоисключающие факты",
+                "status": "partial",
+                "evidence_or_acceptance": "UI частично; solver не принят.",
+                "priority": true
+              },
+              {
+                "number": "11.1.2",
+                "title": "Матрица individual/sole/corporations/partnerships/trusts/family/multi-entity/cross-border",
+                "status": "partial",
+                "evidence_or_acceptance": "Частичные settlements, полный search отсутствует.",
+                "priority": true
+              },
+              {
+                "number": "11.1.3",
+                "title": "Personal cash flow, business retained capital, mixed minimum personal goal",
+                "status": "partial",
+                "evidence_or_acceptance": "Ограниченные модели; оптимум не доказан.",
+                "priority": true
+              },
+              {
+                "number": "11.1.4",
+                "title": "Участники, ownership/control, allocations/distributions, защита активов, риски",
+                "status": "open",
+                "evidence_or_acceptance": "Нужен multi-entity solver и eligibility.",
+                "priority": true
+              },
+              {
+                "number": "11.1.5",
+                "title": "Все сочетания, доказанный pruning, не выбирать неизвестного победителя",
+                "status": "open",
+                "evidence_or_acceptance": "Полный алгоритм не принят.",
+                "priority": true
+              },
+              {
+                "number": "11.1.6",
+                "title": "Максимальный законный чистый остаток и sensitivity по одинаковым inputs",
+                "status": "open",
+                "evidence_or_acceptance": "Конечный optimum открыт.",
+                "priority": true
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "A12",
@@ -1637,7 +2359,145 @@
         ],
         "nextStep": "Post-tax account/cost/financing, S018/S017 cost engines U088: after tax-first acceptance, exhaustive mandatory/conditional/voluntary payments, workers compensation, GST/HST/PST/QST, payroll, insurance, property, licensing, regulatory, operational costs; all Canada; source inventory and law-based triggers, thresholds, exemptions, recoverability, deductibility, deadlines and tests.",
         "acceptance": "Specific account/provider, lawful availability, full costs/risk; no trading. U088: source-by-source closure across FED and all 13 regions and applicable local/sector rules; every obligation has applicability, amount or justified non-applicability, cash/tax treatment and independent tests.",
-        "gate": "Dependencies constrain final acceptance, not safe independent partial research."
+        "gate": "Dependencies constrain final acceptance, not safe independent partial research.",
+        "number": "12",
+        "title_ru": "Обязательные платежи, затраты, счета и финансирование",
+        "priority": false,
+        "children": [
+          {
+            "number": "12.1",
+            "title": "Исчерпывающие платежи после налоговой приёмки",
+            "priority": false,
+            "children": [
+              {
+                "number": "12.1.1",
+                "title": "FED+13, municipal/sector, все 350 форм: полный официальный inventory",
+                "status": "open",
+                "evidence_or_acceptance": "U088 записан, exhaustive audit не выполнен.",
+                "priority": false
+              },
+              {
+                "number": "12.1.2",
+                "title": "GST/HST/PST/RST/QST, customs/excise/environmental, ITC/ITR, zero-rated/exempt",
+                "status": "open",
+                "evidence_or_acceptance": "Триггеры, thresholds, сбор/возмещение/расход.",
+                "priority": false
+              },
+              {
+                "number": "12.1.3",
+                "title": "CPP/QPP/EI/QPIP/EHT/payroll, health/training/labour funds, employer/employee",
+                "status": "partial",
+                "evidence_or_acceptance": "Narrow CPP QA; весь контур открыт.",
+                "priority": false
+              },
+              {
+                "number": "12.1.4",
+                "title": "WSIB/WCB во всех регионах: отрасли, работники, contractors, exemptions",
+                "status": "open",
+                "evidence_or_acceptance": "Обязательность и тарифы из официальных органов.",
+                "priority": false
+              },
+              {
+                "number": "12.1.5",
+                "title": "Обязательное/договорное/добровольное страхование, benefits, bonds, pension",
+                "status": "open",
+                "evidence_or_acceptance": "Отдельно tax treatment.",
+                "priority": false
+              },
+              {
+                "number": "12.1.6",
+                "title": "Property/land transfer/registration/vacancy, municipal, resource royalties, environment",
+                "status": "open",
+                "evidence_or_acceptance": "Все применимые нормы и ставки.",
+                "priority": false
+              },
+              {
+                "number": "12.1.7",
+                "title": "Annual return/renewal, extra-provincial, names, licences, permits, audit/compliance",
+                "status": "open",
+                "evidence_or_acceptance": "Полный перечень и applicability.",
+                "priority": false
+              },
+              {
+                "number": "12.1.8",
+                "title": "Accounting/legal, аренда, FX, инфраструктура, financing, deposits, penalties",
+                "status": "open",
+                "evidence_or_acceptance": "Recurring/one-off/capital/recoverable, налоговые эффекты.",
+                "priority": false
+              },
+              {
+                "number": "12.1.9",
+                "title": "Typed obligations catalogue: payer, law, trigger, formula, limits, exemptions, dates, source, deductibility",
+                "status": "open",
+                "evidence_or_acceptance": "Единая категория и подкатегории.",
+                "priority": false
+              },
+              {
+                "number": "12.1.10",
+                "title": "E2E всех платежей, законные исключения и отсутствие двойного счёта",
+                "status": "open",
+                "evidence_or_acceptance": "Не принято.",
+                "priority": false
+              }
+            ]
+          },
+          {
+            "number": "12.2",
+            "title": "Счета, финансирование, карта зависимостей",
+            "priority": false,
+            "children": [
+              {
+                "number": "12.2.1",
+                "title": "12 категорий funding, owner/currency/date/frequency/terms/repayment/evidence",
+                "status": "partial",
+                "evidence_or_acceptance": "V37.11 исторически найдены; multi-channel не принят.",
+                "priority": false
+              },
+              {
+                "number": "12.2.2",
+                "title": "TFSA/RRSP/FHSA/RESP/RDSP/RPP/PRPP/RRIF и планы; room≠balance, P1/P2/P3",
+                "status": "partial",
+                "evidence_or_acceptance": "Часть account models и лимитов есть; full eligibility нет.",
+                "priority": false
+              },
+              {
+                "number": "12.2.3",
+                "title": "Банки, брокеры, биржи, сервисы, счета/валюты и законный допуск",
+                "status": "partial",
+                "evidence_or_acceptance": "Исторические 314 площадок/555 профилей; current audit открыт.",
+                "priority": false
+              },
+              {
+                "number": "12.2.4",
+                "title": "Комиссии каждого счета: funding, FX, trading, transfer, borrow, custody, maintenance, regulatory",
+                "status": "partial",
+                "evidence_or_acceptance": "Исторически 48×555=26 640 полей; 0/555 полных на прежнем срезе.",
+                "priority": false
+              },
+              {
+                "number": "12.2.5",
+                "title": "Все тарифы и регуляторы автоматически без накопления",
+                "status": "partial",
+                "evidence_or_acceptance": "Часть feeds; CDIC/CIRO/CSA/CCUA и прочие исторические пробелы.",
+                "priority": false
+              },
+              {
+                "number": "12.2.6",
+                "title": "Сравнить законные цепочки счетов, финансирования, переводов, рисков и полных затрат",
+                "status": "open",
+                "evidence_or_acceptance": "После tax gate.",
+                "priority": false
+              },
+              {
+                "number": "12.2.7",
+                "title": "Маршрут от источника капитала через структуру/счёт до распределения денег",
+                "status": "open",
+                "evidence_or_acceptance": "Не принят.",
+                "priority": false
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "A13",
@@ -1652,9 +2512,98 @@
         "dependsOn": [
           "A04"
         ],
-        "nextStep": "Shared filter/card/three-surface layout, result/action/dependency prefix route U088: 350 unique visible IDs in all 3 surfaces, including loading/error/recovery, separately count calculation candidates; add unified condition tree.",
+        "nextStep": "Shared filter/card/three-surface layout, result/action/dependency prefix route U088: 350 unique visible IDs in all 3 surfaces, including loading/error/recovery, separately count calculation candidates; add unified condition tree. U090: numbered hierarchy, computed statuses and remarks once per new chat.",
         "acceptance": "Actual DOM, screenshots, all descendants, no duplicate state or lost features.",
-        "gate": "Dependencies constrain final acceptance, not safe independent partial research."
+        "gate": "Dependencies constrain final acceptance, not safe independent partial research.",
+        "number": "13",
+        "title_ru": "Decision Workspace, фильтры, три поверхности, дизайн",
+        "priority": true,
+        "children": [
+          {
+            "number": "13.1",
+            "title": "Общие условия",
+            "priority": true,
+            "children": [
+              {
+                "number": "13.1.1",
+                "title": "Один state фильтров, три общие поверхности",
+                "status": "partial",
+                "evidence_or_acceptance": "QA shared selection; production parity нет.",
+                "priority": true
+              },
+              {
+                "number": "13.1.2",
+                "title": "350 форм, регион/CRA код, вложенность, AUTO/manual, indeterminate",
+                "status": "partial",
+                "evidence_or_acceptance": "QA восстановлены 350; startup 242.",
+                "priority": true
+              },
+              {
+                "number": "13.1.3",
+                "title": "Дерево дополнительных условий платежей, страхования, исключений, налогового эффекта",
+                "status": "open",
+                "evidence_or_acceptance": "U088 taxonomy; implement after tax gate.",
+                "priority": true
+              },
+              {
+                "number": "13.1.4",
+                "title": "Базовый/условный P/F/TOTAL/LEFT, причины ND, cash/CPP/costs отдельно",
+                "status": "partial",
+                "evidence_or_acceptance": "Live display fix и QA layers; полная actual tax нет.",
+                "priority": true
+              },
+              {
+                "number": "13.1.5",
+                "title": "Коды, иконки, документы, группировка счетов по банкам/брокерам/биржам",
+                "status": "partial",
+                "evidence_or_acceptance": "Исторические проверки; актуальный полный UI audit нет.",
+                "priority": true
+              }
+            ]
+          },
+          {
+            "number": "13.2",
+            "title": "Сохранение и завершение V6 Workspace",
+            "priority": false,
+            "children": [
+              {
+                "number": "13.2.1",
+                "title": "5 блоков, единый ввод, AUTO, annual model, без дублей",
+                "status": "partial",
+                "evidence_or_acceptance": "Блоки существуют; полный результат нет.",
+                "priority": false
+              },
+              {
+                "number": "13.2.2",
+                "title": "Action=steps, results=consequences, dependency=rules/sources; click prefixes, 32-step links",
+                "status": "partial",
+                "evidence_or_acceptance": "Историческая навигация; полная приемка нет.",
+                "priority": false
+              },
+              {
+                "number": "13.2.3",
+                "title": "Все графики V6/ECharts 42/44 исторических режимов, 40+40 шкал, ссылки значений",
+                "status": "partial",
+                "evidence_or_acceptance": "Часть режимов ждёт данных; повторный визуальный аудит.",
+                "priority": false
+              },
+              {
+                "number": "13.2.4",
+                "title": "Компактность, симметрия, CSS tokens, sticky TAX, tooltip, scroll/focus/overflow",
+                "status": "partial",
+                "evidence_or_acceptance": "Исторические исправления; final visual acceptance нет.",
+                "priority": false
+              },
+              {
+                "number": "13.2.5",
+                "title": "Все меню, профили, widths, screenshots, accessibility, сохранение состояния",
+                "status": "open",
+                "evidence_or_acceptance": "Актуальный DOM/E2E.",
+                "priority": false
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "A14",
@@ -1670,9 +2619,77 @@
           "A11",
           "A13"
         ],
-        "nextStep": "Verify the full source→rule→fact→tax component→money result trace for both tax layers, Target Income/Capital and all three surfaces across all applicable forms and 13 regions. U088: verify every form and region, all obligation types, conditional exemptions, cost vs tax vs pass-through, no missing IDs or false zero.",
+        "nextStep": "Verify the full source→rule→fact→tax component→money result trace for both tax layers, Target Income/Capital and all three surfaces across all applicable forms and 13 regions. U088: verify every form and region, all obligation types, conditional exemptions, cost vs tax vs pass-through, no missing IDs or false zero. U090: numbered hierarchy, computed statuses and remarks once per new chat.",
         "acceptance": "Per-condition and per-requirement independent evidence; every current form/employment/income classification and jurisdiction accounted as evaluated/not applicable/unresolved; baseline P/F/TOTAL and final tax/LEFT parity; no omitted ID.",
-        "gate": "Dependencies constrain final acceptance, not safe independent partial research."
+        "gate": "Dependencies constrain final acceptance, not safe independent partial research.",
+        "number": "14",
+        "title_ru": "Полная функциональная приёмка",
+        "priority": true,
+        "children": [
+          {
+            "number": "14.1",
+            "title": "Тесты и доказательства",
+            "priority": true,
+            "children": [
+              {
+                "number": "14.1.1",
+                "title": "QA narrow annual individual/corporate 236/236 UI contract tests",
+                "status": "verified",
+                "evidence_or_acceptance": "r24; не production acceptance.",
+                "priority": true
+              },
+              {
+                "number": "14.1.2",
+                "title": "Проверки опубликованной карты 40/40 на e366beb",
+                "status": "verified",
+                "evidence_or_acceptance": "Только карта.",
+                "priority": true
+              },
+              {
+                "number": "14.1.3",
+                "title": "Каждый rule/form/region/year/mode/child condition и денежный outcome",
+                "status": "open",
+                "evidence_or_acceptance": "18 200 dispositions не денежные tests.",
+                "priority": true
+              },
+              {
+                "number": "14.1.4",
+                "title": "Минимум 500 содержательных уникальных сценариев, ожидаемые результаты и источники",
+                "status": "partial",
+                "evidence_or_acceptance": "727 core/236 UI QA ранее; 500 money cases не доказаны.",
+                "priority": true
+              },
+              {
+                "number": "14.1.5",
+                "title": "Независимые CRA/региональные reference return examples, negative cases",
+                "status": "open",
+                "evidence_or_acceptance": "Полный эталон отсутствует.",
+                "priority": true
+              },
+              {
+                "number": "14.1.6",
+                "title": "90 money models, 350 forms, matrix, AUTO, three surfaces, FX и costs",
+                "status": "open",
+                "evidence_or_acceptance": "Полная приёмка нет.",
+                "priority": true
+              },
+              {
+                "number": "14.1.7",
+                "title": "Visual/browser, error/recovery, stale/mismatch, performance, regression, rollback",
+                "status": "partial",
+                "evidence_or_acceptance": "r24 narrow recovery; startup дефект открыт.",
+                "priority": true
+              },
+              {
+                "number": "14.1.8",
+                "title": "Coverage source→rule→fact→tax→ledger→UI; индивидуальная приёмка U/C",
+                "status": "open",
+                "evidence_or_acceptance": "Все 90 U и 260 C требуют доказательств.",
+                "priority": true
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "A15",
@@ -1686,9 +2703,70 @@
         "dependsOn": [
           "A02"
         ],
-        "nextStep": "Contract/export/dependency parity verified; remaining source freshness and consumer import U088: verify automated source-to-runtime update and last verified snapshot retention without timestamp renewal.",
+        "nextStep": "Contract/export/dependency parity verified; remaining source freshness and consumer import U088: verify automated source-to-runtime update and last verified snapshot retention without timestamp renewal. U089: bounded storage, overwrite/upsert, source-to-runtime E2E and Git history growth audit.",
         "acceptance": "Same-version GitHub/runtime readback and rollback.",
-        "gate": "Dependencies constrain final acceptance, not safe independent partial research."
+        "gate": "Dependencies constrain final acceptance, not safe independent partial research.",
+        "number": "15",
+        "title_ru": "GitHub → runtime и автоматические обновления",
+        "priority": true,
+        "children": [
+          {
+            "number": "15.1",
+            "title": "Доставка и замена проверенных данных",
+            "priority": true,
+            "children": [
+              {
+                "number": "15.1.1",
+                "title": "Pinned commit, хеши, проверенный контракт сборки",
+                "status": "verified",
+                "evidence_or_acceptance": "2f546ee A15: 8/8 exports, 4/4 hashes, ограниченный subgate.",
+                "priority": true
+              },
+              {
+                "number": "15.1.2",
+                "title": "Автоматический transport официального каталога и bundle",
+                "status": "partial",
+                "evidence_or_acceptance": "Python importer/QA; все источники и production parity нет.",
+                "priority": true
+              },
+              {
+                "number": "15.1.3",
+                "title": "Bootstrap без fallback 242: verified identity inventory независимо от tax freshness",
+                "status": "open",
+                "evidence_or_acceptance": "r24 восстановил 350; root cause/restart E2E открыт.",
+                "priority": true
+              },
+              {
+                "number": "15.1.4",
+                "title": "Фактические workflow runs и source→consumer без ручного вмешательства",
+                "status": "partial",
+                "evidence_or_acceptance": "Upstream 49992021717 failure, observation 50023900099 failure; Pages success отдельно.",
+                "priority": true
+              },
+              {
+                "number": "15.1.5",
+                "title": "Новая ставка, unchanged payload, failed feed, rollback, bounded storage",
+                "status": "open",
+                "evidence_or_acceptance": "A02 U089.",
+                "priority": true
+              },
+              {
+                "number": "15.1.6",
+                "title": "Версионированный validated release, не продвигать QA и private facts",
+                "status": "partial",
+                "evidence_or_acceptance": "Pinned import/production_eligible=false; полный rollout нет.",
+                "priority": true
+              },
+              {
+                "number": "15.1.7",
+                "title": "Автоматическая генерация карты и проверка readback",
+                "status": "partial",
+                "evidence_or_acceptance": "Требуется новая публикация и --check.",
+                "priority": true
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "A16",
@@ -1708,7 +2786,61 @@
         ],
         "nextStep": "Final Accounts and Transfers acceptance only after both tax layers, all applicable forms/regions, AUTO and three-surface parity are evidenced; costs remain post-tax and other UI blocks remain out of scope. U088: acceptance requires all 350 tax dispositions and exhaustive applicable payment/cost inventory, common results in all three surfaces.",
         "acceptance": "All current tax scope closed, deferred scope explicit, all three surfaces identical for same inputs, no unknown zero or unqualified winner, no unauthorized trading.",
-        "gate": "Dependencies constrain final acceptance, not safe independent partial research."
+        "gate": "Dependencies constrain final acceptance, not safe independent partial research.",
+        "number": "16",
+        "title_ru": "Конечная приёмка и главная цель",
+        "priority": true,
+        "children": [
+          {
+            "number": "16.1",
+            "title": "Измеримый результат",
+            "priority": true,
+            "children": [
+              {
+                "number": "16.1.1",
+                "title": "Все 16 gates и индивидуальные U/C закрыты evidence",
+                "status": "open",
+                "evidence_or_acceptance": "0/16 принято, объём реализации не измерен.",
+                "priority": true
+              },
+              {
+                "number": "16.1.2",
+                "title": "Все 350 форм, налоги/доказанные исключения/linked taxpayer, все 13 регионов",
+                "status": "open",
+                "evidence_or_acceptance": "Tax coverage открыт.",
+                "priority": true
+              },
+              {
+                "number": "16.1.3",
+                "title": "Полная автоматизация, bounded storage и recovery реального runtime",
+                "status": "open",
+                "evidence_or_acceptance": "A02/A15 открыты.",
+                "priority": true
+              },
+              {
+                "number": "16.1.4",
+                "title": "Законный денежный optimum, матрица, все затраты, счета, маршрут/документы",
+                "status": "open",
+                "evidence_or_acceptance": "A10–A12 открыты.",
+                "priority": true
+              },
+              {
+                "number": "16.1.5",
+                "title": "Три поверхности, сохранение V6, финальный интерфейс",
+                "status": "open",
+                "evidence_or_acceptance": "A13/A14 открыты.",
+                "priority": true
+              },
+              {
+                "number": "16.1.6",
+                "title": "Торговый/broker stage отдельно, только после разрешения",
+                "status": "deferred",
+                "evidence_or_acceptance": "Вне текущей приёмки, не активировать торговлю.",
+                "priority": true
+              }
+            ]
+          }
+        ]
       }
     ],
     "execution_order": [
@@ -1754,7 +2886,7 @@
     "requirement_trace": {
       "schema": "project-requirement-trace/v1",
       "history_complete": false,
-      "user_requirements_count": 88,
+      "user_requirements_count": 90,
       "historical_criteria_count": 260,
       "status": "mapped-not-accepted",
       "user_groups": [
@@ -1999,6 +3131,36 @@
             "A09",
             "A10",
             "A12",
+            "A13",
+            "A14",
+            "A15",
+            "A16"
+          ],
+          "status": "mapped-not-accepted"
+        },
+        {
+          "requirements": [
+            "U089"
+          ],
+          "actions": [
+            "A02",
+            "A03",
+            "A07",
+            "A10",
+            "A12",
+            "A14",
+            "A15",
+            "A16"
+          ],
+          "status": "mapped-not-accepted"
+        },
+        {
+          "requirements": [
+            "U090"
+          ],
+          "actions": [
+            "A01",
+            "A04",
             "A13",
             "A14",
             "A15",
@@ -2839,6 +4001,16 @@
         {
           "id": "U088",
           "requirement": "Приоритет №1: закончить налоги ВСЕХ 350 записей без исключений; ни 218 справочных записей, ни зависимые формы не исключать из проверки. В каждом из трех разделов сохранять 350 уникальных ID при загрузке, сбое, обновлении и восстановлении; отдельно показывать число расчетных кандидатов. Для каждого ID определить действительного налогоплательщика, применимость каждого налога, базу, ставку, условия, освобождение или расчет у связанного субъекта. «Нет налога» только при доказанной неприменимости конкретного налога; 0 только по расчету; неизвестное не ноль. Покрытие: FED и все 13 AB BC MB NB NL NS NT NU ON PE QC SK YT, муниципальные/местные и отраслевые обязательства где применимы; ни одной провинции особого приоритета. После налоговой приемки — обязательные платежи и полные ежегодные затраты; налоговые эффекты расходов и возмещений предусмотреть в общем контракте заранее.\nЕдиное дерево дополнительных условий (исследовательская классификация, не доказанный исчерпывающий реестр и не автоматически начисленные суммы):\n1. Налоги на доход/прибыль/прирост капитала, удержания нерезидентов, специальные налоги трастов, корпораций, партнеров, владельцев, финансовых организаций, налоговые доплаты, минимальные налоги, отраслевые налоги.\n2. Косвенные налоги: GST/HST, PST/RST/QST, акцизы, таможенные пошлины, импортные налоги, специальные потребительские/топливные/углеродные/экологические и местные налоги; сбор с клиента, ITC/ITR, освобожденные и zero-rated поставки, возмещаемые и невозмещаемые суммы раздельно.\n3. Занятость и фонд оплаты: CPP/QPP, EI/QPIP, EHT/провинциальные payroll levies, фонды здравоохранения/обучения/трудовых стандартов, обязательные удержания и взносы работодателя; разделять собственные и транзитные платежи, статус собственника/работника/подрядчика.\n4. Workers compensation: WSIB/WCB и соответствующие органы всех 13 регионов; обязательное/добровольное покрытие, классификация отрасли, работники, независимый подрядчик, строительные и иные исключения, тариф, база, лимит, освобождение.\n5. Иное страхование и гарантии: обязательное по закону, профессии, лицензии или договору; добровольное отдельно; ответственность, транспорт, профессиональная ответственность, имущество, отраслевые фонды, bonds/security, пенсионные и benefit obligations.\n6. Имущество/сделки: property tax, land transfer, registration, vacant/underused housing и специальные местные налоги, оценка/титул, отраслевые ресурсные royalties/levies, разрешения на использование земли.\n7. Регистрация и нормативные обязательства: создание, ежегодное продление/annual return, extra-provincial registration, имена, лицензии/permits, муниципальные, профессиональные, финансовые и отраслевые регуляторы, обязательный аудит/отчетность, compliance, обязательные экологические/утилизационные сборы.\n8. Операционные расходы: бухгалтерия, юридические услуги, банки, брокеры, биржи, комиссии, FX, инфраструктура, договорные обязательства, аренда, обязательные и добровольные услуги; разовые/периодические/условные; капитальные расходы, амортизация, финансирование, возвратные депозиты и штрафы отдельно; не считать штрафы нормальным ежегодным расходом.\n9. Прочие обнаруженные законодательные обязательства: расширять дерево по фактическому инвентарю официальных источников, не ограничивать восемью группами; фиксировать законные исключения и отсутствие обязанности, не рекомендовать уклонение.\nДля каждой записи: устойчивый ID, юрисдикция/уровень, орган, закон и статья, URL, редакция/дата вступления, дата проверки/hash, плательщик/получатель, правовая форма и связанный субъект, деятельность/NAICS, местонахождение/PE, резидентство, оборот/зарплата/активы, персонал, регистрационный статус, триггер, порог, формула/ставка, минимумы/максимумы, исключения, обязательность (mandatory/conditional/voluntary/not-applicable/unresolved), налоговый режим расхода (deductible/non-deductible/capital/recoverable/pass-through/unresolved), период/срок/декларация, доказательства/тесты. Обязательность по закону отличать от договора. Не начислять неизвестное, не считать возмещаемое расходом, не удваивать удержания/взносы/перечисления; единый денежный ledger и одинаковый результат трех разделов. Частные данные не отправлять в GitHub.\nИсточники для обязательной систематической инвентаризации (начальные точки, требуют проверки конкретных норм): CRA/Canada.ca, Justice Laws (laws-lois.justice.gc.ca), Canada Gazette, федеральные регуляторы и таможня, официальные сайты финансов/доходов/законодательства всех 13 регионов, их органы workers compensation, муниципальные реестры bylaws и сборов, BizPaL (bizpal.ca), отраслевые и профессиональные регуляторы. Не считать перечень полным до документированной сверки инвентаря источников с каждой формой/юрисдикцией/обязательством, включая неприменимость. Автоматическая проверка изменений законодательства и публикация только валидированных публичных данных, сохранение предыдущего проверенного снимка без обновления его даты, тесты границ и отказа источника. Никаких платных сервисов или торговых действий. Требование пользователя 17.12.2026; статус OPEN, не результат реализации.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U089",
+          "requirement": "ПРИОРИТЕТ — ПОЛНАЯ АВТОМАТИЗАЦИЯ БЕЗ НАКОПЛЕНИЯ ДАННЫХ. Все разрешенные источники автоматически обновляют единственный актуальный набор по каноническому ключу. Staging→validation→atomic overwrite/upsert→readback; last-known-good без подмены даты, дедупликация по ID/редакции, отсутствие большого нового payload или коммита при неизменном содержимом, отдельные ограниченные метаданные наблюдений. Измерить объем и рост всех связанных репозиториев, БД, Git objects/pack/LFS, Actions artifacts, releases, caches, logs, staging и backups. Установить измеримые лимиты/retention и проверить многократные обновления, error/restart/recovery, отсутствие дублей и устойчивый размер. Перезапись Git-файла не стирает историю. Безопасное ограничение хранения/compaction без force-push и удаления пользовательских данных или необходимой истории без отдельного разрешения; юридически необходимые редакции, effective dates, минимальные доказательства и rollback сохраняются. Бесплатно, без paid fallback.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U090",
+          "requirement": "ЕДИНАЯ КАРТА ДЕЙСТВИЙ GitHub: главная цель и ПОЛНАЯ АВТОМАТИЗАЦИЯ в начале; ссылка на карту замечаний. Читать карту замечаний полностью один раз в каждом НОВОМ чате, не при очередной реплике/CC_CONTINUE или новой сессии того же чата; помнить и дописывать замечания. Стабильная иерархия 1, 1.1, 1.1.1; A/TX/T/U/C, статус, доказательство каждого листа и цвет приоритета отдельной линией. Зеленый только по проверенному точному scope, желтый частично, красный не выполнено/не доказано. Родитель: 100% принятых листов зеленый, >50% и <100% желтый, <=50% красный; ровно половина консервативно красный. Статистика по уникальным исполняемым листам, не по числу исторических требований; отдельно 16 gates и фактический результат. Новые действия добавлять с устойчивыми ID, зависимостями и acceptance/evidence/test/rollback; не считать U/C принятыми без индивидуального доказательства. Все каталоги, источники и инструменты связаны. Один редактируемый JSON и автоматически производное представление, без второго плана. Восстановить все релевантные чаты 12.11–17.12.2026; недоступные отметить.",
           "status": "mapped-not-accepted"
         }
       ],
@@ -4449,10 +5621,10 @@
           "A08/TX06",
           "A02/TX15"
         ],
-        "step": "A04/A13: ensure all 350 legal form IDs remain visible during load/failure/recovery; resolve each taxpayer or linked subject and applicable legal tax regime. A09: implement both tax layers for all 350 and all 13 regions; A02 source refresh in parallel. After tax acceptance A12 complete mandatory/conditional/voluntary obligations and annual costs nationwide (U088).",
+        "step": "A04/A13/A15 stable 350 IDs; A09 taxes all forms/FED+13; A02/A15 source refresh and bounded automation in parallel. After tax acceptance A12 obligations/costs.",
         "state": "open"
       },
-      "maintenance": "Read objective first every continuation. Reuse canonical ID/path; reconcile duplicates by source/authority, edition and purpose, not title alone. Preserve versions, aliases and evidence. Review old A8 by scope; A08 registration/PE remains partial; post-tax fee/account route remains deferred. Maintain one queue. This file is the single numbered action map with 88 requirement texts and 260 historical criteria; dependency/source/tool registries are linked canonical evidence, not separate queues. No private transcripts, local paths, secrets or user financial inputs.",
+      "maintenance": "Read objective first every continuation. Reuse canonical ID/path; reconcile duplicates by source/authority, edition and purpose, not title alone. Preserve versions, aliases and evidence. Review old A8 by scope; A08 registration/PE remains partial; post-tax fee/account route remains deferred. Maintain one queue. This file is the single numbered action map with 88 requirement texts and 260 historical criteria; dependency/source/tool registries are linked canonical evidence, not separate queues. No private transcripts, local paths, secrets or user financial inputs. U089/U090: numbered master_actions.children, generated view, automation without accumulation and remarks once per new chat.",
       "title": "Карта действий",
       "acceptance_snapshot": {
         "accepted_actions": 0,
@@ -4463,7 +5635,7 @@
         "qa_contract_tests": 236,
         "tax_forms_inventory": 350,
         "tax_completion_proven": false,
-        "note": "QA-only conditional corporate calculation and 350-record recovery verified; stable initial load and statutory coverage not accepted. U088 is a requirement, not proof."
+        "note": "QA-only conditional corporate calculation and 350-record recovery verified; stable initial load and statutory coverage not accepted. U088 is a requirement, not proof. U089/U090 mapped; leaf statistics separate from gates."
       },
       "main_objective_ref": "MAIN_OBJECTIVE",
       "completion_criteria_ref": "КОНЕЧНЫЙ РЕЗУЛЬТАТ — КРИТЕРИИ ЗАВЕРШЕНИЯ"
@@ -4818,6 +5990,41 @@
         "noFalseZero": "Missing or unknown applicable facts/rules/taxes remain unresolved; no zero substitution, final LEFT or automatic winner."
       }
     },
-    "title": "Карта действий"
+    "title": "Карта действий",
+    "action_map_presentation": {
+      "schema": "canonical-numbered-action-map/v1",
+      "title": "Карта действий",
+      "generated_view": "Карта действий.md",
+      "generator": "planner-api/render-action-map.cjs",
+      "remarks": {
+        "title": "Карта замечаний",
+        "public_projection": "requirement_trace.requirement_details",
+        "local_authoritative_book": "USER_REQUIREMENTS_LEGAL_STRUCTURE.md",
+        "read_policy": "При каждом НОВОМ чате прочитать карту замечаний полностью ОДИН РАЗ, затем помнить весь смысл и новые замечания до конца чата. Не перечитывать из-за очередной реплики, CC_CONTINUE или новой сессии того же чата."
+      },
+      "automation_priority": "ПРИОРИТЕТ №1 — ПОЛНАЯ АВТОМАТИЗАЦИЯ ВСЕХ ИСТОЧНИКОВ БЕЗ БЕСКОНЕЧНОГО НАКОПЛЕНИЯ ДАННЫХ. ЗАМЕНЯТЬ УСТАРЕВШИЕ АКТУАЛЬНЫЕ СНИМКИ НОВЫМИ, НЕ ДОПИСЫВАТЬ КОПИИ.",
+      "history_scope": {
+        "requested": "2026-11-12—2026-12-17",
+        "status": "partial",
+        "evidence": "88 ранее нормализованных требований и 260 критериев, U089/U090; поиск по памяти вернул выдержки и 4 релевантные ссылки на файлы, Next Chart search 0. Полное чтение всех исходных чатов/вложений не доказано; 12–27 ноября и другие недоступные даты остаются открытыми."
+      },
+      "statistics": {
+        "unit": "unique executable leaf, equal weight; deferred excluded",
+        "leaf_statuses": [
+          "verified",
+          "partial",
+          "open",
+          "deferred"
+        ],
+        "parent_green": "100% of applicable descendant leaves verified; formal gate separate",
+        "parent_yellow": "more than 50% and less than 100% verified",
+        "parent_red": "50% or less verified",
+        "formal_gate": "0/16 currently accepted; not implementation-volume percent",
+        "requirements_and_criteria": "mapped obligations; individual acceptance separate, not duplicate executable work",
+        "individual_acceptance": "Optional acceptance_status plus exact evidence on each U/C/G/form; missing status means open, never infer from parent. Form statuses keyed by canonical form ID, no duplicate form inventory."
+      },
+      "update_protocol": "Редактировать только канонический JSON. Новые листы добавлять с новым стабильным номером, существующие ID не перенумеровывать; сохранять dependencies/evidence/test/rollback. Генерировать представление node planner-api/render-action-map.cjs, запускать --check и тесты, публиковать и проверять commit. Обновлять локальные книгу/MAP. Не редактировать сгенерированный Markdown вручную. Отдельная индивидуальная приёмка U/C/G/form через acceptance_status + evidence; по умолчанию открыто. Статус родительской группы вычисляется только из применимых листьев; formal gate отдельно.",
+      "form_acceptance": {}
+    }
   }
 }

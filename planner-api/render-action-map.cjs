@@ -1,0 +1,82 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..'),outPath=path.join(root,'Карта действий.md');
+const load=(file)=>JSON.parse(fs.readFileSync(path.join(root,file),'utf8'));
+const LABEL={verified:'🟢 Сделано',partial:'🟡 В процессе',open:'🔴 Не сделано / не доказано',deferred:'⚪ Вне текущего разрешения'};
+function validateHierarchy(actions){
+ const seen=new Set();
+ function visit(node,prefix){
+  assert(typeof node.number==='string'&&/^\d+(?:\.\d+)*$/.test(node.number)&&!seen.has(node.number),'invalid/duplicate number '+node.number);
+  if(prefix)assert(node.number.startsWith(prefix+'.')&&node.number.split('.').length===prefix.split('.').length+1,'invalid parent '+node.number);
+  seen.add(node.number);assert(typeof node.priority==='boolean','priority '+node.number);
+  assert(typeof (node.title||node.title_ru)==='string'&&(node.title||node.title_ru).length,'title '+node.number);
+  if(Array.isArray(node.children)){assert(node.children.length>0,'empty group');assert(node.status===undefined||!prefix,'group status must be computed');node.children.forEach(x=>visit(x,node.number));}
+  else{assert(Object.hasOwn(LABEL,node.status),'leaf status '+node.number);assert(typeof node.evidence_or_acceptance==='string'&&node.evidence_or_acceptance.trim(),'evidence/acceptance '+node.number);}
+ }
+ actions.forEach(a=>visit(a,''));return seen.size;
+}
+function stats(node){
+ const s={verified:0,partial:0,open:0,deferred:0};
+ function walk(x){if(Array.isArray(x.children))x.children.forEach(walk);else{assert(Object.hasOwn(s,x.status),'bad status');s[x.status]++;}}
+ walk(node);const total=s.verified+s.partial+s.open;
+ const state=total===0?'deferred':s.verified===total?'verified':s.verified*2>total?'partial':'open';
+ return {...s,total,state,pct:total?(100*s.verified/total).toFixed(1):'—'};
+}
+function acceptedStatus(item){
+ const status=item?.acceptance_status??(item?.status==='verified'?'verified':'open');
+ assert(Object.hasOwn(LABEL,status),'invalid acceptance status');
+ if(status==='verified'||status==='partial')assert(typeof item.evidence==='string'&&item.evidence.trim(),'missing individual evidence');
+ return LABEL[status];
+}
+const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('|','&#124;').replace(/\r?\n/g,'<br>');
+const prio=' <br>![ПРИОРИТЕТ](planner-api/priority-line.svg)';
+function render(){
+ const b=load('planner-api/tax-research-backlog.json'),c=b.project_coordination,p=c.action_map_presentation,t=c.requirement_trace;
+ const actions=c.master_actions,reg=load(c.registries.sources).official_resource_inventory.catalogue_artifact_inventory;
+ const manifest=load('catalogues/manifest.json'),forms=load('planner-api/generated/forms.json').forms,code=load('planner-api/generated/legal-codes.json');
+ validateHierarchy(actions);assert(actions.length===16);
+ const all=stats({children:actions}),accepted=actions.filter(a=>a.status==='verified').length,L=[];
+ const push=(...s)=>L.push(...s),table=(headers,rows)=>{push('| '+headers.join(' | ')+' |','| '+headers.map(()=>':---').join(' | ')+' |');for(const r of rows)push('| '+r.join(' | ')+' |');push('');};
+ const title=n=>esc(n.title||n.title_ru)+(n.priority?prio:'');
+ const parentStatus=n=>LABEL[stats(n).state];
+ const count=n=>{const x=stats(n);return x.verified+'/'+x.total+' ('+x.pct+'%)';};
+ push('# КАРТА ДЕЙСТВИЙ','', '# '+b.MAIN_OBJECTIVE,'','# '+p.automation_priority,'','> **СНАЧАЛА НАЛОГИ ВСЕХ 350 ФОРМ, ФЕДЕРАЛЬНЫЙ УРОВЕНЬ И 13 ПРОВИНЦИЙ/ТЕРРИТОРИЙ.** Автоматизация источников и устойчивость загрузки — параллельно. После налоговой приёмки — полный перечень платежей, ежегодные затраты, финансовая оптимизация. Торговые операции отдельно, без разрешения не выполнять.','',
+ '## ОБЯЗАТЕЛЬНО: КАРТА ЗАМЕЧАНИЙ','',p.remarks.read_policy,'','[Карта замечаний — полный список нормализованных U001–U'+String(t.user_requirements_count).padStart(3,'0')+'](#карта-замечаний). Локальная полная книга: '+p.remarks.local_authoritative_book+'; приватные стенограммы не публикуются. При новом чате проверить актуальный commit и изменения книги. История: '+p.history_scope.evidence,'',
+ '## Конечный результат','');
+ for(const g of b['КОНЕЧНЫЙ РЕЗУЛЬТАТ — КРИТЕРИИ ЗАВЕРШЕНИЯ'])push('- **'+g.id+'** — '+g.criterion+' — '+acceptedStatus(g));
+ push('','## Статистика — вычисляется из листьев','',
+ '**'+all.verified+' / '+all.total+' ('+all.pct+'%)** проверенных применимых подзадач; 🟡 '+all.partial+' в процессе; 🔴 '+all.open+' открыто; ⚪ '+all.deferred+' вне текущего разрешения. **Общая приёмка этапов: '+accepted+'/'+actions.length+'.** Это доля закрытых листьев одинакового веса, не процент реализованного кода и не доказательство полного денежного результата.','',
+ 'Статус справа: 🟢 выполнено в указанном scope; 🟡 частично; 🔴 не выполнено или не доказано; ⚪ не разрешено. Родитель: 100% зелёных применимых листьев — 🟢; более 50%, но менее 100% — 🟡; 50% и менее — 🔴. Ровно половина — красный. ⚪ исключается из знаменателя. Цветная линия '+prio.trim()+' — приоритет, не доказательство готовности.','',
+ '### Все основные пункты','');
+ table(['№ / ID','Пункт','Принято','Gate','Статус'],actions.map(a=>[a.number+' / '+a.id,title(a),count(a),a.status==='verified'?'Принят':'Не принят',parentStatus(a)]));
+ push('## Подробные пункты и подпункты','');
+ for(const a of actions){
+  push('### '+a.number+'. '+a.title_ru+' ('+a.id+')','',a.priority?'![ПРИОРИТЕТ](planner-api/priority-line.svg)':'','',
+  '**Зависимости:** '+(a.dependsOn.join(', ')||'нет')+'; **налоговые задачи:** '+a.tax_tasks.join(', ')+'.','',
+  '**Приёмка этапа:** '+a.acceptance,'','**Следующее действие:** '+a.nextStep,'');
+  const rows=[[a.number,'**'+title(a)+'**','Принято '+count(a)+'; gate '+(a.status==='verified'?'принят':'не принят'),parentStatus(a)]];
+  for(const g of a.children){rows.push([g.number,'**'+title(g)+'**','Принято '+count(g),parentStatus(g)]);
+   for(const l of g.children)rows.push([l.number,title(l),esc(l.evidence_or_acceptance),LABEL[l.status]]);
+  }
+  table(['№','Действие','Доказательство / что осталось проверить','Статус'],rows);
+ }
+ push('## Существующие каталоги и реестры','',
+ 'Один канонический [реестр источников]('+c.registries.sources+'), [реестр инструментов]('+c.registries.tools+'), [граф зависимостей T00–T19]('+c.registries.dependencies+'), [manifest](catalogues/manifest.json). Это входы карты, не самостоятельные планы. '+reg.paths.length+' опубликованных JSON-артефактов в текущем реестре; '+Object.keys(manifest.sources).length+' manifest sources. Существование артефакта не означает полную правовую применимость. Upstream: [canada-open-registry-feed](https://github.com/Incomesbook/canada-open-registry-feed). Дополнительные локальные QA-артефакты не выдавать за опубликованные.','');
+ for(const [role,paths] of Object.entries(reg.roles)){push('**'+esc(role)+' ('+paths.length+')**','');for(const f of paths){assert(fs.existsSync(path.join(root,f)),'missing catalogue '+f);push('- ['+f+']('+f+') — 🟢 существует; применимость по соответствующему пункту.');}push('');}
+ push('**Manifest source IDs:** '+Object.keys(manifest.sources).sort().join(', ')+'.','',
+ '**Правовые формы:** '+forms.length+' уникальных записей, '+forms.filter(x=>x.referenceOnly).length+' справочных; '+code.codes.length+' официальных ключей. [Канонические формы](planner-api/generated/forms.json), [коды](planner-api/generated/legal-codes.json), [crosswalk](planner-api/legal-crosswalk.json).','',
+ '<details>','<summary>Все '+forms.length+' ID форм — индивидуальная налоговая приёмка</summary>','');
+ table(['ID','Юрисдикция / тип','Статус налоговой приёмки'],forms.map(f=>[esc(f.id),esc(f.registrationRegion)+' / '+(f.referenceOnly?'справочная':'кандидат'),acceptedStatus(p.form_acceptance?.[f.id])]));
+ push('</details>','','## Карта замечаний','',
+ 'Каждое замечание хранится по постоянному ID и связано с пунктами плана. Индивидуальная приёмка U/C пока не доказана; отдельные выполненные подзадачи показаны выше, не дублировать их в статистике.','');
+ const group=(groups,key,id)=>groups.find(g=>g[key].includes(id));
+ table(['ID','Замечание / требование','Этапы','Статус приёмки'],t.requirement_details.map(r=>[r.id,esc(r.requirement),group(t.user_groups,'requirements',r.id).actions.join(', '),acceptedStatus(r)]));
+ push('## Исторические критерии','',
+ '<details>','<summary>Все '+t.criterion_details.length+' критериев C001–C260, ссылки на действия и домены</summary>','');
+ table(['ID','Критерий','Этапы / домены','Статус приёмки'],t.criterion_details.map(r=>{const g=group(t.criteria_groups,'criteria',r.id);return[r.id,esc((r.title?r.title+' — ':'')+r.criterion),g.actions.join(', ')+' / '+g.domains.join(', '),acceptedStatus(r)];}));
+ push('</details>','','## Порядок обновления карты','',p.update_protocol,'',
+ 'Источник истины: [tax-research-backlog.json](planner-api/tax-research-backlog.json). Генератор: [render-action-map.cjs](planner-api/render-action-map.cjs). Никаких бесконечных копий актуальных данных. Git history и необходимая юридическая история — отдельные ограничения хранения.','');
+ return L.join('\n').trimEnd()+'\n';
+}
+if(require.main===module){const md=render();if(process.argv.includes('--check'))assert.equal(fs.readFileSync(outPath,'utf8'),md,'generated action map is stale');else fs.writeFileSync(outPath,md,'utf8');console.log('action map',process.argv.includes('--check')?'checked':'generated');}
+module.exports={render,stats,validateHierarchy,acceptedStatus};
