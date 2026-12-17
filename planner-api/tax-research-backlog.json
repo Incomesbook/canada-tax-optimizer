@@ -3525,7 +3525,7 @@
     },
     "historical_coverage": {
       "status": "partial",
-      "known": "Earlier November material recovered in part; early master and three chat views reconciled; full chronological corpus still not established.",
+      "known": "Earlier November material recovered in part; early master and three chat views reconciled; full chronological corpus still not established. Earliest business-structure chat recovered 38 visible message records (25 user/13 assistant); full corpus still not established.",
       "privacy": "Private conversation IDs, taxpayer data and local paths stay outside public repository."
     },
     "release_policy": "Single writer, pinned source/commit, reversible non-force publication, candidate validation, remote readback and separate runtime checks. Novel legal semantics require reviewed evidence.",
@@ -8814,9 +8814,9 @@
         "history_complete": false,
         "source": "Existing 96 U and 260 C text; proposed individual links do not establish historical completeness or implementation.",
         "book_snapshot": {
-          "sha256": "ba6ed072951d9bac85df115911745a0fc1b3d0168af634ea0d10b2e9f0127067",
-          "bytes": 157158,
-          "lines": 1833,
+          "sha256": "a423fba00fd1865ab3740e19b4d72e00d307d8f9d54035943a5899737ad78c43",
+          "bytes": 160245,
+          "lines": 1842,
           "U": 97,
           "C": 260,
           "scope": "ID inventory and criterion-text parity; history and full semantic reading not certified"
@@ -9252,7 +9252,7 @@
       "history_scope": {
         "requested": "2026-11-12—2026-12-17",
         "status": "partial",
-        "evidence": "Доступные выдержки из памяти проектов 25/29/30 ноября, 2–14 декабря; ранее восстановленные 54 источника/117 ссылок, 94 U и 260 C. Прочитаны байты до EOF четырёх локальных документов; это не доказательство полного смыслового чтения всех чатов. MCP Next Chart: 3 сентябрьских памяти, 0 handoff; полные чаты 12–24 ноября и часть других дат/вложений недоступны. Не закрывать history gate. Дополнительный поиск: 17 выдержек 02–16.12 и один файл от 16.12 с условиями RC4018; не полный архив. Исторические решения о 48 расходных полях, лимитах/балансах и графиках сохранены как задачи. Дополнительно: полностью прочитан ранний мастер-документ от 19.11 (235 строк), открыты три ранних чата (29 видимых записей), проверены 507 записей / 459 Git-объектов архива. Полнота истории не доказана."
+        "evidence": "Доступные выдержки из памяти проектов 25/29/30 ноября, 2–14 декабря; ранее восстановленные 54 источника/117 ссылок, 94 U и 260 C. Прочитаны байты до EOF четырёх локальных документов; это не доказательство полного смыслового чтения всех чатов. MCP Next Chart: 3 сентябрьских памяти, 0 handoff; полные чаты 12–24 ноября и часть других дат/вложений недоступны. Не закрывать history gate. Дополнительный поиск: 17 выдержек 02–16.12 и один файл от 16.12 с условиями RC4018; не полный архив. Исторические решения о 48 расходных полях, лимитах/балансах и графиках сохранены как задачи. Дополнительно: полностью прочитан ранний мастер-документ от 19.11 (235 строк), открыты три ранних чата (29 видимых записей), проверены 507 записей / 459 Git-объектов архива. Полнота истории не доказана. Повторный проход: начало и конец раннего чата доступны, 25 пользовательских и 13 ответных записей; часть длинных сообщений и вложений не сертифицирована."
       },
       "statistics": {
         "unit": "unique executable leaf, equal weight; deferred excluded",
@@ -10119,8 +10119,8 @@
             "title": "Карта замечаний — читать целиком один раз в новом чате",
             "section": "1",
             "policy": "read-on-new-chat",
-            "sha256": "ba6ed072951d9bac85df115911745a0fc1b3d0168af634ea0d10b2e9f0127067",
-            "bytes": 157158
+            "sha256": "a423fba00fd1865ab3740e19b4d72e00d307d8f9d54035943a5899737ad78c43",
+            "bytes": 160245
           },
           {
             "root": "S019",
@@ -10128,8 +10128,8 @@
             "title": "Основной локальный MAP: evidence, SHA, rollback и история",
             "section": "1",
             "policy": "latest checkpoint + relevant sections",
-            "sha256": "7571499578aa5483a8492bfaeac0e28ba8aba6f7101402b926385c043b2e54e5",
-            "bytes": 5150079
+            "sha256": "9470d3423650cbb204dd695a91b064161dfaa4566cd3f2a9d0ebcce6f1b1ebdf",
+            "bytes": 5153165
           },
           {
             "root": "S019",
@@ -10191,8 +10191,8 @@
             "title": "MAP источников и тарифов S018",
             "section": "12",
             "policy": "reference",
-            "sha256": "c55cb19f448ceee75e49b8d4c43b28b123c58a40897d557d9b1d45c97db3592a",
-            "bytes": 1826245
+            "sha256": "92cb324ce95bd9a7a6390f1bdf4712efcdfff470b0de9201b56cfa66639c3cc7",
+            "bytes": 1829331
           },
           {
             "root": "S018",
@@ -13779,7 +13779,7 @@
             "ownershipRankedRefresh324",
             "accountNodes358"
           ],
-          "live_observation": "17.12.2026, port 8971: при первом чтении 242 формы; после загрузки 350 уникальных ID. Переключение «По LONG / SHORT» — 350, восстановление «По счетам» — 350. Раскрыты списки compare и owner: каждый 350 уникальных ID, missing=0, extra=0 относительно каталога. Проверены иконки и вложенный путь на первой форме. Холодный старт без сети, сбой и восстановление не проверены; 4.1.3/15.1.3 не закрыты.",
+          "live_observation": "17.12.2026, port 8971: при первом чтении 242 формы; после загрузки 350 уникальных ID. Переключение «По LONG / SHORT» — 350, восстановление «По счетам» — 350. Раскрыты списки compare и owner: каждый 350 уникальных ID, missing=0, extra=0 относительно каталога. Проверены иконки и вложенный путь на первой форме. Холодный старт без сети, сбой и восстановление не проверены; 4.1.3/15.1.3 не закрыты. Во всех 1050 карточках трёх списков проверены 10 иконок в DOM (350+350+350, отклонений 0); функциональная и юридическая приёмка каждой иконки ещё отдельно.",
           "dom_evidence": {
             "initial_catalogue": 242,
             "loaded_catalogue": 350,
@@ -13796,7 +13796,14 @@
               "unknown"
             ],
             "restored_account_mode": true,
-            "cold_offline_recovery": "not-tested"
+            "cold_offline_recovery": "not-tested",
+            "icon_cards": {
+              "catalogue": 350,
+              "compare": 350,
+              "owner": 350,
+              "icons_each": 10,
+              "bad_card_count": 0
+            }
           }
         },
         "surfaces": [
@@ -14100,8 +14107,8 @@
         "13.1.5",
         "13.3.2"
       ],
-      "note": "Единая видимая нумерация; обе группировки и 350/350/350 ID после загрузки подтверждены DOM. Холодное восстановление, полный аудит и история остаются открытыми.",
-      "updated_at": "2026-12-17T14:46:29.729995+00:00",
+      "note": "Единая нумерация; 350 ID ×3 и 1050 карточек ×10 иконок в загруженном DOM; уточнены зависимости условий, счетов, тарифов, матрицы и доставки. История и независимая смысловая приёмка остаются открытыми.",
+      "updated_at": "2026-12-17T14:48:50.534227+00:00",
       "last_changed": "1.1.5"
     },
     "agent_execution_contract": {
@@ -14586,7 +14593,12 @@
             "2.1.5",
             "2.3.2",
             "3.1.2",
-            "3.1.3"
+            "3.1.3",
+            "4.2.2",
+            "5.1.3",
+            "6.1.4",
+            "8.1.3",
+            "8.1.4"
           ],
           "10.1.1": [
             "7.1.3",
@@ -14684,11 +14696,13 @@
           ],
           "11.2.9": [
             "11.2.8",
-            "11.2.6"
+            "11.2.6",
+            "12.2.7"
           ],
           "11.2.10": [
             "11.2.9",
-            "13.2.4"
+            "13.2.4",
+            "13.3.2"
           ],
           "11.2.11": [
             "11.2.9",
@@ -14774,11 +14788,14 @@
           ],
           "12.2.2": [
             "3.1.2",
-            "12.2.1"
+            "12.2.1",
+            "9.2.6",
+            "11.3.1"
           ],
           "12.2.3": [
             "2.1.6",
-            "4.2.1"
+            "4.2.1",
+            "11.2.3"
           ],
           "12.2.4": [
             "12.2.3"
@@ -14794,7 +14811,8 @@
             "12.2.4",
             "12.1.10",
             "11.2.8",
-            "12.2.5"
+            "12.2.5",
+            "12.3.8"
           ],
           "12.2.7": [
             "12.2.6",
@@ -14859,7 +14877,12 @@
           ],
           "13.1.5": [
             "13.1.2",
-            "12.3.4"
+            "12.3.4",
+            "4.2.4",
+            "9.3.2",
+            "11.2.7",
+            "12.3.2",
+            "12.3.5"
           ],
           "13.2.1": [
             "13.1.1"
@@ -14886,7 +14909,8 @@
           ],
           "13.3.2": [
             "13.3.1",
-            "4.1.3"
+            "4.1.3",
+            "13.1.5"
           ],
           "13.3.3": [
             "13.2.2",
@@ -14952,7 +14976,8 @@
             "14.1.6",
             "14.1.7",
             "1.1.5",
-            "15.1.6"
+            "15.1.6",
+            "16.1.5"
           ],
           "15.1.1": [],
           "15.1.2": [
@@ -14965,7 +14990,8 @@
           ],
           "15.1.4": [
             "15.1.2",
-            "2.1.6"
+            "2.1.6",
+            "15.1.3"
           ],
           "15.1.5": [
             "15.1.4",
@@ -15039,7 +15065,7 @@
         },
         "stage_policy": "Coarse A-stage dependencies describe final gates; the leaf DAG describes acceptance prerequisites. Do not require all leaves of a prior stage before independent research or a narrower proven subgate. Tax-only gate precedes cost implementation; provisional ownership enumeration may precede costs. Final leaf accepts preceding applicable gates and its own integrated result; it never depends on itself. No order execution.",
         "leaf_count": 181,
-        "edge_count": 485
+        "edge_count": 504
       },
       "execution_profiles": {
         "1": {
@@ -16057,7 +16083,7 @@
         },
         "2.3.3": {
           "testId": "PLAN-2.3.3",
-          "test_and_expected": "Trace sampled and then enumerated rule keys from official document/date through predicate, formula, form, case and UI; missing link blocks acceptance.",
+          "test_and_expected": "Trace sampled and then enumerated rule keys from official document/date through predicate, formula, form, case and UI; missing link blocks acceptance. Before calculation: source/rule/predicate/expected case trace and independent source checks. Actual complete source-to-money-to-UI evidence is reconciled in 14.1.8; avoid requiring the full final result from a source discovery task.",
           "status": "planned-not-executed",
           "profile": "2",
           "domainIds": [
@@ -16631,7 +16657,7 @@
         },
         "4.2.5": {
           "testId": "PLAN-4.2.5",
-          "test_and_expected": "Enumerate all form x region x year x mode keys including new IDs; explicit valid status and sourced explanation for every key.",
+          "test_and_expected": "Enumerate all form x region x year x mode keys including new IDs; explicit valid status and sourced explanation for every key. Verify ID/year/region/mode coverage, disposition and unresolved cases; complete final monetary outputs are accepted in 9.2.8.",
           "status": "planned-not-executed",
           "profile": "4",
           "domainIds": [
@@ -17126,7 +17152,7 @@
         },
         "7.1.6": {
           "testId": "PLAN-7.1.6",
-          "test_and_expected": "Reconcile opening/closing balance and annual facts to independent expected ledger, negative/zero/boundary and cent rounding.",
+          "test_and_expected": "Reconcile opening/closing balance and annual facts to independent expected ledger, negative/zero/boundary and cent rounding. Pre-tax data and ledger boundary/rounding reconciliation; final independent statutory amount verification remains 9.2.9 and 14.1.5.",
           "status": "planned-not-executed",
           "profile": "7",
           "domainIds": [
@@ -17673,7 +17699,7 @@
         },
         "9.2.7": {
           "testId": "PLAN-9.2.7",
-          "test_and_expected": "Multiple entities with salary/dividend, intercompany transfers, foreign credit and TOSI/attribution; reconcile ownership and tax ledger. Model trust/HoldCo/OpCo, owner remuneration, dividend/loan and TOSI/GAAR conditions; avoid double tax/income, include future tax obligations.",
+          "test_and_expected": "Multiple entities with salary/dividend, intercompany transfers, foreign credit and TOSI/attribution; reconcile ownership and tax ledger. Model trust/HoldCo/OpCo, owner remuneration, dividend/loan and TOSI/GAAR conditions; avoid double tax/income, include future tax obligations. Document actual corporation/individual/trust shareholder-loan relationships, payee, principal, interest, timing, income and relevant exemptions; no presumed tax-free personal use of retained company funds.",
           "status": "planned-not-executed",
           "profile": "9",
           "domainIds": [
@@ -18350,7 +18376,7 @@
         },
         "11.2.1": {
           "testId": "PLAN-11.2.1",
-          "test_and_expected": "Validate matrix schema with stable form/participant/beneficiary IDs, period, income and principal; reject invalid/missing combinations.",
+          "test_and_expected": "Validate matrix schema with stable form/participant/beneficiary IDs, period, income and principal; reject invalid/missing combinations. Preserve configurable personal/family spending target, capital contribution/retention, growth and estate objectives; example goals are inputs, not guaranteed income.",
           "status": "planned-not-executed",
           "profile": "11",
           "domainIds": [
@@ -18488,7 +18514,7 @@
         },
         "11.2.4": {
           "testId": "PLAN-11.2.4",
-          "test_and_expected": "Compare personal minimum, retained, mixed, salary/dividend, trust/partner and interentity transfers; reconcile each cash flow.",
+          "test_and_expected": "Compare personal minimum, retained, mixed, salary/dividend, trust/partner and interentity transfers; reconcile each cash flow. Evaluate actual salary/dividends, intercompany distributions, shareholder principal/interest repayment, trustee/beneficiary and future inheritance; salary requires real qualifying work and facts, never fabricate employment or deductions.",
           "status": "planned-not-executed",
           "profile": "11",
           "domainIds": [
@@ -18678,7 +18704,7 @@
         },
         "11.2.8": {
           "testId": "PLAN-11.2.8",
-          "test_and_expected": "Build all admissible combinations in small exhaustive fixture and large bounded fixture; prove pruning, no duplicates/cycles.",
+          "test_and_expected": "Build all admissible combinations in small exhaustive fixture and large bounded fixture; prove pruning, no duplicates/cycles. Enumerate structurally eligible graph alternatives; account/venue/fee/capital-route expansion and cost acceptance follow 12.2.6. Provisional tax-only candidates cannot become final optimum.",
           "status": "planned-not-executed",
           "profile": "11",
           "domainIds": [
@@ -18786,7 +18812,7 @@
         },
         "11.2.10": {
           "testId": "PLAN-11.2.10",
-          "test_and_expected": "Real browser matrix: groups, links, expansion, condition/status, P/F/TOTAL/LEFT and explanation; compare with same scenario ledger.",
+          "test_and_expected": "Real browser matrix: groups, links, expansion, condition/status, P/F/TOTAL/LEFT and explanation; compare with same scenario ledger. Nested subject graph plus common account-card projection, distinct ownership and cash-flow edges; compare and owner matrices use identical source IDs. Each expandable entity/node must describe internal ownership, role, accounts, actual/conditional money-in, money-out, tax, expenses, retained/available balances, source links and control/risk indicators. Ownership arrows distinct from cash flow.",
           "status": "planned-not-executed",
           "profile": "11",
           "domainIds": [
@@ -19333,7 +19359,7 @@
         },
         "12.1.8": {
           "testId": "PLAN-12.1.8",
-          "test_and_expected": "Compare accounting, legal, rent, FX, infrastructure, funding, deposits and penalties; separate one-off, recurring and recoverable.",
+          "test_and_expected": "Compare accounting, legal, rent, FX, infrastructure, funding, deposits and penalties; separate one-off, recurring and recoverable. Calculate cost of creating and maintaining each entity separately: accounting, legal, annual reporting, compliance and closure; compare single individual vs multi-entity at realistic capital and income. No assumed profit.",
           "status": "planned-not-executed",
           "profile": "12",
           "domainIds": [
@@ -19493,7 +19519,7 @@
         },
         "12.2.3": {
           "testId": "PLAN-12.2.3",
-          "test_and_expected": "Verify actual public bank/broker/exchange/service account terms, currencies and lawful eligibility; distinguish candidate vs opened account. Preserve account/venue/product eligibility by actual region, product, margin, funding and account terms; no geographic restriction bypass.",
+          "test_and_expected": "Verify actual public bank/broker/exchange/service account terms, currencies and lawful eligibility; distinguish candidate vs opened account. Preserve account/venue/product eligibility by actual region, product, margin, funding and account terms; no geographic restriction bypass. Read-only product source discovery can run early, but final account/product/region/activity eligibility requires source-backed 11.2.3.",
           "status": "planned-not-executed",
           "profile": "12",
           "domainIds": [
@@ -19592,7 +19618,7 @@
         },
         "12.2.6": {
           "testId": "PLAN-12.2.6",
-          "test_and_expected": "Compare lawful account/funding/transfer paths and risks with identical gross/tax/expense inputs; reject unavailable product and unfunded route. Separate own custody, venue custody, vault/collateral, approvals, reserves and frozen/withdrawal risks; preserve provenance of financial commitments.",
+          "test_and_expected": "Compare lawful account/funding/transfer paths and risks with identical gross/tax/expense inputs; reject unavailable product and unfunded route. Separate own custody, venue custody, vault/collateral, approvals, reserves and frozen/withdrawal risks; preserve provenance of financial commitments. Before final route/cost comparison use exact account/venue/currency/tariff/FX integration 12.3.8; never treat account grouping or multiple projections as multiple balances.",
           "status": "planned-not-executed",
           "profile": "12",
           "domainIds": [
@@ -20081,7 +20107,7 @@
         },
         "13.1.5": {
           "testId": "PLAN-13.1.5",
-          "test_and_expected": "Verify code labels, semantic icons, actual document links and account groups; compare original inventory and accepted design.",
+          "test_and_expected": "Verify code labels, semantic icons, actual document links and account groups; compare original inventory and accepted design. Ten icons mapped to exact semantic categories; code namespace, documents and actual predicates separate; category navigation and API provenance are not a tax condition. Verify 350×3 and both grouping projections and links to exact owners.",
           "status": "planned-not-executed",
           "profile": "13",
           "domainIds": [
@@ -20249,7 +20275,7 @@
         },
         "13.3.2": {
           "testId": "PLAN-13.3.2",
-          "test_and_expected": "Compare exact third catalogue and original account/form/region/code labels/groupings against canonical IDs; no removed rows or names.",
+          "test_and_expected": "Compare exact third catalogue and original account/form/region/code labels/groupings against canonical IDs; no removed rows or names. Match all 350 IDs across three surfaces and both grouping modes. Warm runtime DOM 350/350/350, 1050 cards ×10 icons, no missing or extra IDs. Cold/offline recovery, functional and legal icon coverage not accepted.",
           "status": "planned-not-executed",
           "profile": "13",
           "domainIds": [
@@ -20782,7 +20808,7 @@
         },
         "14.1.8": {
           "testId": "PLAN-14.1.8",
-          "test_and_expected": "Enumerate source-to-rule-to-fact-to-tax-to-ledger-to-UI and every applicable U/C; evidence gate rejects missing source/test/result. Actual U/C evidence and source-rule-fact-result chain, including delivered release, not a prerequisite for the design-only trace gate.",
+          "test_and_expected": "Enumerate source-to-rule-to-fact-to-tax-to-ledger-to-UI and every applicable U/C; evidence gate rejects missing source/test/result. Actual U/C evidence and source-rule-fact-result chain, including delivered release, not a prerequisite for the design-only trace gate. Final evidence after delivered three-surface parity, not just release publication.",
           "status": "planned-not-executed",
           "profile": "14",
           "domainIds": [
@@ -20979,7 +21005,7 @@
         },
         "15.1.4": {
           "testId": "PLAN-15.1.4",
-          "test_and_expected": "Inspect actual scheduled workflow runs, source changes and resulting consumer import; separate Pages success from refresh success.",
+          "test_and_expected": "Inspect actual scheduled workflow runs, source changes and resulting consumer import; separate Pages success from refresh success. End-to-end delivery requires the complete identity bootstrap; partial loading cannot be silently accepted as 350.",
           "status": "planned-not-executed",
           "profile": "15",
           "domainIds": [
@@ -21440,7 +21466,7 @@
       "map_readiness": {
         "status": "not-accepted",
         "remaining": [
-          "Complete historical transcript/attachment reconciliation (partial recovery recorded).",
+          "Complete historical transcript/attachment reconciliation; earliest chat now reached displayed beginning/end, partial expanded records and other attachments still open.",
           "Independent semantic graph/owner/source review; second self-review refined phase boundaries and dependencies.",
           "Actual implementation evidence is separate from map-design acceptance; no application writes before map acceptance or separate explicit scope approval."
         ],
@@ -21471,7 +21497,7 @@
             "historical_criteria": 260,
             "audit_obligations": 25,
             "audit_links": 34,
-            "dag_edges": 485,
+            "dag_edges": 504,
             "cycles": 0
           },
           "limits": "Known-scope planning only; legal and runtime implementation evidence is gathered during each action. Full historical corpus and independent semantic review remain unaccepted. Do not treat ready candidates as authorization."
@@ -21574,7 +21600,8 @@
           "Early 19 November master document: all 235 lines reviewed; financial planning and deferred execution scope separated.",
           "Three early conversations opened in authorized UI; 18 user and 11 assistant visible message records collected; two reached both displayed ends, earliest chat still indicated older messages. Full long messages and attachments not all semantically reviewed.",
           "December 16 handoff header reviewed; 99,970-line document, 10 appendices inventoried; exact archived Git tree and blob verification independently rerun.",
-          "Additional recovered November 14 and 23 requirement excerpts: explicit ownership/money-flow graph including TradeCo/HoldCo/InvestCo/trust and shareholder-loan terms; compact capital inputs, single frame and automatic selection. Not complete original chats."
+          "Additional recovered November 14 and 23 requirement excerpts: explicit ownership/money-flow graph including TradeCo/HoldCo/InvestCo/trust and shareholder-loan terms; compact capital inputs, single frame and automatic selection. Not complete original chats.",
+          "17 December: earliest business-structure conversation paginated to visible beginning and end; collected 25 user and 13 assistant DOM records, 205511 displayed characters after partial expansion. Seven long user records still contain show-more markers; not certified full semantic reading or all attachments. Recovered per-entity financial flow, ownership/control, documented shareholder funding, real work/payroll, estate planning and full operating cost requirements. No personal addresses or private transcripts published."
         ],
         "archive_verification": {
           "file_entries": 507,
@@ -21585,8 +21612,8 @@
           "archive_sha256": "02006f911d6b2cd2e44bb163bfeebad6ec63ccf66ef04bca0e9e6ac0d0767c48"
         },
         "remaining": [
-          "Full chronological user/assistant messages and attachments for all relevant chats not established; missing earliest pages and other corpus.",
-          "No complete fresh semantic audit of all repository code or every archived URI."
+          "Full chronological user/assistant messages and attachments for all relevant chats not established; earliest chat now reached visible beginning/end, but seven long user records still show expand markers and other corpus/attachments remain.",
+          "Historical external collaboration attachments are not opened under current tool restriction; complete fresh semantic audit of all repository code or every archived URI not certified."
         ],
         "privacy": "Original private links, file identifiers and transcripts stay in local documentation; only normalized project requirements here."
       },
@@ -21648,8 +21675,8 @@
           "9.2.7"
         ],
         "reviewed_base_commit": "4be61822507e0789e4bfb4c8fcf280d3215a0445",
-        "edge_count": 485,
-        "waves": 32,
+        "edge_count": 504,
+        "waves": 33,
         "phase_edge_additions": {
           "9.1.1": [
             "1.1.5",
@@ -21698,6 +21725,54 @@
           "8.1.5": [
             "9.2.7"
           ]
+        },
+        "grouping_review": {
+          "status": "self-review-not-independent",
+          "scope": "Reviewed current 181 leaf titles and 485 predecessor entries in 16 sections against source-backed grouping and historical constraints. Added explicit acceptance dependencies for legal predicates, account/fee integration, ownership and final delivered evidence. Independent external semantic review not performed.",
+          "added_edges": {
+            "9.3.2": {
+              "4.2.2": "Identity disposition for references before tax applicability",
+              "5.1.3": "Dated residence/treaty/departure predicates",
+              "6.1.4": "Sector/employment predicates",
+              "8.1.3": "Foreign/extra-provincial and source rules",
+              "8.1.4": "Registration and linked taxpayer eligibility"
+            },
+            "12.2.2": {
+              "9.2.6": "Registered-plan statutory rules",
+              "11.3.1": "Per-person ownership/room"
+            },
+            "12.2.3": {
+              "11.2.3": "Legal eligibility predicates before accepting product availability"
+            },
+            "12.2.6": {
+              "12.3.8": "Integrated cost, fee, FX and tariff data before cost-inclusive comparison"
+            },
+            "11.2.9": {
+              "12.2.7": "Complete capital/transfer route and timing before final comparison"
+            },
+            "13.1.5": {
+              "4.2.4": "Source-backed code/document distinction",
+              "9.3.2": "Actual legal predicates behind condition icons",
+              "11.2.7": "Risk and protection evidence",
+              "12.3.2": "Exact product tariff binding",
+              "12.3.5": "Account/currency identity without duplicates"
+            },
+            "13.3.2": {
+              "13.1.5": "Same card structure and icon/condition contract"
+            },
+            "11.2.10": {
+              "13.3.2": "Shared grouping projection before integrated ownership matrix acceptance"
+            },
+            "15.1.4": {
+              "15.1.3": "Complete identity bootstrap before verified source-to-consumer delivery"
+            },
+            "14.1.8": {
+              "16.1.5": "Delivered release evidence and actual parity before individual final trace acceptance"
+            }
+          },
+          "previous_edge_count": 485,
+          "edge_count": 504,
+          "waves": 33
         }
       }
     }

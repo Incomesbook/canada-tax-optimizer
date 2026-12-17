@@ -240,7 +240,7 @@ test('revised map preserves old evidence but blocks narrow or audit-open predece
 });
 test('phase barriers and historical additions remain distinct from implementation',()=>{
  const b=coordination().b,r=b.project_coordination.execution_dependency_review,p=require('./action-map-live.js').validate(b).plan;
- assert.equal(p.graph.edge_count,485);assert.equal(Math.max(...p.levels.values())+1,32);
+ assert.equal(p.graph.edge_count,504);assert.equal(Math.max(...p.levels.values())+1,33);
  for(const [k,ds] of Object.entries(r.semantic_review.edge_additions))for(const d of ds)assert.ok(p.graph.edges[k].includes(d));
  for(const k of ['9.1.1','9.1.2','9.1.3','9.1.4']){const seen=new Set(),todo=[...p.graph.edges[k]];while(todo.length){const d=todo.pop();if(seen.has(d))continue;seen.add(d);todo.push(...p.graph.edges[d]);}assert.ok(r.phase_acceptance_contract.pre_A09_required.every(d=>seen.has(d)));}
  assert.equal(r.history_reconciliation.archive_verification.unique_blobs,459);
@@ -269,4 +269,12 @@ test('one visible decimal numbering and source-backed legal form grouping',()=>{
  assert.ok(md.includes(g.title));assert.equal(g.icons.length,10);assert.equal(g.surfaces.length,3);
  assert.ok(v.plan.byLeaf.get('13.1.5').U.includes('U097'));
  const x=structuredClone(b);x.project_coordination.action_map_presentation.legal_form_grouping.icons[0].target='999';assert.throws(()=>live.validate(x),/Grouping target/);
+});
+
+test('grouping and cost acceptance include exact predecessors and warm evidence is not full acceptance',()=>{
+ const b=coordination().b,p=require('./action-map-live.js').validate(b).plan,r=b.project_coordination.execution_dependency_review;
+ for(const [k,ds] of Object.entries(r.semantic_review.grouping_review.added_edges))for(const d of Object.keys(ds))assert.ok(p.graph.edges[k].includes(d));
+ const x=b.project_coordination.action_map_presentation.legal_form_grouping.source.dom_evidence;
+ assert.deepEqual(x.icon_cards,{catalogue:350,compare:350,owner:350,icons_each:10,bad_card_count:0});
+ assert.equal(x.cold_offline_recovery,'not-tested');assert.equal(r.map_readiness.status,'not-accepted');
 });
