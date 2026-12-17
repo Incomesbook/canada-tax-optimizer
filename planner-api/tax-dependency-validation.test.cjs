@@ -27,7 +27,7 @@ test('synthetic complete coverage is not production tax approval',()=>assert.equ
 const coordination=()=>({b:require('./tax-research-backlog.json'),m:m(),s:require('./project-source-registry.json'),t:require('./project-tool-registry.json'),manifest:require('../catalogues/manifest.json')});
 const checkCoord=x=>validateCoordination(x.b,x.m,x.s,x.t,x.manifest,path.resolve(__dirname,'..'));
 test('canonical action map routes all retained requirements and source tools without claiming acceptance',()=>{
- const x=checkCoord(coordination());assert.equal(x.actions,16);assert.equal(x.requirements,102);assert.equal(x.criteria,260);assert.equal(x.interfaces,21);assert.equal(x.locators,257);assert.equal(x.catalogues,51);assert.equal(x.historyComplete,false);assert.equal(x.implementationComplete,false);
+ const x=checkCoord(coordination());assert.equal(x.actions,16);assert.equal(x.requirements,104);assert.equal(x.criteria,260);assert.equal(x.interfaces,21);assert.equal(x.locators,257);assert.equal(x.catalogues,51);assert.equal(x.historyComplete,false);assert.equal(x.implementationComplete,false);
 });
 for(const [name,patch] of [
  ['missing user requirement',x=>x.b.project_coordination.requirement_trace.user_groups[0].requirements.pop()],
@@ -60,7 +60,7 @@ test('cross-entity scenario stays open and references existing actions, requirem
 test('single named action map contains all requirements and criteria',()=>{
  const c=coordination().b.project_coordination,t=c.requirement_trace;
  assert.equal(c.title,'Карта действий');assert.equal(c.canonical_map.owner,'planner-api/tax-research-backlog.json');
- for(const [details,groups,key,count] of [[t.requirement_details,t.user_groups,'requirements',102],[t.criterion_details,t.criteria_groups,'criteria',260]]){
+ for(const [details,groups,key,count] of [[t.requirement_details,t.user_groups,'requirements',104],[t.criterion_details,t.criteria_groups,'criteria',260]]){
   assert.equal(details.length,count);assert.deepEqual(details.map(x=>x.id).sort(),groups.flatMap(g=>g[key]).sort());
   assert.ok(details.every(x=>x.status==='mapped-not-accepted'&&typeof (x.requirement||x.criterion)==='string'&&(x.requirement||x.criterion).length>0));
  }
@@ -106,7 +106,7 @@ test('live map reads canonical GitHub data and matches the generated rollup',()=
  assert.equal(live.SOURCE,'https://raw.githubusercontent.com/Incomesbook/canada-tax-optimizer/main/planner-api/tax-research-backlog.json');
  assert.equal(live.INTERVAL,60000);for(const k of ['verified','partial','open','deferred','total','state'])assert.equal(x.stats[k],z[k]);
  assert.ok(x.ids.has('11.2.12'));assert.equal(x.ids.get('11.2').children.length,12);
- assert.equal(x.c.requirement_trace.user_requirements_count,102);
+ assert.equal(x.c.requirement_trace.user_requirements_count,104);
  assert.throws(()=>live.validate({...b,project_coordination:{...x.c,current_work:{active:['999']}}}));
 });
 test('checkpoint writer validates exact leaves, evidence and gates',()=>{
@@ -282,7 +282,7 @@ test('grouping and cost acceptance include exact predecessors and warm evidence 
 test('U098 ownership solver and unresolved map acceptance are traceable without promotion',()=>{
  const b=coordination().b,c=b.project_coordination,r=c.execution_dependency_review,v=require('./action-map-live.js').validate(b);
  const u=c.requirement_trace.requirement_details.find(x=>x.id==='U098');
- assert.equal(c.requirement_trace.user_requirements_count,102);
+ assert.equal(c.requirement_trace.user_requirements_count,104);
  for(const k of ['1.1.4','1.1.5','1.3.1','1.3.2','11.2.1','11.2.8','11.2.9','11.2.12','15.1.7','15.2.4']) {
   assert.ok(u.planned_leaf_ids.includes(k));assert.ok(v.plan.byLeaf.get(k).U.includes('U098'));
   assert.ok(r.leaf_plan[k].test_and_expected.length>100);
@@ -313,4 +313,6 @@ test('complete ordered execution route starts with first action and ends at fina
  assert.ok(require('./render-action-map.cjs').render().includes('Порядок выполнения от первого пункта до последнего'));
 });
 
-test("extended GitHub audit prerequisites and final closure",()=>{const {b}=coordination();const e=b.project_coordination.execution_dependency_review.candidate_graph.edges;for(const [child,parents] of Object.entries({"11.2.9":["11.1.3","11.3.4"],"11.2.11":["11.3.3"],"15.1.4":["2.1.4"]}))for(const parent of parents)assert.ok(e[child].includes(parent),child+" requires "+parent);const seen=new Set();function visit(n){if(seen.has(n))return;seen.add(n);e[n].forEach(visit)}visit("16.1.1");assert.equal(seen.size,180);assert.ok(!seen.has("16.1.6"));assert.equal(b.project_coordination.requirement_trace.user_requirements_count,102)});
+test("extended GitHub audit prerequisites and final closure",()=>{const {b}=coordination();const e=b.project_coordination.execution_dependency_review.candidate_graph.edges;for(const [child,parents] of Object.entries({"11.2.9":["11.1.3","11.3.4"],"11.2.11":["11.3.3"],"15.1.4":["2.1.4"]}))for(const parent of parents)assert.ok(e[child].includes(parent),child+" requires "+parent);const seen=new Set();function visit(n){if(seen.has(n))return;seen.add(n);e[n].forEach(visit)}visit("16.1.1");assert.equal(seen.size,180);assert.ok(!seen.has("16.1.6"));assert.equal(b.project_coordination.requirement_trace.user_requirements_count,104)});
+
+test("recovered business archive constraints stay mapped and deferred trading remains excluded",()=>{const {b}=coordination();const c=b.project_coordination,t=c.requirement_trace,e=c.execution_dependency_review;assert.equal(t.user_requirements_count,104);assert.equal(e.map_readiness.known_scope_gate.checks.known_requirements,104);assert.equal(e.map_readiness.known_scope_gate.checks.dag_edges,508);for(const id of ["U103","U104"])assert.ok(t.requirement_details.find(x=>x.id===id).planned_leaf_ids.length>0);assert.equal(e.history_reconciliation.recovered_archive.user_messages,42);assert.equal(e.history_reconciliation.recovered_archive.attachment_references,4)});
