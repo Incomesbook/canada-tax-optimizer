@@ -40,7 +40,27 @@ function validatePlan(c,ids){
  for(const k of keys){const a=byLeaf.get(k);if(!a.U.length&&!a.C.length)fail('untraced '+k)}
  if(!t.leaf_trace_policy?.cross_cutting_requirements?.includes('U096')||t.history_complete!==false)fail('history/cross-cutting scope');
  for(const q of r.next_leaf_dependencies)if(q.dependsOn.some(k=>!edges[q.number]?.includes(k)))fail('lost reviewed dependency '+q.number);
- return {graph:g,plans,profiles,byLeaf,order,levels};
+ const blockers=new Map();
+ for(const k of order){const blocked=new Set();for(const d of edges[k]){if(leaves.get(d).status!=='verified')blocked.add(d);for(const b of blockers.get(d))blocked.add(b)}blockers.set(k,[...blocked]);}
+ const ready=order.filter(k=>!['verified','deferred'].includes(leaves.get(k).status)&&blockers.get(k).length===0);
+ const peers=k=>ready.filter(j=>j!==k&&levels.get(j)===levels.get(k)&&!profiles[plans[j].profile].owner_candidates.some(f=>profiles[plans[k].profile].owner_candidates.includes(f)));
+ const audit=r.independent_audit, auditById=new Map(), auditByLeaf=new Map(keys.map(k=>[k,[]]));
+ if(audit){
+  if(audit.schema!=='independent-audit-attachment/v1'||!Array.isArray(audit.links)||new Set(audit.links).size!==audit.links.length||!audit.links.every(u=>typeof u==='string'&&u.startsWith('https://')))fail('audit link inventory');
+  const linked=new Set();
+  for(const [k,p] of Object.entries(plans))for(const a of p.audit_obligations||[]){
+   if(!/^AUD-\d{2,}$/.test(a.id)||auditById.has(a.id)||a.testId!=='AUD-TEST-'+a.id.slice(4)||!a.finding||!a.acceptance_test||!a.closure_contract||!['source-state','verified-narrow','open-code-confirmed','open-audit-reported','optimization-unmeasured','accepted'].includes(a.status))fail('audit obligation '+a.id);
+   if(!Array.isArray(a.related_leaf_ids)||new Set(a.related_leaf_ids).size!==a.related_leaf_ids.length||a.related_leaf_ids.some(x=>!leaves.has(x)||leaves.get(x).status==='deferred'||x===k))fail('audit relation '+a.id);
+   if(!Array.isArray(a.link_ids)||!a.link_ids.length||a.link_ids.some(i=>!Number.isInteger(i)||i<1||i>audit.links.length))fail('audit link '+a.id);
+   if(a.status==='accepted'&&(!a.acceptance_evidence||['source','snapshot','testId','expected','observed','review','rollback'].some(f=>typeof a.acceptance_evidence[f]!=='string'||!a.acceptance_evidence[f].trim())))fail('audit acceptance evidence '+a.id);
+   a.link_ids.forEach(i=>linked.add(i));auditById.set(a.id,{owner:k,record:a});for(const n of [k,...a.related_leaf_ids])auditByLeaf.get(n).push(a.id);
+  }
+  if(auditById.size!==audit.count||linked.size!==audit.links.length)fail('audit coverage');
+  const visiting=new Set(),visited=new Set();
+  function checkAudit(id){if(visited.has(id))return;if(visiting.has(id))fail('audit cycle '+id);visiting.add(id);const a=auditById.get(id)?.record;if(!a||!Array.isArray(a.prerequisite_audit_ids)||new Set(a.prerequisite_audit_ids).size!==a.prerequisite_audit_ids.length)fail('audit predecessor '+id);for(const dep of a.prerequisite_audit_ids){checkAudit(dep);if(a.status==='accepted'&&auditById.get(dep).record.status!=='accepted')fail('audit predecessor not accepted '+id)}visiting.delete(id);visited.add(id)}
+  for(const id of auditById.keys())checkAudit(id);
+ }
+ const auditPending=k=>(auditByLeaf.get(k)||[]).filter(id=>auditById.get(id).record.status!=='accepted');const acceptanceReady=ready.filter(k=>!auditPending(k).length);return {graph:g,plans,profiles,byLeaf,order,levels,blockers,ready,peers,audit,auditById,auditByLeaf,auditPending,acceptanceReady};
 }
 function validate(b){const c=b?.project_coordination,a=c?.master_actions;if(!Array.isArray(a)||!a.length||!b.MAIN_OBJECTIVE)throw Error('Неверный контракт карты');const ids=new Map();function scan(n,parent){if(!n.number||ids.has(n.number)||parent&&!n.number.startsWith(parent+'.'))throw Error('Неверный номер '+n.number);ids.set(n.number,n);if(n.children){if(!n.children.length)throw Error('Пустая группа');n.children.forEach(x=>scan(x,n.number))}else if(!Object.hasOwn(names,n.status)||!n.evidence_or_acceptance)throw Error('Неполный лист '+n.number)}a.forEach(x=>scan(x,''));for(const n of c.current_work?.active||[])if(!ids.has(n))throw Error('Неизвестный активный пункт '+n);return {c,a,ids,stats:roll({children:a}),plan:validatePlan(c,ids)};}
 if(typeof module!=='undefined'&&module.exports){module.exports={roll,validate,validatePlan,SOURCE,INTERVAL};return;}
@@ -87,10 +107,13 @@ function planDetail(n){
  const dl=el('dl');const field=(k,v)=>{dl.append(el('dt',k),el('dd',v))};
  field('ID / цель',n.number+' · '+label(n));field('Замечания',trace.U.join(', ')||'—');field('Критерии',trace.C.join(', ')||'—');field('Сквозные правила',view.c.requirement_trace.leaf_trace_policy.cross_cutting_requirements.join(', '));
  const prereq=el('dd');for(const id of deps){prereq.append(targetButton(id,id+' · '+names[view.ids.get(id).status]),document.createTextNode(' '))}if(!deps.length)prereq.textContent='Нет явных предшественников';dl.append(el('dt','Зависимости'),prereq);
- field('Параллельность','Волна DAG '+p.levels.get(n.number)+'; проверять общие ресурсы и writers; не разрешение на запись.');
+ const blocked=p.blockers.get(n.number),isReady=p.ready.includes(n.number);field('Допуск к приёмке',n.status==='deferred'?'Отложено: требуется отдельное разрешение':n.status==='verified'?'Подтверждено только в записанном scope':isReady?'Предшественники подтверждены; проверить точный источник и владельца перед записью':'Открытые предшественники: '+blocked.join(', '));field('Открытые обязательства аудита',p.auditPending(n.number).join(', ')||'—');
+ field('Параллельность','Волна DAG '+p.levels.get(n.number)+'; кандидаты без пересечения известных code owners в этой волне: '+(isReady?p.peers(n.number).join(', ')||'нет':'не допущено')+'; независимое чтение разрешено, перед записью проверить реальные общие ресурсы.');
  const src=el('dd');for(const f of profile.owner_candidates){src.append(link(f,'https://github.com/Incomesbook/canada-tax-optimizer/blob/main/'+f),el('br'))}dl.append(el('dt','Кандидаты владельца / источник'),src);field('Источник нормы',(test.domainIds||[]).join(', ')+' · '+(test.sourceIds||[]).join(', ')+' · '+(test.source_scope||'Проверить применимость'));
  field('Инструменты',profile.toolIds.join(', '));field('Оптимизация',profile.optimization);field('Приёмка / план теста',test.testId+' · '+test.test_and_expected);field('Rollback','Проверенный preimage или обычный Git revert; только совпадающий postimage.');
- field('Доказательства / статус',n.evidence_or_acceptance+' · '+names[n.status]+'; план теста не исполнен.');d.append(dl);return d;
+ field('Доказательства / статус',n.evidence_or_acceptance+' · '+names[n.status]+'; план теста не исполнен.');d.append(dl);
+ const obligations=p.auditByLeaf.get(n.number)||[];if(obligations.length){const section=el('div',undefined,'catalogues');section.append(el('h3','Обязательства независимого аудита · '+obligations.length));for(const id of obligations){const {owner,record:a}=p.auditById.get(id),entry=disclosure('audit-'+n.number+'-'+id,id+' · '+a.status);entry.append(el('p',a.finding),el('p','Приёмка '+a.testId+': '+a.acceptance_test),el('p','Предшественники аудита: '+(a.prerequisite_audit_ids.join(', ')||'—'),'muted'),targetButton(owner,'Владелец '+owner));for(const i of a.link_ids){const row=el('p');row.append(link('Источник '+i,p.audit.links[i-1]));entry.append(row)};if(a.evidence)entry.append(el('p',a.evidence,'muted'));section.append(entry)}d.append(section)}
+ return d;
 }
 function renderDetail(){const n=view?.ids.get(selected),out=$('detail');out.replaceChildren();if(!n){out.append(el('p','Выберите пункт.','muted'));return}const r=roll(n);out.append(el('h2',n.number+' · '+label(n)),el('p','● '+names[nodeStatus(n)],colors[nodeStatus(n)]));if(n.children)out.append(el('p',r.verified+'/'+r.total+' принято · '+r.pct.toFixed(1)+'%','muted'));if(n.priority)out.append(el('p','Приоритет','priority'));const dl=el('dl');for(const [k,v] of [['Доказательство / критерий',n.evidence_or_acceptance||n.evidence],['Следующий шаг',n.nextStep],['Приёмка этапа',n.acceptance],['Зависимости',n.dependsOn?.join(', ')],['Налоговые задачи',n.tax_tasks?.join(', ')]]){if(v){dl.append(el('dt',k),el('dd',v));}}out.append(dl);const plan=planDetail(n);if(plan)out.append(plan);const w=view.c.current_work;if(w?.active?.includes(n.number)&&w.note)out.append(el('p',w.note,'note'));if(n.id)out.append(el('p','ID: '+n.id,'muted'));const cats=catalogueMenu(n.number);if(cats)out.append(cats);const refs=navRefs(n.number);if(refs)out.append(refs)}
 function select(n){selected=n;openPath(n);renderTree();renderDetail()}
@@ -106,6 +129,7 @@ function render(b){const v=validate(b),first=!view;data=b;view=v;const c=v.c,w=c
  const cur=$('current');cur.replaceChildren(el('h2',w?.state==='in-progress'?'Текущая работа':'Последняя зафиксированная точка'));
  const active=w?.active||[];for(const n of active){const x=v.ids.get(n),btn=el('button',n+' · '+label(x));btn.onclick=()=>{ $('search').value='';$('filter').value='all';select(n);document.querySelector('[data-number="'+n+'"]')?.scrollIntoView({block:'center'})};cur.append(btn,document.createTextNode(' '))}
  cur.append(el('p',w?.note||c.canonical_map?.next_action?.step||'Нет записанного текущего действия.'));cur.append(el('p','Показывает опубликованные контрольные точки, не скрытые действия чата.','muted'));if(v.plan)cur.append(el('p','Проект карты: '+v.plan.order.length+' листьев / '+v.plan.graph.edge_count+' связей; '+c.requirement_trace.user_requirements_count+' U и '+c.requirement_trace.historical_criteria_count+' C имеют плановые привязки. Карта не принята: смысловая проверка и полнота истории открыты.','note'));
+ if(v.plan){const q=el('div');q.append(el('p','Кандидаты с подтверждёнными предшественниками (не разрешение на запись): '+v.plan.ready.length,'muted'));q.append(el('p','Из них без открытых обязательств аудита: '+v.plan.acceptanceReady.length+'; фактические тесты всё равно обязательны.','muted'));for(const k of v.plan.ready)q.append(targetButton(k,k),document.createTextNode(' '));cur.append(q)}
  if(first){selected=active[0]||v.a[0].number;openPath(selected)}if(!v.ids.has(selected))selected=v.a[0].number;renderAgentNav();renderTree();renderDetail();}
  async function get(url){const r=await fetch(url,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('HTTP '+r.status);return r}
  async function refresh(){if(busy)return;busy=true;try{

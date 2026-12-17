@@ -1573,9 +1573,9 @@
         "tax_tasks": [
           "TX15"
         ],
-        "evidence": "Scheduled catalogue transport verified; required NU and QC source gaps remain. Latest upstream comparison: canada-open-registry-feed main 366581c0f7bd56c9df3c5a39380eeed1f98c182c vs pinned/verified 30e3cbb52d759fe8255781e1e5bed5cd55212eb3. New snapshot 182 sources, 27 tracked sources/27,515 items, 152 pending events; 152 mechanically classified, legal_interpretation_complete=false, production_eligible=false. NT payroll now HTTP 504 (was OK in prior snapshot); NU payroll 403, QC Schedule K discovery 403, federal law index 403; law_repo is readable but not a legal interpretation. No promotion.",
+        "evidence": "Scheduled catalogue transport verified; required NU and QC source gaps remain. Latest upstream comparison: canada-open-registry-feed main 366581c0f7bd56c9df3c5a39380eeed1f98c182c vs pinned/verified 30e3cbb52d759fe8255781e1e5bed5cd55212eb3. New snapshot 182 sources, 27 tracked sources/27,515 items, 152 pending events; 152 mechanically classified, legal_interpretation_complete=false, production_eligible=false. NT payroll now HTTP 504 (was OK in prior snapshot); NU payroll 403, QC Schedule K discovery 403, federal law index 403; law_repo is readable but not a legal interpretation. No promotion. | Audit delta 2026-12-17: upstream d0018760aa41aae6f8042758efbdfcd51fbb189d: 158 pending and mechanically classified, 27 tracked sources / 27515 items, unavailable law_index, nu_payroll, qc_schedule_k_discovery. NT recovered in this snapshot; legal_interpretation_complete=false, production_eligible=false. Prior 152 and 155 are historical. No promotion.",
         "dependsOn": [],
-        "nextStep": "Review the 152 pending legal/source events by legal effect, effective date and affected rules; resolve NT/NU/QC/law-index gaps only through permitted equivalent sources. Keep the last verified 30e3cbb snapshot pinned until legal interpretation and source gates pass. U088: inventory all federal, 13 provincial/territorial, applicable municipal/sector regulators and obligations; official legal effective dates and automated validated refresh. U089: bounded storage, overwrite/upsert, source-to-runtime E2E and Git history growth audit.",
+        "nextStep": "Review 158 pending events at d0018760 by legal effect, effective date and affected rules; confirm current delta before execution. Keep last verified pinned runtime snapshot until legal/source gates pass. Resolve three unavailable sources only by permitted alternatives; execute attached AUD obligations at their owning leaves.",
         "acceptance": "Permitted actual read, version, effective date, rule/test and unresolved status.",
         "gate": "Dependencies constrain final acceptance, not safe independent partial research.",
         "number": "2",
@@ -8770,9 +8770,9 @@
         "history_complete": false,
         "source": "Existing 96 U and 260 C text; proposed individual links do not establish historical completeness or implementation.",
         "book_snapshot": {
-          "sha256": "3ade161d8e6044b5cb77425e732db1925707e293f2791d1a102b8ac66677265b",
-          "bytes": 147584,
-          "lines": 1801,
+          "sha256": "b14c70cc4fdbac103186b078a9041f9c061b047df559c6a9c0fc40bd82daacdf",
+          "bytes": 149424,
+          "lines": 1805,
           "U": 96,
           "C": 260,
           "scope": "ID inventory and criterion-text parity; history and full semantic reading not certified"
@@ -10075,8 +10075,8 @@
             "title": "Карта замечаний — читать целиком один раз в новом чате",
             "section": "1",
             "policy": "read-on-new-chat",
-            "sha256": "3ade161d8e6044b5cb77425e732db1925707e293f2791d1a102b8ac66677265b",
-            "bytes": 147584
+            "sha256": "b14c70cc4fdbac103186b078a9041f9c061b047df559c6a9c0fc40bd82daacdf",
+            "bytes": 149424
           },
           {
             "root": "S019",
@@ -13715,10 +13715,12 @@
       "state": "checkpoint",
       "active": [
         "1.1.5",
-        "1.3.2"
+        "1.3.2",
+        "2.1.5",
+        "15.1.3"
       ],
-      "note": "Known-scope map structurally complete, published and browser-verified. Independent semantic and historical closure remain open. Next map review 1.1.5/1.3.2; application checkpoint retained 15.1.3 -> 4.1.3, 9.3.2; A02 independent research.",
-      "updated_at": "2026-12-17T13:03:51.184361+00:00",
+      "note": "Independent audit incorporated into existing leaf plans; 25 findings, 34 exact links; A02 upstream 158 events, 3 unavailable sources. Map structural plan known scope; application next 15.1.3 -> 4.1.3, then 9.3.2; A02 read-only parallel. Pending semantic/history closure.",
+      "updated_at": "2026-12-17T13:14:22.285168+00:00",
       "last_changed": "1.1.5"
     },
     "agent_execution_contract": {
@@ -15137,7 +15139,59 @@
             "T3",
             "T5013"
           ],
-          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution"
+          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution",
+          "audit_obligations": [
+            {
+              "id": "AUD-01",
+              "status": "source-state",
+              "finding": "152 historical ->155 audit ->158 current events; 158 mechanically classified, not legally; 27 sources/27515 items; law_index,nu_payroll,qc_schedule_k_discovery unavailable. Preserve pinned approved snapshot.",
+              "acceptance_test": "Reconcile exact event IDs, effective dates, affected predicates and disposition; no promotion before legal/source gates pass.",
+              "testId": "AUD-TEST-01",
+              "related_leaf_ids": [
+                "2.1.3",
+                "3.1.4",
+                "15.1.4"
+              ],
+              "link_ids": [
+                3
+              ],
+              "prerequisite_audit_ids": [],
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+            },
+            {
+              "id": "AUD-13",
+              "status": "open-code-confirmed",
+              "finding": "cra_filing_groups.evidence hashes first token match +-120 chars; later section can change unnoticed; T2125 reproduction reported.",
+              "acceptance_test": "Hash stable rule sections with exact locator and edition; second-occurrence mutation triggers review; unchanged section no false event.",
+              "testId": "AUD-TEST-13",
+              "related_leaf_ids": [
+                "2.3.3",
+                "4.2.4"
+              ],
+              "link_ids": [
+                23
+              ],
+              "prerequisite_audit_ids": [],
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+            },
+            {
+              "id": "AUD-20",
+              "status": "open-code-confirmed",
+              "finding": "NU rate and guide hashes both stored; ledger uses only dataset top SHA, guide-only change may be missed. Actual legal change not asserted.",
+              "acceptance_test": "Track both document identities/hash/version; guide-only accepted mutation yields event; rate-only/unchanged/error/recovery correct.",
+              "testId": "AUD-TEST-20",
+              "related_leaf_ids": [
+                "3.1.4",
+                "9.3.2"
+              ],
+              "link_ids": [
+                29,
+                30
+              ],
+              "prerequisite_audit_ids": [],
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+            }
+          ]
         },
         "2.1.6": {
           "testId": "PLAN-2.1.6",
@@ -15163,7 +15217,28 @@
             "T3",
             "T5013"
           ],
-          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution"
+          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution",
+          "audit_obligations": [
+            {
+              "id": "AUD-08",
+              "status": "open-code-confirmed",
+              "finding": "T4127 fetched separately by progressive/payroll/personal credits. Three historical hashes differ, not proof rates differ. One immutable fetch per edition, independent parsers.",
+              "acceptance_test": "Count requests by URL+edition; shared SHA, archive distinct; compare every parser output.",
+              "testId": "AUD-TEST-08",
+              "related_leaf_ids": [
+                "2.3.1",
+                "3.1.2",
+                "15.1.4"
+              ],
+              "link_ids": [
+                16,
+                17,
+                18
+              ],
+              "prerequisite_audit_ids": [],
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+            }
+          ]
         },
         "2.2.1": {
           "testId": "PLAN-2.2.1",
@@ -15205,7 +15280,26 @@
             "T3",
             "T5013"
           ],
-          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution"
+          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution",
+          "audit_obligations": [
+            {
+              "id": "AUD-05",
+              "status": "verified-narrow",
+              "finding": "tax_refresh writes temp then os.replace; no append of entire snapshot. Preserve atomic overwrite.",
+              "acceptance_test": "Changed/unchanged/fault injection preserves current snapshot; failed validation leaves last-known-good.",
+              "testId": "AUD-TEST-05",
+              "related_leaf_ids": [
+                "2.2.3",
+                "2.2.8"
+              ],
+              "link_ids": [
+                10
+              ],
+              "prerequisite_audit_ids": [],
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning.",
+              "evidence": "tax_refresh.py at audited and current feed revisions identical; lines 123-125 use tempfile and os.replace. Atomic source-code behavior only, not full failure E2E."
+            }
+          ]
         },
         "2.2.3": {
           "testId": "PLAN-2.2.3",
@@ -15226,7 +15320,26 @@
             "T3",
             "T5013"
           ],
-          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution"
+          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution",
+          "audit_obligations": [
+            {
+              "id": "AUD-03",
+              "status": "open-code-confirmed",
+              "finding": "Feed client_files partitions by 100 rows then rejects >512 KiB; QC readDetails accepts exactly one page. Both files unchanged.",
+              "acceptance_test": "Producer/consumer migrate together: byte+row limit, exact ordered offsets/hash/count, missing/extra/duplicate/reordered page and oversized single record fail closed; preserve historical 298 pages.",
+              "testId": "AUD-TEST-03",
+              "related_leaf_ids": [
+                "15.1.2",
+                "15.1.5"
+              ],
+              "link_ids": [
+                8,
+                9
+              ],
+              "prerequisite_audit_ids": [],
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+            }
+          ]
         },
         "2.2.4": {
           "testId": "PLAN-2.2.4",
@@ -15268,7 +15381,28 @@
             "T3",
             "T5013"
           ],
-          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution"
+          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution",
+          "audit_obligations": [
+            {
+              "id": "AUD-06",
+              "status": "open-code-confirmed",
+              "finding": "Ledger copies all events; TaxTips capacity 5000 and Gazette 10000 reject instead of rotate. Do not discard unresolved evidence or treat RSS expiry as repeal.",
+              "acceptance_test": "Separate pending review from bounded operational metadata; preserve necessary legal editions; 5000/5001 and 10000/10001 tests, continued refresh, no lost unresolved IDs, explicit storage alarm.",
+              "testId": "AUD-TEST-06",
+              "related_leaf_ids": [
+                "2.2.7",
+                "2.2.8",
+                "2.1.5"
+              ],
+              "link_ids": [
+                11,
+                12,
+                13
+              ],
+              "prerequisite_audit_ids": [],
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+            }
+          ]
         },
         "2.2.6": {
           "testId": "PLAN-2.2.6",
@@ -15289,7 +15423,31 @@
             "T3",
             "T5013"
           ],
-          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution"
+          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution",
+          "audit_obligations": [
+            {
+              "id": "AUD-07",
+              "status": "open-code-confirmed",
+              "finding": "Git keeps overwritten versions; 55 commits on tax_snapshot path vs 52 audit. checked changes snapshot/client even if details unchanged. Pages workflow artifact deployment candidate, not implemented.",
+              "acceptance_test": "Measure Git objects/pack, Actions artifacts/cache/logs/retention; semantic digest separate observation time; 100 changed/unchanged cycles, no payload commit on no change; Pages compatibility and rollback, no force push.",
+              "testId": "AUD-TEST-07",
+              "related_leaf_ids": [
+                "2.2.4",
+                "2.2.5",
+                "15.1.5"
+              ],
+              "link_ids": [
+                10,
+                14,
+                15
+              ],
+              "prerequisite_audit_ids": [
+                "AUD-05",
+                "AUD-06"
+              ],
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+            }
+          ]
         },
         "2.2.7": {
           "testId": "PLAN-2.2.7",
@@ -15352,7 +15510,44 @@
             "T3",
             "T5013"
           ],
-          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution"
+          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution",
+          "audit_obligations": [
+            {
+              "id": "AUD-12",
+              "status": "open-audit-reported",
+              "finding": "RC4018 three fetches reported; shared fetch per edition, separate extraction/validation. Verify call sites before refactor.",
+              "acceptance_test": "Instrument three consumers; immutable hash, same outputs, all seven types and descendants; no lost fields.",
+              "testId": "AUD-TEST-12",
+              "related_leaf_ids": [
+                "5.1.1",
+                "5.1.2"
+              ],
+              "link_ids": [
+                23,
+                26
+              ],
+              "prerequisite_audit_ids": [],
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+            },
+            {
+              "id": "AUD-15",
+              "status": "open-audit-reported",
+              "finding": "CRA XML index downloaded three times and parsed twice per audit. Share immutable bytes and parsed release index, preserve separate consumers.",
+              "acceptance_test": "Trace calls, one fetch/parse per edition, exact document/schema/filing outputs; malformed index and failed fetch retain valid snapshot.",
+              "testId": "AUD-TEST-15",
+              "related_leaf_ids": [
+                "2.1.6",
+                "2.3.3"
+              ],
+              "link_ids": [
+                24,
+                25,
+                27
+              ],
+              "prerequisite_audit_ids": [],
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+            }
+          ]
         },
         "2.3.2": {
           "testId": "PLAN-2.3.2",
@@ -15373,7 +15568,26 @@
             "T3",
             "T5013"
           ],
-          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution"
+          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution",
+          "audit_obligations": [
+            {
+              "id": "AUD-22",
+              "status": "open-code-confirmed",
+              "finding": "QC fuel and RAMQ same PDF and SHA f1db5c...; shared download/text parse candidate; separate numeric/legal checks.",
+              "acceptance_test": "Measure one fetch/extraction per edition; output parity both parsers; independent validation; malformed PDF cannot activate either.",
+              "testId": "AUD-TEST-22",
+              "related_leaf_ids": [
+                "2.1.6",
+                "3.1.4"
+              ],
+              "link_ids": [
+                33,
+                34
+              ],
+              "prerequisite_audit_ids": [],
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+            }
+          ]
         },
         "2.3.3": {
           "testId": "PLAN-2.3.3",
@@ -15394,7 +15608,26 @@
             "T3",
             "T5013"
           ],
-          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution"
+          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution",
+          "audit_obligations": [
+            {
+              "id": "AUD-14",
+              "status": "open-code-confirmed",
+              "finding": "CANCELLED/CANCELED/ARCHIVED lifecycle differs. Audit found 26 cancelled non-archived index records, no current published links; synthetic active link created.",
+              "acceptance_test": "One lifecycle predicate; preserve inactive history, exclude active links; 26 historical fixtures + synthetic cases + exact active coverage.",
+              "testId": "AUD-TEST-14",
+              "related_leaf_ids": [
+                "4.1.5",
+                "4.2.4"
+              ],
+              "link_ids": [
+                24,
+                25
+              ],
+              "prerequisite_audit_ids": [],
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+            }
+          ]
         },
         "3.1.1": {
           "testId": "PLAN-3.1.1",
@@ -15478,7 +15711,25 @@
             "T2",
             "T3"
           ],
-          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution"
+          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution",
+          "audit_obligations": [
+            {
+              "id": "AUD-10",
+              "status": "open-code-confirmed",
+              "finding": "Corporate date validator accepted Feb 30 2027 and substituted transition rate in agent tests; unchanged source. Not proof current rates wrong.",
+              "acceptance_test": "Strict Gregorian round-trip, source-backed rate and independent reference; impossible dates, leap boundaries, altered rate reject.",
+              "testId": "AUD-TEST-10",
+              "related_leaf_ids": [
+                "9.1.2",
+                "14.1.5"
+              ],
+              "link_ids": [
+                21
+              ],
+              "prerequisite_audit_ids": [],
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+            }
+          ]
         },
         "3.1.4": {
           "testId": "PLAN-3.1.4",
@@ -15506,7 +15757,45 @@
             "T2",
             "T3"
           ],
-          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution"
+          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution",
+          "audit_obligations": [
+            {
+              "id": "AUD-09",
+              "status": "open-code-confirmed",
+              "finding": "Credit refresh refuses years other than [2026,2027] before fetch; sequential workflow can block independent updates. Preserve reviewed-edition guard.",
+              "acceptance_test": "New year discovery staged pending; independently verified coherent partitions only when dependencies permit; 2028, parser failure, no false freshness or mixed revisions.",
+              "testId": "AUD-TEST-09",
+              "related_leaf_ids": [
+                "2.2.3",
+                "15.1.4",
+                "15.1.5"
+              ],
+              "link_ids": [
+                19,
+                20
+              ],
+              "prerequisite_audit_ids": [],
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+            },
+            {
+              "id": "AUD-21",
+              "status": "open-code-confirmed",
+              "finding": "RAMQ hardcoded 2026-9 and NU rate/guide dated URLs; discovery not connected to parser. Successful recheck not new effective period.",
+              "acceptance_test": "Discover successor editions via permitted authoritative index, stage unknown schema, independent validation, preserve effective editions; missing year unavailable.",
+              "testId": "AUD-TEST-21",
+              "related_leaf_ids": [
+                "2.1.5",
+                "2.1.6",
+                "9.1.3"
+              ],
+              "link_ids": [
+                31,
+                32
+              ],
+              "prerequisite_audit_ids": [],
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+            }
+          ]
         },
         "3.1.5": {
           "testId": "PLAN-3.1.5",
@@ -15603,7 +15892,26 @@
             "T5013",
             "TRUSTCODES"
           ],
-          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution"
+          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution",
+          "audit_obligations": [
+            {
+              "id": "AUD-18",
+              "status": "open-code-confirmed",
+              "finding": "Public validator omits Boolean referenceOnly type; local sync line 269 truthiness. Synthetic string false removed selectable person; current actual loss not shown.",
+              "acceptance_test": "Producer and importer strict boolean, exact ID sets and roles; reject string false/null/omitted; three consumers baseline 350/132/218; allow reviewed new IDs.",
+              "testId": "AUD-TEST-18",
+              "related_leaf_ids": [
+                "4.1.1",
+                "15.1.3",
+                "14.1.7"
+              ],
+              "link_ids": [
+                28
+              ],
+              "prerequisite_audit_ids": [],
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+            }
+          ]
         },
         "4.1.4": {
           "testId": "PLAN-4.1.4",
@@ -15626,7 +15934,26 @@
             "T5013",
             "TRUSTCODES"
           ],
-          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution"
+          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution",
+          "audit_obligations": [
+            {
+              "id": "AUD-11",
+              "status": "open-code-confirmed",
+              "finding": "Fixed 48/584/153 assertions reject new official identity code; agent 100 variants generator preserved mappings; 585 rejected.",
+              "acceptance_test": "Exact counts only immutable fixture; live invariants old IDs retained, new code once, no tax entitlement from identity; missing code review and independent publication.",
+              "testId": "AUD-TEST-11",
+              "related_leaf_ids": [
+                "4.1.2",
+                "4.1.5",
+                "15.1.4"
+              ],
+              "link_ids": [
+                22
+              ],
+              "prerequisite_audit_ids": [],
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+            }
+          ]
         },
         "4.1.5": {
           "testId": "PLAN-4.1.5",
@@ -15649,7 +15976,25 @@
             "T5013",
             "TRUSTCODES"
           ],
-          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution"
+          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution",
+          "audit_obligations": [
+            {
+              "id": "AUD-17",
+              "status": "open-code-confirmed",
+              "finding": "HTML/XSD matches year+field+value; historical 20 ambiguous; T4 can match T3. Candidate status appropriate, not verified schema.",
+              "acceptance_test": "Resolve form, version, namespace and full path; cross-form negative; ambiguity unresolved; independent validation.",
+              "testId": "AUD-TEST-17",
+              "related_leaf_ids": [
+                "2.3.3",
+                "4.2.4"
+              ],
+              "link_ids": [
+                27
+              ],
+              "prerequisite_audit_ids": [],
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+            }
+          ]
         },
         "4.2.1": {
           "testId": "PLAN-4.2.1",
@@ -15769,7 +16114,26 @@
             "T5013",
             "TRUSTCODES"
           ],
-          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution"
+          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution",
+          "audit_obligations": [
+            {
+              "id": "AUD-16",
+              "status": "open-code-confirmed",
+              "finding": "Historical 42/132 candidates lacked explicit filing route (66 routed,24 review). No inference of no filing obligation.",
+              "acceptance_test": "Recompute current all 350 and new IDs; every ID routed/review/linked/not-applicable with source/reason; UI shows unresolved; no blank duty.",
+              "testId": "AUD-TEST-16",
+              "related_leaf_ids": [
+                "4.2.1",
+                "4.2.2",
+                "9.3.2"
+              ],
+              "link_ids": [
+                26
+              ],
+              "prerequisite_audit_ids": [],
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+            }
+          ]
         },
         "4.2.5": {
           "testId": "PLAN-4.2.5",
@@ -17085,7 +17449,33 @@
             "T3",
             "T5013"
           ],
-          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution"
+          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution",
+          "audit_obligations": [
+            {
+              "id": "AUD-23",
+              "status": "open-code-confirmed",
+              "finding": "7c65bdd only backlog; published statutory core unchanged, local QA and live differ; Pages success not three-surface E2E. Keep integer cents, strict freshness/bands and actualTaxCAD null for incomplete calculation.",
+              "acceptance_test": "Ontario baseline and condition-aware same input/snapshot/metric; personal cash vs retained corp separate; independent expected to cent, no winner if unknown. Change one rule in test source, verify all three recalc before release; full FED+13 mandatory.",
+              "testId": "AUD-TEST-23",
+              "related_leaf_ids": [
+                "10.1.1",
+                "10.1.4",
+                "14.1.7",
+                "15.1.6"
+              ],
+              "link_ids": [
+                1,
+                2,
+                4,
+                5
+              ],
+              "prerequisite_audit_ids": [
+                "AUD-18",
+                "AUD-19"
+              ],
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+            }
+          ]
         },
         "10.1.3": {
           "testId": "PLAN-10.1.3",
@@ -17143,7 +17533,28 @@
             "T3",
             "T5013"
           ],
-          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution"
+          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution",
+          "audit_obligations": [
+            {
+              "id": "AUD-25",
+              "status": "open-audit-reported",
+              "finding": "Historical 78540.28 and ~91000 may be different metrics (personal vs retained); explanation not verified for actual historical inputs.",
+              "acceptance_test": "Recover exact inputs, legal owner, period, expenses, cash vs accrual; compare like metrics only, no forced equality.",
+              "testId": "AUD-TEST-25",
+              "related_leaf_ids": [
+                "10.1.3",
+                "11.1.6"
+              ],
+              "link_ids": [
+                4,
+                5
+              ],
+              "prerequisite_audit_ids": [
+                "AUD-23"
+              ],
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+            }
+          ]
         },
         "10.1.5": {
           "testId": "PLAN-10.1.5",
@@ -19574,7 +19985,27 @@
           "domainIds": [],
           "taxTaskIds": [],
           "sourceIds": [],
-          "source_scope": "non-tax infrastructure/governance or deferred authorization; use profile and source registry"
+          "source_scope": "non-tax infrastructure/governance or deferred authorization; use profile and source registry",
+          "audit_obligations": [
+            {
+              "id": "AUD-02",
+              "status": "verified-narrow",
+              "finding": "Historical uppercase SHA and stale count 86/87 no longer fail: canonical hashes lowercase; local full Node run 270 pass,1 skipped,0 fail. Preserve strict validation.",
+              "acceptance_test": "Repeat published CI and check new U addition without dropping history; frozen fixture counts vs live schema.",
+              "testId": "AUD-TEST-02",
+              "related_leaf_ids": [
+                "1.1.5",
+                "15.1.7"
+              ],
+              "link_ids": [
+                6,
+                7
+              ],
+              "prerequisite_audit_ids": [],
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning.",
+              "evidence": "Current local Node run: 270 passed, 1 skipped, 0 failed on 2b5f2a3 with local readiness edits; lowercase evidence hashes verified. Published workflow not re-run."
+            }
+          ]
         },
         "14.1.3": {
           "testId": "PLAN-14.1.3",
@@ -19898,7 +20329,27 @@
             "TFSA",
             "TRUSTCODES"
           ],
-          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution"
+          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution",
+          "audit_obligations": [
+            {
+              "id": "AUD-24",
+              "status": "open-audit-reported",
+              "finding": "Agent coverage 507 entries/459 blobs, 80 unique code/test/HTML/workflow files and 8898 lines queued, 808+782+686 lines reviewed in stated passes; 25/26 CRA tests (temp dir blocker); not full postline audit.",
+              "acceptance_test": "Inventory both repos and archive contract at SHA; line ranges/skips/errors; repeat blocked test in permitted temp dir; callers/callees, tests and source->runtime; preserve verified features, avoid duplicate audit work.",
+              "testId": "AUD-TEST-24",
+              "related_leaf_ids": [
+                "1.3.1",
+                "2.2.1",
+                "14.1.7"
+              ],
+              "link_ids": [
+                1,
+                3
+              ],
+              "prerequisite_audit_ids": [],
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+            }
+          ]
         },
         "15.1.1": {
           "testId": "PLAN-15.1.1",
@@ -19946,7 +20397,28 @@
             "T5013",
             "TRUSTCODES"
           ],
-          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution"
+          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution",
+          "audit_obligations": [
+            {
+              "id": "AUD-04",
+              "status": "optimization-unmeasured",
+              "finding": "Hot client duplicates CalcBloc and Ontario workbooks (~912/979 KB audit). Immutable hash-pinned lazy details; no reduced collection.",
+              "acceptance_test": "Inventory all consumers; exact payload parity, cold/offline/recovery, measure startup/download bytes; do not remove eager data until compatible.",
+              "testId": "AUD-TEST-04",
+              "related_leaf_ids": [
+                "2.2.3",
+                "2.2.8",
+                "15.1.3"
+              ],
+              "link_ids": [
+                8
+              ],
+              "prerequisite_audit_ids": [
+                "AUD-03"
+              ],
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+            }
+          ]
         },
         "15.1.3": {
           "testId": "PLAN-15.1.3",
@@ -19969,7 +20441,27 @@
             "T5013",
             "TRUSTCODES"
           ],
-          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution"
+          "source_scope": "discovery candidates only; verify exact legal rule, date, applicability and non-tax official sources before execution",
+          "audit_obligations": [
+            {
+              "id": "AUD-19",
+              "status": "open-code-confirmed",
+              "finding": "S018 _system/official_catalogue_sync.py lines 340/375 overwrites plannerPreview unavailable on failure. Keep approved package only within original freshness/integrity limits.",
+              "acceptance_test": "Timeout/cold/offline/recovery; valid prior package usable with failed-refresh notice and unchanged checked/effective dates; expired/missing dependency blocks money; no 242 identity fallback.",
+              "testId": "AUD-TEST-19",
+              "related_leaf_ids": [
+                "15.1.5",
+                "14.1.7"
+              ],
+              "link_ids": [
+                28
+              ],
+              "prerequisite_audit_ids": [
+                "AUD-18"
+              ],
+              "closure_contract": "Current code owner + pinned snapshot; actual independent expected/observed regression test and source/runtime evidence; reviewed rollback; no automatic promotion from planning."
+            }
+          ]
         },
         "15.1.4": {
           "testId": "PLAN-15.1.4",
@@ -20434,18 +20926,102 @@
       "map_readiness": {
         "status": "not-accepted",
         "remaining": [
-          "Independent semantic review of candidate dependency and source/owner choices; no unreviewed writer",
-          "Historical chat and attachment reconciliation including inaccessible sources",
-          "Exact source/rule, actual tests and runtime evidence required when implementing each leaf"
+          "Full historical chat/attachment reconciliation (previously inaccessible corpus).",
+          "Independent semantic review of candidate graph/precise legal source and owner choices; independent code audit is not a graph review.",
+          "Before accepting any leaf close its applicable audit obligations and actual tests; do not confuse map planning with application implementation."
         ],
         "structural_scope": "181 leaves with planned tests and complete known U/C anchors; topology, inventory and reference validation.",
         "verified_now": [
           "Known inventory: 181 leaves, 96 U, 260 C, individual test plans and reverse anchors",
           "Two graph algorithms validated acyclicity and closure; original statuses preserved",
-          "GitHub 6effd38, generated view exact check, live port 8997 DOM 16 roots and 181 leaves; published candidate delivery verified"
+          "GitHub 6effd38, generated view exact check, live port 8997 DOM 16 roots and 181 leaves; published candidate delivery verified",
+          "Independent audit attachment: all 25 normalized findings anchored in existing leaf plans and all 34 exact links accounted for; historical SHA/count fault no longer reproduces in local full suite.",
+          "Strict new-leaf acceptance writer requires all ancestors, applicable audit closure and structured evidence; synthetic negative/positive tests passed locally."
         ],
         "semantic_review_scope": "Single engineering review of all leaf titles and explicit predecessor lists; refined cross-entity, applicability, source and cost dependencies. Independent review and exact legal applicability remain open.",
-        "execution_rule": "Known-scope plan is structurally complete and usable for selecting read-only research. Before each write, resolve exact source and owner, confirm candidate dependencies and reviewed preimage. Missing historical scope is not proof of completeness; do not mark whole map accepted."
+        "execution_rule": "Known-scope plan is structurally complete and usable for selecting read-only research. Before each write, resolve exact source and owner, confirm candidate dependencies and reviewed preimage. Missing historical scope is not proof of completeness; do not mark whole map accepted.",
+        "audit_attachment_coverage": {
+          "findings": 25,
+          "links": 34,
+          "status": "mapped",
+          "scope": "All findings in supplied 77-line audit; not complete independent review of all repository code or historical conversations."
+        },
+        "known_scope_gate": {
+          "status": "locally-validated-planning-baseline",
+          "checks": {
+            "leaf_plans": 181,
+            "known_requirements": 96,
+            "historical_criteria": 260,
+            "audit_obligations": 25,
+            "audit_links": 34,
+            "dag_edges": 440,
+            "cycles": 0
+          },
+          "limits": "Known-scope planning only; legal and runtime implementation evidence is gathered during each action. Full historical corpus and independent semantic review remain unaccepted. Do not treat ready candidates as authorization."
+        }
+      },
+      "independent_audit": {
+        "schema": "independent-audit-attachment/v1",
+        "attachment_sha256": "895d758703c2163e9b35ef50b0d088d5b39fc7fe609abc8e2969b45e49197a65",
+        "attachment_lines": 77,
+        "optimizer_audited": "7c65bdd1bfa84f4756e815d9cd16506ee9ff7fa2",
+        "optimizer_checked": "2b5f2a3d618d18302217ff0a215feb852bf49a5e",
+        "feed_audited": "6814bd3f108b123de45c6f9d258c696ee0ac447f",
+        "feed_checked": "d0018760aa41aae6f8042758efbdfcd51fbb189d",
+        "links": [
+          "https://github.com/Incomesbook/canada-tax-optimizer/commit/7c65bdd1bfa84f4756e815d9cd16506ee9ff7fa2",
+          "https://github.com/Incomesbook/canada-tax-optimizer/actions/runs/49831229417",
+          "https://github.com/Incomesbook/canada-open-registry-feed/blob/6814bd3f108b123de45c6f9d258c696ee0ac447f/tax_result.json",
+          "https://github.com/Incomesbook/canada-tax-optimizer/blob/7c65bdd1bfa84f4756e815d9cd16506ee9ff7fa2/planner-api/statutory-calculation.cjs#L6-L40",
+          "https://github.com/Incomesbook/canada-tax-optimizer/blob/7c65bdd1bfa84f4756e815d9cd16506ee9ff7fa2/.github/workflows/refresh-catalogues.yml#L35-L53",
+          "https://github.com/Incomesbook/canada-tax-optimizer/blob/7c65bdd1bfa84f4756e815d9cd16506ee9ff7fa2/planner-api/tax-research-backlog.json#L2346-L2354",
+          "https://github.com/Incomesbook/canada-tax-optimizer/blob/7c65bdd1bfa84f4756e815d9cd16506ee9ff7fa2/planner-api/tax-dependency-validation.cjs#L108-L113",
+          "https://github.com/Incomesbook/canada-open-registry-feed/blob/6814bd3f108b123de45c6f9d258c696ee0ac447f/tax_result.py#L55-L79",
+          "https://github.com/Incomesbook/canada-tax-optimizer/blob/7c65bdd1bfa84f4756e815d9cd16506ee9ff7fa2/planner-api/qc-reference.cjs#L8-L15",
+          "https://github.com/Incomesbook/canada-open-registry-feed/blob/6814bd3f108b123de45c6f9d258c696ee0ac447f/tax_refresh.py#L111-L125",
+          "https://github.com/Incomesbook/canada-open-registry-feed/blob/6814bd3f108b123de45c6f9d258c696ee0ac447f/tax_change_ledger.py#L54-L93",
+          "https://github.com/Incomesbook/canada-open-registry-feed/blob/6814bd3f108b123de45c6f9d258c696ee0ac447f/tax_open_sources.py#L316-L321",
+          "https://github.com/Incomesbook/canada-open-registry-feed/blob/6814bd3f108b123de45c6f9d258c696ee0ac447f/tax_open_sources.py#L629-L634",
+          "https://github.com/Incomesbook/canada-open-registry-feed/commits/main/tax_snapshot.json",
+          "https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site?utm_source=chatgpt.com",
+          "https://github.com/Incomesbook/canada-tax-optimizer/blob/7c65bdd1bfa84f4756e815d9cd16506ee9ff7fa2/cra_code_sources.py#L90-L102",
+          "https://github.com/Incomesbook/canada-tax-optimizer/blob/7c65bdd1bfa84f4756e815d9cd16506ee9ff7fa2/payroll_reference_refresh.py#L93-L96",
+          "https://github.com/Incomesbook/canada-tax-optimizer/blob/7c65bdd1bfa84f4756e815d9cd16506ee9ff7fa2/personal_credit_refresh.py#L126-L133",
+          "https://github.com/Incomesbook/canada-tax-optimizer/blob/7c65bdd1bfa84f4756e815d9cd16506ee9ff7fa2/personal_credit_refresh.py#L126-L132",
+          "https://github.com/Incomesbook/canada-tax-optimizer/blob/7c65bdd1bfa84f4756e815d9cd16506ee9ff7fa2/.github/workflows/refresh-catalogues.yml#L29-L42",
+          "https://github.com/Incomesbook/canada-tax-optimizer/blob/7c65bdd1bfa84f4756e815d9cd16506ee9ff7fa2/planner-api/corporate-reference.cjs#L43-L49",
+          "https://github.com/Incomesbook/canada-tax-optimizer/blob/7c65bdd1bfa84f4756e815d9cd16506ee9ff7fa2/planner-api/legal-codes.test.cjs#L21-L26",
+          "https://github.com/Incomesbook/canada-tax-optimizer/blob/7c65bdd1bfa84f4756e815d9cd16506ee9ff7fa2/cra_filing_groups.py#L290-L301",
+          "https://github.com/Incomesbook/canada-tax-optimizer/blob/7c65bdd1bfa84f4756e815d9cd16506ee9ff7fa2/cra_document_sources.py#L156-L173",
+          "https://github.com/Incomesbook/canada-tax-optimizer/blob/7c65bdd1bfa84f4756e815d9cd16506ee9ff7fa2/cra_filing_groups.py#L417-L425",
+          "https://github.com/Incomesbook/canada-tax-optimizer/blob/7c65bdd1bfa84f4756e815d9cd16506ee9ff7fa2/cra_filing_groups.py#L30-L71",
+          "https://github.com/Incomesbook/canada-tax-optimizer/blob/7c65bdd1bfa84f4756e815d9cd16506ee9ff7fa2/cra_html_sources.py#L284-L302",
+          "https://github.com/Incomesbook/canada-tax-optimizer/blob/7c65bdd1bfa84f4756e815d9cd16506ee9ff7fa2/planner-api/public-catalogue.cjs#L5-L16",
+          "https://github.com/Incomesbook/canada-open-registry-feed/blob/6814bd3f108b123de45c6f9d258c696ee0ac447f/tax_open_sources.py#L707-L726",
+          "https://github.com/Incomesbook/canada-open-registry-feed/blob/6814bd3f108b123de45c6f9d258c696ee0ac447f/tax_change_ledger.py#L5-L17",
+          "https://github.com/Incomesbook/canada-open-registry-feed/blob/6814bd3f108b123de45c6f9d258c696ee0ac447f/tax_open_sources.py#L801-L824",
+          "https://github.com/Incomesbook/canada-open-registry-feed/blob/6814bd3f108b123de45c6f9d258c696ee0ac447f/tax_open_sources.py#L704-L726",
+          "https://github.com/Incomesbook/canada-open-registry-feed/blob/6814bd3f108b123de45c6f9d258c696ee0ac447f/tax_details/qc_fuel_reference/0.json",
+          "https://github.com/Incomesbook/canada-open-registry-feed/blob/6814bd3f108b123de45c6f9d258c696ee0ac447f/tax_details/qc_ramq_bulletin/0.json"
+        ],
+        "coverage": "34 linked locations retrieved by pinned Git objects/GitHub API and official Pages documentation; relevant ranges and current blob parity checked. Agent findings are not independently reproduced runtime defects unless explicitly stated. Full repository/history audit remains open.",
+        "policy": "Subtasks belong to existing leaf plan, not a second queue. Open audit obligations block acceptance of their owning leaf. Verified-narrow records preserve existing proof only; never promote a leaf automatically. Confirm precise source and owner before implementation. Preserve automation and all sources; no new paid service, private publication or history rewrite. Related leaves must check affected obligations before accepting their own scope; independent read-only research may proceed. Do not create a dependency on completion of the owner leaf when the audit subtask itself can be completed earlier. Audit prerequisites are final acceptance relations only; unrelated changes may be investigated independently. Audit closure requires actual test/evidence, never a plan or status label alone.",
+        "count": 25,
+        "status": "all-reported-findings-mapped-not-implementation-accepted",
+        "source_state": {
+          "checked_commit": "d0018760aa41aae6f8042758efbdfcd51fbb189d",
+          "pending": 158,
+          "mechanically_classified": 158,
+          "tracked_sources": 27,
+          "tracked_items": 27515,
+          "unavailable": [
+            "law_index",
+            "nu_payroll",
+            "qc_schedule_k_discovery"
+          ],
+          "legal_interpretation_complete": false,
+          "production_eligible": false
+        }
       }
     }
   }

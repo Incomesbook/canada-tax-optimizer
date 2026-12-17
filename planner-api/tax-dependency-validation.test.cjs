@@ -185,3 +185,39 @@ for(const [name,mutate] of [
  ['false accepted map',r=>r.map_readiness.status='accepted']
 ])test('leaf graph rejects '+name,()=>{const b=structuredClone(coordination().b);mutate(b.project_coordination.execution_dependency_review);assert.throws(()=>require('./action-map-live.js').validate(b))});
 test('leaf trace rejects unknown target',()=>{const b=structuredClone(coordination().b);b.project_coordination.requirement_trace.requirement_details[0].planned_leaf_ids=['999'];assert.throws(()=>require('./action-map-live.js').validate(b))});
+
+test('candidate readiness uses full ancestor closure and excludes deferred work',()=>{
+ const p=require('./action-map-live.js').validate(coordination().b).plan;
+ assert.ok(p.ready.includes('15.1.3'));assert.ok(!p.ready.includes('4.1.3'));assert.ok(!p.ready.includes('16.1.6'));
+ assert.ok(p.blockers.get('4.1.3').includes('15.1.3'));
+ for(const k of p.ready){assert.equal(p.blockers.get(k).length,0);for(const j of p.peers(k))assert.ok(!p.profiles[p.plans[j].profile].owner_candidates.some(f=>p.profiles[p.plans[k].profile].owner_candidates.includes(f)))}
+});
+
+test('independent audit has every supplied link and obligation, no silent acceptance',()=>{
+ const b=coordination().b,p=require('./action-map-live.js').validate(b).plan;
+ assert.equal(p.auditById.size,25);assert.equal(p.audit.links.length,34);
+ assert.ok(p.auditByLeaf.get('15.1.3').includes('AUD-18'));assert.ok(p.auditByLeaf.get('15.1.3').includes('AUD-19'));
+ const copy=structuredClone(b);copy.project_coordination.execution_dependency_review.leaf_plan['15.1.3'].audit_obligations=[];
+ assert.throws(()=>require('./action-map-live.js').validate(copy),/audit coverage/);
+});
+test('audit acceptance blocks verified transition and requires actual evidence and correct owner',()=>{
+ const {apply}=require('./update-action-status.cjs'),b=structuredClone(coordination().b),request={number:'15.1.3',status:'verified',note:'synthetic',evidence:'synthetic'};
+ assert.throws(()=>apply(b,request),/open audit obligations/);
+ assert.throws(()=>apply(b,{...request,status:'partial',auditUpdates:[{id:'AUD-18',status:'accepted'}]}),/owning leaf/);
+ assert.throws(()=>apply(b,{...request,status:'partial',auditUpdates:[{id:'AUD-19',status:'accepted'}]}),/evidence/);
+});
+test('audit graph rejects missing or cyclic predecessors and unsupported acceptance',()=>{
+ const live=require('./action-map-live.js');
+ for(const mode of ['missing','cycle','accepted']){const b=structuredClone(coordination().b),r=b.project_coordination.execution_dependency_review.leaf_plan['15.1.3'].audit_obligations[0];
+ if(mode==='missing')r.prerequisite_audit_ids.push('AUD-99');if(mode==='cycle')r.prerequisite_audit_ids.push(r.id);if(mode==='accepted')r.status='accepted';
+ assert.throws(()=>live.validate(b));}
+});
+
+test('new leaf acceptance requires ancestor closure and structured actual evidence',()=>{
+ const {apply}=require('./update-action-status.cjs'),fresh=()=>structuredClone(coordination().b),req={status:'verified',note:'synthetic fixture',evidence:'synthetic fixture'};
+ assert.throws(()=>apply(fresh(),{...req,number:'11.2.12'}),/open leaf predecessors/);
+ assert.throws(()=>apply(fresh(),{...req,number:'6.1.1'}),/structured leaf acceptance evidence/);
+ const b=apply(fresh(),{...req,number:'6.1.1',acceptanceEvidence:{source:'fixture',snapshot:'fixture',expected:'fixture',observed:'fixture',review:'fixture',rollback:'fixture',testIds:['fixture']}});
+ assert.equal(require('./action-map-live.js').validate(b).ids.get('6.1.1').status,'verified');
+ assert.throws(()=>apply(fresh(),{...req,number:'16.1.6'}),/separate authorization/);
+});

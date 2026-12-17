@@ -85,6 +85,7 @@ function render(){
    push('<details>','<summary>План исполнения конечных подпунктов · '+nodes.length+'</summary>','');
    for(const key of new Set(nodes.map(l=>plan.plans[l.number].profile))){const p1=plan.profiles[key];push('**Профиль '+key+' (кандидаты владельца):** '+p1.owner_candidates.map(f=>'['+f+']('+f+')').join(' · '),'','Инструменты: '+p1.toolIds.join(', ')+'. Оптимизация: '+esc(p1.optimization),'');}
    table(['ID','Предшественники','Замечания / критерии','План теста / ожидаемый результат'],nodes.map(l=>{const q=plan.byLeaf.get(l.number),test=plan.plans[l.number];return[l.number,plan.graph.edges[l.number].join(', ')||'—',q.U.concat(q.C).join(', '),esc(test.testId+' · '+test.test_and_expected)]}));
+   if(plan.audit){const rows=[];for(const l of nodes)for(const x of plan.plans[l.number].audit_obligations||[])rows.push([l.number+' / '+x.id,x.status,esc(x.finding),esc(x.testId+' · '+x.acceptance_test),x.prerequisite_audit_ids.join(', ')||'—',x.related_leaf_ids.join(', '),x.link_ids.map(i=>'[Источник '+i+']('+plan.audit.links[i-1]+')').join(' · ')]);if(rows.length)table(['Владелец / аудит','Статус','Замечание','Приёмка','Предшественники аудита','Связанные пункты','Источники'],rows);}
    push('Сквозные требования: '+t.leaf_trace_policy.cross_cutting_requirements.join(', ')+'. Параллельность — по DAG и разным ресурсам/writers. Источник нормы, фактические тесты, evidence и rollback подтверждаются перед и после исполнения.','',
     '</details>','');
   }
