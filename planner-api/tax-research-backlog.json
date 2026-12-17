@@ -1446,7 +1446,7 @@
             "children": [
               {
                 "number": "1.1.1",
-                "title": "Единая карта GitHub A01–A16, полный реестр известных U/C",
+                "title": "Единая карта GitHub 1–16, полный реестр известных U/C",
                 "status": "verified",
                 "evidence_or_acceptance": "e366beb, 40/40 тестов карты; не полнота истории. Числа в историческом commit относятся к его snapshot; актуальные счётчики вычисляются из реестра. | GitHub-сверка 17.12.2026 (a6d82ed / d001876): render-action-map.cjs; action-map-live.js; action-map-relay.py; Pages run 50121233559. Код представления, проверки DAG и relay существует; Pages успешно опубликован на a6d82ed. Прежние доказательства отдельных runtime-проверок сохранены; новый production restart не проводился.",
                 "priority": true,
@@ -23071,7 +23071,7 @@
           "40/40 reachable Git histories byte verified, 0 errors; recovered 25 early user records, 21 assistant records; archive attachments separately tracked. All known 104 U / 260 C covered by mapped leaves."
         ],
         "semantic_review_scope": "Single engineering review of all leaf titles and explicit predecessor lists; refined cross-entity, applicability, source and cost dependencies. Independent review and exact legal applicability remain open.",
-        "execution_rule": "Map design first; application implementation only after map acceptance or separate explicit approval of bounded scope. Read-only research independent. A01-A08 preparatory fact/source/identity/predicate gates precede A09 monetary implementation; later integration checks are not prerequisites of their producers.",
+        "execution_rule": "Map design first; application implementation only after map acceptance or separate explicit approval of bounded scope. Read-only research independent. 1–8 preparatory fact/source/identity/predicate gates precede 9 monetary implementation; later integration checks are not prerequisites of their producers.",
         "audit_attachment_coverage": {
           "findings": 25,
           "links": 34,
@@ -23156,7 +23156,7 @@
         }
       },
       "phase_acceptance_contract": {
-        "policy": "Map design first; application implementation only after map acceptance or separate explicit approval of bounded scope. Read-only research independent. A01-A08 preparatory fact/source/identity/predicate gates precede A09 monetary implementation; later integration checks are not prerequisites of their producers. The four A09 monetary roots carry explicit transitive prerequisite closure; 8.1.5 final allocation reconciliation follows 9.2.7.",
+        "policy": "Map design first; application implementation only after map acceptance or separate explicit approval of bounded scope. Read-only research independent. 1–8 preparatory fact/source/identity/predicate gates precede 9 monetary implementation; later integration checks are not prerequisites of their producers. The four A09 monetary roots carry explicit transitive prerequisite closure; 8.1.5 final allocation reconciliation follows 9.2.7.",
         "pre_A09_required": [
           "1.1.5",
           "1.3.2",
