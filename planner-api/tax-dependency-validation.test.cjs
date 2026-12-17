@@ -27,7 +27,7 @@ test('synthetic complete coverage is not production tax approval',()=>assert.equ
 const coordination=()=>({b:require('./tax-research-backlog.json'),m:m(),s:require('./project-source-registry.json'),t:require('./project-tool-registry.json'),manifest:require('../catalogues/manifest.json')});
 const checkCoord=x=>validateCoordination(x.b,x.m,x.s,x.t,x.manifest,path.resolve(__dirname,'..'));
 test('canonical action map routes all retained requirements and source tools without claiming acceptance',()=>{
- const x=checkCoord(coordination());assert.equal(x.actions,16);assert.equal(x.requirements,90);assert.equal(x.criteria,260);assert.equal(x.interfaces,21);assert.equal(x.locators,257);assert.equal(x.catalogues,51);assert.equal(x.historyComplete,false);assert.equal(x.implementationComplete,false);
+ const x=checkCoord(coordination());assert.equal(x.actions,16);assert.equal(x.requirements,92);assert.equal(x.criteria,260);assert.equal(x.interfaces,21);assert.equal(x.locators,257);assert.equal(x.catalogues,51);assert.equal(x.historyComplete,false);assert.equal(x.implementationComplete,false);
 });
 for(const [name,patch] of [
  ['missing user requirement',x=>x.b.project_coordination.requirement_trace.user_groups[0].requirements.pop()],
@@ -60,7 +60,7 @@ test('cross-entity scenario stays open and references existing actions, requirem
 test('single named action map contains all requirements and criteria',()=>{
  const c=coordination().b.project_coordination,t=c.requirement_trace;
  assert.equal(c.title,'Карта действий');assert.equal(c.canonical_map.owner,'planner-api/tax-research-backlog.json');
- for(const [details,groups,key,count] of [[t.requirement_details,t.user_groups,'requirements',90],[t.criterion_details,t.criteria_groups,'criteria',260]]){
+ for(const [details,groups,key,count] of [[t.requirement_details,t.user_groups,'requirements',92],[t.criterion_details,t.criteria_groups,'criteria',260]]){
   assert.equal(details.length,count);assert.deepEqual(details.map(x=>x.id).sort(),groups.flatMap(g=>g[key]).sort());
   assert.ok(details.every(x=>x.status==='mapped-not-accepted'&&typeof (x.requirement||x.criterion)==='string'&&(x.requirement||x.criterion).length>0));
  }
@@ -99,4 +99,28 @@ test('colour rollup counts verified leaves only, excludes deferred, half is red'
  assert.throws(()=>acceptedStatus({acceptance_status:'verified'}));
  assert.match(acceptedStatus({acceptance_status:'verified',evidence:'tested'}),/Сделано/);
  assert.match(acceptedStatus({}),/не доказано/);
+});
+
+test('live map reads canonical GitHub data and matches the generated rollup',()=>{
+ const live=require('./action-map-live.js'),base=require('./render-action-map.cjs'),b=coordination().b,x=live.validate(b),z=base.stats({children:x.a});
+ assert.equal(live.SOURCE,'https://raw.githubusercontent.com/Incomesbook/canada-tax-optimizer/main/planner-api/tax-research-backlog.json');
+ assert.equal(live.INTERVAL,15000);for(const k of ['verified','partial','open','deferred','total','state'])assert.equal(x.stats[k],z[k]);
+ assert.ok(x.ids.has('11.2.12'));assert.equal(x.ids.get('11.2').children.length,12);
+ assert.equal(x.c.requirement_trace.user_requirements_count,92);
+ assert.throws(()=>live.validate({...b,project_coordination:{...x.c,current_work:{active:['999']}}}));
+});
+test('checkpoint writer validates exact leaves, evidence and gates',()=>{
+ const {apply}=require('./update-action-status.cjs'),b=structuredClone(coordination().b);
+ assert.throws(()=>apply(b,{number:'11',status:'verified',note:'test',evidence:'test'}));
+ assert.throws(()=>apply(b,{number:'11.2.1',status:'verified',note:'test',evidence:''}));
+ assert.throws(()=>apply(b,{number:'11.2.1',status:'verified',note:'test',evidence:'test',state:'complete'}));
+ const x=apply(b,{number:'11.2.1',status:'partial',note:'synthetic test',evidence:'synthetic evidence',active:['11.2.1'],state:'in-progress'});
+ assert.equal(x.project_coordination.current_work.active[0],'11.2.1');assert.equal(x.project_coordination.master_actions[10].children[1].children[0].status,'partial');
+});
+
+test('every published optimizer catalogue is assigned to its corresponding section',()=>{
+ const {b,s}=coordination(),c=b.project_coordination,refs=c.action_map_presentation.catalogues_by_section,inventory=s.official_resource_inventory.catalogue_artifact_inventory.paths;
+ const all=Object.values(refs).flat();assert.deepEqual(all.filter(x=>x.scope==='published'&&x.url?.startsWith('https://github.com/Incomesbook/canada-tax-optimizer/blob/main/')).map(x=>x.name).sort(),inventory.slice().sort());
+ assert.ok(refs['4'].some(x=>x.name.includes('legal-codes')));assert.ok(refs['12'].some(x=>x.scope==='planned'&&x.url===null));assert.ok(refs['11'].some(x=>x.scope==='linked input'));
+ assert.ok(Object.keys(refs).every(k=>c.master_actions.some(a=>a.number===k)));
 });

@@ -1487,6 +1487,41 @@
                 "priority": true
               }
             ]
+          },
+          {
+            "number": "1.2",
+            "title": "Живая карта и дисциплина статусов",
+            "priority": true,
+            "children": [
+              {
+                "number": "1.2.1",
+                "title": "HTML напрямую получает канонический GitHub JSON, не локальную копию",
+                "status": "partial",
+                "evidence_or_acceptance": "Страница и fetch реализуются; публичный GitHub Pages readback и DOM требуются.",
+                "priority": true
+              },
+              {
+                "number": "1.2.2",
+                "title": "Раскрываемое дерево, линии, статусы, приоритеты, переход к матрице, поиск и детали",
+                "status": "partial",
+                "evidence_or_acceptance": "HTML/JS подготовлены; browser E2E требуется.",
+                "priority": true
+              },
+              {
+                "number": "1.2.3",
+                "title": "После каждого действия записывать доказательный статус и текущую точку; проверять и публиковать, readback",
+                "status": "partial",
+                "evidence_or_acceptance": "Checkpoint writer подготовлен; все будущие рабочие циклы должны его соблюдать.",
+                "priority": true
+              },
+              {
+                "number": "1.2.4",
+                "title": "Автоматическое обновление открытой страницы и честный статус последней связи, сохранить дерево при сбое",
+                "status": "partial",
+                "evidence_or_acceptance": "Polling 15 секунд; проверка реальной загрузки и восстановления требуется.",
+                "priority": true
+              }
+            ]
           }
         ]
       },
@@ -1726,7 +1761,7 @@
                 "number": "4.1.3",
                 "title": "350/350 во всех трёх разделах при загрузке, ошибке, восстановлении",
                 "status": "partial",
-                "evidence_or_acceptance": "QA r24 после смены года 350; исходно 242, причина открыта.",
+                "evidence_or_acceptance": "QA V366.25: 238/238 contracts, unified refresh on success/failure and retained 350 identity-only in session. Browser startup/recovery E2E and durable cold-start inventory not yet accepted.",
                 "priority": true
               },
               {
@@ -2340,6 +2375,97 @@
                 "priority": true
               }
             ]
+          },
+          {
+            "number": "11.2",
+            "title": "Матрица оптимизации владения — подробная реализация и доказательства",
+            "priority": true,
+            "children": [
+              {
+                "number": "11.2.1",
+                "title": "Формализовать входы матрицы: ID формы, P1/P2/P3, бенефициары, налоговые годы, доходы и капитал",
+                "status": "partial",
+                "evidence_or_acceptance": "Общие фильтры QA существуют; полный input contract и factual eligibility не приняты.",
+                "priority": true
+              },
+              {
+                "number": "11.2.2",
+                "title": "Граф субъектов и владения: доли/голоса/контроль, association, родство, трасты, partnership, OpCo/HoldCo, нерезиденты",
+                "status": "partial",
+                "evidence_or_acceptance": "Исторический graph UI и узкие linked settlements; все допустимые ребра и ограничения открыты.",
+                "priority": true
+              },
+              {
+                "number": "11.2.3",
+                "title": "Матрица юридической допустимости каждой формы × региона × резидентства × деятельности × роли × PE × источника дохода",
+                "status": "open",
+                "evidence_or_acceptance": "Проверенные нормы, исключения и причины; ни одно неизвестное сочетание не считать допустимым.",
+                "priority": true
+              },
+              {
+                "number": "11.2.4",
+                "title": "Сценарии распределения: личный минимум, retained business, смешанная цель, salary/dividend, trust/partner, межсубъектные переводы",
+                "status": "partial",
+                "evidence_or_acceptance": "Narrow QA settlements; общий распределительный решатель не принят.",
+                "priority": true
+              },
+              {
+                "number": "11.2.5",
+                "title": "Единый налоговый и cash ledger всех субъектов: налоги, credits, contributions, liabilities, фактические/начисленные выплаты",
+                "status": "open",
+                "evidence_or_acceptance": "A09/A10 полное покрытие, не удваивать доход или удержания.",
+                "priority": true
+              },
+              {
+                "number": "11.2.6",
+                "title": "Условия счетов, регистрация, FX, капитал и financing, доступность продукта, тарифы и расходы после налогового gate",
+                "status": "open",
+                "evidence_or_acceptance": "Связать с A12; не активировать торговлю.",
+                "priority": true
+              },
+              {
+                "number": "11.2.7",
+                "title": "Защита активов, личная ответственность, ограничения контроля, законные исключения, contract/sector risks",
+                "status": "open",
+                "evidence_or_acceptance": "Правила и evidence по каждой допустимой структуре, не обещать абсолютную защиту.",
+                "priority": true
+              },
+              {
+                "number": "11.2.8",
+                "title": "Алгоритм построения и перебора всех допустимых комбинаций, pruning proof, отсутствие дублей и циклов",
+                "status": "open",
+                "evidence_or_acceptance": "Протокол покрытия, canonical key и exhaustive small-case comparison.",
+                "priority": true
+              },
+              {
+                "number": "11.2.9",
+                "title": "Сопоставимые сценарии: общие исходные данные, objective/constraints, cash-flow reconciliation, sensitivity и tie-break",
+                "status": "open",
+                "evidence_or_acceptance": "Доказать оптимальность относительно полного допустимого пространства, не выбирать неизвестный результат.",
+                "priority": true
+              },
+              {
+                "number": "11.2.10",
+                "title": "Визуальная матрица: группы и связи, условия/статусы, раскрываемые сценарии, суммы P/F/TOTAL/LEFT, объяснение выбора",
+                "status": "partial",
+                "evidence_or_acceptance": "Исторический matrix UI есть, полный денежный результат и связность не приняты.",
+                "priority": true
+              },
+              {
+                "number": "11.2.11",
+                "title": "Выход матрицы → конкретная карта действий, документы, счета, получатели/маршрут, порядок и цены",
+                "status": "open",
+                "evidence_or_acceptance": "Сверить фактическое применение с A12/A16, без второй модели.",
+                "priority": true
+              },
+              {
+                "number": "11.2.12",
+                "title": "Независимая приёмка матрицы: все формы/регионы/условия, negative/edge cases, минимум 500 содержательных сценариев",
+                "status": "open",
+                "evidence_or_acceptance": "Acceptance dataset, полнота и воспроизводимые проверки, отдельный gate.",
+                "priority": true
+              }
+            ]
           }
         ]
       },
@@ -2733,7 +2859,7 @@
                 "number": "15.1.3",
                 "title": "Bootstrap без fallback 242: verified identity inventory независимо от tax freshness",
                 "status": "open",
-                "evidence_or_acceptance": "r24 восстановил 350; root cause/restart E2E открыт.",
+                "evidence_or_acceptance": "QA V366.25: refresh all consumers and fail closed monetary output, tests 238/238. Cold restart offline and actual 350 startup E2E open.",
                 "priority": true
               },
               {
@@ -2886,7 +3012,7 @@
     "requirement_trace": {
       "schema": "project-requirement-trace/v1",
       "history_complete": false,
-      "user_requirements_count": 90,
+      "user_requirements_count": 92,
       "historical_criteria_count": 260,
       "status": "mapped-not-accepted",
       "user_groups": [
@@ -3165,6 +3291,37 @@
             "A14",
             "A15",
             "A16"
+          ],
+          "status": "mapped-not-accepted"
+        },
+        {
+          "requirements": [
+            "U091"
+          ],
+          "actions": [
+            "A01",
+            "A10",
+            "A11",
+            "A13",
+            "A14",
+            "A15",
+            "A16"
+          ],
+          "status": "mapped-not-accepted"
+        },
+        {
+          "requirements": [
+            "U092"
+          ],
+          "actions": [
+            "A02",
+            "A04",
+            "A05",
+            "A06",
+            "A09",
+            "A11",
+            "A12",
+            "A15"
           ],
           "status": "mapped-not-accepted"
         }
@@ -4011,6 +4168,16 @@
         {
           "id": "U090",
           "requirement": "ЕДИНАЯ КАРТА ДЕЙСТВИЙ GitHub: главная цель и ПОЛНАЯ АВТОМАТИЗАЦИЯ в начале; ссылка на карту замечаний. Читать карту замечаний полностью один раз в каждом НОВОМ чате, не при очередной реплике/CC_CONTINUE или новой сессии того же чата; помнить и дописывать замечания. Стабильная иерархия 1, 1.1, 1.1.1; A/TX/T/U/C, статус, доказательство каждого листа и цвет приоритета отдельной линией. Зеленый только по проверенному точному scope, желтый частично, красный не выполнено/не доказано. Родитель: 100% принятых листов зеленый, >50% и <100% желтый, <=50% красный; ровно половина консервативно красный. Статистика по уникальным исполняемым листам, не по числу исторических требований; отдельно 16 gates и фактический результат. Новые действия добавлять с устойчивыми ID, зависимостями и acceptance/evidence/test/rollback; не считать U/C принятыми без индивидуального доказательства. Все каталоги, источники и инструменты связаны. Один редактируемый JSON и автоматически производное представление, без второго плана. Восстановить все релевантные чаты 12.11–17.12.2026; недоступные отметить.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U091",
+          "requirement": "Живая HTML-страница Карта действий напрямую читает канонический GitHub JSON, автоматически обновляет текущую точку и статусы, без второй очереди. Каждый исполняемый шаг фиксировать в JSON: старт, проверенный результат или оставшийся блокер, evidence, active IDs, timestamp; затем проверить и опубликовать обычным commit/push, подтвердить remote. Страница показывает только записанные факты, ошибку связи и последнюю синхронизацию; не имитировать активность. Раскрывающееся дерево с линиями, текущим пунктом и быстрым переходом к матрице оптимизации владения. Проверить сохранение всех пунктов, раскрытие и обновление без ручной перезагрузки. Матрицу детализировать: legal eligibility, ownership graph, roles, residency/control, cash-flow goals, allocations, multi-entity tax, constraints/risk, accounts/funding, search/optimality, explainability, validation.",
+          "status": "mapped-not-accepted"
+        },
+        {
+          "id": "U092",
+          "requirement": "Все существующие каталоги и справочники привязать к соответствующим пунктам единой карты (коды, правовые формы, резидентство, деятельность, ставки, правила, матрица, счета, дополнительные платежи, источники и инструменты). Ссылки на реальные опубликованные файлы/группы, локальные/непроверенные и будущие каталоги отмечать отдельно. Проверять полноту инвентаря и отсутствие потерянных ссылок после изменения репозиториев. В HTML каждый раздел имеет раскрываемое меню Каталоги с полным перечнем относящихся к нему существующих, локальных и запланированных каталогов. Запланированный каталог имеет ссылку на точный пункт его создания внутри карты, без фиктивной ссылки на отсутствующий файл; для существующего каталога — действительная ссылка на GitHub.",
           "status": "mapped-not-accepted"
         }
       ],
@@ -6006,7 +6173,7 @@
       "history_scope": {
         "requested": "2026-11-12—2026-12-17",
         "status": "partial",
-        "evidence": "88 ранее нормализованных требований и 260 критериев, U089/U090; поиск по памяти вернул выдержки и 4 релевантные ссылки на файлы, Next Chart search 0. Полное чтение всех исходных чатов/вложений не доказано; 12–27 ноября и другие недоступные даты остаются открытыми."
+        "evidence": "88 ранее нормализованных требований и 260 критериев, U089/U090; поиск по памяти вернул выдержки и 4 релевантные ссылки на файлы, Next Chart search 0. Полное чтение всех исходных чатов/вложений не доказано; 12–27 ноября и другие недоступные даты остаются открытыми. U091 added; 91 requirements. U092 catalogues in corresponding sections; 92 requirements."
       },
       "statistics": {
         "unit": "unique executable leaf, equal weight; deferred excluded",
@@ -6023,8 +6190,664 @@
         "requirements_and_criteria": "mapped obligations; individual acceptance separate, not duplicate executable work",
         "individual_acceptance": "Optional acceptance_status plus exact evidence on each U/C/G/form; missing status means open, never infer from parent. Form statuses keyed by canonical form ID, no duplicate form inventory."
       },
-      "update_protocol": "Редактировать только канонический JSON. Новые листы добавлять с новым стабильным номером, существующие ID не перенумеровывать; сохранять dependencies/evidence/test/rollback. Генерировать представление node planner-api/render-action-map.cjs, запускать --check и тесты, публиковать и проверять commit. Обновлять локальные книгу/MAP. Не редактировать сгенерированный Markdown вручную. Отдельная индивидуальная приёмка U/C/G/form через acceptance_status + evidence; по умолчанию открыто. Статус родительской группы вычисляется только из применимых листьев; formal gate отдельно.",
-      "form_acceptance": {}
+      "update_protocol": "Редактировать только канонический JSON. Новые листы добавлять с новым стабильным номером, существующие ID не перенумеровывать; сохранять dependencies/evidence/test/rollback. Генерировать представление node planner-api/render-action-map.cjs, запускать --check и тесты, публиковать и проверять commit. Обновлять локальные книгу/MAP. Не редактировать сгенерированный Markdown вручную. Отдельная индивидуальная приёмка U/C/G/form через acceptance_status + evidence; по умолчанию открыто. Статус родительской группы вычисляется только из применимых листьев; formal gate отдельно. После каждого проверяемого действия обновлять current_work и соответствующий leaf (node planner-api/update-action-status.cjs checkpoint.json), проверить и публиковать обычным Git commit/push, readback. Страница action-map.html читает GitHub main каждые 15 секунд; не считать неопубликованные действия видимыми.",
+      "form_acceptance": {},
+      "live_view": "action-map.html",
+      "catalogues_by_section": {
+        "1": [
+          {
+            "name": "planner-api/tax-research-backlog.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/planner-api/tax-research-backlog.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          }
+        ],
+        "2": [
+          {
+            "name": "catalogues/manifest.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/catalogues/manifest.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "catalogues/cra-document-links.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/catalogues/cra-document-links.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "catalogues/cra-publications.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/catalogues/cra-publications.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "catalogues/cra-xml-index.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/catalogues/cra-xml-index.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "catalogues/cra-xsd.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/catalogues/cra-xsd.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "planner-api/project-source-registry.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/planner-api/project-source-registry.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "planner-api/project-tool-registry.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/planner-api/project-tool-registry.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Upstream · registry.json",
+            "url": "https://github.com/Incomesbook/canada-open-registry-feed/blob/main/registry.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Upstream · tax_legal_review.json",
+            "url": "https://github.com/Incomesbook/canada-open-registry-feed/blob/main/tax_legal_review.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Upstream · tax_source_audit.json",
+            "url": "https://github.com/Incomesbook/canada-open-registry-feed/blob/main/tax_source_audit.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Upstream · tax_sources.json",
+            "url": "https://github.com/Incomesbook/canada-open-registry-feed/blob/main/tax_sources.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Upstream · tax_details/change_events (2 JSON)",
+            "url": "https://github.com/Incomesbook/canada-open-registry-feed/tree/main/tax_details/change_events",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Upstream · tax_details/federal_laws_bulk (1 JSON)",
+            "url": "https://github.com/Incomesbook/canada-open-registry-feed/tree/main/tax_details/federal_laws_bulk",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Upstream · tax_details/federal_laws_index (1 JSON)",
+            "url": "https://github.com/Incomesbook/canada-open-registry-feed/tree/main/tax_details/federal_laws_index",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Upstream · tax_details/gazette_part_one (5 JSON)",
+            "url": "https://github.com/Incomesbook/canada-open-registry-feed/tree/main/tax_details/gazette_part_one",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Upstream · tax_details/gazette_part_three (1 JSON)",
+            "url": "https://github.com/Incomesbook/canada-open-registry-feed/tree/main/tax_details/gazette_part_three",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Upstream · tax_details/gazette_part_two (3 JSON)",
+            "url": "https://github.com/Incomesbook/canada-open-registry-feed/tree/main/tax_details/gazette_part_two",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Upstream · tax_details/law_index (118 JSON)",
+            "url": "https://github.com/Incomesbook/canada-open-registry-feed/tree/main/tax_details/law_index",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Upstream · tax_details/law_repo (118 JSON)",
+            "url": "https://github.com/Incomesbook/canada-open-registry-feed/tree/main/tax_details/law_repo",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Upstream · tax_details/law_sections (31 JSON)",
+            "url": "https://github.com/Incomesbook/canada-open-registry-feed/tree/main/tax_details/law_sections",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Upstream · tax_details/qc_bulletin_index (1 JSON)",
+            "url": "https://github.com/Incomesbook/canada-open-registry-feed/tree/main/tax_details/qc_bulletin_index",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Политика хранения, retention и лимиты каждого источника",
+            "url": null,
+            "scope": "planned",
+            "status": "Не создан / полнота не принята",
+            "target": "2.2.5"
+          }
+        ],
+        "3": [
+          {
+            "name": "catalogues/cra-progressive.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/catalogues/cra-progressive.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "planner-api/generated/progressive-reference.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/planner-api/generated/progressive-reference.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "planner-api/tax-annual-2026-evidence.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/planner-api/tax-annual-2026-evidence.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "planner-api/tax-annual-context-inventory.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/planner-api/tax-annual-context-inventory.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          }
+        ],
+        "4": [
+          {
+            "name": "catalogues/elf.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/catalogues/elf.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "catalogues/nuans.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/catalogues/nuans.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "catalogues/oor.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/catalogues/oor.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "catalogues/req-qc.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/catalogues/req-qc.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "catalogues/cra-forms.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/catalogues/cra-forms.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "catalogues/cra-filing-groups.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/catalogues/cra-filing-groups.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "planner-api/generated/forms.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/planner-api/generated/forms.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "planner-api/generated/legal-codes.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/planner-api/generated/legal-codes.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "planner-api/legal-crosswalk.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/planner-api/legal-crosswalk.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "legal-identity-review.json — QA, 46 unlinked forms / 153 unassigned codes",
+            "url": null,
+            "scope": "local QA",
+            "status": "Exists in QA; not published or complete"
+          },
+          {
+            "name": "Поформный налоговый статус и связь с налогоплательщиком",
+            "url": null,
+            "scope": "planned",
+            "status": "Не создан / полнота не принята",
+            "target": "4.2.1"
+          }
+        ],
+        "5": [
+          {
+            "name": "catalogues/rc4018.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/catalogues/rc4018.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "catalogues/cra-geography.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/catalogues/cra-geography.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "catalogues/crs.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/catalogues/crs.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          }
+        ],
+        "6": [
+          {
+            "name": "catalogues/employment.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/catalogues/employment.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "catalogues/naics/2022-v1.0/elements.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/catalogues/naics/2022-v1.0/elements.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "catalogues/naics/2022-v1.0/structure.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/catalogues/naics/2022-v1.0/structure.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "catalogues/noc-correspondence-2021-2026.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/catalogues/noc-correspondence-2021-2026.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "catalogues/noc/2026-v1.0/elements.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/catalogues/noc/2026-v1.0/elements.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "catalogues/noc/2026-v1.0/structure.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/catalogues/noc/2026-v1.0/structure.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Upstream · tax_details/freelancer (1 JSON)",
+            "url": "https://github.com/Incomesbook/canada-open-registry-feed/tree/main/tax_details/freelancer",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          }
+        ],
+        "7": [
+          {
+            "name": "catalogues/gifi.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/catalogues/gifi.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "catalogues/t1.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/catalogues/t1.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "catalogues/t1-efile.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/catalogues/t1-efile.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          }
+        ],
+        "8": [
+          {
+            "name": "catalogues/t2-pe-fields.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/catalogues/t2-pe-fields.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          }
+        ],
+        "9": [
+          {
+            "name": "catalogues/t2.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/catalogues/t2.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "catalogues/t3.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/catalogues/t3.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "catalogues/t3-efile.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/catalogues/t3-efile.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "catalogues/t4.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/catalogues/t4.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "catalogues/t5013.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/catalogues/t5013.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "catalogues/cra-html-specs.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/catalogues/cra-html-specs.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "planner-api/corporate-reviewed-reference.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/planner-api/corporate-reviewed-reference.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "planner-api/personal-reviewed-reference.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/planner-api/personal-reviewed-reference.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "planner-api/qc-reviewed-brackets.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/planner-api/qc-reviewed-brackets.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "planner-api/tax-law-baseline.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/planner-api/tax-law-baseline.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "planner-api/tax-law-index-manifest.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/planner-api/tax-law-index-manifest.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "planner-api/tax-reference-inventory.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/planner-api/tax-reference-inventory.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Upstream · tax_client.json",
+            "url": "https://github.com/Incomesbook/canada-open-registry-feed/blob/main/tax_client.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Upstream · tax_result.json",
+            "url": "https://github.com/Incomesbook/canada-open-registry-feed/blob/main/tax_result.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Upstream · tax_snapshot.json",
+            "url": "https://github.com/Incomesbook/canada-open-registry-feed/blob/main/tax_snapshot.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Upstream · tax_details/bracket_crosscheck (1 JSON)",
+            "url": "https://github.com/Incomesbook/canada-open-registry-feed/tree/main/tax_details/bracket_crosscheck",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Upstream · tax_details/fon_rates (1 JSON)",
+            "url": "https://github.com/Incomesbook/canada-open-registry-feed/tree/main/tax_details/fon_rates",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Upstream · tax_details/mb_business_guide (1 JSON)",
+            "url": "https://github.com/Incomesbook/canada-open-registry-feed/tree/main/tax_details/mb_business_guide",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Upstream · tax_details/nl_litr_discovery (1 JSON)",
+            "url": "https://github.com/Incomesbook/canada-open-registry-feed/tree/main/tax_details/nl_litr_discovery",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Upstream · tax_details/ontario_personal_tax (1 JSON)",
+            "url": "https://github.com/Incomesbook/canada-open-registry-feed/tree/main/tax_details/ontario_personal_tax",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Upstream · tax_details/ontario_workbooks (1 JSON)",
+            "url": "https://github.com/Incomesbook/canada-open-registry-feed/tree/main/tax_details/ontario_workbooks",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Upstream · tax_details/qc_finance_thresholds (1 JSON)",
+            "url": "https://github.com/Incomesbook/canada-open-registry-feed/tree/main/tax_details/qc_finance_thresholds",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Upstream · tax_details/qet_bc (1 JSON)",
+            "url": "https://github.com/Incomesbook/canada-open-registry-feed/tree/main/tax_details/qet_bc",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Upstream · tax_details/qet_on (1 JSON)",
+            "url": "https://github.com/Incomesbook/canada-open-registry-feed/tree/main/tax_details/qet_on",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Upstream · tax_details/qet_sk (1 JSON)",
+            "url": "https://github.com/Incomesbook/canada-open-registry-feed/tree/main/tax_details/qet_sk",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Upstream · tax_details/taxtips_notices (1 JSON)",
+            "url": "https://github.com/Incomesbook/canada-open-registry-feed/tree/main/tax_details/taxtips_notices",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Полный каталог применимых налоговых режимов и исключений",
+            "url": null,
+            "scope": "planned",
+            "status": "Не создан / полнота не принята",
+            "target": "9.2.8"
+          }
+        ],
+        "10": [
+          {
+            "name": "planner-api/contract.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/planner-api/contract.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          }
+        ],
+        "11": [
+          {
+            "name": "planner-api/tax-dependency-map.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/planner-api/tax-dependency-map.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Матрица оптимизации владения — canonical forms + crosswalk + dependency map",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/planner-api/tax-dependency-map.json",
+            "scope": "linked input",
+            "status": "Matrix implementation and optimum not accepted"
+          },
+          {
+            "name": "Правовые формы",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/planner-api/generated/forms.json",
+            "scope": "linked input",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Официальные коды",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/planner-api/generated/legal-codes.json",
+            "scope": "linked input",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Матрица допустимости структур владения",
+            "url": null,
+            "scope": "planned",
+            "status": "Не создан / полнота не принята",
+            "target": "11.2.3"
+          }
+        ],
+        "12": [
+          {
+            "name": "catalogues/banking-rate-sources.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/catalogues/banking-rate-sources.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "planner-api/public-catalogue.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/planner-api/public-catalogue.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Upstream · tax_details/gst_history (1 JSON)",
+            "url": "https://github.com/Incomesbook/canada-open-registry-feed/tree/main/tax_details/gst_history",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Upstream · tax_details/gst_hst (1 JSON)",
+            "url": "https://github.com/Incomesbook/canada-open-registry-feed/tree/main/tax_details/gst_hst",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Upstream · tax_details/nt_payroll (1 JSON)",
+            "url": "https://github.com/Incomesbook/canada-open-registry-feed/tree/main/tax_details/nt_payroll",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Upstream · tax_details/qc_fuel_reference (1 JSON)",
+            "url": "https://github.com/Incomesbook/canada-open-registry-feed/tree/main/tax_details/qc_fuel_reference",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Upstream · tax_details/qc_ramq_bulletin (1 JSON)",
+            "url": "https://github.com/Incomesbook/canada-open-registry-feed/tree/main/tax_details/qc_ramq_bulletin",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          },
+          {
+            "name": "Каталог дополнительных обязательных платежей — U088 / A12.1.9",
+            "url": null,
+            "scope": "planned",
+            "status": "Not yet created/accepted; partial upstream GST/payroll sources are not complete catalogue",
+            "target": "12.1.9"
+          },
+          {
+            "name": "Финансовые счета, тарифы, funding, банки/брокеры — S018/S019",
+            "url": null,
+            "scope": "local / historical",
+            "status": "Historical inventory; current complete path/coverage not independently verified"
+          },
+          {
+            "name": "Каталог обязательных и добровольных платежей",
+            "url": null,
+            "scope": "planned",
+            "status": "Не создан / полнота не принята",
+            "target": "12.1.9"
+          }
+        ],
+        "15": [
+          {
+            "name": "planner-api/generated/index.json",
+            "url": "https://github.com/Incomesbook/canada-tax-optimizer/blob/main/planner-api/generated/index.json",
+            "scope": "published",
+            "status": "exists; applicability not accepted"
+          }
+        ]
+      },
+      "catalogue_inventory_coverage": {
+        "optimizer_json_count": 51,
+        "upstream_json_count": 305,
+        "upstream_directory_groups": {
+          "tax_details/bracket_crosscheck": 1,
+          "tax_details/change_events": 2,
+          "tax_details/federal_laws_bulk": 1,
+          "tax_details/federal_laws_index": 1,
+          "tax_details/fon_rates": 1,
+          "tax_details/freelancer": 1,
+          "tax_details/gazette_part_one": 5,
+          "tax_details/gazette_part_three": 1,
+          "tax_details/gazette_part_two": 3,
+          "tax_details/gst_history": 1,
+          "tax_details/gst_hst": 1,
+          "tax_details/law_index": 118,
+          "tax_details/law_repo": 118,
+          "tax_details/law_sections": 31,
+          "tax_details/mb_business_guide": 1,
+          "tax_details/nl_litr_discovery": 1,
+          "tax_details/nt_payroll": 1,
+          "tax_details/ontario_personal_tax": 1,
+          "tax_details/ontario_workbooks": 1,
+          "tax_details/qc_bulletin_index": 1,
+          "tax_details/qc_finance_thresholds": 1,
+          "tax_details/qc_fuel_reference": 1,
+          "tax_details/qc_ramq_bulletin": 1,
+          "tax_details/qet_bc": 1,
+          "tax_details/qet_on": 1,
+          "tax_details/qet_sk": 1,
+          "tax_details/taxtips_notices": 1
+        },
+        "status": "verified Git tree inventory; external/local semantic coverage remains open"
+      }
+    },
+    "current_work": {
+      "state": "checkpoint",
+      "active": [
+        "1.2.1",
+        "1.2.2",
+        "1.2.4"
+      ],
+      "note": "HTML-наблюдение: разработаны прямое чтение GitHub, дерево и контрольные точки. QA налогового каталога: 238/238, реальный browser E2E ещё открыт. Следом проверка страницы и возврат к 4.1.3/15.1.3.",
+      "updated_at": "2026-12-17T10:36:24.555364+00:00",
+      "last_changed": "4.1.3"
     }
   }
 }
