@@ -169,3 +169,19 @@ test('next leaf dependency design contains no missing references or cycles',()=>
  for(const n of entries)visit(n.number);
  assert.equal(c.execution_dependency_review.status,'partial-not-complete');assert.equal(c.requirement_trace.history_complete,false);
 });
+
+test('full leaf plan preserves all inventory and authorization boundary',()=>{
+ const b=coordination().b,p=require('./action-map-live.js').validate(b).plan;
+ assert.equal(p.order.length,181);assert.equal(p.byLeaf.size,181);
+ assert.ok(p.graph.edge_count>=403);assert.equal(p.graph.edges['16.1.6'].length,0);
+ assert.ok(p.order.every(k=>p.plans[k].testId==='PLAN-'+k));
+});
+for(const [name,mutate] of [
+ ['missing leaf',r=>delete r.candidate_graph.edges['1.1.1']],
+ ['cycle',r=>{r.candidate_graph.edges['1.1.1'].push('16.1.1');r.candidate_graph.edge_count++}],
+ ['unauthorized prerequisite',r=>{r.candidate_graph.edges['1.1.1'].push('16.1.6');r.candidate_graph.edge_count++}],
+ ['missing test',r=>delete r.leaf_plan['1.1.1']],
+ ['unknown profile',r=>r.leaf_plan['1.1.1'].profile='unknown'],
+ ['false accepted map',r=>r.map_readiness.status='accepted']
+])test('leaf graph rejects '+name,()=>{const b=structuredClone(coordination().b);mutate(b.project_coordination.execution_dependency_review);assert.throws(()=>require('./action-map-live.js').validate(b))});
+test('leaf trace rejects unknown target',()=>{const b=structuredClone(coordination().b);b.project_coordination.requirement_trace.requirement_details[0].planned_leaf_ids=['999'];assert.throws(()=>require('./action-map-live.js').validate(b))});

@@ -35,6 +35,7 @@ function render(){
  const actions=c.master_actions,reg=load(c.registries.sources).official_resource_inventory.catalogue_artifact_inventory;
  const manifest=load('catalogues/manifest.json'),forms=load('planner-api/generated/forms.json').forms,code=load('planner-api/generated/legal-codes.json');
  validateHierarchy(actions);assert(actions.length===16);
+ const plan=require('./action-map-live.js').validate(b).plan;
  const all=stats({children:actions}),accepted=actions.filter(a=>a.status==='verified').length,L=[];
  const push=(...s)=>L.push(...s),table=(headers,rows)=>{push('| '+headers.join(' | ')+' |','| '+headers.map(()=>':---').join(' | ')+' |');for(const r of rows)push('| '+r.join(' | ')+' |');push('');};
  const title=n=>esc(n.title||n.title_ru)+(n.priority?prio:'');
@@ -56,6 +57,16 @@ function render(){
  table(['Область','Принято','Значение'],[['application','Приложение: налоги, движок, UI и доставка'],['map_support','Сама карта, представление и порт'],['project_governance','История и доказательства']].map(([scope,label])=>{const s=stats({children:leaves.filter(l=>l.work_scope===scope)});return[label,s.verified+'/'+s.total+' ('+s.pct+'%)','Уникальные листья; не процент реализации'];}));
  push('**Раздел 15:** '+c.agent_execution_contract.scope_explanation,'','**Зависимости листьев:** '+c.execution_dependency_review.leaf_graph_scope,'');
  table(['Ближайший пункт','Зависит от','Приёмка'],c.execution_dependency_review.next_leaf_dependencies.map(x=>[x.number,x.dependsOn.join(', '),esc(x.acceptance)]));
+ if(plan){
+  const r=c.execution_dependency_review;
+  push('## Инженерная приёмка карты (отдельно от реализации приложения)','',
+   '**Проект карты, не окончательная приёмка.** '+plan.order.length+' конечных подпунктов, '+plan.graph.edge_count+' связей, '+(Math.max(...plan.levels.values())+1)+' топологических волн; '+t.requirement_details.length+' U и '+t.criterion_details.length+' C с прямыми плановыми привязками. Нулевая цикличность проверяется тестом; смысловая полнота и история остаются открыты.','',
+   plan.graph.stage_policy,'',...r.map_readiness.remaining.map(x=>'- '+esc(x)),'',
+   '<details>','<summary>13 обязательных полей исполнения и кандидаты инструментов</summary>','');
+  table(['Поле','Каноническое определение'],Object.entries(r.leaf_contract.resolve).map(([k,v])=>[esc(k),esc(v)]));
+  table(['Возможность','Кандидаты'],Object.entries(r.capability_candidates).map(([k,v])=>[esc(k),esc(Array.isArray(v)?v.join(', '):v)]));push('</details>','');
+ }
+
  const nav=p.agent_navigation;
  if(nav){push('## Навигация нового агента: приложение, источники и документы','',nav.application.navigation,'', '[Decision Workspace]('+nav.application.live_url+') · [QA]('+nav.application.qa_url+') · [Локальная карта]('+nav.application.monitor_url+') · [GitHub Pages]('+nav.application.public_monitor+')','','**Порядок:**');for(const w of nav.order)push('- '+w.phase+' · '+w.title+' — '+w.actions.join(', ')+': '+w.why);push('','**Юридическая цепочка:**',...nav.rule_chain.map(x=>'- '+x),'','**Источники:**',...Object.entries(nav.source_map).map(([k,v])=>'- ['+k+']('+v+')'),'','**Документы и локальные расположения:**');for(const x of nav.documents)push('- '+x.title+' — '+x.root+'/'+x.path+' (раздел '+x.section+', SHA '+x.sha256+')');push('','**Корни локальных файлов:**',...Object.entries(nav.roots).map(([k,v])=>'- '+k+': '+v),'','**Код GitHub:**',...nav.github_code.map(x=>'- ['+x.path+']('+x.url+') — '+x.section),'','**Локальный код:**',...nav.local_code.map(x=>'- '+x.root+'/'+x.path+' — '+x.section+' · '+x.role),'',nav.history_coverage,'');}
  const cond=p.tax_condition_tree;if(cond){push('## '+cond.title,'',cond.form_rule,'','[Канонические зависимости]('+cond.source+') · [Правовые формы]('+cond.form_catalogue+')','');for(const x of cond.branches){push('### '+x.title+' · '+x.target,'',...x.conditions.map(v=>'- '+v),'','Домены: '+x.domains.map(n=>n.id+' ← '+(n.depends_on.join(', ')||'—')).join('; '),'');}}
@@ -69,6 +80,15 @@ function render(){
    for(const l of g.children)rows.push([l.number,title(l),esc(l.evidence_or_acceptance),LABEL[l.status]]);
   }
   table(['№','Действие','Доказательство / что осталось проверить','Статус'],rows);
+  if(plan){
+   const nodes=a.children.flatMap(g=>g.children),r=c.execution_dependency_review;
+   push('<details>','<summary>План исполнения конечных подпунктов · '+nodes.length+'</summary>','');
+   for(const key of new Set(nodes.map(l=>plan.plans[l.number].profile))){const p1=plan.profiles[key];push('**Профиль '+key+' (кандидаты владельца):** '+p1.owner_candidates.map(f=>'['+f+']('+f+')').join(' · '),'','Инструменты: '+p1.toolIds.join(', ')+'. Оптимизация: '+esc(p1.optimization),'');}
+   table(['ID','Предшественники','Замечания / критерии','План теста / ожидаемый результат'],nodes.map(l=>{const q=plan.byLeaf.get(l.number),test=plan.plans[l.number];return[l.number,plan.graph.edges[l.number].join(', ')||'—',q.U.concat(q.C).join(', '),esc(test.testId+' · '+test.test_and_expected)]}));
+   push('Сквозные требования: '+t.leaf_trace_policy.cross_cutting_requirements.join(', ')+'. Параллельность — по DAG и разным ресурсам/writers. Источник нормы, фактические тесты, evidence и rollback подтверждаются перед и после исполнения.','',
+    '</details>','');
+  }
+
   const refs=p.catalogues_by_section?.[a.number]||[];
   if(refs.length){push('<details>','<summary>Каталоги раздела '+a.number+' · '+refs.length+'</summary>','');for(const x of refs)push('- '+(x.url?'['+esc(x.title||x.name)+']('+x.url+')':esc(x.title||x.name))+' — '+esc(x.name)+' · '+esc(x.status)+(x.target?' → '+x.target:''));push('','</details>','');}
  }
@@ -82,10 +102,10 @@ function render(){
  push('</details>','','## Карта замечаний','',
  'Каждое замечание хранится по постоянному ID и связано с пунктами плана. Индивидуальная приёмка U/C пока не доказана; отдельные выполненные подзадачи показаны выше, не дублировать их в статистике.','');
  const group=(groups,key,id)=>groups.find(g=>g[key].includes(id));
- table(['ID','Замечание / требование','Этапы','Статус приёмки'],t.requirement_details.map(r=>[r.id,esc(r.requirement),group(t.user_groups,'requirements',r.id).actions.join(', '),acceptedStatus(r)]));
+ table(['ID','Замечание / требование','Этапы','Конечные подпункты (план)','Статус приёмки'],t.requirement_details.map(r=>[r.id,esc(r.requirement),group(t.user_groups,'requirements',r.id).actions.join(', '),r.planned_leaf_ids?.join(', ')||'—',acceptedStatus(r)]));
  push('## Исторические критерии','',
  '<details>','<summary>Все '+t.criterion_details.length+' критериев C001–C260, ссылки на действия и домены</summary>','');
- table(['ID','Критерий','Этапы / домены','Статус приёмки'],t.criterion_details.map(r=>{const g=group(t.criteria_groups,'criteria',r.id);return[r.id,esc((r.title?r.title+' — ':'')+r.criterion),g.actions.join(', ')+' / '+g.domains.join(', '),acceptedStatus(r)];}));
+ table(['ID','Критерий','Этапы / домены','Конечные подпункты (план)','Статус приёмки'],t.criterion_details.map(r=>{const g=group(t.criteria_groups,'criteria',r.id);return[r.id,esc((r.title?r.title+' — ':'')+r.criterion),g.actions.join(', ')+' / '+g.domains.join(', '),r.planned_leaf_ids?.join(', ')||'—',acceptedStatus(r)];}));
  push('</details>','','## Порядок обновления карты','',p.update_protocol,'',
  'Источник истины: [tax-research-backlog.json](planner-api/tax-research-backlog.json). Генератор: [render-action-map.cjs](planner-api/render-action-map.cjs). Никаких бесконечных копий актуальных данных. Git history и необходимая юридическая история — отдельные ограничения хранения.','');
  return L.join('\n').trimEnd()+'\n';

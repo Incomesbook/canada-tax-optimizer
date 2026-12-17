@@ -130,6 +130,20 @@ function validateCoordination(backlog,dependencyMap,sourceRegistry,toolRegistry,
  const adapters=uniqueStrings(inv.current_adapters.map(x=>x.path),'source adapters');
  for(const p of adapters)assert(/^(?:planner-api\/)?[a-z_]+\.py$/.test(p)&&fs.existsSync(path.join(root,p)),'missing adapter '+p);
  const tools=uniqueStrings(toolRegistry.tools.map(x=>x.id),'tool IDs');
+ const plan=require('./action-map-live.js').validate(backlog).plan;
+ assert(plan,'missing full leaf plan');
+ for(const [id,p] of Object.entries(plan.profiles)){
+  for(const f of uniqueStrings(p.owner_candidates,'owner candidates '+id))assert(fs.existsSync(path.join(root,f)),'missing owner '+f);
+  for(const t of uniqueStrings(p.toolIds,'profile tools '+id))assert(tools.has(t),'unknown tool '+t);
+ }
+ for(const [id,p] of Object.entries(plan.plans)){
+  for(const d of uniqueStrings(p.domainIds,'leaf domains '+id))assert(domains.has(d),'unknown leaf domain '+d);
+  for(const t of uniqueStrings(p.taxTaskIds,'leaf tax tasks '+id))assert(tasks.has(t),'unknown leaf tax task '+t);
+  const expected=new Set(dependencyMap.nodes.filter(n=>p.domainIds.includes(n.id)).flatMap(n=>n.discovery_sources));
+  sameSet(uniqueStrings(p.sourceIds,'leaf sources '+id),expected,'leaf discovery sources '+id);
+  assert(p.source_scope,'missing source scope '+id);
+ }
+ assert.equal(Object.keys(c.execution_dependency_review.leaf_contract.resolve).length,13);
  for(const ref of Object.values(c.registries))assert(fs.existsSync(path.join(root,ref)),'missing registry '+ref);
  return {valid:true,actions:actions.size,requirements:t.user_requirements_count,criteria:t.historical_criteria_count,domains:domains.size,interfaces:interfaces.size,locators:docs.size,catalogues:cataloguePaths.size,adapters:adapters.size,tools:tools.size,historyComplete:false,implementationComplete:false};
 }
