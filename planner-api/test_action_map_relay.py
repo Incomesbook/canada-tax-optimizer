@@ -4,6 +4,14 @@ spec=importlib.util.spec_from_file_location("relay",p);m=importlib.util.module_f
 def blob(status="open"):
  return json.dumps({"MAIN_OBJECTIVE":"test","project_coordination":{"master_actions":[{"number":"1","children":[{"number":"1.1","status":status,"evidence_or_acceptance":"test"}]}],"current_work":{"active":["1.1"]}}}).encode()
 class Relay(unittest.TestCase):
+ def test_head_runs_without_console_on_windows(self):
+  from unittest.mock import patch
+  from types import SimpleNamespace
+  with patch.object(m.subprocess,"run",return_value=SimpleNamespace(stdout="a"*40+"\n")) as call:
+   self.assertEqual(m.head("gh"),"a"*40)
+   self.assertEqual(call.call_args.kwargs["creationflags"],m.subprocess.CREATE_NO_WINDOW if m.os.name=="nt" else 0)
+   self.assertTrue(call.call_args.kwargs["check"])
+   self.assertEqual(call.call_args.kwargs["env"]["GH_PROMPT_DISABLED"],"1")
  def test_replace_retain(self):
   h=["a"*40];calls=[]
   def fetch(s,p):

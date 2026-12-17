@@ -11,7 +11,7 @@ MAX_BYTES=8*1024*1024
 def utc(): return datetime.datetime.now(datetime.timezone.utc).isoformat()
 def head(gh):
     env={**os.environ,"GH_PROMPT_DISABLED":"1","GIT_TERMINAL_PROMPT":"0"}
-    r=subprocess.run([gh,"api",f"repos/{REPO}/git/ref/heads/main","--jq",".object.sha"],capture_output=True,text=True,encoding="utf-8",errors="replace",timeout=20,env=env,check=True)
+    r=subprocess.run([gh,"api",f"repos/{REPO}/git/ref/heads/main","--jq",".object.sha"],capture_output=True,text=True,encoding="utf-8",errors="replace",timeout=20,env=env,check=True,creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
     return r.stdout.strip()
 def download(sha,path):
     if not re.fullmatch(r"[0-9a-f]{40}",sha) or path not in (MAP,REG): raise ValueError("invalid source")
