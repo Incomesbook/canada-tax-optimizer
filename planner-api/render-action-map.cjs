@@ -49,6 +49,9 @@ function render(){
  'Статус справа: 🟢 выполнено в указанном scope; 🟡 частично; 🔴 не выполнено или не доказано; ⚪ не разрешено. Родитель: 100% зелёных применимых листьев — 🟢; более 50%, но менее 100% — 🟡; 50% и менее — 🔴. Ровно половина — красный. ⚪ исключается из знаменателя. Цветная линия '+prio.trim()+' — приоритет, не доказательство готовности.','',
  '### Все основные пункты','');
  table(['№ / ID','Пункт','Принято','Gate','Статус'],actions.map(a=>[a.number+' / '+a.id,title(a),count(a),a.status==='verified'?'Принят':'Не принят',parentStatus(a)]));
+ const nav=p.agent_navigation;
+ if(nav){push('## Навигация нового агента: приложение, источники и документы','',nav.application.navigation,'', '[Decision Workspace]('+nav.application.live_url+') · [QA]('+nav.application.qa_url+') · [Локальная карта]('+nav.application.monitor_url+') · [GitHub Pages]('+nav.application.public_monitor+')','','**Порядок:**');for(const w of nav.order)push('- '+w.phase+' · '+w.title+' — '+w.actions.join(', ')+': '+w.why);push('','**Юридическая цепочка:**',...nav.rule_chain.map(x=>'- '+x),'','**Источники:**',...Object.entries(nav.source_map).map(([k,v])=>'- ['+k+']('+v+')'),'','**Документы и локальные расположения:**');for(const x of nav.documents)push('- '+x.title+' — '+x.root+'/'+x.path+' (раздел '+x.section+', SHA '+x.sha256+')');push('','**Корни локальных файлов:**',...Object.entries(nav.roots).map(([k,v])=>'- '+k+': '+v),'','**Код GitHub:**',...nav.github_code.map(x=>'- ['+x.path+']('+x.url+') — '+x.section),'','**Локальный код:**',...nav.local_code.map(x=>'- '+x.root+'/'+x.path+' — '+x.section+' · '+x.role),'',nav.history_coverage,'');}
+ const cond=p.tax_condition_tree;if(cond){push('## '+cond.title,'',cond.form_rule,'','[Канонические зависимости]('+cond.source+') · [Правовые формы]('+cond.form_catalogue+')','');for(const x of cond.branches){push('### '+x.title+' · '+x.target,'',...x.conditions.map(v=>'- '+v),'','Домены: '+x.domains.map(n=>n.id+' ← '+(n.depends_on.join(', ')||'—')).join('; '),'');}}
  push('## Подробные пункты и подпункты','');
  for(const a of actions){
   push('### '+a.number+'. '+a.title_ru+' ('+a.id+')','',a.priority?'![ПРИОРИТЕТ](planner-api/priority-line.svg)':'','',
@@ -59,6 +62,8 @@ function render(){
    for(const l of g.children)rows.push([l.number,title(l),esc(l.evidence_or_acceptance),LABEL[l.status]]);
   }
   table(['№','Действие','Доказательство / что осталось проверить','Статус'],rows);
+  const refs=p.catalogues_by_section?.[a.number]||[];
+  if(refs.length){push('<details>','<summary>Каталоги раздела '+a.number+' · '+refs.length+'</summary>','');for(const x of refs)push('- '+(x.url?'['+esc(x.title||x.name)+']('+x.url+')':esc(x.title||x.name))+' — '+esc(x.name)+' · '+esc(x.status)+(x.target?' → '+x.target:''));push('','</details>','');}
  }
  push('## Существующие каталоги и реестры','',
  'Один канонический [реестр источников]('+c.registries.sources+'), [реестр инструментов]('+c.registries.tools+'), [граф зависимостей T00–T19]('+c.registries.dependencies+'), [manifest](catalogues/manifest.json). Это входы карты, не самостоятельные планы. '+reg.paths.length+' опубликованных JSON-артефактов в текущем реестре; '+Object.keys(manifest.sources).length+' manifest sources. Существование артефакта не означает полную правовую применимость. Upstream: [canada-open-registry-feed](https://github.com/Incomesbook/canada-open-registry-feed). Дополнительные локальные QA-артефакты не выдавать за опубликованные.','');

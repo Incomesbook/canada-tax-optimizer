@@ -27,7 +27,7 @@ test('synthetic complete coverage is not production tax approval',()=>assert.equ
 const coordination=()=>({b:require('./tax-research-backlog.json'),m:m(),s:require('./project-source-registry.json'),t:require('./project-tool-registry.json'),manifest:require('../catalogues/manifest.json')});
 const checkCoord=x=>validateCoordination(x.b,x.m,x.s,x.t,x.manifest,path.resolve(__dirname,'..'));
 test('canonical action map routes all retained requirements and source tools without claiming acceptance',()=>{
- const x=checkCoord(coordination());assert.equal(x.actions,16);assert.equal(x.requirements,92);assert.equal(x.criteria,260);assert.equal(x.interfaces,21);assert.equal(x.locators,257);assert.equal(x.catalogues,51);assert.equal(x.historyComplete,false);assert.equal(x.implementationComplete,false);
+ const x=checkCoord(coordination());assert.equal(x.actions,16);assert.equal(x.requirements,95);assert.equal(x.criteria,260);assert.equal(x.interfaces,21);assert.equal(x.locators,257);assert.equal(x.catalogues,51);assert.equal(x.historyComplete,false);assert.equal(x.implementationComplete,false);
 });
 for(const [name,patch] of [
  ['missing user requirement',x=>x.b.project_coordination.requirement_trace.user_groups[0].requirements.pop()],
@@ -60,7 +60,7 @@ test('cross-entity scenario stays open and references existing actions, requirem
 test('single named action map contains all requirements and criteria',()=>{
  const c=coordination().b.project_coordination,t=c.requirement_trace;
  assert.equal(c.title,'Карта действий');assert.equal(c.canonical_map.owner,'planner-api/tax-research-backlog.json');
- for(const [details,groups,key,count] of [[t.requirement_details,t.user_groups,'requirements',92],[t.criterion_details,t.criteria_groups,'criteria',260]]){
+ for(const [details,groups,key,count] of [[t.requirement_details,t.user_groups,'requirements',95],[t.criterion_details,t.criteria_groups,'criteria',260]]){
   assert.equal(details.length,count);assert.deepEqual(details.map(x=>x.id).sort(),groups.flatMap(g=>g[key]).sort());
   assert.ok(details.every(x=>x.status==='mapped-not-accepted'&&typeof (x.requirement||x.criterion)==='string'&&(x.requirement||x.criterion).length>0));
  }
@@ -104,9 +104,9 @@ test('colour rollup counts verified leaves only, excludes deferred, half is red'
 test('live map reads canonical GitHub data and matches the generated rollup',()=>{
  const live=require('./action-map-live.js'),base=require('./render-action-map.cjs'),b=coordination().b,x=live.validate(b),z=base.stats({children:x.a});
  assert.equal(live.SOURCE,'https://raw.githubusercontent.com/Incomesbook/canada-tax-optimizer/main/planner-api/tax-research-backlog.json');
- assert.equal(live.INTERVAL,15000);for(const k of ['verified','partial','open','deferred','total','state'])assert.equal(x.stats[k],z[k]);
+ assert.equal(live.INTERVAL,60000);for(const k of ['verified','partial','open','deferred','total','state'])assert.equal(x.stats[k],z[k]);
  assert.ok(x.ids.has('11.2.12'));assert.equal(x.ids.get('11.2').children.length,12);
- assert.equal(x.c.requirement_trace.user_requirements_count,92);
+ assert.equal(x.c.requirement_trace.user_requirements_count,95);
  assert.throws(()=>live.validate({...b,project_coordination:{...x.c,current_work:{active:['999']}}}));
 });
 test('checkpoint writer validates exact leaves, evidence and gates',()=>{
@@ -123,4 +123,28 @@ test('every published optimizer catalogue is assigned to its corresponding secti
  const all=Object.values(refs).flat();assert.deepEqual(all.filter(x=>x.scope==='published'&&x.url?.startsWith('https://github.com/Incomesbook/canada-tax-optimizer/blob/main/')).map(x=>x.name).sort(),inventory.slice().sort());
  assert.ok(refs['4'].some(x=>x.name.includes('legal-codes')));assert.ok(refs['12'].some(x=>x.scope==='planned'&&x.url===null));assert.ok(refs['11'].some(x=>x.scope==='linked input'));
  assert.ok(Object.keys(refs).every(k=>c.master_actions.some(a=>a.number===k)));
+});
+
+test('agent navigation has verified document and code locators, dependency waves and source roots',()=>{
+ const c=coordination().b.project_coordination,n=c.action_map_presentation.agent_navigation;
+ assert.ok(n.application.live_url.includes('127.0.0.1:8971'));assert.equal(n.application.five_blocks.length,5);
+ assert.ok(n.documents.some(x=>x.title.includes('замечаний')&&x.sha256.length===64));assert.ok(n.local_code.some(x=>x.path.includes('official_catalogue_sync.py')));
+ assert.ok(n.github_code.some(x=>x.path==='planner-api/action-map-relay.py'));assert.ok(n.order.some(x=>x.actions.includes('A11')));
+ assert.ok(n.source_map.registry.includes('project-source-registry'));assert.ok(n.history_coverage.includes('недоступны'));
+ assert.equal(c.action_map_presentation.monitor.github_interval_seconds,60);
+});
+
+test('catalogues have semantic labels and tax-condition tree covers all canonical domains',()=>{
+ const b=coordination().b,c=b.project_coordination,p=c.action_map_presentation,d=require('./tax-dependency-map.json'),x=require('./action-map-live.js').validate(b);
+ for(const ref of Object.values(p.catalogues_by_section).flat()){assert.ok(ref.title&&ref.purpose);if(ref.target)assert.ok(x.ids.has(ref.target));}
+ const tree=p.tax_condition_tree;assert.deepEqual(tree.branches.flatMap(x=>x.domains.map(y=>y.id)).sort(),d.nodes.map(n=>n.id).sort());
+ for(const branch of tree.branches){assert.ok(x.ids.has(branch.target));assert.ok(branch.conditions.length);for(const n of branch.domains)assert.deepEqual(n.depends_on,d.nodes.find(x=>x.id===n.id).depends_on)}
+ assert.match(tree.status,/not accepted/);
+});
+
+test('condition form index and exact dependency details match the source inventory',()=>{
+ const p=coordination().b.project_coordination.action_map_presentation.tax_condition_tree,d=require('./tax-dependency-map.json');
+ assert.equal(p.form_review_index.length,350);assert.deepEqual(p.form_review_index.map(x=>x.id).sort(),d.form_inventory.ids.slice().sort());
+ assert.deepEqual(Object.fromEntries(p.details.map(x=>[x.id,x.items])),d.dependency_detail);
+ for(const n of p.branches.flatMap(x=>x.domains))assert.equal(n.scope,d.nodes.find(x=>x.id===n.id).scope);
 });
