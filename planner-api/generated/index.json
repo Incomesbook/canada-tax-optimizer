@@ -6,9 +6,9 @@
     "manifest": {
       "path": "catalogues/manifest.json",
       "bytes": 320331,
-      "sha256": "787389d5a6f4ee82105f7e31139ccda6a3c67ad19704fff3d5582721e0c784f8"
+      "sha256": "d69a890d310f2a01b8a00429db0f3757d4a86290dcfe8d4b4a89d5a1834a5aa5"
     },
-    "checked": "2026-12-16T09:21:52.454919+00:00",
+    "checked": "2026-12-18T09:21:14.879430+00:00",
     "sourceCount": 28,
     "artifacts": [
       {
@@ -105,13 +105,13 @@
         "kind": "ELF",
         "path": "catalogues/elf.json",
         "bytes": 100990,
-        "sha256": "2b18a44832213093128bb531da6e7d1de5122eea7ff96c1d06ec48895834df22"
+        "sha256": "8e082f40332aa9d689b806d398d291d9e56f2b7be612c7816bfd9f8ef676d8eb"
       },
       {
         "kind": "OOR",
         "path": "catalogues/oor.json",
         "bytes": 120270,
-        "sha256": "1c124eb0c3100be05a31ac15e90d9b3bafed85a9d73824052318d00e656f8f74"
+        "sha256": "81db184d6ffd132500034c92815ff8447cf683ee967b9ae91808eb88ccb901e3"
       },
       {
         "kind": "T3-EFILE",
@@ -141,7 +141,7 @@
         "kind": "CRA-GEOGRAPHY",
         "path": "catalogues/cra-geography.json",
         "bytes": 15017,
-        "sha256": "ba45fb128440a01c05709f0c044c78a00a40ead7309e40c711c08e4d1569aa7c"
+        "sha256": "2f1d67d4d6c72a566cbd22f311635041c52eac91a4af94c507bcfca32de0567f"
       },
       {
         "kind": "CRA-XML-INDEX",
@@ -159,19 +159,19 @@
         "kind": "CRA-HTML-SPECS",
         "path": "catalogues/cra-html-specs.json",
         "bytes": 8244170,
-        "sha256": "5b824d8ccab01583e8f78499e31c0ccccacc6bd87c7827936741d83b212d1473"
+        "sha256": "e506ac94c70bdebde89cdce7ef3547bcf3fa9d7171f37a85f872a3242b8dd4a0"
       },
       {
         "kind": "CRA-FORMS",
         "path": "catalogues/cra-forms.json",
         "bytes": 436680,
-        "sha256": "6a05f656c7093adb33f795ca4baedc8395352c2258af14502e37e131e0ba0f58"
+        "sha256": "a6bfaa437eec4ba1b1fe073aa00cfbedb5fe8a403453d993dca7af6daf259145"
       },
       {
         "kind": "CRA-PUBLICATIONS",
         "path": "catalogues/cra-publications.json",
         "bytes": 380137,
-        "sha256": "5cd2432b000f4307dd82c1112f5b5d88c5c47ec9718377fd87931c3f8a00e5b3"
+        "sha256": "aeb97a9060ace01b6b7210942dca79a2caabe3df8fe9fee0ad2934b99182a4be"
       },
       {
         "kind": "CRA-DOCUMENT-LINKS",
@@ -183,7 +183,7 @@
         "kind": "CRA-FILING-GROUPS",
         "path": "catalogues/cra-filing-groups.json",
         "bytes": 613027,
-        "sha256": "0b267650e280c551d5371daa1c5f9ddd0f494e951e584ed6109377ffadb9db6a"
+        "sha256": "2a33514f7a71606a389b713eeab78323a800da67c113a143a838b5c9d4a86794"
       },
       {
         "kind": "CRA-PROGRESSIVE",
@@ -248,30 +248,29 @@
   },
   "tax": {
     "repository": "Incomesbook/canada-open-registry-feed",
-    "commit": "30e3cbb52d759fe8255781e1e5bed5cd55212eb3",
-    "checked": "2026-12-16T06:26:48.873124+00:00",
+    "commit": "e1411ea91835c1b1bd380747597599a72ebe19b9",
+    "checked": "2026-12-17T18:20:39.686354+00:00",
     "sourceCount": 182,
     "result": {
       "path": "tax_result.json",
-      "bytes": 29852,
-      "sha256": "342958fc0566e4ac23d66137146f2e7fcbdc829865c998bc172c77c351925a2c",
-      "url": "https://raw.githubusercontent.com/Incomesbook/canada-open-registry-feed/30e3cbb52d759fe8255781e1e5bed5cd55212eb3/tax_result.json"
+      "bytes": 31379,
+      "sha256": "3849e14a86601c6f08fd4f18a6db8cd3948407823217325ea995f2c99e59bcc0",
+      "url": "https://raw.githubusercontent.com/Incomesbook/canada-open-registry-feed/e1411ea91835c1b1bd380747597599a72ebe19b9/tax_result.json"
     },
     "client": {
       "path": "tax_client.json",
-      "bytes": 978068,
-      "sha256": "06f850d18fd38ba4414b52bbf0e541ec0290128d39901cc329375d65b1d537ba",
-      "url": "https://raw.githubusercontent.com/Incomesbook/canada-open-registry-feed/30e3cbb52d759fe8255781e1e5bed5cd55212eb3/tax_client.json"
+      "bytes": 978935,
+      "sha256": "e443897a7892d4d06695fbad9f776ff6aee68b395976704a3f9143ee3e95b44a",
+      "url": "https://raw.githubusercontent.com/Incomesbook/canada-open-registry-feed/e1411ea91835c1b1bd380747597599a72ebe19b9/tax_client.json"
     },
     "upstreamProductionEligible": false,
     "upstreamDecisionReady": false,
     "review": {
-      "tracked_sources": 27,
-      "tracked_items": 27515,
-      "pending_changes": 152,
+      "tracked_sources": 28,
+      "tracked_items": 27518,
+      "pending_changes": 161,
       "unavailable_sources": [
         "law_index",
-        "nu_payroll",
         "qc_schedule_k_discovery"
       ],
       "baseline_legal_interpretation_complete": false,
@@ -282,7 +281,7 @@
     "progressiveReference": {
       "path": "planner-api/generated/progressive-reference.json",
       "bytes": 61241,
-      "sha256": "478bd3b787283469ca2ba6beabe5337f4d746232c72ad82abbd9b878fec47f2f",
+      "sha256": "7c226daa7d397d4e71cca22888d50d7fb98c61165448800a9b724d477035397b",
       "coverage": {
         "years": [
           2026,
@@ -302,7 +301,7 @@
         "matched": 28,
         "source": "https://canadataxplanner.com/canada-tax-brackets-2027.csv",
         "sourceSha256": "e042fe6efda34fe0a13203e83bac05852a6419ffd8668b5610577cadf5e65ffd",
-        "checked": "2026-12-16T06:26:44.202145+00:00",
+        "checked": "2026-12-17T18:20:34.721346+00:00",
         "path": "tax_details/bracket_crosscheck/0.json",
         "sha256": "2af227091880c920ff1787b781f1727b5a42843de945f5e734b3d45005674988",
         "bytes": 6640,
@@ -313,7 +312,7 @@
     "personalReference": {
       "path": "planner-api/personal-reviewed-reference.json",
       "bytes": 171926,
-      "sha256": "1646e037d729d78ba20a669965e432ae4ff44270f33b5c9daef524e9234d2134",
+      "sha256": "708c11988d851ab175ede827060d62c3d5b01ca3415da5781a2a57d5d5faa89c",
       "coverage": {
         "sourceCount": 41,
         "rows": 413,
@@ -363,7 +362,7 @@
     "corporateReference": {
       "path": "planner-api/corporate-reviewed-reference.json",
       "bytes": 63423,
-      "sha256": "ab0d2e11600ec832653818ef24b568097e0ac0ee7bd5339116ee5223fadad7a6",
+      "sha256": "1d9984d4d50e45be414e0a22c72555f5c8fd32840674dd0b698ae14acda26bc4",
       "coverage": {
         "rows": 114,
         "sourceCount": 65,
@@ -426,7 +425,7 @@
         "refreshAttempt": {
           "status": "retained-last-verified",
           "reason": "corporate-http-403",
-          "attemptedUtc": "2026-12-16T09:21:54.071027+00:00",
+          "attemptedUtc": "2026-12-18T09:21:16.350023+00:00",
           "failures": [
             {
               "sourceKey": "QC-CORP-RATES",
@@ -912,7 +911,7 @@
           "kind": "CRA-GEOGRAPHY",
           "path": "catalogues/cra-geography.json",
           "bytes": 15017,
-          "sha256": "ba45fb128440a01c05709f0c044c78a00a40ead7309e40c711c08e4d1569aa7c"
+          "sha256": "2f1d67d4d6c72a566cbd22f311635041c52eac91a4af94c507bcfca32de0567f"
         }
       ]
     }
